@@ -1,0 +1,53 @@
+{
+  "result": "PASS",
+  "checks": [
+    {
+      "name": "Credits readable on welcome and Info; original photo/LPC/license sections retained",
+      "result": "PASS",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "touch_emulated": false
+    },
+    {
+      "name": "Credits accessible from studio Info; real offline PNG export still 3000x2000 with original material attributions",
+      "result": "PASS",
+      "png_sha256": "3f48a6c460237964e5e56b2ece27aab86cc14d39c872b61d6b64d11234c78371"
+    },
+    {
+      "name": "Credits readable on welcome and Info; original photo/LPC/license sections retained",
+      "result": "PASS",
+      "viewport": [
+        390,
+        844
+      ],
+      "touch_emulated": true
+    },
+    {
+      "name": "Credits readable on welcome and Info; original photo/LPC/license sections retained",
+      "result": "PASS",
+      "viewport": [
+        320,
+        740
+      ],
+      "touch_emulated": true
+    },
+    {
+      "name": "PC owner-UI fixture retains credits and Internet/start/stop controls without starting any tunnel",
+      "result": "PASS",
+      "fixture": "Controlled equivalent JSON injection, not native Windows"
+    },
+    {
+      "name": "No JavaScript exceptions or external HTTP requests in standalone; no new dependencies or visitor persistence",
+      "result": "PASS"
+    }
+  ],
+  "javascript_errors": [],
+  "standalone_http_requests": [],
+  "windows_native": "NOT TESTED",
+  "physical_phone": "NOT TESTED",
+  "public_tunnel": "Not rerun for static credits; no network/JavaScript/backend change.",
+  "seconds": 10.2,
+  "html_sha256": "3256960e1b23c446775c7fa00909ca01d40a3996c18a63c23e14d6e10d7f39e6"
+}

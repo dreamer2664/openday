@@ -6,6 +6,14 @@ Questa consegna aggiunge il **download del PNG con un solo QR anche quando PC e 
 
 **Non è una correzione del blocco Android/Arena.** Renderer, trascinamenti, dati incorporati e tutti i 473 asset sono mantenuti identici alla base 3.3.1; quel problema fisico rimane non dichiarato risolto. Le conclusioni precedenti sulla cattura del puntatore non costituiscono una certificazione della causa originale.
 
+## Crediti del progetto
+
+**Ideazione e creazione: CARLO RELLA.**
+
+La sezione è visibile nella schermata iniziale e in **Info → Crediti del progetto**, sia nel file Deluxe sia nell’app PC. Le attribuzioni di foto, LPC, font e componenti rimangono distinte e invariate. Vedi [CREDITI_PROGETTO.md](CREDITI_PROGETTO.md).
+
+Aggiornamento solo dei crediti: i precedenti report QR Internet si riferiscono al commit `e72bfec0e102292887d2b2b66c96d42b38fc603b`. I nuovi controlli di interfaccia/integrità sono in `docs/test-results/project-credits-*.json`. Il confezionamento di questa revisione usa `scripts/package_project_credits.py` e richiede come `--baseline` lo ZIP originale del commit precedente, non lo ZIP aggiornato.
+
 ## Avvio rapido
 
 1. Se una vecchia versione è aperta: **Info → Arresta servizio locale**. Chiudere il browser non basta.
@@ -44,7 +52,7 @@ Test Go con race detector, vero tunnel HTTPS Cloudflare, QR decodificato indipen
 
 **Non eseguiti:** Windows nativo e Job Object/SmartScreen/antivirus sul dispositivo, telefono fisico 4G/5G, rete scolastica, iOS/Safari/Firefox. La compilazione Windows non equivale a quei test. Nessuna richiesta di nuovi test Android all’utente.
 
-I vecchi report in `docs/test-results/` descrivono la base storica e conservano i propri hash: non vengono etichettati come rieseguiti su questo aggiornamento. Quelli della funzione corrente iniziano con **`qr-internet-`**; sono conservati anche i primi tentativi incompleti del laboratorio.
+I report in `docs/test-results/` conservano i propri hash: non vengono etichettati come rieseguiti su un HTML diverso. Quelli **`qr-internet-`** documentano la precedente funzione Internet; quelli **`project-credits-`** verificano l’aggiornamento attuale dei crediti. Sono conservati anche i primi tentativi incompleti del laboratorio.
 
 ## Fonti e materiale originale
 
@@ -69,4 +77,17 @@ python scripts/package_qr_internet.py
 
 Go ≥1.24, qui 1.27.4 verificato; CGO disabilitato per l’EXE e dipendenza QR vendorizzata. I test Go con `-race` richiedono il toolchain C nella macchina QA, non sul PC dello stand. I due test Internet richiedono connessione e autorizzazione a creare un Quick Tunnel, che arrestano a fine prova. Le dipendenze del laboratorio non sono distribuite come runtime; per gli script nuovi servono anche Playwright, requests, OpenCV e NumPy.
 
-Il packager storico `scripts/package.py` riguarda la base 3.3.1 e i suoi report, **non questa revisione**. Per la consegna corrente usare `package_qr_internet.py`, che richiede le nuove verifiche e genera manifesto e SHA-256. Toolchain, browser di QA, componente Cloudflare scaricato, credenziali, cache e dati dei visitatori sono esclusi.
+I comandi sopra documentano la revisione QR Internet precedente: `package_qr_internet.py` mantiene i propri controlli rigorosi e non va usato con i vecchi report dopo aver modificato l’HTML. Anche `scripts/package.py` è storico.
+
+Per riprodurre il solo aggiornamento dei crediti, conservare separatamente lo ZIP originale del commit `e72bfec` (SHA-256 `31574bec32b72d3174ff8c15c72dcac7e41cf7fcd9fb256402460b7f61593650`), quindi:
+
+```sh
+python scripts/build_standalone.py
+python scripts/project_credits_integrity.py --baseline /percorso/zip-originale-e72bfec.zip
+python scripts/project_credits_ui_test.py
+python scripts/package_project_credits.py --baseline /percorso/zip-originale-e72bfec.zip --candidate
+python scripts/project_credits_extracted_smoke.py --zip ../Cartolina_Casardi_Windows_LPC_QR_2026-27.zip
+python scripts/package_project_credits.py --baseline /percorso/zip-originale-e72bfec.zip
+```
+
+Queste nuove prove richiedono Python, Playwright/Chromium e Pillow soltanto sul PC di laboratorio, non sul PC dello stand. Non ricompilano l’EXE e non avviano un tunnel. Toolchain, browser di QA, componente Cloudflare scaricato, credenziali, cache e dati dei visitatori sono esclusi dal pacchetto.

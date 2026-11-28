@@ -1,3 +1,21 @@
+# Aggiornamento crediti del progetto
+
+**Ideazione e creazione: CARLO RELLA.** Visibile nella schermata iniziale e in Info; nessun watermark aggiunto al PNG.
+
+- Chromium reale: crediti e Info su 1440×1000, 390×844 e 320×740, assenza di overflow orizzontale; materiali e licenze originari conservati.
+- Esportazione offline reale di un PNG 3000×2000 con i crediti dei materiali nei metadati; nessuna richiesta HTTP esterna o eccezione JavaScript.
+- Fixture controllata della configurazione PC: crediti e pulsanti Internet/arresto presenti. Non è esecuzione Windows né avvio di un tunnel.
+- Confronto con lo ZIP immutabile del commit `e72bfec`: tutti i 473 asset, script/dati/font incorporati, sorgenti Go e EXE sono byte-identici. Solo markup e stile dei crediti, documenti e prove sono aggiornati.
+- Verifica di copia estratta e manifesto in `project-credits-extracted-smoke.json`; packaging e SHA-256 separati.
+
+Report in `docs/test-results/project-credits-*.json`. Il primo tentativo browser è conservato come FAIL: il test leggeva `innerText` da un elemento LPC dentro un `details` chiuso; il laboratorio è stato corretto usando `textContent`, senza modifiche al JavaScript dell’app.
+
+**Non eseguiti per questo aggiornamento statico:** Windows nativo, telefono fisico, nuovo tunnel pubblico o nuovi test del difetto Android/Arena. Nessuna nuova soluzione di quel difetto viene dichiarata.
+
+---
+
+Il report QR Internet qui sotto conserva i risultati della revisione precedente (`e72bfec`); non viene presentato come nuova esecuzione sull’HTML con i crediti.
+
 # Verifiche · QR Internet 1
 
 **Ambito:** servizio Windows `qr-internet-1` con creatore 3.3.1 invariato nel rendering/trascinamento. Non costituisce soluzione confermata del problema Android/Arena.

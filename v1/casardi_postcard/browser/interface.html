@@ -23,7 +23,7 @@
    <p class="offline-badge"><span aria-hidden="true">●</span> File unico · PC e telefono · Funziona offline</p>
    <p id="boot-error" role="alert" hidden></p>
    <p class="welcome-note">Nessun account, nessun dato inviato. Nome e animale facoltativi. Nessun limite di tempo per creare.</p>
-   <button class="text-button" id="welcome-info">Come aprire e salvare · Fonti e licenze</button>
+   <button class="text-button" id="welcome-info">Come aprire e salvare · Crediti e licenze</button>
   </div>
   <div class="welcome-art" aria-label="Esempi reali dei due stili">
    <div class="pixel-window-bar"><span>CASARDI / PIXEL ART</span><span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span></div>
@@ -32,6 +32,10 @@
    <p class="art-caption">Due stili. Lo stesso ricordo.<br><span>3000 × 2000 px</span> · PNG</p>
   </div>
  </main>
+ <section class="project-credits" id="project-credits" aria-labelledby="project-credits-title">
+  <h2 class="project-credits-title" id="project-credits-title">Crediti del progetto</h2>
+  <p class="project-credits-copy"><span>Ideazione e creazione</span><strong>CARLO RELLA</strong></p>
+ </section>
  <section class="worlds" aria-label="Le dodici ambientazioni pixel"><div class="worlds-label"><span>IL TUO PROSSIMO SCENARIO</span><span>12 luoghi da scegliere</span></div><div id="world-strip" class="world-strip"></div></section>
  <footer class="welcome-bottom"><span>Edizione autonoma · Tutto è incorporato nel file</span><span>NES RETRO / 3.3.1</span></footer>
 </section>
@@ -116,8 +120,13 @@
 
 <div class="dialog-backdrop" id="info-dialog" hidden>
  <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="info-title" tabindex="-1">
-  <header><h2 id="info-title">Informazioni e fonti.</h2><button class="quiet" id="close-info">Chiudi <span aria-hidden="true">×</span></button></header>
+  <header><h2 id="info-title">Informazioni, crediti e fonti.</h2><button class="quiet" id="close-info">Chiudi <span aria-hidden="true">×</span></button></header>
   <div class="info-sections">
+   <section class="project-credits project-credits-info" id="project-credits-info" aria-labelledby="project-credits-info-title">
+    <h3 class="project-credits-title" id="project-credits-info-title">Crediti del progetto</h3>
+    <p class="project-credits-copy"><span>Ideazione e creazione</span><strong>CARLO RELLA</strong></p>
+   </section>
+   <p class="hint">Il credito riguarda l’ideazione e la creazione del progetto. Le attribuzioni e le licenze di fotografie, personaggi, font e altri materiali sono conservate nelle sezioni dedicate qui sotto.</p>
    <section id="service-controls" class="service-controls" hidden>
     <h3>Servizio dello stand · QR LAN o Internet</h3>
     <p>Il <strong>QR della cartolina già pronta</strong> compare dopo «Genera PNG». Il PNG resta nella RAM del PC, non su disco. Per telefoni su 4G/5G o un’altra Wi-Fi attiva la modalità Internet.</p>

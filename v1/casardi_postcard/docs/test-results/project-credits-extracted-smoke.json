@@ -1,0 +1,28 @@
+{
+  "result": "PASS",
+  "update": "project-credits-1",
+  "checks": [
+    {
+      "name": "Independent ZIP extraction, CRC, safe paths and every manifest hash match",
+      "result": "PASS"
+    },
+    {
+      "name": "All extracted runtime files match tested source bytes, including HTML and unchanged EXE",
+      "result": "PASS"
+    },
+    {
+      "name": "Extracted complete HTML boots offline and shows welcome/Info credits on desktop and touch-mobile emulation",
+      "result": "PASS"
+    }
+  ],
+  "javascript_errors": [],
+  "external_http_requests": [],
+  "archive_scope": "Independently extracted candidate; final package gates on matching complete runtime fingerprint. Final documentation/evidence may differ.",
+  "native_windows": "NOT TESTED",
+  "public_tunnel": "NOT RUN",
+  "runtime_files": 544,
+  "runtime_sha256": "c182025f155353fe2e55ec3427b1960c1df722d125fae65dff287d35a05a3f67",
+  "html_sha256": "3256960e1b23c446775c7fa00909ca01d40a3996c18a63c23e14d6e10d7f39e6",
+  "windows_exe_sha256": "771387706a9b54175c23e90ef4cd4a6b3be7f98a8924e15fa83265d0e251072d",
+  "seconds": 3.33
+}

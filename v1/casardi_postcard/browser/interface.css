@@ -27,3 +27,7 @@
 
 /* Optional Internet download controls; rendering/drag styles unchanged. */
 .internet-controls{margin:22px 0;padding:18px;border:2px solid #88b9aa;background:#10282e}.internet-controls h4{font-size:13px;line-height:1.8;color:#a2f2d5}.internet-controls p{font-size:11px;line-height:1.8}.internet-actions{display:flex;flex-wrap:wrap;gap:12px}.internet-actions button{min-height:48px}#internet-status{border-left:3px solid #89cfbb;padding-left:12px;overflow-wrap:anywhere}#transfer-internet{margin:12px 12px 12px 0}
+
+/* Project attribution. No creator, drag, renderer or QR logic is changed. */
+.project-credits{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:0 0 28px;padding:20px 24px;border:1px solid var(--line);border-left:4px solid var(--mint);background:var(--panel);box-shadow:3px 3px 0 var(--shadow)}.project-credits .project-credits-title{margin:0;font:9px/1.9 var(--head);letter-spacing:.03em;color:var(--muted)}.project-credits .project-credits-copy{display:grid;gap:7px;margin:0;font:12px/1.8 var(--sans)}.project-credits .project-credits-copy strong{font:clamp(12px,1.3vw,17px)/1.9 var(--head);color:var(--mint);font-weight:400;overflow-wrap:anywhere}.project-credits-info{margin:0 0 18px}.project-credits-info+.hint{margin-bottom:26px}
+@media(max-width:760px){.project-credits{display:block;padding:18px;margin-bottom:24px}.project-credits .project-credits-title{margin-bottom:13px;font-size:8px}.project-credits .project-credits-copy{font-size:11px}.project-credits .project-credits-copy strong{font-size:13px}}

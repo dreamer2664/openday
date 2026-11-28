@@ -1,6 +1,16 @@
-# Cartolina Casardi — Deluxe, PC e QR Internet
+# Cartolina Casardi — Deluxe, PC, QR Internet e crediti
 
 Branch **`cartolina`** di `dreamer2664/openday`. Contiene le versioni richieste, sorgenti, asset, guide, diagnostica e il nuovo servizio facoltativo **`qr-internet-1`**.
+
+## Crediti del progetto
+
+**Ideazione e creazione: CARLO RELLA.**
+
+La sezione «Crediti del progetto» è visibile nella schermata iniziale e in **Info**, sia nel file completo Deluxe sia nell’app PC. Le attribuzioni e le licenze di fotografie, LPC, font, logo e componenti rimangono distinte e invariate. Nessuna firma o watermark aggiunto ai PNG.
+
+[Crediti del progetto](v1/casardi_postcard/CREDITI_PROGETTO.md) · [Verifiche dell’aggiornamento](v1/casardi_postcard/TEST_REPORT.md) · [Screenshot](v1/casardi_postcard/docs/screenshots-project-credits/).
+
+Questo aggiornamento è solo di markup/stile e documentazione: JavaScript, servizio, EXE e tutti i **473 asset** sono byte-identici al commit `e72bfec`. I report QR Internet precedenti mantengono i propri hash e non sono presentati come rieseguiti sul nuovo HTML. I controlli nuovi si chiamano `project-credits-*`.
 
 ## Novità: un solo QR, anche con il telefono in 4G/5G
 
@@ -24,7 +34,7 @@ Primo uso: download del componente ufficiale Cloudflare, circa **55 MB**, verifi
 | **Deluxe · creatore completo PC/telefono** | **[Cartolina_Casardi_PC_e_Telefono.html](Cartolina_Casardi_PC_e_Telefono.html)** | Scaricare e aprire nel browser: completo offline, con asset incorporati. Da solo non avvia un servizio o tunnel. |
 | **PC · Windows + QR del PNG** | **[Cartolina_Casardi_Windows_LPC_QR_2026-27.zip](Cartolina_Casardi_Windows_LPC_QR_2026-27.zip)** | Estrarre tutto, avviare l’EXE e attivare QR Internet se il telefono è su un’altra rete. Resta disponibile il QR LAN. |
 
-Deluxe è l’HTML completo confermato dall’utente, **non** A1 o Canvas. Il creatore resta basato sulla 3.3.1: questa revisione aggiorna servizio e interfaccia del trasferimento, senza modificare renderer, trascinamenti, dati incorporati, font o i **473 asset**.
+Deluxe è l’HTML completo confermato dall’utente, **non** A1 o Canvas. Il creatore resta basato sulla 3.3.1, con il servizio `qr-internet-1` della revisione precedente. L’aggiunta attuale dei crediti non modifica renderer, trascinamenti, QR, dati incorporati, font o i **473 asset**.
 
 ## Sicurezza, privacy e disponibilità
 
@@ -38,11 +48,11 @@ Verificati vero tunnel Cloudflare, PNG byte-identico, QR decodificato, revoca pu
 
 ## Sorgenti, prove e storia
 
-**[v1/casardi_postcard/](v1/casardi_postcard/)** contiene i **747 file del nuovo pacchetto**: sorgenti browser, Go e Python, asset/licenze, vendor QR, script, test e documentazione. In questo branch alcuni sorgenti sono ora aggiornati per QR Internet; **il branch `v1` non viene modificato**.
+**[v1/casardi_postcard/](v1/casardi_postcard/)** contiene i **759 file del nuovo pacchetto**: sorgenti browser, Go e Python, asset/licenze, vendor QR, script, test e documentazione. In questo branch alcuni sorgenti sono ora aggiornati per QR Internet; **il branch `v1` non viene modificato**.
 
 La base 3.3.1 originale resta nel commit `1b627eeb721826bf9b628753e81fa8c2b1088ad9` e nello [ZIP storico in v1/](v1/Cartolina_Casardi_Windows_LPC_QR_2026-27.zip). I README/report originali della cartolina sono anche archiviati in [docs/storico/](v1/casardi_postcard/docs/storico/). Le guide PDF e i report 3.2/3.3/3.3.1 alla radice sono documenti storici, non istruzioni aggiornate del tunnel.
 
-- **[Report della revisione QR Internet](v1/casardi_postcard/TEST_REPORT.md)** · [prove correnti `qr-internet-*`](v1/casardi_postcard/docs/test-results/) · [screenshot](v1/casardi_postcard/docs/screenshots-qr-internet/).
+- **[Report dei crediti attuali e della revisione QR Internet precedente](v1/casardi_postcard/TEST_REPORT.md)** · [prove correnti `qr-internet-*`](v1/casardi_postcard/docs/test-results/) · [screenshot](v1/casardi_postcard/docs/screenshots-qr-internet/).
 - **[Analisi del blocco Android/Arena](Analisi_blocco_Android_Arena.md)** e [stato della diagnosi](casardi_diagnostica/STATO_DIAGNOSI.md): il problema fisico **non è dichiarato risolto**. La nuova funzione QR non cambia questa conclusione.
 - [A1 diagnostica](Cartolina_Casardi_DIAGNOSTICA_ANDROID_A1.html), [dossier tecnico](casardi_diagnostica/audit_agente/README.md), [ZIP delle prove](casardi_diagnostica/audit_agente/prove_audit.zip), script/report/log e screenshot dell’indagine sono conservati, inclusi FAIL/PARTIAL. I loro riferimenti/hash di produzione riguardano la base storica, non il nuovo ZIP QR Internet.
 - **[esperimenti/](esperimenti/)** contiene Canvas e la candidata HTTP, separati e **NON RELEASE**. Non sostituiscono Deluxe/PC e non sono fix Android confermati.

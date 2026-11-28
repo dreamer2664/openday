@@ -4,34 +4,29 @@
   "base_branch": "v1",
   "base_commit": "1b627eeb721826bf9b628753e81fa8c2b1088ad9",
   "prepared_at_workspace_utc": "2026-11-28T07:46:41.165976+00:00",
-  "publication_kind": "Authorized functional update: optional Cloudflare Internet QR; not an Android drag fix",
-  "production_revision": "3.3.1 creator + qr-internet-1 bridge",
+  "publication_kind": "Authorized static project credit update: ideation and creation attributed to CARLO RELLA",
+  "production_revision": "3.3.1 creator + qr-internet-1 bridge + project-credits-1 UI",
   "deluxe_confirmed_by_user": "Cartolina_Casardi_PC_e_Telefono.html",
   "pc_package": "Cartolina_Casardi_Windows_LPC_QR_2026-27.zip",
   "production_asset_files_unchanged": 473,
   "physical_android_arena_root_cause": "Not proven; not declared fixed",
   "source_directory": "v1/casardi_postcard",
   "existing_files_intentionally_updated": [
-    ".gitattributes",
     "Cartolina_Casardi_PC_e_Telefono.html",
     "Cartolina_Casardi_Windows_LPC_QR_2026-27.zip",
     "Cartolina_Casardi_Windows_LPC_QR_2026-27.zip.sha256",
+    "PUBBLICAZIONE_CARTOLINA.json",
     "README.md",
-    "v1/casardi_postcard/AVVIA_CARTOLINA_WINDOWS.exe",
     "v1/casardi_postcard/Cartolina_Casardi_PC_e_Telefono.html",
     "v1/casardi_postcard/MANIFEST.sha256",
     "v1/casardi_postcard/README.md",
     "v1/casardi_postcard/TEST_REPORT.md",
-    "v1/casardi_postcard/browser/bridge.js",
     "v1/casardi_postcard/browser/interface.css",
     "v1/casardi_postcard/browser/interface.html",
-    "v1/casardi_postcard/docs/test-results/standalone-build.json",
-    "v1/casardi_postcard/scripts/build_service.py",
-    "v1/casardi_postcard/scripts/build_standalone.py",
-    "v1/casardi_postcard/service/main.go"
+    "v1/casardi_postcard/docs/test-results/standalone-build.json"
   ],
   "all_other_inherited_files_preserved": true,
-  "manifest_covers": "All initially published paths plus the complete current 747-file source/package and new root guides/QA; excludes this manifest itself.",
+  "manifest_covers": "All previously manifest-listed paths plus complete current 759-file source/package; excludes this manifest itself. Other inherited tree entries are checked byte-exact by Git object ID against the parent.",
   "excluded": [
     "Authentication inputs and Git helpers",
     "Package/browser/toolchain caches",
@@ -63,23 +58,23 @@
     {
       "path": "Cartolina_Casardi_PC_e_Telefono.html",
       "mode": "100644",
-      "bytes": 24825551,
-      "sha256": "c90f4b809ab06f905d2eedfef3660f7091246d75437162ef1b20cc2c9cdcf1b0",
-      "git_blob_sha1": "1649ff48cff9fe6f6137dc468c969d21d30c4acb"
+      "bytes": 24827459,
+      "sha256": "3256960e1b23c446775c7fa00909ca01d40a3996c18a63c23e14d6e10d7f39e6",
+      "git_blob_sha1": "60cf69283c4ef7474ecc8d389d994344115694fe"
     },
     {
       "path": "Cartolina_Casardi_Windows_LPC_QR_2026-27.zip",
       "mode": "100644",
-      "bytes": 75699674,
-      "sha256": "31574bec32b72d3174ff8c15c72dcac7e41cf7fcd9fb256402460b7f61593650",
-      "git_blob_sha1": "230f73d3e8f3a7ad53c40248079b12773c36a446"
+      "bytes": 75777122,
+      "sha256": "41ce4beff796d24aaaf823c9ab99ec411df4043cc696a8961167c59eb94bff76",
+      "git_blob_sha1": "5a623447a032f6e8e4fd2d16b70515e4252c73a3"
     },
     {
       "path": "Cartolina_Casardi_Windows_LPC_QR_2026-27.zip.sha256",
       "mode": "100644",
       "bytes": 111,
-      "sha256": "84e7fed8e96055e0bf3ecb9bca14fb598175513c70d8b2ec0b18bc1555e8a654",
-      "git_blob_sha1": "61ec766e5596fa3c0e1b29a5bdec5d2c61b16a75"
+      "sha256": "30c9f7d4c778d697c03cd7d635f509e9ac5aa0e6ae1cb7b6bc1b27d444a72f6f",
+      "git_blob_sha1": "328fba2dfceefd14f59a1ac0ff5b72c786841da8"
     },
     {
       "path": "Diagnosi_blocco_Casardi_3.3.1.md",
@@ -140,9 +135,9 @@
     {
       "path": "README.md",
       "mode": "100644",
-      "bytes": 6341,
-      "sha256": "572aa4c81c880ccc6641dee26422ce9122490ff244b84d69d802809dd2dfc8c1",
-      "git_blob_sha1": "7042fddad4f018ea1efb946b4c538c4b623ba0d3"
+      "bytes": 7284,
+      "sha256": "3fffcef6ee4c1efa4832c72e3a75a09bb64593fedc3c21053183e3b02d7a20c2",
+      "git_blob_sha1": "352892314c41f568b5b9cea5dcb843ad7ba04c28"
     },
     {
       "path": "SOLUZIONE_STABILE_GRATUITA_QR.md",
@@ -1755,11 +1750,18 @@
       "git_blob_sha1": "69939e12844a9b665935a7ff964a640723c9f739"
     },
     {
+      "path": "v1/casardi_postcard/CREDITI_PROGETTO.md",
+      "mode": "100644",
+      "bytes": 775,
+      "sha256": "a6fc63e159bed1a52d140bb4f45dba578595d9c2bee2cd1df3e154a1df1825ad",
+      "git_blob_sha1": "908772d4ba09c07a6fb18ff9c4e3b8c60c1c89ea"
+    },
+    {
       "path": "v1/casardi_postcard/Cartolina_Casardi_PC_e_Telefono.html",
       "mode": "100644",
-      "bytes": 24825551,
-      "sha256": "c90f4b809ab06f905d2eedfef3660f7091246d75437162ef1b20cc2c9cdcf1b0",
-      "git_blob_sha1": "1649ff48cff9fe6f6137dc468c969d21d30c4acb"
+      "bytes": 24827459,
+      "sha256": "3256960e1b23c446775c7fa00909ca01d40a3996c18a63c23e14d6e10d7f39e6",
+      "git_blob_sha1": "60cf69283c4ef7474ecc8d389d994344115694fe"
     },
     {
       "path": "v1/casardi_postcard/LICENSE",
@@ -1771,16 +1773,16 @@
     {
       "path": "v1/casardi_postcard/MANIFEST.sha256",
       "mode": "100644",
-      "bytes": 86427,
-      "sha256": "22dd29646df40b1fff53c4643812676123676eada1d865d0419085ca109eee1d",
-      "git_blob_sha1": "26cf6ec896f7a18a6035e66fcd8e4d08d0c49d12"
+      "bytes": 87771,
+      "sha256": "e3acbc9bf3a78f750e2e3321ee4042d91c363214b629fd11f8cb316d16795804",
+      "git_blob_sha1": "e6b9cd02ec500db9705e3bb59067eb67b6bffb3f"
     },
     {
       "path": "v1/casardi_postcard/README.md",
       "mode": "100644",
-      "bytes": 6787,
-      "sha256": "3ab014ed541bcf64c997e24a9f63987a6a9814ec538b4598c58b82831f3009cf",
-      "git_blob_sha1": "f3581dfd45ab337572faa92993b33eb63359e71e"
+      "bytes": 8424,
+      "sha256": "ecbb76c0fcd5eb3c2a8e588cb1aaff91e5ce36e995dcd1dddc78272f89fe3fe2",
+      "git_blob_sha1": "67d44fae54b7de17be164b834946997285d6c7e7"
     },
     {
       "path": "v1/casardi_postcard/SOURCES_AND_LICENSES.md",
@@ -1792,9 +1794,9 @@
     {
       "path": "v1/casardi_postcard/TEST_REPORT.md",
       "mode": "100644",
-      "bytes": 4393,
-      "sha256": "158b0eea024cbb9e4ccfcfcb9ba42259e641819b7d3ca96e898a6ddc5de6c652",
-      "git_blob_sha1": "4fdf0bbb4777bbe3b857b8368bcff9389868c42e"
+      "bytes": 5964,
+      "sha256": "ae7751ee2e8a3949f4968bc08c942d10447767504dc6b7b36c14c324a175bf46",
+      "git_blob_sha1": "688c2c9f8be4b87fe6ec1ac2d47527aa2fdfcc51"
     },
     {
       "path": "v1/casardi_postcard/app/__init__.py",
@@ -5250,16 +5252,16 @@
     {
       "path": "v1/casardi_postcard/browser/interface.css",
       "mode": "100644",
-      "bytes": 35445,
-      "sha256": "9fd2d6bfca23293f8f7d000be5862c40c49bdec50478e24a512be7be9b777061",
-      "git_blob_sha1": "8c7c189083d5cd7eff1c758f362850f7856d2644"
+      "bytes": 36487,
+      "sha256": "3007e82c1fdebb9c05c57ad3b24c01b7bc9bec585bae52298bad2bb32799447e",
+      "git_blob_sha1": "5faa97e81a6d49c0c03293c3cda0b5680eee7102"
     },
     {
       "path": "v1/casardi_postcard/browser/interface.html",
       "mode": "100644",
-      "bytes": 22732,
-      "sha256": "fc0f02c2791f8daf196b847ead1ab2788350c628a806a9b96552f801f6ea05a8",
-      "git_blob_sha1": "5085dec0001dbca8f048884c28b7a364d0df8d8b"
+      "bytes": 23598,
+      "sha256": "35a383a7650118159b3a9f0b58bb8046c6c5fe5ce3ea320616560ee2e51b7a08",
+      "git_blob_sha1": "9cc8b85e8b5184156315573a64be786b051fccde"
     },
     {
       "path": "v1/casardi_postcard/browser/layout-editor.css",
@@ -5505,6 +5507,20 @@
       "bytes": 3200,
       "sha256": "70c3c8d62d4997f5dda84c051ddd0f796fcd7c459debef4820bd5f8d36f22a75",
       "git_blob_sha1": "1be07d0eaebd229052caa3c1616620c645233c11"
+    },
+    {
+      "path": "v1/casardi_postcard/docs/screenshots-project-credits/01_crediti_schermata_iniziale.jpg",
+      "mode": "100644",
+      "bytes": 9426,
+      "sha256": "9c64bf28b88605fa7dc9d006bfea8162f95da9918ba73c47444678d43d4fc1b0",
+      "git_blob_sha1": "0800ea52cc2404c135f7ed8ebb1679d13aba5359"
+    },
+    {
+      "path": "v1/casardi_postcard/docs/screenshots-project-credits/02_crediti_info_telefono.jpg",
+      "mode": "100644",
+      "bytes": 60152,
+      "sha256": "a00eee0641734b667ffe744399afee5df730158a6447e9272cf1f0d98fbe3729",
+      "git_blob_sha1": "f7b336d463d2cde14457fbef75f64c8e718bb02e"
     },
     {
       "path": "v1/casardi_postcard/docs/screenshots-qr-internet/01_info_qr_internet.jpg",
@@ -5899,6 +5915,41 @@
       "git_blob_sha1": "919a0853e868abf30c395ba40863a6255c254d77"
     },
     {
+      "path": "v1/casardi_postcard/docs/test-results/project-credits-browser-initial.json",
+      "mode": "100644",
+      "bytes": 853,
+      "sha256": "ea915a49592584ffb903075a63109032fcca26d69568a0539236a48056e62ba1",
+      "git_blob_sha1": "1d63874e75ce5f1317a12399f5fb2c3b963011f2"
+    },
+    {
+      "path": "v1/casardi_postcard/docs/test-results/project-credits-browser.json",
+      "mode": "100644",
+      "bytes": 1670,
+      "sha256": "cefbb6ba2283daa18819a90f33f810c521ff26c8f561669e0a578ff4e592df81",
+      "git_blob_sha1": "92e81f854837be409af2525a7292f57f9643fb8b"
+    },
+    {
+      "path": "v1/casardi_postcard/docs/test-results/project-credits-extracted-smoke.json",
+      "mode": "100644",
+      "bytes": 1093,
+      "sha256": "9dfd4c133325f19973d3335a96be03299fe19682b7a81c79c755251e05923dce",
+      "git_blob_sha1": "82d89a358ddebe4e46a0811f818a7cc8737f8bfc"
+    },
+    {
+      "path": "v1/casardi_postcard/docs/test-results/project-credits-integrity.json",
+      "mode": "100644",
+      "bytes": 1474,
+      "sha256": "1dd758b064414cf42382bb20ff8d16756a609f7f4271b588350a2672ad055dae",
+      "git_blob_sha1": "64f19c4241c7ca9d946009b90a49a961374ddd92"
+    },
+    {
+      "path": "v1/casardi_postcard/docs/test-results/project-credits-package.json",
+      "mode": "100644",
+      "bytes": 1359,
+      "sha256": "97f7becf4d4a8582d060097760fd317447d60953a4c538b9627b14774e2477d0",
+      "git_blob_sha1": "dc2f54771fa366083bfbfa7469a77282480d311e"
+    },
+    {
       "path": "v1/casardi_postcard/docs/test-results/qr-internet-browser-environment-initial.json",
       "mode": "100644",
       "bytes": 10939,
@@ -5993,8 +6044,8 @@
       "path": "v1/casardi_postcard/docs/test-results/standalone-build.json",
       "mode": "100644",
       "bytes": 9274,
-      "sha256": "bad6fba0021d789af07524cf6c6a0033687311fd3e89e6038b79addc8a78124d",
-      "git_blob_sha1": "75a82fae1f7e5036789257bd6ad8ace2e4474017"
+      "sha256": "b6b20fd1cd8867b8d4f6ae62d419d7b0c9eb062a9645e18e95c152e63aea6b43",
+      "git_blob_sha1": "5df833bdda2920ccbb2223a68fc2f5c0700b7f64"
     },
     {
       "path": "v1/casardi_postcard/docs/test-results/unchanged-assets-3.3.1.json",
@@ -6508,6 +6559,13 @@
       "git_blob_sha1": "2dff36437db99e45e5e35ab400b751f10088484a"
     },
     {
+      "path": "v1/casardi_postcard/scripts/package_project_credits.py",
+      "mode": "100644",
+      "bytes": 4752,
+      "sha256": "3e971669fca66e3cb6f61862fdf875ba350d8bf46b1a1237be828e29995f6689",
+      "git_blob_sha1": "c398b5b61ab64a7cabfc08031fea118fce8988ab"
+    },
+    {
       "path": "v1/casardi_postcard/scripts/package_qr_internet.py",
       "mode": "100644",
       "bytes": 5025,
@@ -6527,6 +6585,27 @@
       "bytes": 5356,
       "sha256": "1d6c2253bc2954f568dd7126750424bba5858099dda7887475d29086d932d699",
       "git_blob_sha1": "f328963f673560b7072a25668555460f431d0ce3"
+    },
+    {
+      "path": "v1/casardi_postcard/scripts/project_credits_extracted_smoke.py",
+      "mode": "100644",
+      "bytes": 4148,
+      "sha256": "813fb009d822d7b0ed00ddd77aab04bf2cbad87848d1ce19d618354f623d6f2f",
+      "git_blob_sha1": "040d0fd4d7d5d84e88944d43e8f61c86647f248c"
+    },
+    {
+      "path": "v1/casardi_postcard/scripts/project_credits_integrity.py",
+      "mode": "100644",
+      "bytes": 3881,
+      "sha256": "74b8c21066830daf68e2be88b1cfd161b4312f1fb1a890349d3dd0b550aba7ef",
+      "git_blob_sha1": "873e8ad40732859a2517c07c637540dc2ea365cc"
+    },
+    {
+      "path": "v1/casardi_postcard/scripts/project_credits_ui_test.py",
+      "mode": "100644",
+      "bytes": 6369,
+      "sha256": "69eef025a6c092a88092dcdb6ddf026522cbd095474d156335f3f2bf32865c4f",
+      "git_blob_sha1": "0a67571315d2f05063a1f4aba22d50ed0d3d160f"
     },
     {
       "path": "v1/casardi_postcard/scripts/qr_internet_extracted_smoke.py",
@@ -6969,7 +7048,35 @@
     "kind": "Dedicated branch archive, not a new corrected release or a GitHub Pages deployment",
     "production_revision": "3.3.1"
   },
-  "last_update_parent": "c6f08ed166c5049560c58a0072bd2a7bcc592924",
-  "last_updated_at_workspace_utc": "2026-11-28T09:19:17.294961+00:00",
-  "source_directory_current_files": 747
+  "last_update_parent": "e72bfec0e102292887d2b2b66c96d42b38fc603b",
+  "last_updated_at_workspace_utc": "2026-11-28T22:31:09.290333+00:00",
+  "source_directory_current_files": 759,
+  "previous_qr_internet_revision": {
+    "commit": "e72bfec0e102292887d2b2b66c96d42b38fc603b",
+    "html_sha256": "c90f4b809ab06f905d2eedfef3660f7091246d75437162ef1b20cc2c9cdcf1b0",
+    "zip_sha256": "31574bec32b72d3174ff8c15c72dcac7e41cf7fcd9fb256402460b7f61593650",
+    "go_race_tests": 42,
+    "real_public_tunnel_checks": 9,
+    "browser_checks": 9,
+    "reports_not_rerun_or_relabelled": true
+  },
+  "project_credits": {
+    "revision": "project-credits-1",
+    "attribution": "Ideazione e creazione: CARLO RELLA",
+    "locations": [
+      "Welcome screen",
+      "Info dialog"
+    ],
+    "third_party_attributions_unchanged": true,
+    "no_png_watermark_added": true,
+    "all_embedded_javascript_data_fonts_unchanged": true,
+    "windows_exe_unchanged": true,
+    "browser_checks": 6,
+    "extracted_smoke_checks": 3,
+    "test_directory": "v1/casardi_postcard/docs/test-results",
+    "screenshots_directory": "v1/casardi_postcard/docs/screenshots-project-credits",
+    "native_windows": "NOT TESTED",
+    "physical_phone": "NOT TESTED",
+    "public_tunnel_rerun": "NOT RUN for static credits"
+  }
 }

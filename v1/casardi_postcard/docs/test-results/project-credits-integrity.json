@@ -1,0 +1,34 @@
+{
+  "result": "PASS",
+  "update": "project-credits-1",
+  "project_credit": "Ideazione e creazione: CARLO RELLA",
+  "baseline_commit": "e72bfec0e102292887d2b2b66c96d42b38fc603b",
+  "baseline_zip_sha256": "31574bec32b72d3174ff8c15c72dcac7e41cf7fcd9fb256402460b7f61593650",
+  "baseline_html_sha256": "c90f4b809ab06f905d2eedfef3660f7091246d75437162ef1b20cc2c9cdcf1b0",
+  "html_sha256": "3256960e1b23c446775c7fa00909ca01d40a3996c18a63c23e14d6e10d7f39e6",
+  "asset_files_byte_exact": 473,
+  "go_source_and_vendor_files_byte_exact": 27,
+  "windows_exe_byte_exact": true,
+  "windows_exe_sha256": "771387706a9b54175c23e90ef4cd4a6b3be7f98a8924e15fa83265d0e251072d",
+  "all_embedded_scripts_and_data_byte_exact": true,
+  "embedded_fonts_byte_exact": true,
+  "qr_and_drag_javascript_unchanged": true,
+  "existing_licenses_unchanged": true,
+  "all_unchanged_baseline_files_byte_exact": 740,
+  "changed_baseline_paths_only_allowed_static_docs_evidence": [
+    "Cartolina_Casardi_PC_e_Telefono.html",
+    "MANIFEST.sha256",
+    "README.md",
+    "TEST_REPORT.md",
+    "browser/interface.css",
+    "browser/interface.html",
+    "docs/test-results/standalone-build.json"
+  ],
+  "original_interface_css_preserved": true,
+  "credit_locations": [
+    "Welcome screen",
+    "Info dialog"
+  ],
+  "native_windows_execution": "NOT TESTED",
+  "public_tunnel_rerun_for_static_credits": "NOT RUN; unchanged backend/EXE and embedded JS; parent QR Internet reports retain their original input hashes."
+}

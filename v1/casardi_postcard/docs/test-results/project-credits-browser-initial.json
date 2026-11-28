@@ -1,0 +1,13 @@
+{
+  "result": "FAIL",
+  "checks": [],
+  "javascript_errors": [],
+  "standalone_http_requests": [],
+  "windows_native": "NOT TESTED",
+  "physical_phone": "NOT TESTED",
+  "public_tunnel": "Not rerun for static credits; no network/JavaScript/backend change.",
+  "error": "",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/user/.cache/casardi-crediti/casardi_postcard/scripts/project_credits_ui_test.py\", line 30, in main\n    assert await page.locator('#credits-list').inner_text();assert await page.locator('#lpc-credits').inner_text();assert await page.locator('#license-texts').inner_text()\n                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "seconds": 2.22,
+  "html_sha256": "3256960e1b23c446775c7fa00909ca01d40a3996c18a63c23e14d6e10d7f39e6"
+}
