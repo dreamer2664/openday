@@ -215,6 +215,13 @@ kbd { font: 10px var(--terminal); padding: 1px 4px; border: 1px solid #70757b; c
 .open-day-label > span { color: var(--gold); padding: 0 5px; }
 .privacy-note { font-family: var(--body); font-size: 10px; letter-spacing: .1px; display: inline-flex; align-items: center; gap: 6px; color: #a2aaa9; }
 .offline-indicator { font-size: 13px; color: #a5b8a7; }
+.credits { margin-top: 28px; padding: 28px 12px 8px; border-top: 1px solid #3d475247; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.credit-main, .credit-side { text-align: center; }
+.credit-kicker { margin: 0; font-family: var(--terminal); font-size: 18px; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; }
+.credit-kicker i { color: #746a57; font-style: normal; padding: 0 8px; }
+.credit-name { margin: 12px 0 0; font-family: var(--pixel); font-size: clamp(16px, 2.6vw, 28px); line-height: 1.45; letter-spacing: 1px; color: var(--gold); text-transform: uppercase; text-shadow: 0 3px #6e5344, 2px 6px #080f1a; }
+.credit-side .credit-kicker { font-size: 13px; letter-spacing: 1.4px; color: #c2aa78; }
+.credit-names { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin: 8px 0 0; padding: 0; font-family: var(--terminal); font-size: 15px; letter-spacing: .6px; color: #b7b4ae; text-transform: uppercase; }
 .utility-notice, .noscript-note { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #243347; border: 1px solid var(--gold); box-shadow: 0 3px #080f1a; padding: 14px 20px; font-size: 13px; z-index: 20; width: max-content; max-width: calc(100% - 32px); }
 
 @keyframes flame { from { transform: scaleY(.86) translateX(-2px); } to { transform: scaleY(1) translateX(0); } }
@@ -335,6 +342,11 @@ kbd { font: 10px var(--terminal); padding: 1px 4px; border: 1px solid #70757b; c
   .footer-meta { column-gap: 16px; font-size: 11px; }
   .privacy-note { font-size: 9px; }
   .offline-indicator { font-size: 11px; }
+  .credits { margin-top: 22px; padding-top: 22px; gap: 18px; }
+  .credit-main .credit-kicker { font-size: 16px; letter-spacing: 1px; }
+  .credit-name { font-size: 18px; }
+  .credit-side .credit-kicker { font-size: 11px; }
+  .credit-names { font-size: 12px; gap: 3px 10px; }
 }
 @media (max-width: 370px) {
   .cabinet { padding: 0 14px; }

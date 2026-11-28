@@ -98,6 +98,8 @@
 .waiting-track { height: 4px; border-bottom: 1px solid #60717b; background: #0f1b2d; }
 .waiting-track span { height: 3px; background: repeating-linear-gradient(90deg, #eccb88 0 7px, #af8a52 7px 8px); }
 .cabinet-footer .footer-meta { border-top-color: #66715c33; }
+.credits { border-top-color: #66715c33; }
+.credit-name { text-shadow: 0 -1px #fff0b4, 0 3px #bf925e, 0 6px #725044, 2px 8px #080f1a; }
 
 @keyframes ember-rise { from { transform: translate(0, 8px); opacity: .85; } to { transform: translate(5px, -20px); opacity: 0; } }
 @keyframes seal-breathe { 0%,100% { transform: translateY(1px); opacity: .85; } 50% { transform: translateY(-1px); opacity: 1; } }

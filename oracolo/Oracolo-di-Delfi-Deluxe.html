@@ -302,6 +302,13 @@ kbd { font: 10px var(--terminal); padding: 1px 4px; border: 1px solid #70757b; c
 .open-day-label > span { color: var(--gold); padding: 0 5px; }
 .privacy-note { font-family: var(--body); font-size: 10px; letter-spacing: .1px; display: inline-flex; align-items: center; gap: 6px; color: #a2aaa9; }
 .offline-indicator { font-size: 13px; color: #a5b8a7; }
+.credits { margin-top: 28px; padding: 28px 12px 8px; border-top: 1px solid #3d475247; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.credit-main, .credit-side { text-align: center; }
+.credit-kicker { margin: 0; font-family: var(--terminal); font-size: 18px; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; }
+.credit-kicker i { color: #746a57; font-style: normal; padding: 0 8px; }
+.credit-name { margin: 12px 0 0; font-family: var(--pixel); font-size: clamp(16px, 2.6vw, 28px); line-height: 1.45; letter-spacing: 1px; color: var(--gold); text-transform: uppercase; text-shadow: 0 3px #6e5344, 2px 6px #080f1a; }
+.credit-side .credit-kicker { font-size: 13px; letter-spacing: 1.4px; color: #c2aa78; }
+.credit-names { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin: 8px 0 0; padding: 0; font-family: var(--terminal); font-size: 15px; letter-spacing: .6px; color: #b7b4ae; text-transform: uppercase; }
 .utility-notice, .noscript-note { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #243347; border: 1px solid var(--gold); box-shadow: 0 3px #080f1a; padding: 14px 20px; font-size: 13px; z-index: 20; width: max-content; max-width: calc(100% - 32px); }
 
 @keyframes flame { from { transform: scaleY(.86) translateX(-2px); } to { transform: scaleY(1) translateX(0); } }
@@ -422,6 +429,11 @@ kbd { font: 10px var(--terminal); padding: 1px 4px; border: 1px solid #70757b; c
   .footer-meta { column-gap: 16px; font-size: 11px; }
   .privacy-note { font-size: 9px; }
   .offline-indicator { font-size: 11px; }
+  .credits { margin-top: 22px; padding-top: 22px; gap: 18px; }
+  .credit-main .credit-kicker { font-size: 16px; letter-spacing: 1px; }
+  .credit-name { font-size: 18px; }
+  .credit-side .credit-kicker { font-size: 11px; }
+  .credit-names { font-size: 12px; gap: 3px 10px; }
 }
 @media (max-width: 370px) {
   .cabinet { padding: 0 14px; }
@@ -553,6 +565,8 @@ kbd { font: 10px var(--terminal); padding: 1px 4px; border: 1px solid #70757b; c
 .waiting-track { height: 4px; border-bottom: 1px solid #60717b; background: #0f1b2d; }
 .waiting-track span { height: 3px; background: repeating-linear-gradient(90deg, #eccb88 0 7px, #af8a52 7px 8px); }
 .cabinet-footer .footer-meta { border-top-color: #66715c33; }
+.credits { border-top-color: #66715c33; }
+.credit-name { text-shadow: 0 -1px #fff0b4, 0 3px #bf925e, 0 6px #725044, 2px 8px #080f1a; }
 
 @keyframes ember-rise { from { transform: translate(0, 8px); opacity: .85; } to { transform: translate(5px, -20px); opacity: 0; } }
 @keyframes seal-breathe { 0%,100% { transform: translateY(1px); opacity: .85; } 50% { transform: translateY(-1px); opacity: 1; } }
@@ -717,6 +731,21 @@ kbd { font: 10px var(--terminal); padding: 1px 4px; border: 1px solid #70757b; c
   <footer class="cabinet-footer">
     <p class="disclaimer">Un gioco, non una guida per le grandi decisioni.<br><span>Responsi casuali, come in un libro delle risposte. Per le questioni importanti, affidati a una persona competente.</span></p>
     <div class="footer-meta"><span class="open-day-label">OPEN DAY <span aria-hidden="true">/</span> EDIZIONE 8-BIT</span><span class="privacy-note"><svg viewBox="0 0 12 14" width="10" height="12" aria-hidden="true"><path d="M2 6V2h2V0h4v2h2v4h2v8H0V6zm2 0h4V2H4zm1 3v3h2V9z" fill="currentColor"/></svg> Le tue domande restano qui. Non vengono salvate.</span><span class="offline-indicator" id="offlineStatus">100% LOCALE</span></div>
+    <section class="credits" aria-label="Crediti">
+      <div class="credit-main">
+        <p class="credit-kicker"><span>Creazione</span><i aria-hidden="true">·</i><span>Programmazione</span></p>
+        <p class="credit-name">Carlo Rella</p>
+      </div>
+      <div class="credit-side">
+        <p class="credit-kicker">Ideazione</p>
+        <ul class="credit-names">
+          <li>Carlo Rella</li>
+          <li>Francesco Cormio</li>
+          <li>Ruggero Lavecchia</li>
+          <li>Daniele Dicorato</li>
+        </ul>
+      </div>
+    </section>
   </footer>
   <div class="sr-only" id="announcer" role="status" aria-live="polite" aria-atomic="true"></div>
   <div class="utility-notice" id="utilityNotice" role="status" hidden></div>
