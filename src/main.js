@@ -41,6 +41,9 @@ export class CasardiGameApp {
     // Sotto-menu "Sfide Libere" del menu pausa (greco, latino, storia, calcio, matematica a tempo)
     this.freeChallengeMenu = { open: false, index: 0 };
     this.titleIndex = 0;
+    // Schermata crediti: 'none' | 'title' | 'pause' | 'ending' (da dove si è arrivati)
+    this.creditsFrom = "none";
+    this.creditsScroll = 0;
     this.pauseIndex = 0;
 
     this.levels = [];
@@ -73,9 +76,10 @@ export class CasardiGameApp {
           return;
         }
         const opts = this.getTitleOptions();
-        const panelH = opts.length > 3 ? 118 : 90;
-        const panelY = 245 - panelH;
-        const stepH = 28;
+        // stessa geometria del disegno (renderTitleMenu): i click restano allineati
+        const stepH = 27;
+        const panelH = Math.min(SCREEN_H - 24, 8 + opts.length * stepH + 4);
+        const panelY = SCREEN_H - 20 - panelH - 3;
         opts.forEach((opt, idx) => {
           const y = panelY + 5 + idx * stepH;
           if (mx >= 190 && mx <= 464 && my >= y && my <= y + stepH - 2) {
@@ -86,6 +90,7 @@ export class CasardiGameApp {
             else if (opt.id === "campaign_continue") this.startMode("campaign", true);
             else if (opt.id === "team_follow") this.toggleTeamFollow();
             else if (opt.id === "controls") this.showControlsModal = true;
+            else if (opt.id === "credits") this.openCredits("title");
           }
         });
       } else if (this.scene === "paused") {
@@ -357,8 +362,12 @@ export class CasardiGameApp {
             this.input.justPressed.add("KeyE");
           }
         }
+      } else if (this.scene === "credits") {
+        this.closeCredits();
       } else if (this.scene === "ending") {
-        this.instantOpenDayVisitorReset();
+        // tocco sulla riga "CREDITI" della schermata finale
+        if (my >= 218 && my <= 234) this.openCredits("ending");
+        else this.instantOpenDayVisitorReset();
       }
     });
   }
@@ -468,6 +477,11 @@ export class CasardiGameApp {
       id: "controls",
       label: "COMANDI & MIXER AUDIO",
       sub: "Tastiera, Gamepad, Volumi e CRT [V]",
+    });
+    opts.push({
+      id: "credits",
+      label: "CREDITI",
+      sub: "Ideazione e creazione: Carlo Rella",
     });
     return opts;
   }
@@ -815,9 +829,14 @@ export class CasardiGameApp {
     } else if (this.scene === "paused") {
       this.updatePauseScene();
     } else if (this.scene === "ending") {
-      if (this.input.confirmPressed || this.input.pausePressed) {
+      // [C] apre i crediti anche dal finale; INVIO/ESC tornano al menu principale
+      if (this.input.creditsPressed) {
+        this.openCredits("ending");
+      } else if (this.input.confirmPressed || this.input.pausePressed) {
         this.instantOpenDayVisitorReset();
       }
+    } else if (this.scene === "credits") {
+      this.updateCreditsScene();
     }
   }
 
@@ -863,6 +882,10 @@ export class CasardiGameApp {
       this.titleIndex = (this.titleIndex + 1) % opts.length;
       this.audio.playSfx("blip", 360);
     }
+    if (this.input.creditsPressed) {
+      this.openCredits("title");
+      return;
+    }
     if (this.input.confirmPressed) {
       const pick = opts[this.titleIndex];
       this.audio.playSfx("confirm");
@@ -871,6 +894,7 @@ export class CasardiGameApp {
       else if (pick.id === "campaign_continue") this.startMode("campaign", true);
       else if (pick.id === "team_follow") this.toggleTeamFollow();
       else if (pick.id === "controls") this.showControlsModal = true;
+      else if (pick.id === "credits") this.openCredits("title");
     }
   }
 
@@ -1019,10 +1043,44 @@ export class CasardiGameApp {
       { id: "team_follow", label: `Squadra al Seguito: ${this.state.audioPrefs.followTeam ? "SI" : "NO"}` },
       { id: "free_challenges", label: "Sfide Libere (Greco, Latino, Storia...)" },
       { id: "controls", label: "Guida Comandi Completa" },
+      { id: "credits", label: "Crediti & Riconoscimenti" },
       { id: "restart_room", label: "Ricomincia Zona Corrente" },
       { id: "openday_reset", label: "Reset Nuovo Visitatore Open Day" },
       { id: "quit_title", label: "Torna al Menu Principale" },
     ];
+  }
+
+  /** Apre la schermata crediti, ricordando da dove si è arrivati. */
+  openCredits(from) {
+    this.creditsFrom = from;
+    this.creditsScroll = 0;
+    this.scene = "credits";
+    this.audio.playSfx("confirm");
+  }
+
+  /** Chiude i crediti e torna alla schermata di partenza. */
+  closeCredits() {
+    const from = this.creditsFrom;
+    this.creditsFrom = "none";
+    this.scene = from === "none" ? "title" : from;
+    this.audio.playSfx("blip", 300);
+  }
+
+  updateCreditsScene() {
+    const limite = this.ui.getCreditsMaxScroll();
+    // lo scorrimento non può mai superare la fine del testo
+    if (this.creditsScroll > limite) this.creditsScroll = limite;
+    if (this.input.upPressed) {
+      this.creditsScroll = Math.max(0, this.creditsScroll - 18);
+      this.audio.playSfx("blip", 360);
+    }
+    if (this.input.downPressed) {
+      this.creditsScroll = Math.min(limite, this.creditsScroll + 18);
+      this.audio.playSfx("blip", 360);
+    }
+    // scorrimento automatico lento, si ferma alla fine
+    if (this.creditsScroll < limite) this.creditsScroll = Math.min(limite, this.creditsScroll + 0.35);
+    if (this.input.confirmPressed || this.input.pausePressed) this.closeCredits();
   }
 
   /** Apre l'elenco delle sfide libere (greco, latino, storia, calcio, matematica a tempo). */
@@ -1138,6 +1196,7 @@ export class CasardiGameApp {
       else if (cur.id === "team_follow") this.toggleTeamFollow();
       else if (cur.id === "free_challenges") this.openFreeChallengeMenu();
       else if (cur.id === "controls") this.showControlsModal = true;
+      else if (cur.id === "credits") this.openCredits("paused");
       else if (cur.id === "restart_room") {
         this.scene = "playing";
         this.loadRoom(this.state.data.roomIndex);
@@ -1172,6 +1231,12 @@ export class CasardiGameApp {
           this.state.hasSavedCampaign()
         );
       }
+      if (this.state.audioPrefs.crt) this.ui.renderCRTFilter(ctx);
+      return;
+    }
+
+    if (this.scene === "credits") {
+      this.ui.renderCreditsScreen(ctx, this.creditsScroll);
       if (this.state.audioPrefs.crt) this.ui.renderCRTFilter(ctx);
       return;
     }

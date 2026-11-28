@@ -49,6 +49,7 @@ globalThis.Image = class {
 globalThis.requestAnimationFrame = () => 1;
 
 const { CasardiGameApp } = await import("../src/main.js");
+const { SCREEN_H } = await import("../src/config/constants.js");
 
 const fakeCtx = {
   imageSmoothingEnabled: false,
@@ -71,6 +72,7 @@ const fakeCtx = {
   drawImage() {},
   createLinearGradient() { return { addColorStop() {} }; },
 };
+
 
 const mockCanvas = {
   width: 480,
@@ -97,6 +99,7 @@ function stepFrames(app, n = 1) {
     if (app.scene === "title") app.updateTitleScene();
     else if (app.scene === "playing") app.updatePlayingScene();
     else if (app.scene === "paused") app.updatePauseScene();
+    else if (app.scene === "credits") app.updateCreditsScene();
     app.renderFrame();
   }
 }
@@ -108,7 +111,13 @@ await app.init();
 
 // 1. Tocco sul pulsante Open Day nel Menu Principale!
 assert(app.scene === "title", "Stato iniziale = title");
-tapCanvas(320, 166); // Pulsante 1: MODALITA OPEN DAY
+// Coordinate prese dalla geometria VERA del menu (stessa formula di renderTitleMenu):
+// il pannello è ancorato in basso e ogni voce è alta 27px. Così la suite non si
+// rompe più quando si aggiunge una voce al menu (come i Crediti in v3.1.3).
+const optsTitolo = app.getTitleOptions();
+const panelHTitolo = Math.min(SCREEN_H - 24, 8 + optsTitolo.length * 27 + 4);
+const panelYTitolo = SCREEN_H - 20 - panelHTitolo - 3;
+tapCanvas(320, panelYTitolo + 5 + 12); // prima voce: MODALITA OPEN DAY
 assert(app.scene === "playing", "Tocco su Menu Principale avvia subito Modalità Open Day");
 app.input.setVirtualAction("right", true);
 stepFrames(app, 14); // Muove col D-Pad Touch DX di un passo fino all'autoTrigger di od_intro!
@@ -218,17 +227,30 @@ assert(!!app.activeQuiz, "Tocco diretto sul fumetto [E] apre la Postazione Inter
 
 const correctIdx = app.activeQuiz.challenge.options.findIndex((o) => o.correct);
 const otherIdx = (correctIdx + 1) % app.activeQuiz.challenge.options.length;
-tapCanvas(240, 138 + otherIdx * 33 + 12); // Tocco su altra opzione: aggiorna anteprima live!
+// Le righe delle risposte hanno altezza variabile: uso la geometria REALE del pannello.
+const rectsQuiz = app.ui.getQuizOptionRects(app.activeQuiz);
+const yOpzione = (i) => rectsQuiz[i].y + Math.min(12, rectsQuiz[i].h / 2);
+tapCanvas(240, yOpzione(otherIdx)); // Tocco su altra opzione: aggiorna anteprima live!
 stepFrames(app, 1);
-tapCanvas(240, 138 + correctIdx * 33 + 12); // 1° tocco su opzione corretta: mostra anteprima live!
+tapCanvas(240, yOpzione(correctIdx)); // 1° tocco su opzione corretta: mostra anteprima live!
 stepFrames(app, 1);
 assert(app.activeQuiz.selectedIndex === correctIdx && !app.activeQuiz.answered, "1° tocco su opzione EIPASS mostra anteprima live");
-tapCanvas(240, 138 + correctIdx * 33 + 12); // 2° tocco su opzione EIPASS conferma risposta esatta!
+tapCanvas(240, yOpzione(correctIdx)); // 2° tocco su opzione EIPASS conferma risposta esatta!
 stepFrames(app, 1);
 assert(app.activeQuiz.answered && app.activeQuiz.wasCorrect, "2° tocco su opzione EIPASS conferma risposta esatta");
-tapCanvas(240, 200); // Chiude schermata esito
-stepFrames(app, 1);
-assert(!app.activeQuiz, "Tocco finale chiude la Postazione EIPASS");
+// 5b. Chiusura del riquadro esito: il tocco va dato lontano dai compagni,
+// che altrimenti catturano il click (si potrebbe cambiare eroe per sbaglio!)
+const colpisceCompagno = (gx, gy) => (app.world.companionActors || []).some(
+  (a) => gx >= a.x - app.world.camera.x - 4 && gx <= a.x - app.world.camera.x + 36 &&
+         gy >= a.y - app.world.camera.y - 14 && gy <= a.y - app.world.camera.y + 40
+);
+let chiuso = false;
+for (const [gx, gy] of [[240, 252], [240, 120], [460, 60], [20, 40]]) {
+  if (colpisceCompagno(gx, gy)) continue;
+  tapCanvas(gx, gy);
+  if (!app.activeQuiz) { chiuso = true; break; }
+}
+assert(chiuso, "Tocco finale chiude la Postazione EIPASS");
 
 // 7. Test Tocco Diretto su TUTTI e 6 i Minigiochi Arcade!
 // 7a. Ritmo al pianoforte di Francesco: 4 corsie toccabili in fondo allo schermo
@@ -311,6 +333,49 @@ tapCanvas(380, 110);
 stepFrames(app, 2);
 assert(!!app.minigames.active.ball, "Tocco sul canestro nel minigioco Basket effettua subito il tiro!");
 app.minigames.active = null;
+
+// 8. CREDITI (v3.1.3): si aprono da menu, pausa e finale, e si richiudono tornando indietro
+app.minigames.active = null;
+app.scene = "title";
+app.openCredits("title");
+assert(app.scene === "credits", "I Crediti si aprono dal Menu Principale");
+stepFrames(app, 3);
+assert(app.ui.renderCreditsScreen, "Esiste la schermata crediti in stile NES");
+assert(app.creditsScroll >= 0 && app.ui.getCreditsMaxScroll() >= 0, "Lo scorrimento dei crediti resta nei limiti");
+app.input.justPressed.add("Enter");
+app.input.poll(); // come un vero tasto premuto: aggiorna confirmPressed
+app.updateCreditsScene();
+assert(app.scene === "title", "INVIO chiude i Crediti e torna al Menu Principale");
+app.openCredits("paused");
+app.input.justPressed.add("Escape");
+app.input.poll();
+app.updateCreditsScene();
+assert(app.scene === "paused", "I Crediti aperti dalla pausa tornano alla pausa");
+// tocco sullo schermo dei crediti: chiude
+app.openCredits("ending");
+tapCanvas(240, 130);
+assert(app.scene === "ending", "Tocco sui Crediti torna alla schermata di partenza");
+// la voce CREDITI esiste nel menu e nel menu pausa
+assert(app.getTitleOptions().some((o) => o.id === "credits"), "Voce CREDITI presente nel Menu Principale");
+app.state.reset("openday");
+assert(app.getPauseItems().some((o) => o.id === "credits"), "Voce Crediti presente nel Menu Pausa");
+// il nome dell'autore è nei crediti (verifica sul codice della schermata)
+const srcHud = fs.readFileSync("./src/ui/hudAndMenus.js", "utf8");
+assert(srcHud.includes("CARLO RELLA") && srcHud.includes("IDEAZIONE E CREAZIONE"), "I crediti citano Carlo Rella come ideatore e creatore");
+
+// 8b. Tasto [C]: apre i Crediti dal menu e dal finale (flag creditsPressed, non justPressed)
+app.scene = "title";
+app.input.justPressed.add("KeyC");
+app.input.poll();
+assert(app.input.creditsPressed === true, "Il tasto [C] produce il flag creditsPressed");
+app.updateTitleScene();
+assert(app.scene === "credits", "[C] apre i Crediti dal Menu Principale");
+app.closeCredits();
+// dal finale: simulo il tasto come lo preme il giocatore, poi un frame vero
+app.scene = "ending";
+app.input.justPressed.add("KeyC");
+app.stepSimulation(); // legge gli input (poll) e smista per scena
+assert(app.scene === "credits", "[C] apre i Crediti anche dalla schermata finale");
 
 console.log(`\n=== RISULTATO QA MOBILE & MULTI-TOUCH: ${passed} TEST SUPERATI, ${failed} FALLITI ===`);
 if (failed > 0) process.exit(1);

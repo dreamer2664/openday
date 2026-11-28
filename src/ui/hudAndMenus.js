@@ -61,6 +61,8 @@ export class UIManager {
     this.bannerSub = "";
     this.bannerTimer = 0;
     this.tick = 0;
+    this.creditsScroll = 0;   // scorrimento della schermata crediti (px)
+    this.creditsContentH = 0; // altezza del contenuto dei crediti, per fermare lo scorrimento
   }
 
   showRoomBanner(title, subtitle = "") {
@@ -770,6 +772,184 @@ export class UIManager {
     drawPixelTextCentered(ctx, "SU/GIU: scegli | INVIO: gioca | P/ESC: torna", SCREEN_W / 2, 244, "#ffd147", 1);
   }
 
+
+  // ===========================================================================
+  // CREDITI — SCHERMATA STILE NES: schermata che scorre da sola come i titoli
+  // di coda, con la squadra in posa di vittoria e i ringraziamenti.
+  // ===========================================================================
+  /** Scorrimento massimo utile: oltre, la fine dei crediti resterebbe nascosta. */
+  getCreditsMaxScroll() {
+    const visibile = SCREEN_H - 34; // cornice + barra comandi
+    return Math.max(0, (this.creditsContentH || 0) - visibile);
+  }
+
+  renderCreditsScreen(ctx, scrollY = 0) {
+    // difesa: lo scorrimento non può superare la fine del testo
+    const maxScroll = this.getCreditsMaxScroll();
+    if (scrollY > maxScroll) {
+      scrollY = maxScroll;
+      this.creditsScroll = maxScroll;
+    }
+    ctx.fillStyle = "#060a16";
+    ctx.fillRect(0, 0, SCREEN_W, SCREEN_H);
+
+    // cielo notturno a stelle fisse (nessun lampeggio: solo parallasse lenta)
+    for (let i = 0; i < 46; i++) {
+      const sx = (i * 97) % SCREEN_W;
+      const sy = (i * 53 + Math.round(scrollY * 0.25)) % SCREEN_H;
+      ctx.fillStyle = i % 5 === 0 ? "#38bdf8" : i % 3 === 0 ? "#fde047" : "rgba(226,232,240,0.55)";
+      ctx.fillRect(sx, sy, i % 7 === 0 ? 2 : 1, 1);
+    }
+
+    // cornice arcade
+    drawPixelPanel(ctx, 6, 6, SCREEN_W - 12, SCREEN_H - 12, "rgba(9, 14, 28, 0.72)", "#ffd147", "#1e3a8a");
+
+    // il testo che scorre viene tagliato dalla finestra della cornice
+    // (se il contesto non ha clip — test in Node — si disegna senza ritaglio)
+    const puoRitagliare = typeof ctx.clip === "function" && typeof ctx.rect === "function";
+    if (puoRitagliare) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(10, 10, SCREEN_W - 20, SCREEN_H - 34);
+      ctx.clip();
+    }
+
+    let y = 30 - Math.round(scrollY);
+    // --- intestazione ---
+    drawPixelTextCentered(ctx, "★ OPERAZIONE EIPASS ★", SCREEN_W / 2, y, "#ffd147", 2);
+    y += 22;
+    drawPixelTextCentered(ctx, "IL CASARDI IN 8 BIT", SCREEN_W / 2, y, "#38bdf8", 1);
+    y += 14;
+    drawPixelTextCentered(ctx, "CREDITI", SCREEN_W / 2, y, "#f472b6", 1);
+    y += 20;
+
+    // --- il riquadro d'onore: ideazione e creazione ---
+    const boxH = 74;
+    drawPixelPanel(ctx, 46, y, SCREEN_W - 92, boxH, "#101a33", "#fde047", "#7c2d12");
+    // striscia decorativa a scacchi (stile NES) dentro il riquadro
+    for (let i = 0; i < 12; i++) {
+      ctx.fillStyle = i % 2 === 0 ? "#fde047" : "#f472b6";
+      ctx.fillRect(50 + i * 6, y + 3, 4, 2);
+      ctx.fillRect(SCREEN_W - 54 - i * 6, y + 3, 4, 2);
+    }
+    drawPixelTextCentered(ctx, "IDEAZIONE E CREAZIONE", SCREEN_W / 2, y + 11, "#38bdf8", 1);
+    drawPixelTextCentered(ctx, "CARLO RELLA", SCREEN_W / 2, y + 26, "#ffd147", 3);
+    drawPixelTextCentered(
+      ctx,
+      fitPixelText("Autore del progetto, delle storie e di questo videogioco", SCREEN_W - 120, 1, 1)[0],
+      SCREEN_W / 2,
+      y + 50
+      , "#e2e8f0",
+      1
+    );
+    drawPixelTextCentered(ctx, "★ GRAZIE DI CUORE ★", SCREEN_W / 2, y + 61, "#4ade80", 1);
+    y += boxH + 16;
+
+    // --- la squadra in posa di vittoria (i 5 protagonisti) ---
+    const pose = 11; // posa di vittoria nel foglio 32x36
+    const slotW = 32;
+    const squadW = CHAR_ORDER.length * slotW;
+    const startX = Math.round((SCREEN_W - squadW) / 2);
+    const salto = Math.round(Math.abs(Math.sin(this.tick * 0.09)) * 3);
+    CHAR_ORDER.forEach((cid, i) => {
+      const meta = CHARACTERS[cid];
+      if (this.imgs.characters) {
+        ctx.drawImage(
+          this.imgs.characters,
+          pose * CHAR_SPRITE_W,
+          meta.row * CHAR_SPRITE_H,
+          CHAR_SPRITE_W,
+          CHAR_SPRITE_H,
+          startX + i * slotW,
+          y - (i % 2 === 0 ? salto : 0),
+          CHAR_SPRITE_W,
+          CHAR_SPRITE_H
+        );
+      }
+      const sig = meta.shortName.slice(0, 3).toUpperCase();
+      drawPixelTextCentered(ctx, sig, startX + i * slotW + CHAR_SPRITE_W / 2, y + CHAR_SPRITE_H + 3, meta.color || "#cbd5e1", 1);
+    });
+    y += CHAR_SPRITE_H + 16;
+
+    // --- squadra e ruoli ---
+    drawPixelTextCentered(ctx, "LA SQUADRA DEL CASARDI", SCREEN_W / 2, y, "#38bdf8", 1);
+    y += 12;
+    const RUOLI_BREVI = {
+      carlo: "CESTISTA",
+      ranaldo: "MATEMATICA",
+      daniele: "BALLO LATINO",
+      ruggero: "ATLETICA",
+      francesco: "PIANISTA",
+    };
+    const ruoli = CHAR_ORDER.map((cid) => [CHARACTERS[cid].shortName.toUpperCase(), RUOLI_BREVI[cid] || ""]);
+    // due colonne
+    ruoli.forEach((r, i) => {
+      const col = i < 3 ? 0 : 1;
+      const riga = col === 0 ? i : i - 3;
+      const x = col === 0 ? 60 : 268;
+      const yy = y + riga * 12;
+      drawPixelText(ctx, r[0], x, yy, CHARACTERS[CHAR_ORDER[i]].color || "#e2e8f0", 1);
+      drawPixelText(ctx, fitPixelText(r[1], 150, 1, 1)[0], x + 34, yy, "#94a3b8", 1);
+    });
+    y += 40;
+
+    // --- voci tecniche ---
+    const voci = [
+      ["SCENEGGIATURA", "La redazione Pegaso e il Liceo 'A. Casardi' di Barletta"],
+      ["DIREZIONE ARTISTICA", "Pixel art 8-bit, sprite e tavolozza NES"],
+      ["COLONNA SONORA", "Chiptune originale (12 tracce, motore a onde)"],
+      ["PROGRAMMAZIONE", "Motore di gioco, fisica platform, 22 mappe"],
+      ["PERCORSO EIPASS", "7 moduli, 12 postazioni, quiz e sfide"],
+      ["ISPIRAZIONE", "La storia della scuola e la sua intitolazione"],
+    ];
+    for (const [titolo, testo] of voci) {
+      drawPixelText(ctx, titolo, 40, y, "#f472b6", 1);
+      y += 11;
+      drawPixelText(ctx, fitPixelText(testo, SCREEN_W - 90, 1, 1)[0], 52, y, "#e2e8f0", 1);
+      y += 15;
+    }
+
+    // --- intitolazione e ringraziamenti ---
+    y += 4;
+    drawPixelPanel(ctx, 40, y, SCREEN_W - 80, 44, "#0d1a2b", "#38bdf8", "#0f172a");
+    drawPixelTextCentered(ctx, "LICEO CLASSICO, DELLE SCIENZE UMANE", SCREEN_W / 2, y + 8, "#e2e8f0", 1);
+    drawPixelTextCentered(ctx, "E MUSICALE STATALE 'ALFREDO CASARDI'", SCREEN_W / 2, y + 19, "#e2e8f0", 1);
+    drawPixelTextCentered(ctx, "Via Ferdinando I d'Aragona 100 — Barletta", SCREEN_W / 2, y + 31, "#94a3b8", 1);
+    y += 58;
+
+    drawPixelTextCentered(ctx, "GRAZIE A TUTTI I VISITATORI DELL'OPEN DAY!", SCREEN_W / 2, y, "#4ade80", 1);
+    y += 13;
+    drawPixelTextCentered(ctx, "Grazie ai professori, agli alunni e a chi ha creduto nel progetto.", SCREEN_W / 2, y, "#e2e8f0", 1);
+    y += 13;
+    drawPixelTextCentered(ctx, "Questa avventura è dedicata alla nostra scuola.", SCREEN_W / 2, y, "#fde047", 1);
+    y += 26;
+
+    ctx.fillStyle = "#ffd147";
+    ctx.fillRect(SCREEN_W / 2 - 40, y, 80, 1);
+    y += 8;
+    drawPixelTextCentered(ctx, "★ FINE ★", SCREEN_W / 2, y, "#ffd147", 2);
+    y += 26;
+    drawPixelTextCentered(ctx, `Carlo Rella ${GAME_VERSION}`, SCREEN_W / 2, y, "#94a3b8", 1);
+    y += 20;
+
+    // altezza reale del contenuto (senza scorrimento): è il limite per fermare lo scroll
+    this.creditsContentH = y + Math.round(scrollY);
+    if (puoRitagliare) ctx.restore();
+    // --- barra comandi fissa in basso ---
+    ctx.fillStyle = "rgba(7, 10, 20, 0.97)";
+    ctx.fillRect(0, SCREEN_H - 20, SCREEN_W, 20);
+    ctx.fillStyle = "#ffd147";
+    ctx.fillRect(0, SCREEN_H - 20, SCREEN_W, 1);
+    drawPixelTextCentered(
+      ctx,
+      "SU/GIU: scorri | INVIO o ESC: torna indietro",
+      SCREEN_W / 2,
+      SCREEN_H - 13,
+      "#fde047",
+      1
+    );
+  }
+
   renderControlsScreen(ctx, audio) {
     drawPixelPanel(ctx, 12, 10, SCREEN_W - 24, SCREEN_H - 20, "#0b1326", "#38bdf8", "#1e293b");
     drawPixelTextCentered(ctx, "COMANDI DI GIOCO & MIXER AUDIO CHIPTUNE", SCREEN_W / 2, 20, "#ffd147", 1);
@@ -903,9 +1083,18 @@ export class UIManager {
       );
     }
 
+    // riga crediti, cliccabile a video (vedi bindCanvasClick)
     drawPixelTextCentered(
       ctx,
-      "[INVIO / SPAZIO] Menu Principale  |  [F9] Reset Nuovo Visitatore",
+      "[C] CREDITI: ideazione e creazione — CARLO RELLA",
+      SCREEN_W / 2,
+      226,
+      "#f472b6",
+      1
+    );
+    drawPixelTextCentered(
+      ctx,
+      "[INVIO / SPAZIO] Menu Principale | [F9] Reset Nuovo Visitatore",
       SCREEN_W / 2,
       242,
       "#ffd147",

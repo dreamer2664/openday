@@ -31,6 +31,7 @@ export class InputController {
     this.numberPressed = 0; // 1..8
     this.fullscreenPressed = false;
     this.helpPressed = false;
+    this.creditsPressed = false;
     this.teamTogglePressed = false;
 
     this._prevGpButtons = [];
@@ -218,6 +219,9 @@ export class InputController {
     this.quickResetPressed = jp.has("F9");                                   // F9
     this.fullscreenPressed = jp.has("KeyY");                                 // Y = schermo intero
     this.helpPressed = jp.has("F1") || jp.has("Slash") || jp.has("NumpadDivide"); // F1 / ?  -> guida comandi
+    // [C] apre i CREDITI dal menu principale e dalla schermata finale
+    // (in partita [C] resta l'Assist di squadra: qui vale solo fuori dal gioco)
+    this.creditsPressed = jp.has("KeyC");
     this.teamTogglePressed = jp.has("KeyG");                                 // G -> squadra al seguito
 
     this.numberPressed = 0;
