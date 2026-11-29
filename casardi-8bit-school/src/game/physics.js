@@ -34,7 +34,7 @@ export function createSimulation(){
  function move(dx,dz){const n=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.11));for(let i=0;i<n;i++){if(dx)advance(p.x+dx/n,p.z);if(dz)advance(p.x,p.z+dz/n)}}
  function toggle(id){const d=doorStates.find(v=>v.id===id);if(!d)return false;d.target=d.target?0:1;return true}
  function tickDoors(dt){for(const d of doorStates){if(d.amount===d.target)continue;const delta=clamp(d.target-d.amount,-dt*1.7,dt*1.7);const next=d.amount+delta;
-   if(p.y<d.floor*H+d.h&&p.y+EYE>d.floor*H&&dist2(p.x,p.z,doorSegment(d,next))<(R+.07)**2){d.target=d.amount<.5?1:0;/* stop, never crush or push through a wall */continue}
+   if(p.y<d.floor*H+d.h&&p.y+EYE>d.floor*H&&dist2(p.x,p.z,doorSegment(d,next))<(R+.07)**2){if(d.target===0)d.target=1;/* Reverse a closing leaf; an opening leaf waits until the swing clears. */continue}
    d.amount=next;
  }}
  function sight(ax,az,bx,bz,y,id){const n=Math.ceil(Math.hypot(bx-ax,bz-az)/.11);for(let i=1;i<n;i++){const t=i/n;if(blocked(ax+(bx-ax)*t,az+(bz-az)*t,y,id,.045))return false}return true}

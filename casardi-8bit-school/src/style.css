@@ -10,3 +10,6 @@ dialog{padding:0;width:min(520px,calc(100% - 36px));max-height:90dvh;overflow:au
 @media(max-width:400px){.wrap{width:calc(100% - 26px)}nav{gap:8px}.bar{gap:8px}nav button{font-size:10px}.pc{display:none}.primary{padding:13px 11px;font-size:9px}.metadata{gap:3px}.foot{letter-spacing:0}}
 @media(max-height:540px) and (orientation:landscape){.gameOn .top,.gameOn .channel,.gameOn .foot,.gameOn .scenic,.gameOn .controlsStrip{display:none}.gameOn .stage{height:calc(100dvh - 47px);min-height:0}.gameOn .gameBar{padding:6px 0;height:45px}.gameOn .wrap{width:calc(100% - 20px)}.touchMode .prompt,.touchMode .tip{bottom:12px}.touchMode #stick{width:65px;height:65px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+@media(pointer:coarse){.galleryBtns button,.hudTools button{min-width:44px;min-height:44px}.sound{min-width:40px;min-height:44px;justify-content:center}.dialogBar button{width:44px;height:40px}.controlsStrip button{min-height:40px}.lightBtn,.solidBtn{min-height:44px}.backLink,.smallBtn{min-height:36px}}
+@media(max-width:400px){nav button{white-space:nowrap}.brand{gap:4px}.brandIcon{width:24px}.bar{gap:6px}nav{gap:6px}}

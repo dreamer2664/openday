@@ -24,8 +24,10 @@ export function shell(scene,b,sim,sign){
   for(const s of [-1,1]){wall('z',s*B.right,B.back,B.front,l,line(windows.side,1.75),true,s);const d=sim.doorStates.find(d=>d.floor===l&&d.x===s*B.core);wall('z',d.x,B.back,B.front,l,[{m:d.z,w:d.w,door:true,h:d.h}],false,s);}
  }
  bx('tile',0,-.105,0,26,.21,16.02);
- for(const s of [-1,1])bx('tile',s*(13+ST.half+.12)/2,H-.11,0,13-ST.half-.12,.22,16);
- for(const [lo,hi]of[[B.back,ST.end],[ST.start,B.front]])bx('tile',0,H-.11,(lo+hi)/2,(ST.half+.12)*2,.22,hi-lo);
+ for(const s of [-1,1])bx('plaster',s*(13+ST.half+.12)/2,H-.11,0,13-ST.half-.12,.22,16);
+ for(const [lo,hi]of[[B.back,ST.end],[ST.start,B.front]])bx('plaster',0,H-.11,(lo+hi)/2,(ST.half+.12)*2,.22,hi-lo);
+ for(const s of [-1,1])bx('tile',s*(B.core+ST.half+.12)/2,H+.004,0,B.core-ST.half-.12,.016,15.65);
+ for(const [lo,hi] of [[B.back+.18,ST.end],[ST.start,B.front-.18]])bx('tile',0,H+.004,(lo+hi)/2,(ST.half+.12)*2,.016,hi-lo);
  for(const r of rooms)bx(['plank','tealTile','lavTile','tile'][r.number-1],(r.xmin+r.xmax)/2,H*r.floor+.004,0,r.xmax-r.xmin-.34,.016,15.62);
  for(const s of [-1,1])for(const l of [0,1])bx('ink',s*3.05,H*l+.024,0,.105,.022,15.65,'#ad7961');
  bx('trim',0,2*H+.12,0,26.8,.28,16.75);bx('plaster',0,2*H+.38,0,26.45,.35,16.42);bx('ink',0,2*H+.58,0,26.65,.085,16.62,'#986f64');
@@ -37,9 +39,9 @@ export function shell(scene,b,sim,sign){
  for(let i=0;i<ST.steps;i++){const h=(i+1)*H/ST.steps,z=ST.start-(i+.5)*run;bx('stone',0,h/2,z,ST.half*2,h,run+.002);bx('trim',0,h+.008,z+.016,ST.half*2+.025,.032,run+.02)}
  const railMat=new T.MeshLambertMaterial({color:'#577671'});const beam=(v,w,th=.075)=>{const a=new T.Vector3(...v),q=new T.Vector3(...w),mesh=new T.Mesh(new T.BoxGeometry(th,q.distanceTo(a),th),railMat);mesh.position.copy(a).lerp(q,.5);mesh.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),q.sub(a).normalize());scene.add(mesh)};
  for(const s of [-1,1]){const x=s*(ST.half+.07);beam([x,.91,ST.start],[x,H+.91,ST.end],.115);beam([x,.5,ST.start],[x,H+.5,ST.end]);for(let i=0;i<=12;i++){const t=i/12;bx('ink',x,H*t+.47,ST.start-t*(ST.start-ST.end),.075,.9,.075,iron)}
-  bx('ink',x,H+.92,mid,.09,.12,ST.start-ST.end+.2,iron);bx('ink',x,H+.4,mid,.06,.06,ST.start-ST.end+.1,iron);for(let i=0;i<=8;i++)bx('ink',x,H+.46,ST.start-i,.065,.92,.065,iron);
+  bx('ink',s*(ST.half+.155),H+.92,mid,.09,.12,ST.start-ST.end+.2,iron);bx('ink',s*(ST.half+.155),H+.4,mid,.06,.06,ST.start-ST.end+.1,iron);for(let i=0;i<=8;i++)bx('ink',s*(ST.half+.155),H+.46,ST.start-i,.065,.92,.065,iron);
  }
  bx('ink',0,H+.92,ST.start+.06,ST.half*2+.18,.12,.1,iron);for(const x of [-1.25,-.6,0,.6,1.25])bx('ink',x,H+.46,ST.start+.06,.07,.92,.07,iron);
- sign.plate('GALLERIA 01',0,H+1.85,-7.79,3.1,.5);sign.plate('BENVENUTI',0,2.02,7.78,2.5,.39,Math.PI);
+ sign.plate('GALLERIA 01',0,H+1.85,-7.79,3.1,.5);sign.plate('ARRIVEDERCI',0,3.34,7.78,2.5,.39,Math.PI);
  for(const l of [0,1])for(const z of [-6,0,5.6]){bx('ink',2.8,H*(l+1)-.15,z,.55,.16,1.45,'#7c837e');bx('ink',2.8,H*(l+1)-.25,z,.47,.04,1.32,'#fff3d4')}
 }
