@@ -94,3 +94,9 @@ Poi apri `http://localhost:8080` nel browser.
 - `CONTROLLI.md` — Mappa completa comandi tastiera (inclusi `[C]` Assist di Squadra, `[SU+X]` abilità direzionali e `[V]` filtro CRT), mouse e controller.
 - `ASSET_CREDITS.md` — Crediti e licenze degli asset originali e riferimenti consultati.
 - `TEST_REPORT.md` — Report completo delle **4 suite automatiche** (`qa_playtest` 511/511, `qa_text_overflow` 341/341, `qa_bugfix_regression` 193/193, `qa_mobile_touch` 30/30) e dell'ispezione visiva su 6 scene reali.
+
+---
+
+## Nuova esperienza 3D: Pixel Casardi Explorer
+
+È disponibile una pagina sperimentale 3D indipendente dal platform esistente: `pixel-casardi/`. Avvio locale: `python3 -m http.server 8080`, quindi apri `http://localhost:8080/pixel-casardi/`. Include controlli WASD/frecce, visuale mouse, porte e passaggio tra piani. La ricostruzione degli interni è un blockout dichiaratamente ipotetico in assenza di planimetrie verificate. Fonti e limiti: `pixel-casardi/docs/RESEARCH_SOURCES.md`; istruzioni: `pixel-casardi/README.md`.

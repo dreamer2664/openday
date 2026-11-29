@@ -1,0 +1,34 @@
+# Pixel Casardi Explorer
+
+Esperienza 3D WebGL esplorabile, autonoma rispetto al gioco 2D già presente nel repository. La scena è un prototipo giocabile in stile 8-bit, non un rilievo architettonico certificato. Dalla root del repository:
+
+```bash
+python3 -m http.server 8080
+```
+
+Aprire `http://localhost:8080/pixel-casardi/`. Richiede un browser moderno con WebGL 2. Non serve CDN: Three.js è incluso localmente in `vendor/`.
+
+## Controlli
+
+- **WASD / frecce**: cammina
+- **Mouse**: guarda (click nella scena per pointer lock)
+- **E**: apri/chiudi la porta o usa un punto vicino
+- **Esc**: rilascia il puntatore
+- **R**: torna al punto di partenza
+- **Touch**: pad virtuale e pulsante E sui viewport stretti
+
+## Struttura
+
+- `index.html`, `style.css`: pagina, schermate, HUD, input touch
+- `js/main.js`: camera, input, stati e navigazione
+- `js/world.js`: geometria, interazioni e materiali
+- `vendor/three.module.js`: libreria locale Three.js (licenza MIT in `vendor/THREE-LICENSE.txt`)
+- `docs/`: fonti, note architetturali e report test
+
+## Stato e accuratezza
+
+Implementati esterno riconoscibile nei tratti documentati, ingresso interattivo, corridoio, aule generiche con porte animate, piano superiore collegato e uscita. Le fonti confermano indirizzo e numero piani, ma non una planimetria utilizzabile; quindi corridoi, scale e distribuzione interna sono un blockout dichiarato come ipotesi di gioco. Vedere `docs/RESEARCH_SOURCES.md` e `docs/ARCHITECTURE_NOTES.md`.
+
+## Test
+
+Vedere `docs/TEST_REPORT.md`. La sintassi JS e la build preesistente sono verificate; non dichiarare superato il test end-to-end finché non si provano rendering e percorso nel browser.
