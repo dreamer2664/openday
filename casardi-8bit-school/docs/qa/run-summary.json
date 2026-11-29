@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-29",
+  "browser_tests": [
+    "titolo, galleria, manuale, schede, audio e taccuino (1.1s)",
+    "tour continuo: collisioni, cinque porte, tre timbri, salita, archivio, discesa e uscita (6.2s)",
+    "muro, mobile e angolo: camera e impedimenti di piano (1.8s)",
+    "viewport 1920x1080: HUD, canvas, nessuno scroll laterale (1.6s)",
+    "viewport 1366x768: HUD, canvas, nessuno scroll laterale (1.4s)",
+    "viewport 1280x720: HUD, canvas, nessuno scroll laterale (1.4s)",
+    "viewport 1024x768: HUD, canvas, nessuno scroll laterale (1.5s)",
+    "viewport 768x1024: HUD, canvas, nessuno scroll laterale (1.5s)",
+    "viewport 390x844: HUD, canvas, nessuno scroll laterale (1.2s)",
+    "viewport 360x800: HUD, canvas, nessuno scroll laterale (1.3s)",
+    "viewport 844x390: HUD, canvas, nessuno scroll laterale (1.4s)",
+    "viewport 800x360: HUD, canvas, nessuno scroll laterale (1.3s)",
+    "touch nativo 390x844: joystick, sguardo, A (1.6s)",
+    "touch nativo 360x800: joystick, sguardo, A (1.5s)",
+    "touch nativo 844x390: joystick, sguardo, A (1.7s)",
+    "touch nativo 800x360: joystick, sguardo, A (1.7s)",
+    "scala cliccabile: istruzione senza teletrasporto; menu pausa e disegno a riposo (1.7s)",
+    "nuovo visitatore: annulla senza perdere timbri, conferma azzera solo il gioco (601ms)",
+    "tour touch verticale: portone, rampa, pianerottolo e ritorno senza fixture di posizione (1.6s)",
+    "schema della mostra: due livelli consultabili senza spostare il personaggio (1.4s)",
+    "scena espansa in orizzontale occupa il viewport e torna al riquadro (1.6s)"
+  ],
+  "node_tests": [
+    "registry: each room has exactly one connected door and level",
+    "swept axis movement cannot tunnel through facade, even with a very large delta",
+    "closed gate blocks, rotating leaf clears the middle, gate can be walked through",
+    "stair ascent and descent continuous; same start level on return",
+    "midflight cannot hop off into the void; high landing guard is solid",
+    "third-person world limits and floor-specific furniture collision",
+    "closing leaf avoids a visitor in its sweep and does not force displacement"
+  ],
+  "browser_duration_s": 36.6,
+  "production_build_s": 1.58,
+  "artifact": "CASARDI-8-BIT-SCHOOL.html",
+  "bytes": 830377,
+  "sha256": "dcc1faaa0b968601fa8a9a782f91d85df92a2d98f2a8311c81bea189710c7f68"
+}

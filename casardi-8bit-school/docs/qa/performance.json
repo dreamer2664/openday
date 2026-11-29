@@ -1,0 +1,181 @@
+{
+  "browser": "141.0.7390.37",
+  "environment": "Chromium headless shell, ANGLE / SwiftShader, sandbox Linux; 15 warmup + 75 rAF consecutivi, W+L; server dev locale; una prova per profilo",
+  "entries": [
+    {
+      "width": 1366,
+      "height": 768,
+      "scale": 420,
+      "site": "piazza",
+      "clickToReadyUpperBoundMs": 61.699999999953434,
+      "renderedFrames": 75,
+      "n": 75,
+      "fps": 41.668981610089446,
+      "minFPS": 14.992503748125875,
+      "p95ms": 50.09999999999991,
+      "durationMs": 1799.9,
+      "pose": {
+        "position": [
+          3.9485517681685063,
+          1.52,
+          15.010657627149044
+        ],
+        "rotation": [
+          0.105,
+          -3.43728,
+          0
+        ],
+        "room": "Piazza dei pixel",
+        "scale": 420,
+        "triangles": 25178,
+        "drawCalls": 10,
+        "frames": 100,
+        "width": 420,
+        "height": 164
+      },
+      "heap": 12700000,
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "pageLoadMs": 343.5
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "scale": 570,
+      "site": "piazza",
+      "clickToReadyUpperBoundMs": 50.5999999998603,
+      "renderedFrames": 75,
+      "n": 75,
+      "fps": 30.202963917525775,
+      "minFPS": 10.010010010010001,
+      "p95ms": 83.40000000000009,
+      "durationMs": 2483.2,
+      "pose": {
+        "position": [
+          2.258836161930509,
+          1.52,
+          16.46940072777917
+        ],
+        "rotation": [
+          0.105,
+          -4.537334999999998,
+          0
+        ],
+        "room": "Piazza dei pixel",
+        "scale": 570,
+        "triangles": 26734,
+        "drawCalls": 26,
+        "frames": 99,
+        "width": 570,
+        "height": 223
+      },
+      "heap": 13400000,
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "pageLoadMs": 156.39999999990687
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "scale": 760,
+      "site": "piazza",
+      "clickToReadyUpperBoundMs": 44.799999999813735,
+      "renderedFrames": 75,
+      "n": 75,
+      "fps": 22.168361314731612,
+      "minFPS": 6.662225183211197,
+      "p95ms": 133.4000000000001,
+      "durationMs": 3383.2000000000003,
+      "pose": {
+        "position": [
+          0.4428496628186772,
+          1.52,
+          15.90732500274638
+        ],
+        "rotation": [
+          0.105,
+          -5.499779999999997,
+          0
+        ],
+        "room": "Piazza dei pixel",
+        "scale": 760,
+        "triangles": 27750,
+        "drawCalls": 76,
+        "frames": 99,
+        "width": 760,
+        "height": 298
+      },
+      "heap": 12700000,
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "pageLoadMs": 155.0999999998603
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "scale": 570,
+      "site": "musica",
+      "clickToReadyUpperBoundMs": 43.200000000186265,
+      "renderedFrames": 75,
+      "n": 75,
+      "fps": 23.56119628047248,
+      "minFPS": 8.56898029134531,
+      "p95ms": 100,
+      "durationMs": 3183.2000000000003,
+      "pose": {
+        "position": [
+          -8.062218785909804,
+          5.720000000000001,
+          2.3549481251245634
+        ],
+        "rotation": [
+          0,
+          -5.2346149999999945,
+          0
+        ],
+        "room": "Sala delle armonie",
+        "scale": 570,
+        "triangles": 26252,
+        "drawCalls": 25,
+        "frames": 99,
+        "width": 570,
+        "height": 223
+      },
+      "heap": 12700000,
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "pageLoadMs": 147.5
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scale": 570,
+      "site": "piazza",
+      "clickToReadyUpperBoundMs": 49.800000000046566,
+      "renderedFrames": 75,
+      "n": 75,
+      "fps": 38.13688599613546,
+      "minFPS": 11.990407673860899,
+      "p95ms": 83.30000000000018,
+      "durationMs": 1966.6000000000001,
+      "pose": {
+        "position": [
+          3.713937630542168,
+          1.52,
+          15.521763479381333
+        ],
+        "rotation": [
+          0.105,
+          -3.684945000000001,
+          0
+        ],
+        "room": "Piazza dei pixel",
+        "scale": 570,
+        "triangles": 25668,
+        "drawCalls": 10,
+        "frames": 99,
+        "width": 278,
+        "height": 422
+      },
+      "heap": 12700000,
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "pageLoadMs": 143.4000000001397
+    }
+  ]
+}

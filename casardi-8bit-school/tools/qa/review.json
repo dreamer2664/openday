@@ -1,0 +1,722 @@
+{
+  "F01": {
+    "score": 4,
+    "esito": "Il profilo basso e i due risalti centrali si leggono insieme.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "F02": {
+    "score": 4,
+    "esito": "Le campate si separano in profondità; il lampione resta al margine.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "F03": {
+    "score": 4,
+    "esito": "L’ombra dei risalti distingue il fronte dal ritorno laterale.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "F04": {
+    "score": 3,
+    "esito": "Dall’alto la copertura è leggibile ma volutamente senza dettagli tecnici.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "F05": {
+    "score": 4,
+    "esito": "Fioriera e zoccolo sono separabili dopo il riposizionamento.",
+    "prima": "Panchina in primo piano copriva lo zoccolo.",
+    "intervento": "Spostata la camera a sinistra della panca."
+  },
+  "F06": {
+    "score": 4,
+    "esito": "Il davanzale ha profondità e non chiude il vetro.",
+    "prima": "I fiori si confondevano con cubetti sugli steli.",
+    "intervento": "Aggiunti petali incrociati e foglie laterali."
+  },
+  "F07": {
+    "score": 4,
+    "esito": "Il serramento lascia intravedere il pannello musicale interno.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "F08": {
+    "score": 3,
+    "esito": "Filo continuo del coronamento; il forte scorcio riduce la lettura del ritmo.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "F09": {
+    "score": 3,
+    "esito": "Il risalto arriva sopra la fascia, ma il grandangolo accentua la convergenza.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "F10": {
+    "score": 3,
+    "esito": "Basamento continuo; a questa distanza il parterre è molto schematico.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "F11": {
+    "score": 4,
+    "esito": "La parola CASARDI si legge nel cartiglio senza invadere il battente.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "F12": {
+    "score": 3,
+    "esito": "Il pennone è separato dalla parete; tessuto rappresentato a blocchi fissi.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "F13": {
+    "score": 4,
+    "esito": "Gli assi delle due file coincidono nella geometria del gioco.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "F14": {
+    "score": 4,
+    "esito": "I due risalti delimitano la finestra alta e il cartiglio.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "F15": {
+    "score": 4,
+    "esito": "Panca, fianco e portone sono distinguibili anche da bassa quota.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "F16": {
+    "score": 4,
+    "esito": "Dal lato si distingue l’aggetto del risalto rispetto alle finestre.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "F17": {
+    "score": 4,
+    "esito": "La cornice gira realmente sullo spigolo.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "F18": {
+    "score": 3,
+    "esito": "Il tetto si legge come unica superficie; manca varietà a questa distanza.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "F19": {
+    "score": 4,
+    "esito": "Petali, foglie e davanzale hanno sagome distinte.",
+    "prima": "I fiori si confondevano con cubetti sugli steli.",
+    "intervento": "Aggiunti petali incrociati e foglie laterali."
+  },
+  "F20": {
+    "score": 4,
+    "esito": "La fascia d’ombra separa le due quote anche dalla piazza.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "L01": {
+    "score": 4,
+    "esito": "Prospetto ora visibile fra chioma e spigolo.",
+    "prima": "Chioma troppo vicina nascondeva il soggetto.",
+    "intervento": "Arretrata o riposizionata la camera e controllata di nuovo la tavola."
+  },
+  "L02": {
+    "score": 4,
+    "esito": "Il fianco si distingue dalla panca e dall’albero antistante.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "L03": {
+    "score": 3,
+    "esito": "Il pino incornicia il lato ma copre ancora alcune campate.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "L04": {
+    "score": 4,
+    "esito": "Lo scorcio del fianco non è più nascosto dalla chioma vicina.",
+    "prima": "Chioma troppo vicina nascondeva il soggetto.",
+    "intervento": "Arretrata o riposizionata la camera e controllata di nuovo la tavola."
+  },
+  "L05": {
+    "score": 4,
+    "esito": "Spigolo, basamento e lampione leggibili separatamente.",
+    "prima": "Lampione davanti allo spigolo.",
+    "intervento": "Scelta una diagonale che separa i due profili."
+  },
+  "L06": {
+    "score": 3,
+    "esito": "In sommità prevale la sagoma semplice del tetto.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "L07": {
+    "score": 4,
+    "esito": "Il fronte posteriore è completo e i cartelli della mostra lo distinguono.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "L08": {
+    "score": 4,
+    "esito": "Retro e corte leggibili; chioma relegata al bordo.",
+    "prima": "Chioma troppo vicina nascondeva il soggetto.",
+    "intervento": "Arretrata o riposizionata la camera e controllata di nuovo la tavola."
+  },
+  "L09": {
+    "score": 3,
+    "esito": "Architrave chiaro ma poco contrastato rispetto all’intonaco.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "L10": {
+    "score": 4,
+    "esito": "Aperture alte coerenti con i leggii intravisti dal vetro.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "L11": {
+    "score": 3,
+    "esito": "Il filo della fascia è continuo ma lo scorcio è molto stretto.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "L12": {
+    "score": 4,
+    "esito": "Si vede il sostegno espositivo oltre l’apertura.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "L13": {
+    "score": 3,
+    "esito": "Fascia e ombra leggibili, gronda semplificata.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "L14": {
+    "score": 4,
+    "esito": "Muro, serramento e profondità della stanza sono distinti.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "L15": {
+    "score": 3,
+    "esito": "Il giunto di copertura si legge; dettaglio superiore essenziale.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "L16": {
+    "score": 3,
+    "esito": "Lo zoccolo è leggibile ma quasi privo di rilievo in ombra.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "L17": {
+    "score": 4,
+    "esito": "Arredi e locandina interna visibili attraverso la stessa apertura.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "L18": {
+    "score": 4,
+    "esito": "Panca e cartello rendono riconoscibile il lato del giardino.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "L19": {
+    "score": 3,
+    "esito": "Volume intero leggibile; fondali urbani astratti e generici.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "L20": {
+    "score": 3,
+    "esito": "La sequenza laterale si legge per silhouette; dettagli lontani ridotti.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "I01": {
+    "score": 4,
+    "esito": "Il portone centrato si distingue dal telaio e dalla pietra.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "I02": {
+    "score": 4,
+    "esito": "Maniglia in ottone ben visibile sul fondo verde.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "I03": {
+    "score": 4,
+    "esito": "Spessore di stipite e battente distinguibile in obliquo.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "I04": {
+    "score": 4,
+    "esito": "La soglia aperta lascia vedere la continuità tra i due pavimenti.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "I05": {
+    "score": 4,
+    "esito": "Lo spazio oltre l’anta rivela la rampa senza cambio scena.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "I06": {
+    "score": 4,
+    "esito": "L’anta aperta resta a sinistra e il passaggio centrale libero.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "I07": {
+    "score": 4,
+    "esito": "Le due linee del tappeto terminano prima della prima alzata.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "I08": {
+    "score": 4,
+    "esito": "Il cartello interno è fissato sopra il portale, non dentro il varco.",
+    "prima": "Cartiglio interno collocato nel vuoto della porta.",
+    "intervento": "Fissato sopra l’architrave con testo ARRIVEDERCI."
+  },
+  "I09": {
+    "score": 3,
+    "esito": "L’anta è leggibile ma il dettaglio della cerniera è solo suggerito.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "I10": {
+    "score": 4,
+    "esito": "Porta e targa rossa identificano il Classico.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "I11": {
+    "score": 4,
+    "esito": "Targa verde e stampa identificano il laboratorio.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "I12": {
+    "score": 4,
+    "esito": "Le prime pedate si distinguono dal tappeto e dal pavimento.",
+    "prima": "Dal lato di discesa le pedate apparivano come un’unica rampa beige.",
+    "intervento": "Modellato un bordo contrastante su ciascuna delle 24 pedate."
+  },
+  "I13": {
+    "score": 4,
+    "esito": "Il testo interno si legge dalla diagonale dell’atrio.",
+    "prima": "Cartiglio interno collocato nel vuoto della porta.",
+    "intervento": "Fissato sopra l’architrave con testo ARRIVEDERCI."
+  },
+  "I14": {
+    "score": 4,
+    "esito": "Soglia, battiscopa ed estremità del tappeto non si sovrappongono.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "I15": {
+    "score": 4,
+    "esito": "Durante il rientro sono distinguibili telaio, vano e porta a destra.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "C01": {
+    "score": 4,
+    "esito": "La fascia pavimentale conduce oltre sala e ringhiera.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "C02": {
+    "score": 4,
+    "esito": "L’asse longitudinale resta aperto accanto alla scala.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "C03": {
+    "score": 3,
+    "esito": "Il percorso è libero ma il fianco pieno della scala domina la vista.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "C04": {
+    "score": 4,
+    "esito": "Finestra, locandina e fine del corridoio sono distinguibili.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "C05": {
+    "score": 4,
+    "esito": "La scritta Classico è visibile sopra il telaio.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "C06": {
+    "score": 4,
+    "esito": "La targa verde ora si legge in relazione a porta e locandina.",
+    "prima": "Dettaglio poco contestualizzato nella prima ripresa.",
+    "intervento": "Allargata l’inquadratura a porta, leggio o stampa adiacente."
+  },
+  "C07": {
+    "score": 3,
+    "esito": "L’intarsio è visibile; la vista bassa è volutamente poco informativa sul resto.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "C08": {
+    "score": 4,
+    "esito": "Si distingue la svolta dietro la ringhiera del ballatoio.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "C09": {
+    "score": 4,
+    "esito": "Porta viola e corrimano delimitano senza confondere il passaggio.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "C10": {
+    "score": 4,
+    "esito": "La targa ocra identifica l’archivio sul piano alto.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "C11": {
+    "score": 4,
+    "esito": "Il parapetto anteriore è continuo e lascia aperto lo sbarco opposto.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "C12": {
+    "score": 4,
+    "esito": "La luce esterna passa tra telaio e montanti.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "C13": {
+    "score": 4,
+    "esito": "La nuova vista include plafoniera, trave, serramenti e ringhiera.",
+    "prima": "Prima cattura quasi uniforme; la lampada riempiva il soffitto.",
+    "intervento": "Aggiunta trave, variati quota e asse per comprendere il ballatoio."
+  },
+  "C14": {
+    "score": 4,
+    "esito": "Il pavimento ligneo e il battente sono visibili attraverso il varco.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "C15": {
+    "score": 4,
+    "esito": "Ballatoio e parete lasciano un passaggio continuo verso il fondo.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "A01": {
+    "score": 4,
+    "esito": "Tavoli, leggio e libreria leggibili come oggetti separati.",
+    "prima": "Alcuni arredi e pannelli invadevano visivamente i vetri.",
+    "intervento": "Usate pareti piene, librerie orientate e intervalli tra i serramenti."
+  },
+  "A02": {
+    "score": 4,
+    "esito": "La sagoma del vaso è distinta dal piedistallo e dalle finestre.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "A03": {
+    "score": 4,
+    "esito": "Ripiani e dorsi dei libri hanno colori e volumi diversi.",
+    "prima": "Alcuni arredi e pannelli invadevano visivamente i vetri.",
+    "intervento": "Usate pareti piene, librerie orientate e intervalli tra i serramenti."
+  },
+  "A04": {
+    "score": 4,
+    "esito": "Seduta, libro e piano del banco si distinguono dall’alto.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "A05": {
+    "score": 4,
+    "esito": "Il pittogramma del libro identifica il leggio.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "A06": {
+    "score": 4,
+    "esito": "Il diagramma di voci è sulla parete piena, non sul vetro.",
+    "prima": "Alcuni arredi e pannelli invadevano visivamente i vetri.",
+    "intervento": "Usate pareti piene, librerie orientate e intervalli tra i serramenti."
+  },
+  "A07": {
+    "score": 4,
+    "esito": "Le due file di sedie delimitano il tavolo comune.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "A08": {
+    "score": 4,
+    "esito": "Il leggio verde contrasta con il pavimento freddo.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "A09": {
+    "score": 4,
+    "esito": "La stampa Dialogo si legge accanto alla porta della sua stanza.",
+    "prima": "Dettaglio poco contestualizzato nella prima ripresa.",
+    "intervento": "Allargata l’inquadratura a porta, leggio o stampa adiacente."
+  },
+  "A10": {
+    "score": 4,
+    "esito": "I posti a sedere non interrompono visivamente i serramenti.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "A11": {
+    "score": 3,
+    "esito": "La coda del piano è leggibile ma domina il primo piano.",
+    "prima": "In baseline il pianoforte somigliava a un tavolo.",
+    "intervento": "Aggiunti coperchio sagomato, sostegno, spartito e pedali."
+  },
+  "A12": {
+    "score": 5,
+    "esito": "Tasti bianchi/neri, spartito, puntello, pedali e coperchio si leggono insieme.",
+    "prima": "In baseline il pianoforte somigliava a un tavolo.",
+    "intervento": "Aggiunti coperchio sagomato, sostegno, spartito e pedali."
+  },
+  "A13": {
+    "score": 4,
+    "esito": "I pannelli sono a fianco delle finestre senza coprirle.",
+    "prima": "Alcuni arredi e pannelli invadevano visivamente i vetri.",
+    "intervento": "Usate pareti piene, librerie orientate e intervalli tra i serramenti."
+  },
+  "A14": {
+    "score": 4,
+    "esito": "I tre leggii e lo spartito in fondo distinguono la sala musicale.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "A15": {
+    "score": 4,
+    "esito": "Lo spartito a parete si legge nel contesto dei leggii e della porta.",
+    "prima": "Dettaglio poco contestualizzato nella prima ripresa.",
+    "intervento": "Allargata l’inquadratura a porta, leggio o stampa adiacente."
+  },
+  "A16": {
+    "score": 5,
+    "esito": "La foto d’epoca è identificabile, accompagnata dalla didascalia 1936.",
+    "prima": "Alcuni arredi e pannelli invadevano visivamente i vetri.",
+    "intervento": "Usate pareti piene, librerie orientate e intervalli tra i serramenti."
+  },
+  "A17": {
+    "score": 3,
+    "esito": "La stampa sul tavolo è iconica, senza dettagli documentali.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "A18": {
+    "score": 4,
+    "esito": "La scheda dell’archivio è distinta dai tre timbri di indirizzo.",
+    "prima": "La scheda d’archivio era chiamata quarto timbro.",
+    "intervento": "Distinta come TAVOLA / 04; i timbri restano tre."
+  },
+  "A19": {
+    "score": 4,
+    "esito": "Libri, foto e tavolo non occupano lo stesso volume.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "A20": {
+    "score": 4,
+    "esito": "Porta aperta e corrimano oltre il varco rendono leggibile il collegamento.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "S01": {
+    "score": 4,
+    "esito": "Partenza della rampa centrata tra i due corrimani.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "S02": {
+    "score": 4,
+    "esito": "L’alzata iniziale è distinta dalla finitura del pavimento.",
+    "prima": "Dal lato di discesa le pedate apparivano come un’unica rampa beige.",
+    "intervento": "Modellato un bordo contrastante su ciascuna delle 24 pedate."
+  },
+  "S03": {
+    "score": 4,
+    "esito": "Pedate e profilo superiore convergono verso il pianerottolo.",
+    "prima": "Dal lato di discesa le pedate apparivano come un’unica rampa beige.",
+    "intervento": "Modellato un bordo contrastante su ciascuna delle 24 pedate."
+  },
+  "S04": {
+    "score": 4,
+    "esito": "Il corrimano sinistro ha montanti e un appoggio visibile.",
+    "prima": "Montanti e targa sembravano sospesi.",
+    "intervento": "Portati i supporti sul solaio, aggiunto cosciale e abbassata la targa."
+  },
+  "S05": {
+    "score": 4,
+    "esito": "Il corrimano destro accompagna la rampa senza invaderla.",
+    "prima": "Montanti e targa sembravano sospesi.",
+    "intervento": "Portati i supporti sul solaio, aggiunto cosciale e abbassata la targa."
+  },
+  "S06": {
+    "score": 4,
+    "esito": "In discesa i bordi delle pedate ora si distinguono.",
+    "prima": "Dal lato di discesa le pedate apparivano come un’unica rampa beige.",
+    "intervento": "Modellato un bordo contrastante su ciascuna delle 24 pedate."
+  },
+  "S07": {
+    "score": 4,
+    "esito": "È visibile il giunto tra ultima pedata e sbarco.",
+    "prima": "Dal lato di discesa le pedate apparivano come un’unica rampa beige.",
+    "intervento": "Modellato un bordo contrastante su ciascuna delle 24 pedate."
+  },
+  "S08": {
+    "score": 4,
+    "esito": "Il pianerottolo lascia il passaggio libero accanto al parapetto.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "S09": {
+    "score": 4,
+    "esito": "Il cartiglio Galleria 01 segnala il piano raggiunto.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "S10": {
+    "score": 4,
+    "esito": "Il parapetto di testa impedisce l’ingresso dall’estremità sbagliata.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "S11": {
+    "score": 4,
+    "esito": "Asta, montanti e bordo del solaio sono solidali.",
+    "prima": "Montanti e targa sembravano sospesi.",
+    "intervento": "Portati i supporti sul solaio, aggiunto cosciale e abbassata la targa."
+  },
+  "S12": {
+    "score": 3,
+    "esito": "Il fianco della rampa è continuo, ma la superficie laterale è spoglia.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "S13": {
+    "score": 4,
+    "esito": "Il cartiglio sul parapetto non è sospeso sopra la ringhiera.",
+    "prima": "Montanti e targa sembravano sospesi.",
+    "intervento": "Portati i supporti sul solaio, aggiunto cosciale e abbassata la targa."
+  },
+  "S14": {
+    "score": 4,
+    "esito": "A colpo d’occhio si distinguono gradini, tappeto e varco esterno.",
+    "prima": "Dal lato di discesa le pedate apparivano come un’unica rampa beige.",
+    "intervento": "Modellato un bordo contrastante su ciascuna delle 24 pedate."
+  },
+  "S15": {
+    "score": 3,
+    "esito": "Lo sbarco è leggibile, la scritta resta tagliata in questa obliqua.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "G01": {
+    "score": 4,
+    "esito": "Corte, due cartelli e parterre formano un insieme distinguibile.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "G02": {
+    "score": 4,
+    "esito": "La scheda ha sostegno e piede visibili contro la pavimentazione.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "G03": {
+    "score": 4,
+    "esito": "I fiori hanno ora petali incrociati e foglie distinte dagli steli.",
+    "prima": "I fiori si confondevano con cubetti sugli steli.",
+    "intervento": "Aggiunti petali incrociati e foglie laterali."
+  },
+  "G04": {
+    "score": 4,
+    "esito": "La panca è separata dal muro e poggia sul pavimento.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "G05": {
+    "score": 3,
+    "esito": "Il lampione è visibile, la chioma resta dominante sul bordo sinistro.",
+    "prima": "Chioma troppo vicina nascondeva il soggetto.",
+    "intervento": "Arretrata o riposizionata la camera e controllata di nuovo la tavola."
+  },
+  "G06": {
+    "score": 4,
+    "esito": "Chioma e tronco funzionano come quinta, non come copertura totale.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "G07": {
+    "score": 4,
+    "esito": "Parterre e seconda stampa si leggono a profondità diverse.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "G08": {
+    "score": 3,
+    "esito": "Marciapiede e segni sono leggibili; strada e fondale sono astratti.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "G09": {
+    "score": 4,
+    "esito": "La panca ha seduta, schienale e sostegni visibili.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "G10": {
+    "score": 3,
+    "esito": "I pini sono leggibili ma mostrano l’effetto billboard della chioma.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "T01": {
+    "score": 4,
+    "esito": "L’anta a metà corsa mostra il guadagno progressivo del varco.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "T02": {
+    "score": 4,
+    "esito": "Con l’anta ruotata si vede la sala e il bordo del pavimento.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "T03": {
+    "score": 4,
+    "esito": "Dal lato opposto il telaio è fermo mentre ruota il battente.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "T04": {
+    "score": 4,
+    "esito": "Rotazione viola e leggio del musicale sono nello stesso campo.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  },
+  "T05": {
+    "score": 4,
+    "esito": "L’uscita mostra strada e cielo reali della scena, senza cambio di livello.",
+    "prima": "Nessun difetto specifico annotato.",
+    "intervento": "Nessun intervento specifico."
+  }
+}

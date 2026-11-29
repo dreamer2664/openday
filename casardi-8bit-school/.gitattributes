@@ -1,0 +1,4 @@
+# Single-file releases contain large embedded media. Review their source and build checks instead.
+CASARDI-8-BIT-SCHOOL.html -diff -text linguist-generated=true
+docs/ATLANTE-VISIVO.html -diff -text linguist-generated=true
+*.webm binary
