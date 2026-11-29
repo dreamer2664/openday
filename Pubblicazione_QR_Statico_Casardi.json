@@ -1,0 +1,154 @@
+{
+  "result": "PRIMARY_PUBLISHED_VERIFIED_BACKUP_PREPARED_OWNER_ACTION_REQUIRED",
+  "receiver": {
+    "result": "PUBLIC_HTTPS_VERIFIED",
+    "authorized_scope": "Separate public receiver repository; do not modify openday Pages or other branches",
+    "local_suites": "PASS",
+    "repository": "dreamer2664/cartolina-casardi-ricezione",
+    "steps": [
+      {
+        "operation": "Create dedicated public repository",
+        "HTTP": 201,
+        "message": null
+      },
+      {
+        "operation": "Normal initial push, new repository main only",
+        "commit": "fc171e6b8213531f254874239629b31c57177f58",
+        "files": 61
+      },
+      {
+        "operation": "Enable Pages on dedicated repository only",
+        "HTTP": 201,
+        "message": null
+      }
+    ],
+    "repository_id": 1476550915,
+    "repository_html_url": "https://github.com/dreamer2664/cartolina-casardi-ricezione",
+    "receiver_commit": "fc171e6b8213531f254874239629b31c57177f58",
+    "pages_html_url": "https://dreamer2664.github.io/cartolina-casardi-ricezione/",
+    "pages_source": {
+      "branch": "main",
+      "path": "/"
+    },
+    "pages_status": null,
+    "openday_Pages_source_preserved": {
+      "branch": "main",
+      "path": "/docs"
+    },
+    "openday_cartolina_unchanged": "66c047111ad9f406c61bdd0542e8c2b0f3373860",
+    "public_test": {
+      "result": "PASS",
+      "anonymous_files_byte_verified": 61,
+      "public_HD_downloads": 13,
+      "additional_final_ZIP_to_public_end_to_end": 1
+    },
+    "latest_observed_Pages": {
+      "status": "built",
+      "html_url": "https://dreamer2664.github.io/cartolina-casardi-ricezione/",
+      "source": {
+        "branch": "main",
+        "path": "/"
+      },
+      "https_enforced": true
+    }
+  },
+  "receiver_public_test": {
+    "result": "PASS",
+    "files_byte_verified": 61,
+    "public_HD_downloads": 13,
+    "URL": "https://dreamer2664.github.io/cartolina-casardi-ricezione/v1/"
+  },
+  "source_and_downloads": {
+    "result": "PASS",
+    "source_commit": "4251bc683554c25a36a0309205905ccc361a6366",
+    "source_base_commit": "66c047111ad9f406c61bdd0542e8c2b0f3373860",
+    "normal_push_only_branch": "cartolina",
+    "source_repository": "https://github.com/dreamer2664/openday/tree/4251bc683554c25a36a0309205905ccc361a6366/v1/casardi_postcard",
+    "source_current_branch": "https://github.com/dreamer2664/openday/tree/cartolina/v1/casardi_postcard",
+    "changed_files": 64,
+    "all_changed_remote_blob_ids_verified": true,
+    "remote_total_blobs": 1156,
+    "downloads": [
+      {
+        "file": "Cartolina_Casardi_QR_Statico_2026-27.zip",
+        "url": "https://raw.githubusercontent.com/dreamer2664/openday/4251bc683554c25a36a0309205905ccc361a6366/Cartolina_Casardi_QR_Statico_2026-27.zip",
+        "HTTP": 200,
+        "bytes": 19307446,
+        "sha256": "d48ab941033b08183adb84d14566b68361e80c7464bcd14e04d7e2471b144a2e",
+        "anonymous_byte_exact_download": true
+      },
+      {
+        "file": "Ricevitore_Casardi_Netlify_pronto.zip",
+        "url": "https://raw.githubusercontent.com/dreamer2664/openday/4251bc683554c25a36a0309205905ccc361a6366/Ricevitore_Casardi_Netlify_pronto.zip",
+        "HTTP": 200,
+        "bytes": 16500510,
+        "sha256": "657c514c4e1acabd53074420c99742add36aa54c2ff3ac4c351e0d60d8825929",
+        "anonymous_byte_exact_download": true
+      },
+      {
+        "file": "Cartolina_Casardi_QR_Statico_PC_e_Telefono.html",
+        "url": "https://raw.githubusercontent.com/dreamer2664/openday/4251bc683554c25a36a0309205905ccc361a6366/Cartolina_Casardi_QR_Statico_PC_e_Telefono.html",
+        "HTTP": 200,
+        "bytes": 24887071,
+        "sha256": "d454baa166608efe7e73ee9f419c9cf618f291fd663adda03757257bc8825ff2",
+        "anonymous_byte_exact_download": true
+      },
+      {
+        "file": "Cartolina_Casardi_QR_Statico_2026-27.zip.sha256",
+        "url": "https://raw.githubusercontent.com/dreamer2664/openday/4251bc683554c25a36a0309205905ccc361a6366/Cartolina_Casardi_QR_Statico_2026-27.zip.sha256",
+        "HTTP": 200,
+        "bytes": 107,
+        "sha256": "12b0b0745e18818fbce27cd0d501bf36853932e505c21f014cdc81157b63adee",
+        "anonymous_byte_exact_download": true
+      },
+      {
+        "file": "Ricevitore_Casardi_Netlify_pronto.zip.sha256",
+        "url": "https://raw.githubusercontent.com/dreamer2664/openday/4251bc683554c25a36a0309205905ccc361a6366/Ricevitore_Casardi_Netlify_pronto.zip.sha256",
+        "HTTP": 200,
+        "bytes": 104,
+        "sha256": "617c7f7bd9c968b83f09d597b24c02df201401512b5f83a83cf922327402101b",
+        "anonymous_byte_exact_download": true
+      }
+    ],
+    "other_branches_preserved": {
+      "refs/heads/main": "ff266c52388f07866e8d7f5976b962d81bce760e",
+      "refs/heads/oracolo": "7b79effa6d756ded5cf49719095b4f14ffe2e066",
+      "refs/heads/pixel-casardi-explorer": "4cfa7c3c710fe1bf1005b842d620107458c5d2ed",
+      "refs/heads/quiz": "2a22eeae7a79346c09b06f8b7d31e78f243fed76",
+      "refs/heads/v1": "1b627eeb721826bf9b628753e81fa8c2b1088ad9"
+    },
+    "openday_Pages_source_preserved": {
+      "branch": "main",
+      "path": "/docs"
+    },
+    "openday_public_site_title_preserved": "OPERAZIONE EIPASS — Il Casardi in 8 Bit",
+    "historical_root_artifacts_preserved": true,
+    "only_new_receiver_Pages_site_was_created": true
+  },
+  "Netlify": "Independent ZIP prepared and tested as origin fixture. NOT deployed; owner account/Free/Public action required.",
+  "additional_real_flow": {
+    "result": "PASS",
+    "scope": "Real final-ZIP offline creator to personal QR to actual public HTTPS, creator context closed first",
+    "native_Windows": "NOT TESTED",
+    "physical_phone_camera": "NOT TESTED",
+    "final_ZIP_sha256": "d48ab941033b08183adb84d14566b68361e80c7464bcd14e04d7e2471b144a2e",
+    "real_public_URL": "https://dreamer2664.github.io/cartolina-casardi-ricezione/v1/#ASFXEA6IAAAAAAAQDICAbPxbK6I-J4P8UFDxFiXKHk-kuUPNNiIoeibT5Q9xfUrR4mnuDK3ECIwvJB4T8xAEBMQEZASgY-wtSQ",
+    "QR_URL_chars": 160,
+    "QR_independent_ZXing_decode": true,
+    "creator_context_closed_before_reception": true,
+    "creator_external_HTTP_requests": [],
+    "receiver_same_host_HTTP_requests": 20,
+    "receiver_state_equal_captured_export": true,
+    "PNG_3000x2000_and_metadata": true,
+    "same_engine_PNG_pixels_equal": true,
+    "same_engine_PNG_bytes_equal": true,
+    "PNG_RGBA_sha256": "8a8eb77aa3bbbd59838fe0506cb38f4c9e4aad5d182893661f27602b8eb6416e",
+    "receiver_PNG_bytes": 518427,
+    "javascript_errors": [],
+    "seconds": 5.97
+  },
+  "historical_local_artifacts_unchanged": {
+    "HTML": "3256960e1b23c446775c7fa00909ca01d40a3996c18a63c23e14d6e10d7f39e6",
+    "ZIP": "41ce4beff796d24aaaf823c9ab99ec411df4043cc696a8961167c59eb94bff76"
+  }
+}

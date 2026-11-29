@@ -1,0 +1,11 @@
+{
+  "result": "PASS",
+  "baseline_ZIP_sha256": "41ce4beff796d24aaaf823c9ab99ec411df4043cc696a8961167c59eb94bff76",
+  "input_delta_sha256": "047eeaf54b3cce4850d6442d56cb99f111114107973bf76fc8fdb7008beb8e37",
+  "source_files_verified": 806,
+  "missing": [],
+  "HTML_and_site_regenerated": true,
+  "HTML_sha256": "d454baa166608efe7e73ee9f419c9cf618f291fd663adda03757257bc8825ff2",
+  "Windows_launcher_downloaded_hash_verified_not_executed": true,
+  "tests_not_rerun_here": "Go/race/browser suites retained in evidence; this is a fresh reconstruction/integrity replay only."
+}

@@ -1,0 +1,21 @@
+{
+  "result": "PASS",
+  "scope": "Real final-ZIP offline creator to personal QR to actual public HTTPS, creator context closed first",
+  "native_Windows": "NOT TESTED",
+  "physical_phone_camera": "NOT TESTED",
+  "final_ZIP_sha256": "d48ab941033b08183adb84d14566b68361e80c7464bcd14e04d7e2471b144a2e",
+  "real_public_URL": "https://dreamer2664.github.io/cartolina-casardi-ricezione/v1/#ASFXEA6IAAAAAAAQDICAbPxbK6I-J4P8UFDxFiXKHk-kuUPNNiIoeibT5Q9xfUrR4mnuDK3ECIwvJB4T8xAEBMQEZASgY-wtSQ",
+  "QR_URL_chars": 160,
+  "QR_independent_ZXing_decode": true,
+  "creator_context_closed_before_reception": true,
+  "creator_external_HTTP_requests": [],
+  "receiver_same_host_HTTP_requests": 20,
+  "receiver_state_equal_captured_export": true,
+  "PNG_3000x2000_and_metadata": true,
+  "same_engine_PNG_pixels_equal": true,
+  "same_engine_PNG_bytes_equal": true,
+  "PNG_RGBA_sha256": "8a8eb77aa3bbbd59838fe0506cb38f4c9e4aad5d182893661f27602b8eb6416e",
+  "receiver_PNG_bytes": 518427,
+  "javascript_errors": [],
+  "seconds": 5.97
+}

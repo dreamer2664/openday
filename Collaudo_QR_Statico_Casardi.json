@@ -7,7 +7,17 @@
   "receiver_public_url": "https://dreamer2664.github.io/cartolina-casardi-ricezione/v1/",
   "anonymous_demo_without_name": "https://dreamer2664.github.io/cartolina-casardi-ricezione/v1/#ASFXEA4AAAAAAAAQDICAbMAAAACeQcIT",
   "source_repository": "https://github.com/dreamer2664/openday/tree/cartolina/v1/casardi_postcard",
-  "source_publication_receipt": "Source/download commit will be recorded after guarded normal push; receiver already public and verified.",
+  "source_publication_receipt": {
+    "result": "PASS",
+    "implementation_commit": "4251bc683554c25a36a0309205905ccc361a6366",
+    "changed_remote_blobs_verified": 64,
+    "anonymous_artifact_downloads_verified": 5,
+    "other_openday_branches_unchanged": true,
+    "existing_Pages_source_unchanged": {
+      "branch": "main",
+      "path": "/docs"
+    }
+  },
   "artifacts": {
     "result": "PASS",
     "edition": "static-qr-1",
@@ -54,7 +64,9 @@
     "independent_backup_origin_fixture_cases": 6,
     "Go_launcher_tests_and_subtests": 14,
     "Windows_PE_AMD64_GUI_cross_compile": "PASS",
-    "Windows_launch_dependencies_without_net_http_or_exec": "PASS"
+    "Windows_launch_dependencies_without_net_http_or_exec": "PASS",
+    "additional_real_offline_creator_to_live_HTTPS_after_creator_closed": 1,
+    "same_engine_PNG_pixels_and_bytes_equal_in_complete_flow": true
   },
   "measured_delivery": {
     "static_site_files": 61,
@@ -118,5 +130,63 @@
     "existing_openday_Pages_url": "https://dreamer2664.github.io/openday/",
     "original_service_exe_preserved": true,
     "new_Windows_package_bundles_old_service_or_tunnel": false
+  },
+  "verified_immutable_downloads": [
+    {
+      "file": "Cartolina_Casardi_QR_Statico_2026-27.zip",
+      "url": "https://raw.githubusercontent.com/dreamer2664/openday/4251bc683554c25a36a0309205905ccc361a6366/Cartolina_Casardi_QR_Statico_2026-27.zip",
+      "HTTP": 200,
+      "bytes": 19307446,
+      "sha256": "d48ab941033b08183adb84d14566b68361e80c7464bcd14e04d7e2471b144a2e",
+      "anonymous_byte_exact_download": true
+    },
+    {
+      "file": "Ricevitore_Casardi_Netlify_pronto.zip",
+      "url": "https://raw.githubusercontent.com/dreamer2664/openday/4251bc683554c25a36a0309205905ccc361a6366/Ricevitore_Casardi_Netlify_pronto.zip",
+      "HTTP": 200,
+      "bytes": 16500510,
+      "sha256": "657c514c4e1acabd53074420c99742add36aa54c2ff3ac4c351e0d60d8825929",
+      "anonymous_byte_exact_download": true
+    },
+    {
+      "file": "Cartolina_Casardi_QR_Statico_PC_e_Telefono.html",
+      "url": "https://raw.githubusercontent.com/dreamer2664/openday/4251bc683554c25a36a0309205905ccc361a6366/Cartolina_Casardi_QR_Statico_PC_e_Telefono.html",
+      "HTTP": 200,
+      "bytes": 24887071,
+      "sha256": "d454baa166608efe7e73ee9f419c9cf618f291fd663adda03757257bc8825ff2",
+      "anonymous_byte_exact_download": true
+    },
+    {
+      "file": "Cartolina_Casardi_QR_Statico_2026-27.zip.sha256",
+      "url": "https://raw.githubusercontent.com/dreamer2664/openday/4251bc683554c25a36a0309205905ccc361a6366/Cartolina_Casardi_QR_Statico_2026-27.zip.sha256",
+      "HTTP": 200,
+      "bytes": 107,
+      "sha256": "12b0b0745e18818fbce27cd0d501bf36853932e505c21f014cdc81157b63adee",
+      "anonymous_byte_exact_download": true
+    },
+    {
+      "file": "Ricevitore_Casardi_Netlify_pronto.zip.sha256",
+      "url": "https://raw.githubusercontent.com/dreamer2664/openday/4251bc683554c25a36a0309205905ccc361a6366/Ricevitore_Casardi_Netlify_pronto.zip.sha256",
+      "HTTP": 200,
+      "bytes": 104,
+      "sha256": "617c7f7bd9c968b83f09d597b24c02df201401512b5f83a83cf922327402101b",
+      "anonymous_byte_exact_download": true
+    }
+  ],
+  "fresh_reconstruction_from_durable_evidence": {
+    "result": "PASS",
+    "baseline_ZIP_sha256": "41ce4beff796d24aaaf823c9ab99ec411df4043cc696a8961167c59eb94bff76",
+    "input_delta_sha256": "047eeaf54b3cce4850d6442d56cb99f111114107973bf76fc8fdb7008beb8e37",
+    "source_files_verified": 806,
+    "missing": [],
+    "HTML_and_site_regenerated": true,
+    "HTML_sha256": "d454baa166608efe7e73ee9f419c9cf618f291fd663adda03757257bc8825ff2",
+    "Windows_launcher_downloaded_hash_verified_not_executed": true,
+    "tests_not_rerun_here": "Go/race/browser suites retained in evidence; this is a fresh reconstruction/integrity replay only."
+  },
+  "compact_source_proof_archive": {
+    "file": "Prove_e_sorgenti_QR_Statico_Casardi.zip",
+    "bytes": 590074,
+    "sha256": "047eeaf54b3cce4850d6442d56cb99f111114107973bf76fc8fdb7008beb8e37"
   }
 }
