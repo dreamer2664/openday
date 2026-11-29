@@ -1,0 +1,17 @@
+{
+  "result": "FAIL",
+  "scope": "Actual anonymous public Netlify HTTPS; every receiver HTTP request uses real host; no credentials or response fixtures",
+  "base": "https://ricevitore.netlify.app/v1/",
+  "expected_deployed_manifest_sha256": "80aa42dc6d45c9943081c6e1ac85334dcb40352a6c1e9f15447c4f121a8af775",
+  "site_files": [],
+  "browser_cases": [],
+  "viewports": [],
+  "recovery": [],
+  "provider_console_diagnostics": [],
+  "physical_phone_camera": "NOT TESTED",
+  "native_Windows": "NOT TESTED",
+  "billing_dashboard": "NOT ACCESSED; public injected metadata says free; current quota, payment settings and team usage are not inferred",
+  "error": "('index.html', 'provider HUD tag', 0)",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/user/.cache/casardi-static-release/restored/casardi_postcard/scripts/static_qr_netlify_test.py\", line 49, in main\n    with ThreadPoolExecutor(max_workers=5) as pool:report['site_files']=list(pool.map(one,paths))\n                                                                        ~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/concurrent/futures/_base.py\", line 625, in result_iterator\n    yield _result_or_cancel(fs.pop())\n          ~~~~~~~~~~~~~~~~~^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/concurrent/futures/_base.py\", line 318, in _result_or_cancel\n    return fut.result(timeout)\n           ~~~~~~~~~~^^^^^^^^^\n  File \"/usr/local/lib/python3.13/concurrent/futures/_base.py\", line 460, in result\n    return self.__get_result()\n           ~~~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/concurrent/futures/_base.py\", line 402, in __get_result\n    raise self._exception\n  File \"/usr/local/lib/python3.13/concurrent/futures/thread.py\", line 59, in run\n    result = self.fn(*self.args, **self.kwargs)\n  File \"/home/user/.cache/casardi-static-release/restored/casardi_postcard/scripts/static_qr_netlify_test.py\", line 40, in one\n    normalized,n=HUD.subn(b'',raw);assert n==1,(path,'provider HUD tag',n)\n                                          ^^^^\nAssertionError: ('index.html', 'provider HUD tag', 0)\n",
+  "seconds": 1.03
+}

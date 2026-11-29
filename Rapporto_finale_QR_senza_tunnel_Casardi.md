@@ -1,3 +1,5 @@
+> **Aggiornamento successivo:** Netlify è ora attivo e verificato. Il nuovo pacchetto mostra entrambi i QR; vedere [Attivazione Netlify e doppio QR](Attivazione_Netlify_e_Doppio_QR_Casardi.md). Il rapporto qui sotto conserva lo stato della prima consegna primaria, quando la riserva era ancora da pubblicare.
+
 # Cartolina Casardi — edizione QR senza tunnel
 
 ## Esito, senza confondere ciò che è pronto con ciò che manca

@@ -5,7 +5,7 @@
   "part": "failures",
   "physical_phone_camera": "NOT TESTED",
   "native_windows_execution": "NOT TESTED",
-  "HTML_sha256": "d454baa166608efe7e73ee9f419c9cf618f291fd663adda03757257bc8825ff2",
+  "HTML_sha256": "1d4787bb43b284288924469bfaf26053325bdc3d4891959252617412da6ea063",
   "checks": [
     {
       "name": "Missing, corrupted, oversized and URL-escaped invalid tokens: bounded refusal, no postcard assets requested",
@@ -86,5 +86,5 @@
     "CasardiRender is not defined"
   ],
   "physical_Web_Share": "NOT TESTED; feature fixtures only",
-  "seconds": 19.6
+  "seconds": 26.5
 }

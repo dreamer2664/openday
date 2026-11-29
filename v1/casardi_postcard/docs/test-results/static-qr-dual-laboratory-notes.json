@@ -1,0 +1,33 @@
+{
+  "scope": "Observed failures and narrow corrections during actual Netlify/two-QR activation; not erased or relabeled as clean first attempts",
+  "observations": [
+    {
+      "name": "Netlify HTML representation varies",
+      "initial_result": "FAIL in verification harness: expected the provider HUD tag even on identity HTTP responses that were exactly original HTML",
+      "correction": "Permit zero or one specifically matched Netlify HUD tag and hosting comment, then require all remaining HTML bytes to equal the original. Browser-delivered HTML independently checked. No generic stripping of scripts/styles or application CSP change.",
+      "evidence": "static-qr-netlify-https-initial-harness.json"
+    },
+    {
+      "name": "Intermittent WebKit font readiness refusal",
+      "initial_result": "The first complete Netlify attempt passed 12 cases and refused the last case because not all fonts were reported ready. The app offered no incomplete PNG.",
+      "investigation": "Eight independent WebKit cold loads: seven ready immediately; one displayed the same font refusal with no failed HTTP request. The existing visible Riprova action recovered. The complete subsequent 13-case public Netlify suite and final 12-case dual-host suite needed no retry.",
+      "status": "CAUSE NOT PROVEN OR DECLARED FIXED. No change to frozen receiver/renderer/fonts. Linux WebKit is not a physical iPhone.",
+      "evidence": ["static-qr-netlify-https-first-complete-attempt.json", "static-qr-netlify-WebKit-font-probe.json", "static-qr-netlify-https.json", "static-qr-dual-public.json"]
+    },
+    {
+      "name": "Backup QR screenshot overlapped by existing fixed save bar",
+      "initial_result": "Independent decoder failed on an element screenshot whose bottom rows were visibly covered by the existing fixed save toolbar; primary QR decoded. This was not treated as a successful scan or an encoder defect.",
+      "correction": "Added a matching enlarge button for the backup QR, retained the primary enlarge button, added QR scroll clearance, and explicitly centered QR panels before ordinary-screen screenshot checks. Final tests decode both ordinary and modal QR images and worst states at 320/1366 px. Renderer, editor gestures, assets and wire format are unchanged.",
+      "evidence": ["static-qr-dual-public-first-attempt.json", "static-qr-dual-public-obscured-QR-attempt.json", "../screenshots-static-qr/06-QR-riserva-parzialmente-coperto-prima.png", "static-qr-dual-public.json"]
+    },
+    {
+      "name": "Netlify badge CSP messages",
+      "observation": "Actual Netlify injects a same-origin HUD script and creates a provider srcdoc iframe. Existing strict CSP refuses the iframe inline style/script in all three engines. Messages are retained; actual PNG/TXT and buttons pass. No hiding code, unsafe-inline/eval allowance or paid upgrade was introduced.",
+      "status": "Provider-only console diagnostics are not falsely reported as zero console errors. Application pageerror lists are empty in successful cases. Provider behavior can change."
+    },
+    {
+      "name": "Scope of image equality",
+      "observation": "Final dual-host suite compares all 12 actual receiver PNGs with their own offline producer in the same engine: pixels match in all cases. Binary PNG equality is recorded separately and is not required or generalized across engines. Physical cameras, phones, Windows native launch and the pre-existing Android/Arena drag defect are not certified."
+    }
+  ]
+}

@@ -142,11 +142,11 @@
     }
   ],
   "javascript_errors": [],
-  "HTML_sha256": "d454baa166608efe7e73ee9f419c9cf618f291fd663adda03757257bc8825ff2",
-  "Windows_ZIP_sha256": "d48ab941033b08183adb84d14566b68361e80c7464bcd14e04d7e2471b144a2e",
-  "Netlify_ZIP_sha256": "657c514c4e1acabd53074420c99742add36aa54c2ff3ac4c351e0d60d8825929",
+  "HTML_sha256": "1d4787bb43b284288924469bfaf26053325bdc3d4891959252617412da6ea063",
+  "Windows_ZIP_sha256": "e3e8c8920fbb221974341cdb2ea26d7b8f68dbc619e465644300743f8757593d",
+  "Netlify_ZIP_sha256": "76b5b0e4464bb2b79022d1a84925801291141bbd3316c72e1d22487b7d48824d",
   "Windows_actual_execution": "NOT TESTED",
-  "Netlify_actual_deployment": "NOT DEPLOYED; owner authorization required",
+  "Netlify_actual_deployment": "Not exercised by this archive fixture harness; actual owner deployment separately verified in static-qr-netlify-https.json",
   "physical_phone_camera": "NOT TESTED",
-  "seconds": 31.68
+  "seconds": 45.45
 }

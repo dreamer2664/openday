@@ -1,3 +1,15 @@
+# Aggiornamento: attivazione Netlify e doppio QR
+
+Il proprietario ha pubblicato **https://ricevitore.netlify.app/**. Nuovo test reale `static-qr-netlify-https.json`: 58 file pubblici verificati (HTML confrontato separando solo le aggiunte note del provider), tre metadati di deploy non esposti, **13 casi di PNG HD/TXT nei tre motori**, 21 viewport, recuperi/routing, nessun altro origin HTTP ammesso. Nessuna risposta fixture, login o token del visitatore. Renderer/asset `/v1/` invariati.
+
+Il provider inietta HUD/commento: CSP inline del suo iframe bloccati e registrati, senza allentare la CSP o codice per nascondere il badge. Primo test completo e indagine otto aperture WebKit hanno rilevato un rifiuto intermittente dei font; Riprova ha recuperato. Successivo test completo: 13 casi senza retry. Causa non dichiarata risolta; risultati iniziali conservati. Piano `free` indicato pubblicamente; pannello fatturazione/quote non aperto.
+
+Nuovo creatore configurato con due hosting. Le ulteriori prove della confezione e dei due QR sono nei report `static-qr-dual-*.json`; non si riattribuiscono automaticamente i precedenti PASS a file nuovi. Windows nativo/fotocamere fisiche non collaudati, Android/Arena non dichiarato risolto.
+
+---
+
+## Rapporto della precedente pubblicazione primaria (conservato)
+
 # Nuovi collaudi · QR senza tunnel · static-qr-1
 
 I report `docs/test-results/static-qr-*.json` documentano build, integrità, codec, scansioni sintetiche, creatore reale, ricostruzione mobile e recupero errori. I report `static-launcher-*.json`/`.jsonl` riguardano il nuovo avvio Windows senza listener. Il rapporto pubblico separato deve attestare la vera pubblicazione HTTPS; i test locali non la sostituiscono. Vedi [guida](docs/QR_STATICO.md).

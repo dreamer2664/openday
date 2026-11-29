@@ -1,30 +1,39 @@
-# Netlify Free · unico passaggio esterno non eseguibile senza il proprietario
+# Netlify attivo · ricevitore indipendente verificato
 
-La copia statica completa è preparata in `Ricevitore_Casardi_Netlify_pronto.zip`. **Non è già pubblicata**: in questa sessione non è disponibile un account Netlify autorizzato, il suo piano effettivo, il consenso al badge/condizioni o una sua URL pubblica verificata. Non va confuso un test locale con una pubblicazione.
+**Ideazione e creazione: CARLO RELLA.**
 
-## Operazione necessaria del proprietario
+Il proprietario ha completato la pubblicazione e comunicato `https://ricevitore.netlify.app/`. La produzione è accessibile senza account/password; il ricevitore effettivo è **https://ricevitore.netlify.app/v1/**. Non è più una URL di laboratorio. Non occorre caricare nuovamente lo ZIP per usare il secondo QR.
 
-1. Accedere al proprio account Netlify, scegliere/controllare un team **Free**, verificare il residuo mensile e non attivare un upgrade o un metodo di addebito automatico. Se l’account è su un piano legacy o diverso, controllarne le condizioni: non dedurle dal nome del servizio.
-2. Creare un nuovo progetto con **Add new project → Deploy manually / Netlify Drop** e caricare lo ZIP preparato, oppure la sua cartella estratta. Alla radice devono esserci `index.html`, `v1/`, `_headers`, `netlify.toml`, `routing.json`, non una cartella contenitore aggiuntiva. Nessun comando di build, funzione o database.
-3. Rivendicare il progetto nel proprio account se richiesto. **Un caricamento anonimo non basta**: Netlify Drop può restare temporaneamente protetto da password e il progetto rivendicato può essere privato.
-4. Nelle impostazioni del progetto verificare **General → Visitor access → Project visibility → Public**, inclusa la produzione. Confermare soltanto condizioni compatibili con l’uso scolastico. I nuovi progetti Free pubblici possono avere il badge obbligatorio Powered by Netlify: non serve pagare per questa soluzione e non si devono aggirare le condizioni del fornitore.
-5. Comunicare soltanto l’URL reale `https://NOME-EFFETTIVO.netlify.app/`. **Non servono password dell’account o token inviati in chat.** Con un accesso/delega autorizzata equivalente si può completare via API, ma non è disponibile qui.
+## Uso allo stand
 
-## Dopo l’operazione del proprietario
+Usare il nuovo pacchetto **Cartolina_Casardi_QR_Doppio_GitHub_Netlify_2026-27.zip**, estratto in una cartella separata. Avviare `AVVIA_CARTOLINA_QR_STATICO.exe` oppure l'HTML completo incluso. Dopo Genera PNG compaiono:
 
-Il manutentore deve ancora verificare anonimamente HTTPS, assenza di login/password, CSP/badge, ricostruzione di QR normali e massimi, download PNG/crediti e richieste rivolte solo all’origin Netlify, con GitHub deliberatamente bloccato nel test. Solo allora:
+1. **Principale · GitHub Pages**.
+2. **Riserva indipendente · Netlify**.
 
-- impostare `backup` in `STATIC_QR_CONFIG.json` e il routing al vero URL `/v1/`;
-- rigenerare l’HTML/pacchetto PC e ritestare i due QR, senza modificare il motore/asset congelato in `/v1/`;
-- aggiornare `routing.json` nelle due pubblicazioni mantenendo gli asset indipendenti;
-- consegnare all’operatore il nuovo pacchetto con **entrambi** i QR personali. I programmi già scaricati non si aggiornano da soli.
+I due QR contengono lo stesso codice personale su due hosting diversi. Il secondo funziona anche se GitHub è irraggiungibile: non carica script, font o immagini da GitHub. Il PC può essere chiuso dopo la generazione. Sul telefono serve Internet; non serve la stessa Wi-Fi.
 
-L’avviso sul PC resta esplicito finché questa sequenza non è conclusa. Due QR non sono failover automatico: se il primo hosting non restituisce nemmeno l’HTML, si usa il secondo QR già visibile al PC. Il link dentro la pagina non può apparire prima che la pagina carichi.
+**I programmi già scaricati non si aggiornano da soli.** Il precedente ZIP statico resta valido, ma mostra soltanto il QR principale. Scegliere il nuovo pacchetto se servono entrambi.
 
-## Quote Free verificate nella documentazione ufficiale
+## Prove vere, non una semplice pagina iniziale
 
-Piano credit-based: 300 crediti/mese; deploy di produzione riuscito 15, banda 20/GB, richieste 2/10.000. Il limite Free è rigido e l’esaurimento può sospendere **tutti i progetti del team** fino al ripristino quota. Non promettere un numero illimitato/garantito di visitatori. Un solo deploy lascia 285 crediti, cioè 14,25 GB al massimo se nessun’altra voce consumasse crediti. Cache, riaperture, altri progetti e nuovi deploy cambiano il risultato.
+`docs/test-results/static-qr-netlify-https.json` documenta 58 file pubblici verificati e tre metadati di deploy non esposti da Netlify (`_headers`, `netlify.toml`, `.nojekyll`). Le aggiunte del fornitore all'HTML sono identificate separatamente, non scambiate per modifiche al renderer. Tutti i dati, font, immagini e script applicativi conservano i byte originali.
 
-Fonti: [piani](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/), [consumo](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/), [Drop](https://docs.netlify.com/start/quickstarts/netlify-drop-quickstart/), [visibilità](https://docs.netlify.com/manage/security/secure-access-to-sites/project-visibility/), [badge](https://docs.netlify.com/manage/projects/powered-by-netlify-badge/).
+Tredici casi di PNG HD e TXT sono stati realmente scaricati su Netlify in Chromium, Firefox e WebKit. Confronto pixel con l'originale nello stesso motore. Tutti gli altri origin HTTP, incluso GitHub, erano proibiti; nessuna risposta del sito è stata simulata. Verificati 21 viewport da 320 a 1440 px, download non ostruito, assenza del codice personale nelle richieste HTTP, errore recuperabile e collegamento al primario con lo stesso token.
 
-Il badge è iniettato dal fornitore alla consegna e può introdurre script/frame o memoria locale per la chiusura. Il Canvas esporta solo la composizione originale, non uno screenshot della pagina, ma questa distinzione **non è una verifica del badge su un account reale**. Le restrizioni CSP e la visualizzazione vanno collaudate sul sito effettivo prima di dichiararlo pronto.
+## Osservazioni da non nascondere
+
+- Netlify inietta lo script del badge Free e un commento promozionale in alcune rappresentazioni HTML. Il badge crea un iframe `srcdoc`; la CSP applicativa già esistente blocca il suo stile/script inline. Gli avvisi sono conservati nei report. Nessuna CSP è stata allentata, nessun codice di rimozione del badge è stato aggiunto e nessun piano a pagamento è richiesto. PNG, TXT e comandi sono stati verificati sul sito reale; il Canvas non fotografa il badge.
+- Un primo collaudo e una verifica mirata hanno osservato in WebKit Linux un rifiuto intermittente dei font non ancora pronti, anche senza richieste HTTP fallite. **Riprova** ha recuperato. Il collaudo completo successivo ha superato tutti i 13 casi senza retry. Non si dichiara risolta la causa dell'intermittenza o verificato un iPhone fisico.
+- Le indicazioni pubbliche del provider riportano `free`. Il pannello privato del proprietario non è stato aperto: quota residua, fatturazione e altri progetti del team non sono desunti dal badge.
+- I due QR non sono failover automatico prima del caricamento dell'HTML. Se il primario non si apre, si scansiona il QR Netlify già visibile sul PC. Il routing su Netlify già indica il primario; quello GitHub può indicare la riserva senza cambiare `/v1/`.
+
+## Gratuità e manutenzione
+
+Piano Free credit-based documentato: 300 crediti/mese con limite rigido; deploy di produzione riuscito 15 crediti, banda 20/GB, richieste 2/10.000. L'esaurimento può sospendere tutti i progetti del team. Non sono garantiti visitatori o banda illimitati. Non attivare upgrade, acquisti di dominio o ricariche a pagamento per questa consegna.
+
+Non rinominare il sottodominio Netlify dopo aver distribuito i QR: i link già consegnati dipendono da questo indirizzo. Non modificare renderer, schema, font o immagini congelati in `/v1/`; nuove revisioni incompatibili richiedono un nuovo percorso mantenendo quello precedente.
+
+Fonti ufficiali: [Free](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/), [consumi](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/), [visibilità](https://docs.netlify.com/manage/security/secure-access-to-sites/project-visibility/), [badge](https://docs.netlify.com/manage/projects/powered-by-netlify-badge/).
+
+Nessuna password o token Netlify è necessario per i visitatori o per questi controlli anonimi. Nessun tunnel/backend/database. Il vecchio difetto di trascinamento Android/Arena non è oggetto di una correzione dichiarata. Windows nativo e telefoni/fotocamere fisici restano non collaudati.

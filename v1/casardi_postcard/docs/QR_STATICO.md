@@ -2,16 +2,18 @@
 
 **Ideazione e creazione: CARLO RELLA.**
 
+**Aggiornamento doppio QR:** Netlify è ora pubblico e verificato su **https://ricevitore.netlify.app/v1/**. Il nuovo pacchetto si chiama **`Cartolina_Casardi_QR_Doppio_GitHub_Netlify_2026-27.zip`**; quello precedente resta conservato. Nessun nuovo upload Netlify è necessario.
+
 Questa è una nuova edizione separata. Non usare i vecchi comandi «Attiva QR Internet»: appartengono alla consegna storica che trasferiva il PNG dal PC tramite tunnel. Il nuovo programma non ha un servizio HTTP, un tunnel o un database.
 
 ## Per l’operatore
 
-1. Scarica ed estrai **tutto** `Cartolina_Casardi_QR_Statico_2026-27.zip` in una cartella nuova. Non mescolare HTML e avvii di consegne diverse.
+1. Scarica ed estrai **tutto** `Cartolina_Casardi_QR_Doppio_GitHub_Netlify_2026-27.zip` in una cartella nuova. Non mescolare HTML e avvii di consegne diverse.
 2. Apri **`AVVIA_CARTOLINA_QR_STATICO.exe`**, oppure direttamente **`Cartolina_Casardi_PC_e_Telefono.html`**. È disponibile anche `AVVIA_QR_STATICO.cmd`, che apre solo l’HTML; non installa nulla. La compilazione distribuita è Windows x64. Su altri sistemi apri l’HTML completo in un browser aggiornato.
 3. Il visitatore crea la cartolina come prima: stile, luogo, nome facoltativo, personaggio, animale, composizione e decorazioni. Non occorre Internet sul PC.
-4. Premi **Genera PNG 3000 × 2000**. Si possono scaricare il PNG del PC e il TXT dei crediti. Nella stessa schermata compare il QR personale, generato localmente.
+4. Premi **Genera PNG 3000 × 2000**. Si possono scaricare il PNG del PC e il TXT dei crediti. Nella stessa schermata compaiono due QR personali generati localmente: principale GitHub Pages e riserva indipendente Netlify. Contengono lo stesso token su due hosting diversi.
 5. Il visitatore scansiona il QR con la fotocamera del telefono. Sul telefono occorre Internet, anche 4G/5G; non occorre la Wi-Fi dello stand. La pagina ricostruisce automaticamente la cartolina, poi offre **Scarica PNG**, **Apri immagine** e, se il browser supporta la condivisione di file, **Condividi / Salva…**.
-6. Se necessario usa **Ingrandisci QR**, aumenta la luminosità del monitor e lascia il bordo bianco libero. I test di decodifica sono sintetici, non una certificazione di ogni fotocamera/display.
+6. Se il primo hosting non si apre, far scansionare il secondo QR **Riserva indipendente · Netlify**. Non occorre riaprire o ricreare la cartolina. Se necessario usa **Ingrandisci QR** oppure **Ingrandisci QR di riserva**, aumenta la luminosità del monitor e lascia il bordo bianco libero. I test di decodifica sono sintetici, non una certificazione di ogni fotocamera/display.
 7. Alla fine premi **Ho finito · Nuova cartolina**. Nome, PNG e QR vengono rimossi dall’interfaccia del PC, comprese le copie nel riquadro ingrandito. Il link già consegnato **non viene revocato**.
 
 Dopo la generazione del QR il PC non serve più alla ricezione e può essere chiuso. Non significa che il primo caricamento funzioni senza Internet sul telefono: servono HTML, font e risorse dell’hosting. Non è prevista una PWA/installazione o una cache offline garantita.
@@ -47,7 +49,7 @@ Si riutilizzano **gli stessi byte** di motore sprite, renderer, composizione, ed
 - Nessun account del visitatore, database, backend, upload del PNG, analytics dell’app, cookie o persistenza del progetto. I file PNG/TXT sono creati nella memoria del browser e scaricati per scelta del visitatore.
 - Questo non rende il link segreto: chi lo possiede può ricostruire la cartolina finché la revisione è pubblicata. Può essere conservato da cronologia, scanner, copia/incolla o applicazioni di messaggistica. Evitare cognomi/contatti/dati superflui.
 - **Niente scadenza automatica dopo dieci minuti e niente revoca per singola cartolina.** Nuova cartolina pulisce solo il PC. Per una revoca individuale servirebbe un sistema diverso, non presente qui.
-- Gli hosting ricevono le normali informazioni di connessione, incluso l’IP. Su una futura copia Netlify Free può comparire il badge del fornitore con proprio script/frame e memorizzazione della chiusura; non è presentato come analytics dell’app né come un watermark nel Canvas. Va verificato sulla pubblicazione reale.
+- Gli hosting ricevono le normali informazioni di connessione, incluso l’IP. Netlify Free aggiunge il proprio script/frame del badge. Il sito reale è stato verificato: la CSP esistente blocca gli inline del riquadro del badge, con avvisi conservati; nessuna policy è stata allentata né inserito codice per nasconderlo. PNG/TXT e pulsanti restano utilizzabili, senza watermark nel Canvas. Nessuna scrittura cookie/storage osservata nei flussi collaudati.
 
 ## Hosting e riserva
 
@@ -56,9 +58,11 @@ Il rapporto di pubblicazione indica se l’HTTPS anonimo e i download reali sono
 
 Repository dedicato: `dreamer2664/cartolina-casardi-ricezione`. Sorgenti e integrazione rimangono in `dreamer2664/openday`, **branch `cartolina`**, cartella `v1/casardi_postcard/`. Il sito Pages esistente di `openday` (`main:/docs`, gioco EIPASS) non va riconfigurato.
 
-**Netlify non è attivo finché mancano account/consenso, piano Free, visibilità Public e verifica anonima dell’URL.** La copia preparata contiene autonomamente HTML, JS, font e tutte le risorse; non scarica dipendenze da GitHub, CDN o dal PC. Le sole fonti esterne sono link di consultazione delle licenze, non dipendenze di esecuzione.
+**Netlify è attivo e verificato** su `https://ricevitore.netlify.app/v1/`: accesso anonimo, 13 casi PNG HD/TXT in Chromium/Firefox/WebKit, tutte le altre origini HTTP vietate. Non carica dipendenze da GitHub, CDN o dal PC. Il nuovo `STATIC_QR_CONFIG.json` include la riserva reale. I programmi già scaricati non si aggiornano da soli: per i due QR usare il nuovo pacchetto.
 
-Due hosting non sono failover automatico prima che l’HTML carichi. Quando la riserva sarà realmente pubblicata e verificata, `STATIC_QR_CONFIG.json` può contenere il suo URL `/v1/` e il programma può mostrare **due QR personali distinti con lo stesso token**. `routing.json` può offrire l’altro hosting dopo il caricamento dell’app. Finché `backup` è `null`, il PC non mostra un QR di riserva fittizio.
+Due hosting non sono failover automatico prima che l'HTML carichi. Il secondo QR è disponibile già sul PC; i collegamenti di recupero nelle pagine mantengono lo stesso token. Il routing di Netlify già punta al primario. Il motore e gli asset `/v1/` non sono cambiati.
+
+**Limite WebKit osservato:** un precedente tentativo completo e un'indagine mirata hanno rilevato un rifiuto intermittente dei font non ancora pronti, senza richieste HTTP fallite; Riprova ha recuperato. Il successivo test completo ha superato tutti i 13 casi senza retry. Non viene dichiarata risolta la causa o provato un iPhone fisico. Dettagli e primi FAIL sono conservati in `docs/test-results/static-qr-netlify-*`.
 
 ### Gratuità e quote, non disponibilità illimitata
 

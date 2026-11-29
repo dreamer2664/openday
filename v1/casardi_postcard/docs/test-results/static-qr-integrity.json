@@ -3,7 +3,7 @@
   "edition": "static-qr-1",
   "baseline_commit": "66c047111ad9f406c61bdd0542e8c2b0f3373860",
   "baseline_ZIP_sha256": "41ce4beff796d24aaaf823c9ab99ec411df4043cc696a8961167c59eb94bff76",
-  "HTML_sha256": "d454baa166608efe7e73ee9f419c9cf618f291fd663adda03757257bc8825ff2",
+  "HTML_sha256": "1d4787bb43b284288924469bfaf26053325bdc3d4891959252617412da6ea063",
   "original_assets_byte_exact": 473,
   "original_embedded_payload_equal": true,
   "original_embedded_fonts_byte_exact": 3,

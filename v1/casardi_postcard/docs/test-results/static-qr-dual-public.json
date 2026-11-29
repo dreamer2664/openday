@@ -1,0 +1,501 @@
+{
+  "result": "PASS",
+  "scope": "Exact final ZIP to two actual public independent HTTPS hosts; no receiver response fixtures",
+  "archive_sha256": "e3e8c8920fbb221974341cdb2ea26d7b8f68dbc619e465644300743f8757593d",
+  "creator_cases": [
+    {
+      "engine": "chromium",
+      "mode": "photo",
+      "actual_original_authoring_controls": true,
+      "personal_QR_count": 2,
+      "both_ZXing_decoded": true,
+      "both_enlarged_QR_ZXing_decoded": true,
+      "same_token_and_captured_state": true,
+      "offline_HTTP_requests": [],
+      "reset_clears_both_codes": true,
+      "PNG_RGBA_sha256": "e9c66d60a71ac4d582b851812aed360216ef90eac732caae01a1247fba49f382",
+      "result": "PASS"
+    },
+    {
+      "engine": "chromium",
+      "mode": "nes",
+      "actual_original_authoring_controls": true,
+      "personal_QR_count": 2,
+      "both_ZXing_decoded": true,
+      "both_enlarged_QR_ZXing_decoded": true,
+      "same_token_and_captured_state": true,
+      "offline_HTTP_requests": [],
+      "reset_clears_both_codes": true,
+      "PNG_RGBA_sha256": "8a8eb77aa3bbbd59838fe0506cb38f4c9e4aad5d182893661f27602b8eb6416e",
+      "result": "PASS"
+    },
+    {
+      "engine": "firefox",
+      "mode": "photo",
+      "actual_original_authoring_controls": true,
+      "personal_QR_count": 2,
+      "both_ZXing_decoded": true,
+      "both_enlarged_QR_ZXing_decoded": true,
+      "same_token_and_captured_state": true,
+      "offline_HTTP_requests": [],
+      "reset_clears_both_codes": true,
+      "PNG_RGBA_sha256": "af5e8a8a7c6262fd525fd6c8c467aee74a1b874219c41ab4a99d0012ebfa82b6",
+      "result": "PASS"
+    },
+    {
+      "engine": "firefox",
+      "mode": "nes",
+      "actual_original_authoring_controls": true,
+      "personal_QR_count": 2,
+      "both_ZXing_decoded": true,
+      "both_enlarged_QR_ZXing_decoded": true,
+      "same_token_and_captured_state": true,
+      "offline_HTTP_requests": [],
+      "reset_clears_both_codes": true,
+      "PNG_RGBA_sha256": "542c8a5d74843f4a741064f6ab33555e3e509ed521fcb03e4f74a984b784872e",
+      "result": "PASS"
+    },
+    {
+      "engine": "webkit",
+      "mode": "photo",
+      "actual_original_authoring_controls": true,
+      "personal_QR_count": 2,
+      "both_ZXing_decoded": true,
+      "both_enlarged_QR_ZXing_decoded": true,
+      "same_token_and_captured_state": true,
+      "offline_HTTP_requests": [],
+      "reset_clears_both_codes": true,
+      "PNG_RGBA_sha256": "d3245143672b682ce33350d2558c0308bf9af6331c98ca04d6f7594dc5d64286",
+      "result": "PASS"
+    },
+    {
+      "engine": "webkit",
+      "mode": "nes",
+      "actual_original_authoring_controls": true,
+      "personal_QR_count": 2,
+      "both_ZXing_decoded": true,
+      "both_enlarged_QR_ZXing_decoded": true,
+      "same_token_and_captured_state": true,
+      "offline_HTTP_requests": [],
+      "reset_clears_both_codes": true,
+      "PNG_RGBA_sha256": "34c156ac90046053050f512c112468b06cb34dfa101482d511f3ee4502569df1",
+      "result": "PASS"
+    }
+  ],
+  "actual_public_receiver_cases": [
+    {
+      "engine": "chromium",
+      "mode": "photo",
+      "host": "primary",
+      "URL": "https://dreamer2664.github.io/cartolina-casardi-ricezione/v1/#ASFXEA4IAAAAAAAQDICAbPxb68I-J4P8UFDxFiXKHk-kuUPNNiIoeibT5Q9xfUrR4mnuDK3ECIwvJB4T8xAEBMQEZASgVy493Q",
+      "producer_reset_and_closed_first": true,
+      "all_other_HTTP_origins_blocked": true,
+      "other_origin_attempts": [],
+      "PNG_bytes": 11764342,
+      "PNG_RGBA_sha256": "e9c66d60a71ac4d582b851812aed360216ef90eac732caae01a1247fba49f382",
+      "same_engine_pixels_equal_producer": true,
+      "same_engine_PNG_bytes_equal": true,
+      "state_equal_captured_export": true,
+      "HTTP_requests": 20,
+      "javascript_page_errors": [],
+      "result": "PASS"
+    },
+    {
+      "engine": "chromium",
+      "mode": "photo",
+      "host": "backup",
+      "URL": "https://ricevitore.netlify.app/v1/#ASFXEA4IAAAAAAAQDICAbPxb68I-J4P8UFDxFiXKHk-kuUPNNiIoeibT5Q9xfUrR4mnuDK3ECIwvJB4T8xAEBMQEZASgVy493Q",
+      "producer_reset_and_closed_first": true,
+      "all_other_HTTP_origins_blocked": true,
+      "other_origin_attempts": [],
+      "PNG_bytes": 11764342,
+      "PNG_RGBA_sha256": "e9c66d60a71ac4d582b851812aed360216ef90eac732caae01a1247fba49f382",
+      "same_engine_pixels_equal_producer": true,
+      "same_engine_PNG_bytes_equal": true,
+      "state_equal_captured_export": true,
+      "HTTP_requests": 21,
+      "javascript_page_errors": [],
+      "result": "PASS"
+    },
+    {
+      "engine": "chromium",
+      "mode": "nes",
+      "host": "primary",
+      "URL": "https://dreamer2664.github.io/cartolina-casardi-ricezione/v1/#ASFXEA6IAAAAAAAQDICAbPxbK6I-J4P8UFDxFiXKHk-kuUPNNiIoeibT5Q9xfUrR4mnuDK3ECIwvJB4T8xAEBMQEZASgY-wtSQ",
+      "producer_reset_and_closed_first": true,
+      "all_other_HTTP_origins_blocked": true,
+      "other_origin_attempts": [],
+      "PNG_bytes": 518427,
+      "PNG_RGBA_sha256": "8a8eb77aa3bbbd59838fe0506cb38f4c9e4aad5d182893661f27602b8eb6416e",
+      "same_engine_pixels_equal_producer": true,
+      "same_engine_PNG_bytes_equal": true,
+      "state_equal_captured_export": true,
+      "HTTP_requests": 20,
+      "javascript_page_errors": [],
+      "result": "PASS"
+    },
+    {
+      "engine": "chromium",
+      "mode": "nes",
+      "host": "backup",
+      "URL": "https://ricevitore.netlify.app/v1/#ASFXEA6IAAAAAAAQDICAbPxbK6I-J4P8UFDxFiXKHk-kuUPNNiIoeibT5Q9xfUrR4mnuDK3ECIwvJB4T8xAEBMQEZASgY-wtSQ",
+      "producer_reset_and_closed_first": true,
+      "all_other_HTTP_origins_blocked": true,
+      "other_origin_attempts": [],
+      "PNG_bytes": 518427,
+      "PNG_RGBA_sha256": "8a8eb77aa3bbbd59838fe0506cb38f4c9e4aad5d182893661f27602b8eb6416e",
+      "same_engine_pixels_equal_producer": true,
+      "same_engine_PNG_bytes_equal": true,
+      "state_equal_captured_export": true,
+      "HTTP_requests": 21,
+      "javascript_page_errors": [],
+      "result": "PASS"
+    },
+    {
+      "engine": "firefox",
+      "mode": "photo",
+      "host": "primary",
+      "URL": "https://dreamer2664.github.io/cartolina-casardi-ricezione/v1/#ASFXEA4IAAAAAAAQDICAbPxb68I-J4P8UFDxFiXKHk-kuUPNNiIoeibT5Q9xfUrR4mnuDK3ECIwvJB4T8xAEBMQEZASgVy493Q",
+      "producer_reset_and_closed_first": true,
+      "all_other_HTTP_origins_blocked": true,
+      "other_origin_attempts": [],
+      "PNG_bytes": 10265094,
+      "PNG_RGBA_sha256": "af5e8a8a7c6262fd525fd6c8c467aee74a1b874219c41ab4a99d0012ebfa82b6",
+      "same_engine_pixels_equal_producer": true,
+      "same_engine_PNG_bytes_equal": false,
+      "state_equal_captured_export": true,
+      "HTTP_requests": 20,
+      "javascript_page_errors": [],
+      "result": "PASS"
+    },
+    {
+      "engine": "firefox",
+      "mode": "photo",
+      "host": "backup",
+      "URL": "https://ricevitore.netlify.app/v1/#ASFXEA4IAAAAAAAQDICAbPxb68I-J4P8UFDxFiXKHk-kuUPNNiIoeibT5Q9xfUrR4mnuDK3ECIwvJB4T8xAEBMQEZASgVy493Q",
+      "producer_reset_and_closed_first": true,
+      "all_other_HTTP_origins_blocked": true,
+      "other_origin_attempts": [],
+      "PNG_bytes": 10265094,
+      "PNG_RGBA_sha256": "af5e8a8a7c6262fd525fd6c8c467aee74a1b874219c41ab4a99d0012ebfa82b6",
+      "same_engine_pixels_equal_producer": true,
+      "same_engine_PNG_bytes_equal": false,
+      "state_equal_captured_export": true,
+      "HTTP_requests": 21,
+      "javascript_page_errors": [],
+      "result": "PASS"
+    },
+    {
+      "engine": "firefox",
+      "mode": "nes",
+      "host": "primary",
+      "URL": "https://dreamer2664.github.io/cartolina-casardi-ricezione/v1/#ASFXEA6IAAAAAAAQDICAbPxbK6I-J4P8UFDxFiXKHk-kuUPNNiIoeibT5Q9xfUrR4mnuDK3ECIwvJB4T8xAEBMQEZASgY-wtSQ",
+      "producer_reset_and_closed_first": true,
+      "all_other_HTTP_origins_blocked": true,
+      "other_origin_attempts": [],
+      "PNG_bytes": 736459,
+      "PNG_RGBA_sha256": "542c8a5d74843f4a741064f6ab33555e3e509ed521fcb03e4f74a984b784872e",
+      "same_engine_pixels_equal_producer": true,
+      "same_engine_PNG_bytes_equal": false,
+      "state_equal_captured_export": true,
+      "HTTP_requests": 20,
+      "javascript_page_errors": [],
+      "result": "PASS"
+    },
+    {
+      "engine": "firefox",
+      "mode": "nes",
+      "host": "backup",
+      "URL": "https://ricevitore.netlify.app/v1/#ASFXEA6IAAAAAAAQDICAbPxbK6I-J4P8UFDxFiXKHk-kuUPNNiIoeibT5Q9xfUrR4mnuDK3ECIwvJB4T8xAEBMQEZASgY-wtSQ",
+      "producer_reset_and_closed_first": true,
+      "all_other_HTTP_origins_blocked": true,
+      "other_origin_attempts": [],
+      "PNG_bytes": 736459,
+      "PNG_RGBA_sha256": "542c8a5d74843f4a741064f6ab33555e3e509ed521fcb03e4f74a984b784872e",
+      "same_engine_pixels_equal_producer": true,
+      "same_engine_PNG_bytes_equal": false,
+      "state_equal_captured_export": true,
+      "HTTP_requests": 21,
+      "javascript_page_errors": [],
+      "result": "PASS"
+    },
+    {
+      "engine": "webkit",
+      "mode": "photo",
+      "host": "primary",
+      "URL": "https://dreamer2664.github.io/cartolina-casardi-ricezione/v1/#ASFXEA4IAAAAAAAQDICAbPxb68I-J4P8UFDxFiXKHk-kuUPNNiIoeibT5Q9xfUrR4mnuDK3ECIwvJB4T8xAEBMQEZASgVy493Q",
+      "producer_reset_and_closed_first": true,
+      "all_other_HTTP_origins_blocked": true,
+      "other_origin_attempts": [],
+      "PNG_bytes": 9881722,
+      "PNG_RGBA_sha256": "d3245143672b682ce33350d2558c0308bf9af6331c98ca04d6f7594dc5d64286",
+      "same_engine_pixels_equal_producer": true,
+      "same_engine_PNG_bytes_equal": true,
+      "state_equal_captured_export": true,
+      "HTTP_requests": 20,
+      "javascript_page_errors": [],
+      "result": "PASS"
+    },
+    {
+      "engine": "webkit",
+      "mode": "photo",
+      "host": "backup",
+      "URL": "https://ricevitore.netlify.app/v1/#ASFXEA4IAAAAAAAQDICAbPxb68I-J4P8UFDxFiXKHk-kuUPNNiIoeibT5Q9xfUrR4mnuDK3ECIwvJB4T8xAEBMQEZASgVy493Q",
+      "producer_reset_and_closed_first": true,
+      "all_other_HTTP_origins_blocked": true,
+      "other_origin_attempts": [],
+      "PNG_bytes": 9881722,
+      "PNG_RGBA_sha256": "d3245143672b682ce33350d2558c0308bf9af6331c98ca04d6f7594dc5d64286",
+      "same_engine_pixels_equal_producer": true,
+      "same_engine_PNG_bytes_equal": true,
+      "state_equal_captured_export": true,
+      "HTTP_requests": 21,
+      "javascript_page_errors": [],
+      "result": "PASS"
+    },
+    {
+      "engine": "webkit",
+      "mode": "nes",
+      "host": "primary",
+      "URL": "https://dreamer2664.github.io/cartolina-casardi-ricezione/v1/#ASFXEA6IAAAAAAAQDICAbPxbK6I-J4P8UFDxFiXKHk-kuUPNNiIoeibT5Q9xfUrR4mnuDK3ECIwvJB4T8xAEBMQEZASgY-wtSQ",
+      "producer_reset_and_closed_first": true,
+      "all_other_HTTP_origins_blocked": true,
+      "other_origin_attempts": [],
+      "PNG_bytes": 361043,
+      "PNG_RGBA_sha256": "34c156ac90046053050f512c112468b06cb34dfa101482d511f3ee4502569df1",
+      "same_engine_pixels_equal_producer": true,
+      "same_engine_PNG_bytes_equal": true,
+      "state_equal_captured_export": true,
+      "HTTP_requests": 20,
+      "javascript_page_errors": [],
+      "result": "PASS"
+    },
+    {
+      "engine": "webkit",
+      "mode": "nes",
+      "host": "backup",
+      "URL": "https://ricevitore.netlify.app/v1/#ASFXEA6IAAAAAAAQDICAbPxbK6I-J4P8UFDxFiXKHk-kuUPNNiIoeibT5Q9xfUrR4mnuDK3ECIwvJB4T8xAEBMQEZASgY-wtSQ",
+      "producer_reset_and_closed_first": true,
+      "all_other_HTTP_origins_blocked": true,
+      "other_origin_attempts": [],
+      "PNG_bytes": 361043,
+      "PNG_RGBA_sha256": "34c156ac90046053050f512c112468b06cb34dfa101482d511f3ee4502569df1",
+      "same_engine_pixels_equal_producer": true,
+      "same_engine_PNG_bytes_equal": true,
+      "state_equal_captured_export": true,
+      "HTTP_requests": 21,
+      "javascript_page_errors": [],
+      "result": "PASS"
+    }
+  ],
+  "maximum_state_QR_checks": [
+    {
+      "engine": "chromium",
+      "viewport_width": 320,
+      "host": "primary",
+      "URL_chars": 284,
+      "modules": 77,
+      "QR_Q_version": 15,
+      "ZXing_actual_SVG_decode": true,
+      "result": "PASS"
+    },
+    {
+      "engine": "chromium",
+      "viewport_width": 320,
+      "host": "backup",
+      "URL_chars": 257,
+      "modules": 73,
+      "QR_Q_version": 14,
+      "ZXing_actual_SVG_decode": true,
+      "result": "PASS"
+    },
+    {
+      "engine": "chromium",
+      "viewport_width": 1366,
+      "host": "primary",
+      "URL_chars": 284,
+      "modules": 77,
+      "QR_Q_version": 15,
+      "ZXing_actual_SVG_decode": true,
+      "result": "PASS"
+    },
+    {
+      "engine": "chromium",
+      "viewport_width": 1366,
+      "host": "backup",
+      "URL_chars": 257,
+      "modules": 73,
+      "QR_Q_version": 14,
+      "ZXing_actual_SVG_decode": true,
+      "result": "PASS"
+    },
+    {
+      "engine": "firefox",
+      "viewport_width": 320,
+      "host": "primary",
+      "URL_chars": 284,
+      "modules": 77,
+      "QR_Q_version": 15,
+      "ZXing_actual_SVG_decode": true,
+      "result": "PASS"
+    },
+    {
+      "engine": "firefox",
+      "viewport_width": 320,
+      "host": "backup",
+      "URL_chars": 257,
+      "modules": 73,
+      "QR_Q_version": 14,
+      "ZXing_actual_SVG_decode": true,
+      "result": "PASS"
+    },
+    {
+      "engine": "firefox",
+      "viewport_width": 1366,
+      "host": "primary",
+      "URL_chars": 284,
+      "modules": 77,
+      "QR_Q_version": 15,
+      "ZXing_actual_SVG_decode": true,
+      "result": "PASS"
+    },
+    {
+      "engine": "firefox",
+      "viewport_width": 1366,
+      "host": "backup",
+      "URL_chars": 257,
+      "modules": 73,
+      "QR_Q_version": 14,
+      "ZXing_actual_SVG_decode": true,
+      "result": "PASS"
+    },
+    {
+      "engine": "webkit",
+      "viewport_width": 320,
+      "host": "primary",
+      "URL_chars": 284,
+      "modules": 77,
+      "QR_Q_version": 15,
+      "ZXing_actual_SVG_decode": true,
+      "result": "PASS"
+    },
+    {
+      "engine": "webkit",
+      "viewport_width": 320,
+      "host": "backup",
+      "URL_chars": 257,
+      "modules": 73,
+      "QR_Q_version": 14,
+      "ZXing_actual_SVG_decode": true,
+      "result": "PASS"
+    },
+    {
+      "engine": "webkit",
+      "viewport_width": 1366,
+      "host": "primary",
+      "URL_chars": 284,
+      "modules": 77,
+      "QR_Q_version": 15,
+      "ZXing_actual_SVG_decode": true,
+      "result": "PASS"
+    },
+    {
+      "engine": "webkit",
+      "viewport_width": 1366,
+      "host": "backup",
+      "URL_chars": 257,
+      "modules": 73,
+      "QR_Q_version": 14,
+      "ZXing_actual_SVG_decode": true,
+      "result": "PASS"
+    }
+  ],
+  "visible_retry_observations": [],
+  "provider_console_diagnostics": [
+    {
+      "engine": "chromium",
+      "mode": "photo",
+      "host": "backup",
+      "messages": [
+        "Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-3y5TlF5zG6/2W5bLJcFMMnGWSDYZMPAJMXGh07elcnY='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'sha256-ffjogHt51rViVeOUJIGuksanMDyyIYr9OlGXDeLeeQk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+      ]
+    },
+    {
+      "engine": "chromium",
+      "mode": "nes",
+      "host": "backup",
+      "messages": [
+        "Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-3y5TlF5zG6/2W5bLJcFMMnGWSDYZMPAJMXGh07elcnY='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'sha256-ffjogHt51rViVeOUJIGuksanMDyyIYr9OlGXDeLeeQk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+      ]
+    },
+    {
+      "engine": "firefox",
+      "mode": "photo",
+      "host": "backup",
+      "messages": [
+        "[JavaScript Error: \"Content-Security-Policy: The page’s settings blocked an inline style (style-src-elem) from being applied because it violates the following directive: “style-src 'self'”. Consider using a hash ('sha256-3y5TlF5zG6/2W5bLJcFMMnGWSDYZMPAJMXGh07elcnY=', requires 'unsafe-hashes' for style attributes) or a nonce.\" {file: \"about:srcdoc\" line: 1}]",
+        "[JavaScript Error: \"Content-Security-Policy: The page’s settings blocked an inline script (script-src-elem) from being executed because it violates the following directive: “script-src 'self' 'sha256-ffjogHt51rViVeOUJIGuksanMDyyIYr9OlGXDeLeeQk='”. Consider using a hash ('sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw=') or a nonce.\" {file: \"about:srcdoc\" line: 80}]"
+      ]
+    },
+    {
+      "engine": "firefox",
+      "mode": "nes",
+      "host": "backup",
+      "messages": [
+        "[JavaScript Error: \"Content-Security-Policy: The page’s settings blocked an inline style (style-src-elem) from being applied because it violates the following directive: “style-src 'self'”. Consider using a hash ('sha256-3y5TlF5zG6/2W5bLJcFMMnGWSDYZMPAJMXGh07elcnY=', requires 'unsafe-hashes' for style attributes) or a nonce.\" {file: \"about:srcdoc\" line: 1}]",
+        "[JavaScript Error: \"Content-Security-Policy: The page’s settings blocked an inline script (script-src-elem) from being executed because it violates the following directive: “script-src 'self' 'sha256-ffjogHt51rViVeOUJIGuksanMDyyIYr9OlGXDeLeeQk='”. Consider using a hash ('sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw=') or a nonce.\" {file: \"about:srcdoc\" line: 80}]"
+      ]
+    },
+    {
+      "engine": "webkit",
+      "mode": "photo",
+      "host": "backup",
+      "messages": [
+        "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy.",
+        "Refused to execute a script because its hash, its nonce, or 'unsafe-inline' does not appear in the script-src directive of the Content Security Policy."
+      ]
+    },
+    {
+      "engine": "webkit",
+      "mode": "nes",
+      "host": "backup",
+      "messages": [
+        "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy.",
+        "Refused to execute a script because its hash, its nonce, or 'unsafe-inline' does not appear in the script-src directive of the Content Security Policy."
+      ]
+    }
+  ],
+  "native_Windows": "NOT TESTED",
+  "physical_phone_camera": "NOT TESTED",
+  "Android_Arena_drag": "Not declared fixed",
+  "HTML_sha256": "1d4787bb43b284288924469bfaf26053325bdc3d4891959252617412da6ea063",
+  "latest_QR_scan": {
+    "engine": "webkit",
+    "mode": "nes",
+    "host": "backup",
+    "URL": "https://ricevitore.netlify.app/v1/#ASFXEA6IAAAAAAAQDICAbPxbK6I-J4P8UFDxFiXKHk-kuUPNNiIoeibT5Q9xfUrR4mnuDK3ECIwvJB4T8xAEBMQEZASgY-wtSQ",
+    "bounds": {
+      "x": 739.953125,
+      "y": 291.640625,
+      "width": 440,
+      "height": 440
+    },
+    "modules": "57"
+  },
+  "actual_primary_error_link_to_Netlify": {
+    "result": "PASS",
+    "primary_background_failure_intentionally_injected": true,
+    "actual_other_host_popup_and_PNG": true,
+    "same_token": true
+  },
+  "actual_offline_creator_flows": 6,
+  "actual_public_HD_receiver_cases": 12,
+  "actual_ZXing_decodes": 36,
+  "maximum_state_checks": 12,
+  "no_PC_server_or_tunnel": true,
+  "all_application_rendering_inputs_unchanged": true,
+  "automatic_failover_before_first_HTML": "NOT CLAIMED; use the second QR when the first host cannot serve HTML",
+  "seconds": 104.56
+}

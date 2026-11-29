@@ -1,0 +1,2260 @@
+{
+  "result": "PASS",
+  "scope": "Actual anonymous public Netlify HTTPS; every receiver HTTP request uses real host; no credentials or response fixtures",
+  "base": "https://ricevitore.netlify.app/v1/",
+  "expected_deployed_manifest_sha256": "80aa42dc6d45c9943081c6e1ac85334dcb40352a6c1e9f15447c4f121a8af775",
+  "site_files": [
+    {
+      "path": ".nojekyll",
+      "HTTP": 404,
+      "bytes": 3449,
+      "sha256": "8514f0009a58c6e0acb5468f88037732b59b70af5e524f452e3bef8fb33effc5",
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verification": "Deployment metadata not served by Netlify; expected 404, not a runtime resource"
+    },
+    {
+      "path": "LICENSE",
+      "HTTP": 200,
+      "bytes": 2175,
+      "sha256": "7bcfd2a951c8bb23adbe30cd3bdb98e882d2c40da902945123dd110ee111b77e",
+      "expected_sha256": "7bcfd2a951c8bb23adbe30cd3bdb98e882d2c40da902945123dd110ee111b77e",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "README.md",
+      "HTTP": 200,
+      "bytes": 3363,
+      "sha256": "6f87f789c973f6da09e46a7116b1942e4c948d2bd018b2bdab846f939c4da334",
+      "expected_sha256": "6f87f789c973f6da09e46a7116b1942e4c948d2bd018b2bdab846f939c4da334",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "SOURCES_AND_LICENSES.md",
+      "HTTP": 200,
+      "bytes": 43796,
+      "sha256": "b85e6b888038af1aab5d47752ac2ddb252a0aea88a733d49c3c8495cc08e7d47",
+      "expected_sha256": "b85e6b888038af1aab5d47752ac2ddb252a0aea88a733d49c3c8495cc08e7d47",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "_headers",
+      "HTTP": 404,
+      "bytes": 3449,
+      "sha256": "8514f0009a58c6e0acb5468f88037732b59b70af5e524f452e3bef8fb33effc5",
+      "expected_sha256": "a2edd96f2e92ae1f10a8ce68876c35d7dd150498d52d0d5ea440a73e2ab7804f",
+      "verification": "Deployment metadata not served by Netlify; expected 404, not a runtime resource"
+    },
+    {
+      "path": "index.html",
+      "HTTP": 200,
+      "bytes": 759,
+      "sha256": "541e121ee0344fd77962a61f8331f76f4341bf24b737544dc91371ae7a036c1c",
+      "expected_sha256": "541e121ee0344fd77962a61f8331f76f4341bf24b737544dc91371ae7a036c1c",
+      "verification": "Exact original HTML after removing ONLY identified provider HUD tag and optional provider hosting comment",
+      "provider_HUD_tags": 0,
+      "provider_hosting_comments": 0,
+      "provider_declared_account_tier": "Not injected in this HTTP representation"
+    },
+    {
+      "path": "netlify.toml",
+      "HTTP": 404,
+      "bytes": 3449,
+      "sha256": "8514f0009a58c6e0acb5468f88037732b59b70af5e524f452e3bef8fb33effc5",
+      "expected_sha256": "ab074fb40dfa2b1c362a400adfe98a5e56d0bb40032c28bec2e9dda3a34102fe",
+      "verification": "Deployment metadata not served by Netlify; expected 404, not a runtime resource"
+    },
+    {
+      "path": "routing.json",
+      "HTTP": 200,
+      "bytes": 99,
+      "sha256": "e28e73eabec4b3c997d315c1bcb81edefc288bff1765d78bea2b34c8a413b7af",
+      "expected_sha256": "e28e73eabec4b3c997d315c1bcb81edefc288bff1765d78bea2b34c8a413b7af",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/composition.js",
+      "HTTP": 200,
+      "bytes": 7892,
+      "sha256": "d06c41e21797ba7295b66ab26507ee43cc8b3f866c4adfee0ae4688cd16d2b1f",
+      "expected_sha256": "d06c41e21797ba7295b66ab26507ee43cc8b3f866c4adfee0ae4688cd16d2b1f",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/data.js",
+      "HTTP": 200,
+      "bytes": 414568,
+      "sha256": "a0855560cc1483de6f40545e6295e20d06ced9cf8c5a73497ea0f2fb2803f686",
+      "expected_sha256": "a0855560cc1483de6f40545e6295e20d06ced9cf8c5a73497ea0f2fb2803f686",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/fonts/casardi-pixel.woff",
+      "HTTP": 200,
+      "bytes": 33884,
+      "sha256": "8fdef2c154c718da88681041141e6353cf1639b91308fe7496f79d7dc5a406a9",
+      "expected_sha256": "8fdef2c154c718da88681041141e6353cf1639b91308fe7496f79d7dc5a406a9",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/fonts/cinzel.woff",
+      "HTTP": 200,
+      "bytes": 52500,
+      "sha256": "d2d5f4c69ad9e359247122d654674f1609a64bbc86cbac5e2a7382c1c7a0ff55",
+      "expected_sha256": "d2d5f4c69ad9e359247122d654674f1609a64bbc86cbac5e2a7382c1c7a0ff55",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/fonts/garamond.woff",
+      "HTTP": 200,
+      "bytes": 274804,
+      "sha256": "9cc4e69da75b9cc961e6028b4bac0ef7da077464bee3135cdd9c62c40eb031dc",
+      "expected_sha256": "9cc4e69da75b9cc961e6028b4bac0ef7da077464bee3135cdd9c62c40eb031dc",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/fonts.css",
+      "HTTP": 200,
+      "bytes": 412,
+      "sha256": "e6de2009f5d5c9e3fb3ebc19208b44876caa9b082a2257d91815658c0ae88022",
+      "expected_sha256": "e6de2009f5d5c9e3fb3ebc19208b44876caa9b082a2257d91815658c0ae88022",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/images/acropoli-nes.png",
+      "HTTP": 200,
+      "bytes": 71591,
+      "sha256": "6e2a132099f8ddb4d98f604d75caa556ad3e986eb41fba8ca818484ee6016bf1",
+      "expected_sha256": "6e2a132099f8ddb4d98f604d75caa556ad3e986eb41fba8ca818484ee6016bf1",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/images/acropoli-photo.jpg",
+      "HTTP": 200,
+      "bytes": 1317111,
+      "sha256": "0b05aab404ef6f37f4a503acdcdaaf6aee7c72fd5eba5c6b63566aceff543e06",
+      "expected_sha256": "0b05aab404ef6f37f4a503acdcdaaf6aee7c72fd5eba5c6b63566aceff543e06",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/images/biblioteca-nes.png",
+      "HTTP": 200,
+      "bytes": 77031,
+      "sha256": "2c91115861566b79293ba670c0e3b2158d712724b334b9cb88bb737efcb4738b",
+      "expected_sha256": "2c91115861566b79293ba670c0e3b2158d712724b334b9cb88bb737efcb4738b",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/images/biblioteca-photo.jpg",
+      "HTTP": 200,
+      "bytes": 1045239,
+      "sha256": "10d0a7b85c7cae2d304eea065479d44ec1002b8f0a73f8d06d5026da1c6be2d6",
+      "expected_sha256": "10d0a7b85c7cae2d304eea065479d44ec1002b8f0a73f8d06d5026da1c6be2d6",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/images/casardi-nes.png",
+      "HTTP": 200,
+      "bytes": 106554,
+      "sha256": "535ea07d76de611c59988b7d51126f28dbbe0a54728576cf8a727d483c3fb12e",
+      "expected_sha256": "535ea07d76de611c59988b7d51126f28dbbe0a54728576cf8a727d483c3fb12e",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/images/casardi-photo.jpg",
+      "HTTP": 200,
+      "bytes": 54412,
+      "sha256": "96070bed50aca9a6584509a323698181d9c639b588190118f7a6d30297060254",
+      "expected_sha256": "96070bed50aca9a6584509a323698181d9c639b588190118f7a6d30297060254",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/images/casteldelmonte-nes.png",
+      "HTTP": 200,
+      "bytes": 72752,
+      "sha256": "78f3cbe00210f6fb01d5358859e2fe18410a330c04d991cc66c46f7a7499f8b2",
+      "expected_sha256": "78f3cbe00210f6fb01d5358859e2fe18410a330c04d991cc66c46f7a7499f8b2",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/images/casteldelmonte-photo.jpg",
+      "HTTP": 200,
+      "bytes": 1259998,
+      "sha256": "8fd07a4cb24b7cf36b5e9b08666799dc6e9a1edeb96f9b61c685c4ddc9c9d222",
+      "expected_sha256": "8fd07a4cb24b7cf36b5e9b08666799dc6e9a1edeb96f9b61c685c4ddc9c9d222",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/images/castellobarletta-nes.png",
+      "HTTP": 200,
+      "bytes": 66692,
+      "sha256": "23e142c3e3d1d95d9f9545c3d7234e8c7039ffddac53c53286f2b3d368278e1c",
+      "expected_sha256": "23e142c3e3d1d95d9f9545c3d7234e8c7039ffddac53c53286f2b3d368278e1c",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/images/castellobarletta-photo.jpg",
+      "HTTP": 200,
+      "bytes": 948742,
+      "sha256": "7431510636f44b7b2e05bdfc41b59cf6c34566f9ef4067da6a799899c47e1d2b",
+      "expected_sha256": "7431510636f44b7b2e05bdfc41b59cf6c34566f9ef4067da6a799899c47e1d2b",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/images/colosseo-nes.png",
+      "HTTP": 200,
+      "bytes": 71236,
+      "sha256": "56b572cbf39c2c7c4a95862a39faa68b935cb9839aa7c7e7ed9dde733b749564",
+      "expected_sha256": "56b572cbf39c2c7c4a95862a39faa68b935cb9839aa7c7e7ed9dde733b749564",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/images/colosseo-photo.jpg",
+      "HTTP": 200,
+      "bytes": 1111065,
+      "sha256": "91c2f3af8582807054d58c9a9eb6f4e6c5c650c66af3d45af4e1b87d580be120",
+      "expected_sha256": "91c2f3af8582807054d58c9a9eb6f4e6c5c650c66af3d45af4e1b87d580be120",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/images/epidauro-nes.png",
+      "HTTP": 200,
+      "bytes": 75374,
+      "sha256": "7af9104d1df3915346711ea183798dd0a2bec17251c7225ae4fd07d57ad3b4f6",
+      "expected_sha256": "7af9104d1df3915346711ea183798dd0a2bec17251c7225ae4fd07d57ad3b4f6",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/images/epidauro-photo.jpg",
+      "HTTP": 200,
+      "bytes": 1846582,
+      "sha256": "b4da79f25f711c39e2aee13094da0e0d48d06b580e6174a564f7715c0c728c40",
+      "expected_sha256": "b4da79f25f711c39e2aee13094da0e0d48d06b580e6174a564f7715c0c728c40",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/images/foro-nes.png",
+      "HTTP": 200,
+      "bytes": 94376,
+      "sha256": "f53512c8033b05393717e61c6ae33d39065ce3b634a23a00f2a515070a982c8b",
+      "expected_sha256": "f53512c8033b05393717e61c6ae33d39065ce3b634a23a00f2a515070a982c8b",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/images/foro-photo.jpg",
+      "HTTP": 200,
+      "bytes": 1898758,
+      "sha256": "67eae0023ea59ff08109cf29cb132f670df0d60ab71625b49ab335a9f0dfab56",
+      "expected_sha256": "67eae0023ea59ff08109cf29cb132f670df0d60ab71625b49ab335a9f0dfab56",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/images/paestum-nes.png",
+      "HTTP": 200,
+      "bytes": 83187,
+      "sha256": "536f952e761ac0f0b80f4ffcb58738c87be7aa136f58e295e06823eee413bdc7",
+      "expected_sha256": "536f952e761ac0f0b80f4ffcb58738c87be7aa136f58e295e06823eee413bdc7",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/images/paestum-photo.jpg",
+      "HTTP": 200,
+      "bytes": 1339005,
+      "sha256": "b8cbe757b77f54f7160ea7049d24faefbba72d71d6d0a75d6f7bf5ca9d8566aa",
+      "expected_sha256": "b8cbe757b77f54f7160ea7049d24faefbba72d71d6d0a75d6f7bf5ca9d8566aa",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/images/pantheon-nes.png",
+      "HTTP": 200,
+      "bytes": 73410,
+      "sha256": "7a748c8b2c0129c32e0ff3c293af2bf378d6e437d15163264af0ce3dc8c69caf",
+      "expected_sha256": "7a748c8b2c0129c32e0ff3c293af2bf378d6e437d15163264af0ce3dc8c69caf",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/images/pantheon-photo.jpg",
+      "HTTP": 200,
+      "bytes": 1635880,
+      "sha256": "c6e8abab22c58ec351c0791bed5d98761684fe0e5771667eb1a5be2a22952841",
+      "expected_sha256": "c6e8abab22c58ec351c0791bed5d98761684fe0e5771667eb1a5be2a22952841",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/images/pompei-nes.png",
+      "HTTP": 200,
+      "bytes": 67879,
+      "sha256": "2f92e17e4bc8d1c51527da0941020bc29b0a18907beba5ce8f8c739df70f7469",
+      "expected_sha256": "2f92e17e4bc8d1c51527da0941020bc29b0a18907beba5ce8f8c739df70f7469",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/images/pompei-photo.jpg",
+      "HTTP": 200,
+      "bytes": 1182940,
+      "sha256": "e515d5a0b642dd3e399beed4719f8ca8e5ffeccd8f01e9a8b91bd8345cbcae6d",
+      "expected_sha256": "e515d5a0b642dd3e399beed4719f8ca8e5ffeccd8f01e9a8b91bd8345cbcae6d",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/images/taormina-nes.png",
+      "HTTP": 200,
+      "bytes": 82204,
+      "sha256": "f26fd6392d3f57735718b474079b9c26113ffc7c56a4c57f0a62529cd5b2dcc7",
+      "expected_sha256": "f26fd6392d3f57735718b474079b9c26113ffc7c56a4c57f0a62529cd5b2dcc7",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/images/taormina-photo.jpg",
+      "HTTP": 200,
+      "bytes": 1124837,
+      "sha256": "5059b71ba50b28927b8ae99488b6ee26b38ecc7be0b93f9afe17356798ebd0db",
+      "expected_sha256": "5059b71ba50b28927b8ae99488b6ee26b38ecc7be0b93f9afe17356798ebd0db",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/index.html",
+      "HTTP": 200,
+      "bytes": 4992,
+      "sha256": "456e2dd68db2a348e42ec47b4ad6db251f8b85f1b00fb3280784efd71e3d2b7b",
+      "expected_sha256": "456e2dd68db2a348e42ec47b4ad6db251f8b85f1b00fb3280784efd71e3d2b7b",
+      "verification": "Exact original HTML after removing ONLY identified provider HUD tag and optional provider hosting comment",
+      "provider_HUD_tags": 0,
+      "provider_hosting_comments": 0,
+      "provider_declared_account_tier": "Not injected in this HTTP representation"
+    },
+    {
+      "path": "v1/receiver.css",
+      "HTTP": 200,
+      "bytes": 2295,
+      "sha256": "05f5076b287753c9ed26dc7215fa505acefe388503942d11ff358f529756688f",
+      "expected_sha256": "05f5076b287753c9ed26dc7215fa505acefe388503942d11ff358f529756688f",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/receiver.js",
+      "HTTP": 200,
+      "bytes": 5388,
+      "sha256": "e9993e3bce285a15ccab7e90b70fe52d3884f7e0bce91b43dc2fb4c343bcb2fa",
+      "expected_sha256": "e9993e3bce285a15ccab7e90b70fe52d3884f7e0bce91b43dc2fb4c343bcb2fa",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/render.js",
+      "HTTP": 200,
+      "bytes": 24368,
+      "sha256": "5104e281b886ab8989342f9f8f1921aa4e242de089f32bd924681d7abc629f16",
+      "expected_sha256": "5104e281b886ab8989342f9f8f1921aa4e242de089f32bd924681d7abc629f16",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/sprites.js",
+      "HTTP": 200,
+      "bytes": 39356,
+      "sha256": "6ebfa143997192a8dc569ce7237b257bfd690197bd8d264a114bb8418c725989",
+      "expected_sha256": "6ebfa143997192a8dc569ce7237b257bfd690197bd8d264a114bb8418c725989",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/stickers/alloro-nes.png",
+      "HTTP": 200,
+      "bytes": 5232,
+      "sha256": "93f1c5a17091b76645a3b6447dbe706346b0389471ff792d4b83e6a4f423fa6c",
+      "expected_sha256": "93f1c5a17091b76645a3b6447dbe706346b0389471ff792d4b83e6a4f423fa6c",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/stickers/alloro-photo.png",
+      "HTTP": 200,
+      "bytes": 5232,
+      "sha256": "93f1c5a17091b76645a3b6447dbe706346b0389471ff792d4b83e6a4f423fa6c",
+      "expected_sha256": "93f1c5a17091b76645a3b6447dbe706346b0389471ff792d4b83e6a4f423fa6c",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/stickers/astrolabio-nes.png",
+      "HTTP": 200,
+      "bytes": 8329,
+      "sha256": "04e74f3c53cb7ce3ad494b172f312c5523d7ce69ca41abf86c037f1fcff86f57",
+      "expected_sha256": "04e74f3c53cb7ce3ad494b172f312c5523d7ce69ca41abf86c037f1fcff86f57",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/stickers/astrolabio-photo.png",
+      "HTTP": 200,
+      "bytes": 8329,
+      "sha256": "04e74f3c53cb7ce3ad494b172f312c5523d7ce69ca41abf86c037f1fcff86f57",
+      "expected_sha256": "04e74f3c53cb7ce3ad494b172f312c5523d7ce69ca41abf86c037f1fcff86f57",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/stickers/capitello-nes.png",
+      "HTTP": 200,
+      "bytes": 5232,
+      "sha256": "48467cbca2ce10567a4e2be9ebf991be09f095c2820e8a8a743e04e38b8cd334",
+      "expected_sha256": "48467cbca2ce10567a4e2be9ebf991be09f095c2820e8a8a743e04e38b8cd334",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/stickers/capitello-photo.png",
+      "HTTP": 200,
+      "bytes": 5232,
+      "sha256": "48467cbca2ce10567a4e2be9ebf991be09f095c2820e8a8a743e04e38b8cd334",
+      "expected_sha256": "48467cbca2ce10567a4e2be9ebf991be09f095c2820e8a8a743e04e38b8cd334",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/stickers/libro-nes.png",
+      "HTTP": 200,
+      "bytes": 4425,
+      "sha256": "74a53a7e251ebde083db11f0b171f6ad339f74d32a13b337e072487676b797bb",
+      "expected_sha256": "74a53a7e251ebde083db11f0b171f6ad339f74d32a13b337e072487676b797bb",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/stickers/libro-photo.png",
+      "HTTP": 200,
+      "bytes": 4425,
+      "sha256": "74a53a7e251ebde083db11f0b171f6ad339f74d32a13b337e072487676b797bb",
+      "expected_sha256": "74a53a7e251ebde083db11f0b171f6ad339f74d32a13b337e072487676b797bb",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/stickers/lira-nes.png",
+      "HTTP": 200,
+      "bytes": 7201,
+      "sha256": "58dcdcb21a8470b03898e13205553298b91e1046f9dde0c02b875fe739a61af3",
+      "expected_sha256": "58dcdcb21a8470b03898e13205553298b91e1046f9dde0c02b875fe739a61af3",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/stickers/lira-photo.png",
+      "HTTP": 200,
+      "bytes": 7201,
+      "sha256": "58dcdcb21a8470b03898e13205553298b91e1046f9dde0c02b875fe739a61af3",
+      "expected_sha256": "58dcdcb21a8470b03898e13205553298b91e1046f9dde0c02b875fe739a61af3",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/stickers/logo_casardi-nes.png",
+      "HTTP": 200,
+      "bytes": 4017,
+      "sha256": "485ca08cbf56b7360d66f1064993f46560a403f5855e9b0b682ccbc4a1f40640",
+      "expected_sha256": "485ca08cbf56b7360d66f1064993f46560a403f5855e9b0b682ccbc4a1f40640",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/stickers/logo_casardi-photo.png",
+      "HTTP": 200,
+      "bytes": 238156,
+      "sha256": "5c7dea1f9cbc96d92d0bdf23b789fe1b6c6bca38cb13962c0108e05a34597754",
+      "expected_sha256": "5c7dea1f9cbc96d92d0bdf23b789fe1b6c6bca38cb13962c0108e05a34597754",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/stickers/pegaso-nes.png",
+      "HTTP": 200,
+      "bytes": 6038,
+      "sha256": "7311a6522154cee88ff207423410119c902b588b02c43fc84ab86acaf3bd2c43",
+      "expected_sha256": "7311a6522154cee88ff207423410119c902b588b02c43fc84ab86acaf3bd2c43",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/stickers/pegaso-photo.png",
+      "HTTP": 200,
+      "bytes": 6038,
+      "sha256": "7311a6522154cee88ff207423410119c902b588b02c43fc84ab86acaf3bd2c43",
+      "expected_sha256": "7311a6522154cee88ff207423410119c902b588b02c43fc84ab86acaf3bd2c43",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/stickers/teatro-nes.png",
+      "HTTP": 200,
+      "bytes": 5093,
+      "sha256": "caef4c0c5068cb5bbc6a88d3fd90e134ae8c308176aa97275c0a2fada5ba9ee0",
+      "expected_sha256": "caef4c0c5068cb5bbc6a88d3fd90e134ae8c308176aa97275c0a2fada5ba9ee0",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/stickers/teatro-photo.png",
+      "HTTP": 200,
+      "bytes": 5093,
+      "sha256": "caef4c0c5068cb5bbc6a88d3fd90e134ae8c308176aa97275c0a2fada5ba9ee0",
+      "expected_sha256": "caef4c0c5068cb5bbc6a88d3fd90e134ae8c308176aa97275c0a2fada5ba9ee0",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "v1/wire.js",
+      "HTTP": 200,
+      "bytes": 5200,
+      "sha256": "8b000fa31189d67220b4f25c12bbdc8a5dfdd384229d4b7724650bae8b129f71",
+      "expected_sha256": "8b000fa31189d67220b4f25c12bbdc8a5dfdd384229d4b7724650bae8b129f71",
+      "verification": "BYTE_EXACT"
+    },
+    {
+      "path": "MANIFEST.json",
+      "HTTP": 200,
+      "bytes": 9750,
+      "sha256": "80aa42dc6d45c9943081c6e1ac85334dcb40352a6c1e9f15447c4f121a8af775",
+      "expected_sha256": "80aa42dc6d45c9943081c6e1ac85334dcb40352a6c1e9f15447c4f121a8af775",
+      "verification": "BYTE_EXACT"
+    }
+  ],
+  "browser_cases": [
+    {
+      "engine": "chromium",
+      "fixture": "default",
+      "result": "PASS",
+      "actual_public_Netlify_no_response_fixture": true,
+      "GitHub_and_all_other_HTTP_origins_prohibited": true,
+      "forbidden_origin_attempts": [],
+      "PNG_bytes": 3751211,
+      "PNG_RGBA_sha256": "47b4f04fc6fc8b9c093705f9a68bb86837ceb4c278948b3373bd3037e7a85415",
+      "same_engine_pixels_equal_immutable_original": true,
+      "PNG_3000x2000_300dpi_and_original_credits": true,
+      "credits_TXT_download_bytes": 11508,
+      "HTTP_requests_before_reloads": 15,
+      "decoded_HTTP_body_bytes_before_reloads": 957077,
+      "resources": [
+        {
+          "path": "/v1/",
+          "decoded_body_bytes": 5527
+        },
+        {
+          "path": "/v1/fonts.css",
+          "decoded_body_bytes": 412
+        },
+        {
+          "path": "/v1/sprites.js",
+          "decoded_body_bytes": 39356
+        },
+        {
+          "path": "/v1/composition.js",
+          "decoded_body_bytes": 7892
+        },
+        {
+          "path": "/v1/data.js",
+          "decoded_body_bytes": 414568
+        },
+        {
+          "path": "/v1/wire.js",
+          "decoded_body_bytes": 5200
+        },
+        {
+          "path": "/v1/render.js",
+          "decoded_body_bytes": 24368
+        },
+        {
+          "path": "/v1/receiver.js",
+          "decoded_body_bytes": 5388
+        },
+        {
+          "path": "/v1/receiver.css",
+          "decoded_body_bytes": 2295
+        },
+        {
+          "path": "/.netlify/scripts/hud",
+          "decoded_body_bytes": 36372
+        },
+        {
+          "path": "/v1/fonts/casardi-pixel.woff",
+          "decoded_body_bytes": 33884
+        },
+        {
+          "path": "/v1/fonts/cinzel.woff",
+          "decoded_body_bytes": 52500
+        },
+        {
+          "path": "/v1/fonts/garamond.woff",
+          "decoded_body_bytes": 274804
+        },
+        {
+          "path": "/routing.json",
+          "decoded_body_bytes": 99
+        },
+        {
+          "path": "/v1/images/casardi-photo.jpg",
+          "decoded_body_bytes": 54412
+        }
+      ],
+      "javascript_page_errors": [],
+      "required_visible_font_retry": false,
+      "browser_document_verification": {
+        "Netlify_HUD_tags": 1,
+        "Netlify_hosting_comments": 1,
+        "original_HTML_exact_after_these_only": true
+      },
+      "milliseconds": 6412
+    },
+    {
+      "engine": "chromium",
+      "fixture": "all_details_28_latin",
+      "result": "PASS",
+      "actual_public_Netlify_no_response_fixture": true,
+      "GitHub_and_all_other_HTTP_origins_prohibited": true,
+      "forbidden_origin_attempts": [],
+      "PNG_bytes": 488867,
+      "PNG_RGBA_sha256": "fb301255d356829368e363eba3c61fe47898d99020a460bcf6537d45af65522f",
+      "same_engine_pixels_equal_immutable_original": true,
+      "PNG_3000x2000_300dpi_and_original_credits": true,
+      "credits_TXT_download_bytes": 13353,
+      "HTTP_requests_before_reloads": 21,
+      "decoded_HTTP_body_bytes_before_reloads": 1009296,
+      "resources": [
+        {
+          "path": "/v1/",
+          "decoded_body_bytes": 5527
+        },
+        {
+          "path": "/v1/fonts.css",
+          "decoded_body_bytes": 412
+        },
+        {
+          "path": "/v1/receiver.css",
+          "decoded_body_bytes": 2295
+        },
+        {
+          "path": "/v1/sprites.js",
+          "decoded_body_bytes": 39356
+        },
+        {
+          "path": "/v1/composition.js",
+          "decoded_body_bytes": 7892
+        },
+        {
+          "path": "/v1/wire.js",
+          "decoded_body_bytes": 5200
+        },
+        {
+          "path": "/v1/receiver.js",
+          "decoded_body_bytes": 5388
+        },
+        {
+          "path": "/.netlify/scripts/hud",
+          "decoded_body_bytes": 36372
+        },
+        {
+          "path": "/v1/data.js",
+          "decoded_body_bytes": 414568
+        },
+        {
+          "path": "/v1/render.js",
+          "decoded_body_bytes": 24368
+        },
+        {
+          "path": "/v1/fonts/casardi-pixel.woff",
+          "decoded_body_bytes": 33884
+        },
+        {
+          "path": "/v1/fonts/cinzel.woff",
+          "decoded_body_bytes": 52500
+        },
+        {
+          "path": "/v1/fonts/garamond.woff",
+          "decoded_body_bytes": 274804
+        },
+        {
+          "path": "/routing.json",
+          "decoded_body_bytes": 99
+        },
+        {
+          "path": "/v1/images/pantheon-nes.png",
+          "decoded_body_bytes": 73410
+        },
+        {
+          "path": "/v1/stickers/teatro-nes.png",
+          "decoded_body_bytes": 5093
+        },
+        {
+          "path": "/v1/stickers/alloro-nes.png",
+          "decoded_body_bytes": 5232
+        },
+        {
+          "path": "/v1/stickers/pegaso-nes.png",
+          "decoded_body_bytes": 6038
+        },
+        {
+          "path": "/v1/stickers/lira-nes.png",
+          "decoded_body_bytes": 7201
+        },
+        {
+          "path": "/v1/stickers/libro-nes.png",
+          "decoded_body_bytes": 4425
+        },
+        {
+          "path": "/v1/stickers/capitello-nes.png",
+          "decoded_body_bytes": 5232
+        }
+      ],
+      "javascript_page_errors": [],
+      "required_visible_font_retry": false,
+      "browser_document_verification": {
+        "Netlify_HUD_tags": 1,
+        "Netlify_hosting_comments": 1,
+        "original_HTML_exact_after_these_only": true
+      },
+      "milliseconds": 950
+    },
+    {
+      "engine": "chromium",
+      "fixture": "worst_28_four_byte_symbols",
+      "result": "PASS",
+      "actual_public_Netlify_no_response_fixture": true,
+      "GitHub_and_all_other_HTTP_origins_prohibited": true,
+      "forbidden_origin_attempts": [],
+      "PNG_bytes": 490359,
+      "PNG_RGBA_sha256": "bd2b6dff15e81aead5678e05494b4055478c913a4201e50b6e7a14ee273294fa",
+      "same_engine_pixels_equal_immutable_original": true,
+      "PNG_3000x2000_300dpi_and_original_credits": true,
+      "credits_TXT_download_bytes": 13353,
+      "HTTP_requests_before_reloads": 21,
+      "decoded_HTTP_body_bytes_before_reloads": 1009296,
+      "resources": [
+        {
+          "path": "/v1/",
+          "decoded_body_bytes": 5527
+        },
+        {
+          "path": "/v1/fonts.css",
+          "decoded_body_bytes": 412
+        },
+        {
+          "path": "/v1/receiver.css",
+          "decoded_body_bytes": 2295
+        },
+        {
+          "path": "/v1/composition.js",
+          "decoded_body_bytes": 7892
+        },
+        {
+          "path": "/v1/sprites.js",
+          "decoded_body_bytes": 39356
+        },
+        {
+          "path": "/.netlify/scripts/hud",
+          "decoded_body_bytes": 36372
+        },
+        {
+          "path": "/v1/render.js",
+          "decoded_body_bytes": 24368
+        },
+        {
+          "path": "/v1/data.js",
+          "decoded_body_bytes": 414568
+        },
+        {
+          "path": "/v1/receiver.js",
+          "decoded_body_bytes": 5388
+        },
+        {
+          "path": "/v1/wire.js",
+          "decoded_body_bytes": 5200
+        },
+        {
+          "path": "/v1/fonts/cinzel.woff",
+          "decoded_body_bytes": 52500
+        },
+        {
+          "path": "/v1/fonts/casardi-pixel.woff",
+          "decoded_body_bytes": 33884
+        },
+        {
+          "path": "/v1/fonts/garamond.woff",
+          "decoded_body_bytes": 274804
+        },
+        {
+          "path": "/routing.json",
+          "decoded_body_bytes": 99
+        },
+        {
+          "path": "/v1/images/pantheon-nes.png",
+          "decoded_body_bytes": 73410
+        },
+        {
+          "path": "/v1/stickers/teatro-nes.png",
+          "decoded_body_bytes": 5093
+        },
+        {
+          "path": "/v1/stickers/alloro-nes.png",
+          "decoded_body_bytes": 5232
+        },
+        {
+          "path": "/v1/stickers/lira-nes.png",
+          "decoded_body_bytes": 7201
+        },
+        {
+          "path": "/v1/stickers/libro-nes.png",
+          "decoded_body_bytes": 4425
+        },
+        {
+          "path": "/v1/stickers/pegaso-nes.png",
+          "decoded_body_bytes": 6038
+        },
+        {
+          "path": "/v1/stickers/capitello-nes.png",
+          "decoded_body_bytes": 5232
+        }
+      ],
+      "javascript_page_errors": [],
+      "required_visible_font_retry": false,
+      "browser_document_verification": {
+        "Netlify_HUD_tags": 1,
+        "Netlify_hosting_comments": 1,
+        "original_HTML_exact_after_these_only": true
+      },
+      "milliseconds": 1375
+    },
+    {
+      "engine": "chromium",
+      "fixture": "photo_foro_all_details_multiscript",
+      "result": "PASS",
+      "actual_public_Netlify_no_response_fixture": true,
+      "GitHub_and_all_other_HTTP_origins_prohibited": true,
+      "forbidden_origin_attempts": [],
+      "PNG_bytes": 12501188,
+      "PNG_RGBA_sha256": "fb92b9088f15686ef0230a76ce37ee300352f1008ead7c47bea07d3e87ea3803",
+      "same_engine_pixels_equal_immutable_original": true,
+      "PNG_3000x2000_300dpi_and_original_credits": true,
+      "credits_TXT_download_bytes": 13318,
+      "HTTP_requests_before_reloads": 21,
+      "decoded_HTTP_body_bytes_before_reloads": 2834644,
+      "resources": [
+        {
+          "path": "/v1/",
+          "decoded_body_bytes": 5527
+        },
+        {
+          "path": "/.netlify/scripts/hud",
+          "decoded_body_bytes": 36372
+        },
+        {
+          "path": "/v1/receiver.css",
+          "decoded_body_bytes": 2295
+        },
+        {
+          "path": "/v1/composition.js",
+          "decoded_body_bytes": 7892
+        },
+        {
+          "path": "/v1/receiver.js",
+          "decoded_body_bytes": 5388
+        },
+        {
+          "path": "/v1/render.js",
+          "decoded_body_bytes": 24368
+        },
+        {
+          "path": "/v1/wire.js",
+          "decoded_body_bytes": 5200
+        },
+        {
+          "path": "/v1/sprites.js",
+          "decoded_body_bytes": 39356
+        },
+        {
+          "path": "/v1/data.js",
+          "decoded_body_bytes": 414568
+        },
+        {
+          "path": "/v1/fonts.css",
+          "decoded_body_bytes": 412
+        },
+        {
+          "path": "/v1/fonts/cinzel.woff",
+          "decoded_body_bytes": 52500
+        },
+        {
+          "path": "/v1/fonts/casardi-pixel.woff",
+          "decoded_body_bytes": 33884
+        },
+        {
+          "path": "/routing.json",
+          "decoded_body_bytes": 99
+        },
+        {
+          "path": "/v1/fonts/garamond.woff",
+          "decoded_body_bytes": 274804
+        },
+        {
+          "path": "/v1/images/foro-photo.jpg",
+          "decoded_body_bytes": 1898758
+        },
+        {
+          "path": "/v1/stickers/teatro-photo.png",
+          "decoded_body_bytes": 5093
+        },
+        {
+          "path": "/v1/stickers/libro-photo.png",
+          "decoded_body_bytes": 4425
+        },
+        {
+          "path": "/v1/stickers/lira-photo.png",
+          "decoded_body_bytes": 7201
+        },
+        {
+          "path": "/v1/stickers/pegaso-photo.png",
+          "decoded_body_bytes": 6038
+        },
+        {
+          "path": "/v1/stickers/alloro-photo.png",
+          "decoded_body_bytes": 5232
+        },
+        {
+          "path": "/v1/stickers/capitello-photo.png",
+          "decoded_body_bytes": 5232
+        }
+      ],
+      "javascript_page_errors": [],
+      "required_visible_font_retry": false,
+      "browser_document_verification": {
+        "Netlify_HUD_tags": 1,
+        "Netlify_hosting_comments": 1,
+        "original_HTML_exact_after_these_only": true
+      },
+      "milliseconds": 4721
+    },
+    {
+      "engine": "chromium",
+      "fixture": "largest_photo_seven_distinct_decorations",
+      "result": "PASS",
+      "actual_public_Netlify_no_response_fixture": true,
+      "GitHub_and_all_other_HTTP_origins_prohibited": true,
+      "forbidden_origin_attempts": [],
+      "PNG_bytes": 11522336,
+      "PNG_RGBA_sha256": "945a2f29c7c0369f136f21571777ea1b13ba7264f3eef3daf2b3e57f4f505da9",
+      "same_engine_pixels_equal_immutable_original": true,
+      "PNG_3000x2000_300dpi_and_original_credits": true,
+      "credits_TXT_download_bytes": 13846,
+      "HTTP_requests_before_reloads": 22,
+      "decoded_HTTP_body_bytes_before_reloads": 3076704,
+      "resources": [
+        {
+          "path": "/v1/",
+          "decoded_body_bytes": 5527
+        },
+        {
+          "path": "/v1/fonts.css",
+          "decoded_body_bytes": 412
+        },
+        {
+          "path": "/v1/sprites.js",
+          "decoded_body_bytes": 39356
+        },
+        {
+          "path": "/v1/receiver.css",
+          "decoded_body_bytes": 2295
+        },
+        {
+          "path": "/v1/composition.js",
+          "decoded_body_bytes": 7892
+        },
+        {
+          "path": "/v1/data.js",
+          "decoded_body_bytes": 414568
+        },
+        {
+          "path": "/v1/render.js",
+          "decoded_body_bytes": 24368
+        },
+        {
+          "path": "/v1/wire.js",
+          "decoded_body_bytes": 5200
+        },
+        {
+          "path": "/v1/receiver.js",
+          "decoded_body_bytes": 5388
+        },
+        {
+          "path": "/v1/fonts/casardi-pixel.woff",
+          "decoded_body_bytes": 33884
+        },
+        {
+          "path": "/v1/fonts/cinzel.woff",
+          "decoded_body_bytes": 52500
+        },
+        {
+          "path": "/.netlify/scripts/hud",
+          "decoded_body_bytes": 36372
+        },
+        {
+          "path": "/v1/fonts/garamond.woff",
+          "decoded_body_bytes": 274804
+        },
+        {
+          "path": "/routing.json",
+          "decoded_body_bytes": 99
+        },
+        {
+          "path": "/v1/images/foro-photo.jpg",
+          "decoded_body_bytes": 1898758
+        },
+        {
+          "path": "/v1/stickers/teatro-photo.png",
+          "decoded_body_bytes": 5093
+        },
+        {
+          "path": "/v1/stickers/lira-photo.png",
+          "decoded_body_bytes": 7201
+        },
+        {
+          "path": "/v1/stickers/alloro-photo.png",
+          "decoded_body_bytes": 5232
+        },
+        {
+          "path": "/v1/stickers/capitello-photo.png",
+          "decoded_body_bytes": 5232
+        },
+        {
+          "path": "/v1/stickers/pegaso-photo.png",
+          "decoded_body_bytes": 6038
+        },
+        {
+          "path": "/v1/stickers/astrolabio-photo.png",
+          "decoded_body_bytes": 8329
+        },
+        {
+          "path": "/v1/stickers/logo_casardi-photo.png",
+          "decoded_body_bytes": 238156
+        }
+      ],
+      "javascript_page_errors": [],
+      "required_visible_font_retry": false,
+      "browser_document_verification": {
+        "Netlify_HUD_tags": 1,
+        "Netlify_hosting_comments": 1,
+        "original_HTML_exact_after_these_only": true
+      },
+      "milliseconds": 4292
+    },
+    {
+      "engine": "firefox",
+      "fixture": "default",
+      "result": "PASS",
+      "actual_public_Netlify_no_response_fixture": true,
+      "GitHub_and_all_other_HTTP_origins_prohibited": true,
+      "forbidden_origin_attempts": [],
+      "PNG_bytes": 3120527,
+      "PNG_RGBA_sha256": "95d695700176a508b466f3e6492afa38877e946d2c2d12eb2c7a4336a563f115",
+      "same_engine_pixels_equal_immutable_original": true,
+      "PNG_3000x2000_300dpi_and_original_credits": true,
+      "credits_TXT_download_bytes": 11508,
+      "HTTP_requests_before_reloads": 15,
+      "decoded_HTTP_body_bytes_before_reloads": 957077,
+      "resources": [
+        {
+          "path": "/v1/",
+          "decoded_body_bytes": 5527
+        },
+        {
+          "path": "/v1/fonts.css",
+          "decoded_body_bytes": 412
+        },
+        {
+          "path": "/v1/receiver.css",
+          "decoded_body_bytes": 2295
+        },
+        {
+          "path": "/v1/data.js",
+          "decoded_body_bytes": 414568
+        },
+        {
+          "path": "/v1/sprites.js",
+          "decoded_body_bytes": 39356
+        },
+        {
+          "path": "/v1/composition.js",
+          "decoded_body_bytes": 7892
+        },
+        {
+          "path": "/v1/render.js",
+          "decoded_body_bytes": 24368
+        },
+        {
+          "path": "/v1/wire.js",
+          "decoded_body_bytes": 5200
+        },
+        {
+          "path": "/v1/receiver.js",
+          "decoded_body_bytes": 5388
+        },
+        {
+          "path": "/.netlify/scripts/hud",
+          "decoded_body_bytes": 36372
+        },
+        {
+          "path": "/v1/fonts/casardi-pixel.woff",
+          "decoded_body_bytes": 33884
+        },
+        {
+          "path": "/v1/fonts/cinzel.woff",
+          "decoded_body_bytes": 52500
+        },
+        {
+          "path": "/routing.json",
+          "decoded_body_bytes": 99
+        },
+        {
+          "path": "/v1/fonts/garamond.woff",
+          "decoded_body_bytes": 274804
+        },
+        {
+          "path": "/v1/images/casardi-photo.jpg",
+          "decoded_body_bytes": 54412
+        }
+      ],
+      "javascript_page_errors": [],
+      "required_visible_font_retry": false,
+      "browser_document_verification": {
+        "Netlify_HUD_tags": 1,
+        "Netlify_hosting_comments": 1,
+        "original_HTML_exact_after_these_only": true
+      },
+      "milliseconds": 7335
+    },
+    {
+      "engine": "firefox",
+      "fixture": "all_details_28_latin",
+      "result": "PASS",
+      "actual_public_Netlify_no_response_fixture": true,
+      "GitHub_and_all_other_HTTP_origins_prohibited": true,
+      "forbidden_origin_attempts": [],
+      "PNG_bytes": 667887,
+      "PNG_RGBA_sha256": "eac856792a440fc785470a47d9292a7890f17bbb6d5352049f42191b978c3c87",
+      "same_engine_pixels_equal_immutable_original": true,
+      "PNG_3000x2000_300dpi_and_original_credits": true,
+      "credits_TXT_download_bytes": 13353,
+      "HTTP_requests_before_reloads": 21,
+      "decoded_HTTP_body_bytes_before_reloads": 1009296,
+      "resources": [
+        {
+          "path": "/v1/",
+          "decoded_body_bytes": 5527
+        },
+        {
+          "path": "/v1/fonts.css",
+          "decoded_body_bytes": 412
+        },
+        {
+          "path": "/v1/receiver.css",
+          "decoded_body_bytes": 2295
+        },
+        {
+          "path": "/v1/sprites.js",
+          "decoded_body_bytes": 39356
+        },
+        {
+          "path": "/v1/data.js",
+          "decoded_body_bytes": 414568
+        },
+        {
+          "path": "/v1/composition.js",
+          "decoded_body_bytes": 7892
+        },
+        {
+          "path": "/v1/render.js",
+          "decoded_body_bytes": 24368
+        },
+        {
+          "path": "/.netlify/scripts/hud",
+          "decoded_body_bytes": 36372
+        },
+        {
+          "path": "/v1/receiver.js",
+          "decoded_body_bytes": 5388
+        },
+        {
+          "path": "/v1/wire.js",
+          "decoded_body_bytes": 5200
+        },
+        {
+          "path": "/v1/fonts/cinzel.woff",
+          "decoded_body_bytes": 52500
+        },
+        {
+          "path": "/v1/fonts/casardi-pixel.woff",
+          "decoded_body_bytes": 33884
+        },
+        {
+          "path": "/routing.json",
+          "decoded_body_bytes": 99
+        },
+        {
+          "path": "/v1/fonts/garamond.woff",
+          "decoded_body_bytes": 274804
+        },
+        {
+          "path": "/v1/images/pantheon-nes.png",
+          "decoded_body_bytes": 73410
+        },
+        {
+          "path": "/v1/stickers/teatro-nes.png",
+          "decoded_body_bytes": 5093
+        },
+        {
+          "path": "/v1/stickers/lira-nes.png",
+          "decoded_body_bytes": 7201
+        },
+        {
+          "path": "/v1/stickers/capitello-nes.png",
+          "decoded_body_bytes": 5232
+        },
+        {
+          "path": "/v1/stickers/alloro-nes.png",
+          "decoded_body_bytes": 5232
+        },
+        {
+          "path": "/v1/stickers/pegaso-nes.png",
+          "decoded_body_bytes": 6038
+        },
+        {
+          "path": "/v1/stickers/libro-nes.png",
+          "decoded_body_bytes": 4425
+        }
+      ],
+      "javascript_page_errors": [],
+      "required_visible_font_retry": false,
+      "browser_document_verification": {
+        "Netlify_HUD_tags": 1,
+        "Netlify_hosting_comments": 1,
+        "original_HTML_exact_after_these_only": true
+      },
+      "milliseconds": 1694
+    },
+    {
+      "engine": "firefox",
+      "fixture": "worst_28_four_byte_symbols",
+      "result": "PASS",
+      "actual_public_Netlify_no_response_fixture": true,
+      "GitHub_and_all_other_HTTP_origins_prohibited": true,
+      "forbidden_origin_attempts": [],
+      "PNG_bytes": 669425,
+      "PNG_RGBA_sha256": "b8c49eaae4bbe55e41cc966ee0214e1780f922d35697f140ef0e8adbe136f838",
+      "same_engine_pixels_equal_immutable_original": true,
+      "PNG_3000x2000_300dpi_and_original_credits": true,
+      "credits_TXT_download_bytes": 13353,
+      "HTTP_requests_before_reloads": 21,
+      "decoded_HTTP_body_bytes_before_reloads": 1009296,
+      "resources": [
+        {
+          "path": "/v1/",
+          "decoded_body_bytes": 5527
+        },
+        {
+          "path": "/v1/receiver.css",
+          "decoded_body_bytes": 2295
+        },
+        {
+          "path": "/v1/fonts.css",
+          "decoded_body_bytes": 412
+        },
+        {
+          "path": "/v1/data.js",
+          "decoded_body_bytes": 414568
+        },
+        {
+          "path": "/v1/sprites.js",
+          "decoded_body_bytes": 39356
+        },
+        {
+          "path": "/v1/composition.js",
+          "decoded_body_bytes": 7892
+        },
+        {
+          "path": "/v1/render.js",
+          "decoded_body_bytes": 24368
+        },
+        {
+          "path": "/v1/wire.js",
+          "decoded_body_bytes": 5200
+        },
+        {
+          "path": "/v1/receiver.js",
+          "decoded_body_bytes": 5388
+        },
+        {
+          "path": "/.netlify/scripts/hud",
+          "decoded_body_bytes": 36372
+        },
+        {
+          "path": "/v1/fonts/casardi-pixel.woff",
+          "decoded_body_bytes": 33884
+        },
+        {
+          "path": "/v1/fonts/cinzel.woff",
+          "decoded_body_bytes": 52500
+        },
+        {
+          "path": "/routing.json",
+          "decoded_body_bytes": 99
+        },
+        {
+          "path": "/v1/fonts/garamond.woff",
+          "decoded_body_bytes": 274804
+        },
+        {
+          "path": "/v1/images/pantheon-nes.png",
+          "decoded_body_bytes": 73410
+        },
+        {
+          "path": "/v1/stickers/teatro-nes.png",
+          "decoded_body_bytes": 5093
+        },
+        {
+          "path": "/v1/stickers/alloro-nes.png",
+          "decoded_body_bytes": 5232
+        },
+        {
+          "path": "/v1/stickers/pegaso-nes.png",
+          "decoded_body_bytes": 6038
+        },
+        {
+          "path": "/v1/stickers/lira-nes.png",
+          "decoded_body_bytes": 7201
+        },
+        {
+          "path": "/v1/stickers/libro-nes.png",
+          "decoded_body_bytes": 4425
+        },
+        {
+          "path": "/v1/stickers/capitello-nes.png",
+          "decoded_body_bytes": 5232
+        }
+      ],
+      "javascript_page_errors": [],
+      "required_visible_font_retry": false,
+      "browser_document_verification": {
+        "Netlify_HUD_tags": 1,
+        "Netlify_hosting_comments": 1,
+        "original_HTML_exact_after_these_only": true
+      },
+      "milliseconds": 1138
+    },
+    {
+      "engine": "firefox",
+      "fixture": "photo_foro_all_details_multiscript",
+      "result": "PASS",
+      "actual_public_Netlify_no_response_fixture": true,
+      "GitHub_and_all_other_HTTP_origins_prohibited": true,
+      "forbidden_origin_attempts": [],
+      "PNG_bytes": 10909067,
+      "PNG_RGBA_sha256": "79250449416494d7bc5de7d493b38ee9c2f481bb4eadd71f2491cdab0f8af778",
+      "same_engine_pixels_equal_immutable_original": true,
+      "PNG_3000x2000_300dpi_and_original_credits": true,
+      "credits_TXT_download_bytes": 13318,
+      "HTTP_requests_before_reloads": 21,
+      "decoded_HTTP_body_bytes_before_reloads": 2834644,
+      "resources": [
+        {
+          "path": "/v1/",
+          "decoded_body_bytes": 5527
+        },
+        {
+          "path": "/.netlify/scripts/hud",
+          "decoded_body_bytes": 36372
+        },
+        {
+          "path": "/v1/fonts.css",
+          "decoded_body_bytes": 412
+        },
+        {
+          "path": "/v1/receiver.css",
+          "decoded_body_bytes": 2295
+        },
+        {
+          "path": "/v1/data.js",
+          "decoded_body_bytes": 414568
+        },
+        {
+          "path": "/v1/sprites.js",
+          "decoded_body_bytes": 39356
+        },
+        {
+          "path": "/v1/render.js",
+          "decoded_body_bytes": 24368
+        },
+        {
+          "path": "/v1/composition.js",
+          "decoded_body_bytes": 7892
+        },
+        {
+          "path": "/v1/receiver.js",
+          "decoded_body_bytes": 5388
+        },
+        {
+          "path": "/v1/wire.js",
+          "decoded_body_bytes": 5200
+        },
+        {
+          "path": "/routing.json",
+          "decoded_body_bytes": 99
+        },
+        {
+          "path": "/v1/fonts/cinzel.woff",
+          "decoded_body_bytes": 52500
+        },
+        {
+          "path": "/v1/fonts/casardi-pixel.woff",
+          "decoded_body_bytes": 33884
+        },
+        {
+          "path": "/v1/fonts/garamond.woff",
+          "decoded_body_bytes": 274804
+        },
+        {
+          "path": "/v1/images/foro-photo.jpg",
+          "decoded_body_bytes": 1898758
+        },
+        {
+          "path": "/v1/stickers/teatro-photo.png",
+          "decoded_body_bytes": 5093
+        },
+        {
+          "path": "/v1/stickers/pegaso-photo.png",
+          "decoded_body_bytes": 6038
+        },
+        {
+          "path": "/v1/stickers/libro-photo.png",
+          "decoded_body_bytes": 4425
+        },
+        {
+          "path": "/v1/stickers/alloro-photo.png",
+          "decoded_body_bytes": 5232
+        },
+        {
+          "path": "/v1/stickers/lira-photo.png",
+          "decoded_body_bytes": 7201
+        },
+        {
+          "path": "/v1/stickers/capitello-photo.png",
+          "decoded_body_bytes": 5232
+        }
+      ],
+      "javascript_page_errors": [],
+      "required_visible_font_retry": false,
+      "browser_document_verification": {
+        "Netlify_HUD_tags": 1,
+        "Netlify_hosting_comments": 1,
+        "original_HTML_exact_after_these_only": true
+      },
+      "milliseconds": 4514
+    },
+    {
+      "engine": "webkit",
+      "fixture": "default",
+      "result": "PASS",
+      "actual_public_Netlify_no_response_fixture": true,
+      "GitHub_and_all_other_HTTP_origins_prohibited": true,
+      "forbidden_origin_attempts": [],
+      "PNG_bytes": 2466244,
+      "PNG_RGBA_sha256": "0c3c4fcfa72992141130f49b99b19a80b0f472d8106801508ad3e8e20bdc71a0",
+      "same_engine_pixels_equal_immutable_original": true,
+      "PNG_3000x2000_300dpi_and_original_credits": true,
+      "credits_TXT_download_bytes": 11508,
+      "HTTP_requests_before_reloads": 15,
+      "decoded_HTTP_body_bytes_before_reloads": 957077,
+      "resources": [
+        {
+          "path": "/v1/",
+          "decoded_body_bytes": 5527
+        },
+        {
+          "path": "/v1/fonts.css",
+          "decoded_body_bytes": 412
+        },
+        {
+          "path": "/v1/sprites.js",
+          "decoded_body_bytes": 39356
+        },
+        {
+          "path": "/v1/data.js",
+          "decoded_body_bytes": 414568
+        },
+        {
+          "path": "/v1/receiver.css",
+          "decoded_body_bytes": 2295
+        },
+        {
+          "path": "/v1/composition.js",
+          "decoded_body_bytes": 7892
+        },
+        {
+          "path": "/v1/render.js",
+          "decoded_body_bytes": 24368
+        },
+        {
+          "path": "/v1/wire.js",
+          "decoded_body_bytes": 5200
+        },
+        {
+          "path": "/v1/receiver.js",
+          "decoded_body_bytes": 5388
+        },
+        {
+          "path": "/.netlify/scripts/hud",
+          "decoded_body_bytes": 36372
+        },
+        {
+          "path": "/v1/fonts/casardi-pixel.woff",
+          "decoded_body_bytes": 33884
+        },
+        {
+          "path": "/v1/fonts/cinzel.woff",
+          "decoded_body_bytes": 52500
+        },
+        {
+          "path": "/routing.json",
+          "decoded_body_bytes": 99
+        },
+        {
+          "path": "/v1/fonts/garamond.woff",
+          "decoded_body_bytes": 274804
+        },
+        {
+          "path": "/v1/images/casardi-photo.jpg",
+          "decoded_body_bytes": 54412
+        }
+      ],
+      "javascript_page_errors": [],
+      "required_visible_font_retry": false,
+      "browser_document_verification": {
+        "Netlify_HUD_tags": 1,
+        "Netlify_hosting_comments": 1,
+        "original_HTML_exact_after_these_only": true
+      },
+      "milliseconds": 10602
+    },
+    {
+      "engine": "webkit",
+      "fixture": "all_details_28_latin",
+      "result": "PASS",
+      "actual_public_Netlify_no_response_fixture": true,
+      "GitHub_and_all_other_HTTP_origins_prohibited": true,
+      "forbidden_origin_attempts": [],
+      "PNG_bytes": 335980,
+      "PNG_RGBA_sha256": "adbc2149a7aedca8a725dc2b8490b84e69bd2a2a85501ed0321ff6a4cd697f2a",
+      "same_engine_pixels_equal_immutable_original": true,
+      "PNG_3000x2000_300dpi_and_original_credits": true,
+      "credits_TXT_download_bytes": 13353,
+      "HTTP_requests_before_reloads": 21,
+      "decoded_HTTP_body_bytes_before_reloads": 1009296,
+      "resources": [
+        {
+          "path": "/v1/",
+          "decoded_body_bytes": 5527
+        },
+        {
+          "path": "/v1/receiver.css",
+          "decoded_body_bytes": 2295
+        },
+        {
+          "path": "/v1/fonts.css",
+          "decoded_body_bytes": 412
+        },
+        {
+          "path": "/v1/data.js",
+          "decoded_body_bytes": 414568
+        },
+        {
+          "path": "/v1/sprites.js",
+          "decoded_body_bytes": 39356
+        },
+        {
+          "path": "/v1/composition.js",
+          "decoded_body_bytes": 7892
+        },
+        {
+          "path": "/v1/render.js",
+          "decoded_body_bytes": 24368
+        },
+        {
+          "path": "/v1/wire.js",
+          "decoded_body_bytes": 5200
+        },
+        {
+          "path": "/v1/receiver.js",
+          "decoded_body_bytes": 5388
+        },
+        {
+          "path": "/.netlify/scripts/hud",
+          "decoded_body_bytes": 36372
+        },
+        {
+          "path": "/v1/fonts/casardi-pixel.woff",
+          "decoded_body_bytes": 33884
+        },
+        {
+          "path": "/v1/fonts/cinzel.woff",
+          "decoded_body_bytes": 52500
+        },
+        {
+          "path": "/routing.json",
+          "decoded_body_bytes": 99
+        },
+        {
+          "path": "/v1/fonts/garamond.woff",
+          "decoded_body_bytes": 274804
+        },
+        {
+          "path": "/v1/images/pantheon-nes.png",
+          "decoded_body_bytes": 73410
+        },
+        {
+          "path": "/v1/stickers/teatro-nes.png",
+          "decoded_body_bytes": 5093
+        },
+        {
+          "path": "/v1/stickers/lira-nes.png",
+          "decoded_body_bytes": 7201
+        },
+        {
+          "path": "/v1/stickers/pegaso-nes.png",
+          "decoded_body_bytes": 6038
+        },
+        {
+          "path": "/v1/stickers/libro-nes.png",
+          "decoded_body_bytes": 4425
+        },
+        {
+          "path": "/v1/stickers/capitello-nes.png",
+          "decoded_body_bytes": 5232
+        },
+        {
+          "path": "/v1/stickers/alloro-nes.png",
+          "decoded_body_bytes": 5232
+        }
+      ],
+      "javascript_page_errors": [],
+      "required_visible_font_retry": false,
+      "browser_document_verification": {
+        "Netlify_HUD_tags": 1,
+        "Netlify_hosting_comments": 1,
+        "original_HTML_exact_after_these_only": true
+      },
+      "milliseconds": 4330
+    },
+    {
+      "engine": "webkit",
+      "fixture": "worst_28_four_byte_symbols",
+      "result": "PASS",
+      "actual_public_Netlify_no_response_fixture": true,
+      "GitHub_and_all_other_HTTP_origins_prohibited": true,
+      "forbidden_origin_attempts": [],
+      "PNG_bytes": 337915,
+      "PNG_RGBA_sha256": "6181ebcc3fc6dc343f04e28f10c03ed4bde85b777c8e45eb4739cf68b3179d6e",
+      "same_engine_pixels_equal_immutable_original": true,
+      "PNG_3000x2000_300dpi_and_original_credits": true,
+      "credits_TXT_download_bytes": 13353,
+      "HTTP_requests_before_reloads": 21,
+      "decoded_HTTP_body_bytes_before_reloads": 1009296,
+      "resources": [
+        {
+          "path": "/v1/",
+          "decoded_body_bytes": 5527
+        },
+        {
+          "path": "/v1/fonts.css",
+          "decoded_body_bytes": 412
+        },
+        {
+          "path": "/v1/receiver.css",
+          "decoded_body_bytes": 2295
+        },
+        {
+          "path": "/v1/data.js",
+          "decoded_body_bytes": 414568
+        },
+        {
+          "path": "/v1/sprites.js",
+          "decoded_body_bytes": 39356
+        },
+        {
+          "path": "/v1/composition.js",
+          "decoded_body_bytes": 7892
+        },
+        {
+          "path": "/v1/render.js",
+          "decoded_body_bytes": 24368
+        },
+        {
+          "path": "/.netlify/scripts/hud",
+          "decoded_body_bytes": 36372
+        },
+        {
+          "path": "/v1/receiver.js",
+          "decoded_body_bytes": 5388
+        },
+        {
+          "path": "/v1/wire.js",
+          "decoded_body_bytes": 5200
+        },
+        {
+          "path": "/v1/fonts/casardi-pixel.woff",
+          "decoded_body_bytes": 33884
+        },
+        {
+          "path": "/v1/fonts/cinzel.woff",
+          "decoded_body_bytes": 52500
+        },
+        {
+          "path": "/routing.json",
+          "decoded_body_bytes": 99
+        },
+        {
+          "path": "/v1/fonts/garamond.woff",
+          "decoded_body_bytes": 274804
+        },
+        {
+          "path": "/v1/images/pantheon-nes.png",
+          "decoded_body_bytes": 73410
+        },
+        {
+          "path": "/v1/stickers/teatro-nes.png",
+          "decoded_body_bytes": 5093
+        },
+        {
+          "path": "/v1/stickers/alloro-nes.png",
+          "decoded_body_bytes": 5232
+        },
+        {
+          "path": "/v1/stickers/pegaso-nes.png",
+          "decoded_body_bytes": 6038
+        },
+        {
+          "path": "/v1/stickers/lira-nes.png",
+          "decoded_body_bytes": 7201
+        },
+        {
+          "path": "/v1/stickers/libro-nes.png",
+          "decoded_body_bytes": 4425
+        },
+        {
+          "path": "/v1/stickers/capitello-nes.png",
+          "decoded_body_bytes": 5232
+        }
+      ],
+      "javascript_page_errors": [],
+      "required_visible_font_retry": false,
+      "browser_document_verification": {
+        "Netlify_HUD_tags": 1,
+        "Netlify_hosting_comments": 1,
+        "original_HTML_exact_after_these_only": true
+      },
+      "milliseconds": 1299
+    },
+    {
+      "engine": "webkit",
+      "fixture": "photo_foro_all_details_multiscript",
+      "result": "PASS",
+      "actual_public_Netlify_no_response_fixture": true,
+      "GitHub_and_all_other_HTTP_origins_prohibited": true,
+      "forbidden_origin_attempts": [],
+      "PNG_bytes": 11031944,
+      "PNG_RGBA_sha256": "e2501fed8d0781f23aebfa3ee293217c0c73c2ed2683945ed7bba5dedb52fd7b",
+      "same_engine_pixels_equal_immutable_original": true,
+      "PNG_3000x2000_300dpi_and_original_credits": true,
+      "credits_TXT_download_bytes": 13318,
+      "HTTP_requests_before_reloads": 21,
+      "decoded_HTTP_body_bytes_before_reloads": 2834644,
+      "resources": [
+        {
+          "path": "/v1/",
+          "decoded_body_bytes": 5527
+        },
+        {
+          "path": "/v1/fonts.css",
+          "decoded_body_bytes": 412
+        },
+        {
+          "path": "/v1/receiver.css",
+          "decoded_body_bytes": 2295
+        },
+        {
+          "path": "/v1/sprites.js",
+          "decoded_body_bytes": 39356
+        },
+        {
+          "path": "/v1/data.js",
+          "decoded_body_bytes": 414568
+        },
+        {
+          "path": "/v1/composition.js",
+          "decoded_body_bytes": 7892
+        },
+        {
+          "path": "/v1/wire.js",
+          "decoded_body_bytes": 5200
+        },
+        {
+          "path": "/.netlify/scripts/hud",
+          "decoded_body_bytes": 36372
+        },
+        {
+          "path": "/v1/receiver.js",
+          "decoded_body_bytes": 5388
+        },
+        {
+          "path": "/v1/render.js",
+          "decoded_body_bytes": 24368
+        },
+        {
+          "path": "/v1/fonts/casardi-pixel.woff",
+          "decoded_body_bytes": 33884
+        },
+        {
+          "path": "/v1/fonts/cinzel.woff",
+          "decoded_body_bytes": 52500
+        },
+        {
+          "path": "/routing.json",
+          "decoded_body_bytes": 99
+        },
+        {
+          "path": "/v1/fonts/garamond.woff",
+          "decoded_body_bytes": 274804
+        },
+        {
+          "path": "/v1/images/foro-photo.jpg",
+          "decoded_body_bytes": 1898758
+        },
+        {
+          "path": "/v1/stickers/teatro-photo.png",
+          "decoded_body_bytes": 5093
+        },
+        {
+          "path": "/v1/stickers/alloro-photo.png",
+          "decoded_body_bytes": 5232
+        },
+        {
+          "path": "/v1/stickers/pegaso-photo.png",
+          "decoded_body_bytes": 6038
+        },
+        {
+          "path": "/v1/stickers/libro-photo.png",
+          "decoded_body_bytes": 4425
+        },
+        {
+          "path": "/v1/stickers/lira-photo.png",
+          "decoded_body_bytes": 7201
+        },
+        {
+          "path": "/v1/stickers/capitello-photo.png",
+          "decoded_body_bytes": 5232
+        }
+      ],
+      "javascript_page_errors": [],
+      "required_visible_font_retry": false,
+      "browser_document_verification": {
+        "Netlify_HUD_tags": 1,
+        "Netlify_hosting_comments": 1,
+        "original_HTML_exact_after_these_only": true
+      },
+      "milliseconds": 5853
+    }
+  ],
+  "viewports": [
+    {
+      "engine": "chromium",
+      "width": 320,
+      "no_horizontal_overflow": true,
+      "PNG_button_not_obstructed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 360,
+      "no_horizontal_overflow": true,
+      "PNG_button_not_obstructed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "no_horizontal_overflow": true,
+      "PNG_button_not_obstructed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 430,
+      "no_horizontal_overflow": true,
+      "PNG_button_not_obstructed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 768,
+      "no_horizontal_overflow": true,
+      "PNG_button_not_obstructed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 1024,
+      "no_horizontal_overflow": true,
+      "PNG_button_not_obstructed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "no_horizontal_overflow": true,
+      "PNG_button_not_obstructed": true
+    },
+    {
+      "engine": "firefox",
+      "width": 320,
+      "no_horizontal_overflow": true,
+      "PNG_button_not_obstructed": true
+    },
+    {
+      "engine": "firefox",
+      "width": 360,
+      "no_horizontal_overflow": true,
+      "PNG_button_not_obstructed": true
+    },
+    {
+      "engine": "firefox",
+      "width": 390,
+      "no_horizontal_overflow": true,
+      "PNG_button_not_obstructed": true
+    },
+    {
+      "engine": "firefox",
+      "width": 430,
+      "no_horizontal_overflow": true,
+      "PNG_button_not_obstructed": true
+    },
+    {
+      "engine": "firefox",
+      "width": 768,
+      "no_horizontal_overflow": true,
+      "PNG_button_not_obstructed": true
+    },
+    {
+      "engine": "firefox",
+      "width": 1024,
+      "no_horizontal_overflow": true,
+      "PNG_button_not_obstructed": true
+    },
+    {
+      "engine": "firefox",
+      "width": 1440,
+      "no_horizontal_overflow": true,
+      "PNG_button_not_obstructed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 320,
+      "no_horizontal_overflow": true,
+      "PNG_button_not_obstructed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 360,
+      "no_horizontal_overflow": true,
+      "PNG_button_not_obstructed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "no_horizontal_overflow": true,
+      "PNG_button_not_obstructed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 430,
+      "no_horizontal_overflow": true,
+      "PNG_button_not_obstructed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 768,
+      "no_horizontal_overflow": true,
+      "PNG_button_not_obstructed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 1024,
+      "no_horizontal_overflow": true,
+      "PNG_button_not_obstructed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "no_horizontal_overflow": true,
+      "PNG_button_not_obstructed": true
+    }
+  ],
+  "recovery": [
+    {
+      "engine": "chromium",
+      "failure_blocks_incomplete_PNG": true,
+      "real_other_host_link_preserves_token": true,
+      "retry_recovers_real_Netlify_PNG": true
+    },
+    {
+      "engine": "chromium",
+      "missing_token_clear_message": true
+    },
+    {
+      "engine": "firefox",
+      "failure_blocks_incomplete_PNG": true,
+      "real_other_host_link_preserves_token": true,
+      "retry_recovers_real_Netlify_PNG": true
+    },
+    {
+      "engine": "firefox",
+      "missing_token_clear_message": true
+    },
+    {
+      "engine": "webkit",
+      "failure_blocks_incomplete_PNG": true,
+      "real_other_host_link_preserves_token": true,
+      "retry_recovers_real_Netlify_PNG": true
+    },
+    {
+      "engine": "webkit",
+      "missing_token_clear_message": true
+    }
+  ],
+  "provider_console_diagnostics": [
+    {
+      "engine": "chromium",
+      "fixture": "default",
+      "messages": [
+        {
+          "type": "error",
+          "text": "Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-3y5TlF5zG6/2W5bLJcFMMnGWSDYZMPAJMXGh07elcnY='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+        },
+        {
+          "type": "error",
+          "text": "Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'sha256-ffjogHt51rViVeOUJIGuksanMDyyIYr9OlGXDeLeeQk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+        },
+        {
+          "type": "error",
+          "text": "Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-3y5TlF5zG6/2W5bLJcFMMnGWSDYZMPAJMXGh07elcnY='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+        },
+        {
+          "type": "error",
+          "text": "Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'sha256-ffjogHt51rViVeOUJIGuksanMDyyIYr9OlGXDeLeeQk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+        },
+        {
+          "type": "error",
+          "text": "Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-3y5TlF5zG6/2W5bLJcFMMnGWSDYZMPAJMXGh07elcnY='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+        },
+        {
+          "type": "error",
+          "text": "Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'sha256-ffjogHt51rViVeOUJIGuksanMDyyIYr9OlGXDeLeeQk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "fixture": "all_details_28_latin",
+      "messages": [
+        {
+          "type": "error",
+          "text": "Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-3y5TlF5zG6/2W5bLJcFMMnGWSDYZMPAJMXGh07elcnY='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+        },
+        {
+          "type": "error",
+          "text": "Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'sha256-ffjogHt51rViVeOUJIGuksanMDyyIYr9OlGXDeLeeQk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "fixture": "worst_28_four_byte_symbols",
+      "messages": [
+        {
+          "type": "error",
+          "text": "Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-3y5TlF5zG6/2W5bLJcFMMnGWSDYZMPAJMXGh07elcnY='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+        },
+        {
+          "type": "error",
+          "text": "Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'sha256-ffjogHt51rViVeOUJIGuksanMDyyIYr9OlGXDeLeeQk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "fixture": "photo_foro_all_details_multiscript",
+      "messages": [
+        {
+          "type": "error",
+          "text": "Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-3y5TlF5zG6/2W5bLJcFMMnGWSDYZMPAJMXGh07elcnY='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+        },
+        {
+          "type": "error",
+          "text": "Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'sha256-ffjogHt51rViVeOUJIGuksanMDyyIYr9OlGXDeLeeQk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "fixture": "largest_photo_seven_distinct_decorations",
+      "messages": [
+        {
+          "type": "error",
+          "text": "Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-3y5TlF5zG6/2W5bLJcFMMnGWSDYZMPAJMXGh07elcnY='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+        },
+        {
+          "type": "error",
+          "text": "Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'sha256-ffjogHt51rViVeOUJIGuksanMDyyIYr9OlGXDeLeeQk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+        }
+      ]
+    },
+    {
+      "engine": "firefox",
+      "fixture": "default",
+      "messages": [
+        {
+          "type": "error",
+          "text": "[JavaScript Error: \"Content-Security-Policy: The page’s settings blocked an inline style (style-src-elem) from being applied because it violates the following directive: “style-src 'self'”. Consider using a hash ('sha256-3y5TlF5zG6/2W5bLJcFMMnGWSDYZMPAJMXGh07elcnY=', requires 'unsafe-hashes' for style attributes) or a nonce.\" {file: \"about:srcdoc\" line: 1}]"
+        },
+        {
+          "type": "error",
+          "text": "[JavaScript Error: \"Content-Security-Policy: The page’s settings blocked an inline script (script-src-elem) from being executed because it violates the following directive: “script-src 'self' 'sha256-ffjogHt51rViVeOUJIGuksanMDyyIYr9OlGXDeLeeQk='”. Consider using a hash ('sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw=') or a nonce.\" {file: \"about:srcdoc\" line: 80}]"
+        },
+        {
+          "type": "error",
+          "text": "[JavaScript Error: \"Content-Security-Policy: The page’s settings blocked an inline style (style-src-elem) from being applied because it violates the following directive: “style-src 'self'”. Consider using a hash ('sha256-3y5TlF5zG6/2W5bLJcFMMnGWSDYZMPAJMXGh07elcnY=', requires 'unsafe-hashes' for style attributes) or a nonce.\" {file: \"about:srcdoc\" line: 1}]"
+        },
+        {
+          "type": "error",
+          "text": "[JavaScript Error: \"Content-Security-Policy: The page’s settings blocked an inline script (script-src-elem) from being executed because it violates the following directive: “script-src 'self' 'sha256-ffjogHt51rViVeOUJIGuksanMDyyIYr9OlGXDeLeeQk='”. Consider using a hash ('sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw=') or a nonce.\" {file: \"about:srcdoc\" line: 80}]"
+        },
+        {
+          "type": "error",
+          "text": "[JavaScript Error: \"Content-Security-Policy: The page’s settings blocked an inline style (style-src-elem) from being applied because it violates the following directive: “style-src 'self'”. Consider using a hash ('sha256-3y5TlF5zG6/2W5bLJcFMMnGWSDYZMPAJMXGh07elcnY=', requires 'unsafe-hashes' for style attributes) or a nonce.\" {file: \"about:srcdoc\" line: 1}]"
+        },
+        {
+          "type": "error",
+          "text": "[JavaScript Error: \"Content-Security-Policy: The page’s settings blocked an inline script (script-src-elem) from being executed because it violates the following directive: “script-src 'self' 'sha256-ffjogHt51rViVeOUJIGuksanMDyyIYr9OlGXDeLeeQk='”. Consider using a hash ('sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw=') or a nonce.\" {file: \"about:srcdoc\" line: 80}]"
+        }
+      ]
+    },
+    {
+      "engine": "firefox",
+      "fixture": "all_details_28_latin",
+      "messages": [
+        {
+          "type": "error",
+          "text": "[JavaScript Error: \"Content-Security-Policy: The page’s settings blocked an inline style (style-src-elem) from being applied because it violates the following directive: “style-src 'self'”. Consider using a hash ('sha256-3y5TlF5zG6/2W5bLJcFMMnGWSDYZMPAJMXGh07elcnY=', requires 'unsafe-hashes' for style attributes) or a nonce.\" {file: \"about:srcdoc\" line: 1}]"
+        },
+        {
+          "type": "error",
+          "text": "[JavaScript Error: \"Content-Security-Policy: The page’s settings blocked an inline script (script-src-elem) from being executed because it violates the following directive: “script-src 'self' 'sha256-ffjogHt51rViVeOUJIGuksanMDyyIYr9OlGXDeLeeQk='”. Consider using a hash ('sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw=') or a nonce.\" {file: \"about:srcdoc\" line: 80}]"
+        }
+      ]
+    },
+    {
+      "engine": "firefox",
+      "fixture": "worst_28_four_byte_symbols",
+      "messages": [
+        {
+          "type": "error",
+          "text": "[JavaScript Error: \"Content-Security-Policy: The page’s settings blocked an inline style (style-src-elem) from being applied because it violates the following directive: “style-src 'self'”. Consider using a hash ('sha256-3y5TlF5zG6/2W5bLJcFMMnGWSDYZMPAJMXGh07elcnY=', requires 'unsafe-hashes' for style attributes) or a nonce.\" {file: \"about:srcdoc\" line: 1}]"
+        },
+        {
+          "type": "error",
+          "text": "[JavaScript Error: \"Content-Security-Policy: The page’s settings blocked an inline script (script-src-elem) from being executed because it violates the following directive: “script-src 'self' 'sha256-ffjogHt51rViVeOUJIGuksanMDyyIYr9OlGXDeLeeQk='”. Consider using a hash ('sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw=') or a nonce.\" {file: \"about:srcdoc\" line: 80}]"
+        }
+      ]
+    },
+    {
+      "engine": "firefox",
+      "fixture": "photo_foro_all_details_multiscript",
+      "messages": [
+        {
+          "type": "error",
+          "text": "[JavaScript Error: \"Content-Security-Policy: The page’s settings blocked an inline style (style-src-elem) from being applied because it violates the following directive: “style-src 'self'”. Consider using a hash ('sha256-3y5TlF5zG6/2W5bLJcFMMnGWSDYZMPAJMXGh07elcnY=', requires 'unsafe-hashes' for style attributes) or a nonce.\" {file: \"about:srcdoc\" line: 1}]"
+        },
+        {
+          "type": "error",
+          "text": "[JavaScript Error: \"Content-Security-Policy: The page’s settings blocked an inline script (script-src-elem) from being executed because it violates the following directive: “script-src 'self' 'sha256-ffjogHt51rViVeOUJIGuksanMDyyIYr9OlGXDeLeeQk='”. Consider using a hash ('sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw=') or a nonce.\" {file: \"about:srcdoc\" line: 80}]"
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "fixture": "default",
+      "messages": [
+        {
+          "type": "error",
+          "text": "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."
+        },
+        {
+          "type": "error",
+          "text": "Refused to execute a script because its hash, its nonce, or 'unsafe-inline' does not appear in the script-src directive of the Content Security Policy."
+        },
+        {
+          "type": "error",
+          "text": "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."
+        },
+        {
+          "type": "error",
+          "text": "Refused to execute a script because its hash, its nonce, or 'unsafe-inline' does not appear in the script-src directive of the Content Security Policy."
+        },
+        {
+          "type": "error",
+          "text": "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."
+        },
+        {
+          "type": "error",
+          "text": "Refused to execute a script because its hash, its nonce, or 'unsafe-inline' does not appear in the script-src directive of the Content Security Policy."
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "fixture": "all_details_28_latin",
+      "messages": [
+        {
+          "type": "error",
+          "text": "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."
+        },
+        {
+          "type": "error",
+          "text": "Refused to execute a script because its hash, its nonce, or 'unsafe-inline' does not appear in the script-src directive of the Content Security Policy."
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "fixture": "worst_28_four_byte_symbols",
+      "messages": [
+        {
+          "type": "error",
+          "text": "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."
+        },
+        {
+          "type": "error",
+          "text": "Refused to execute a script because its hash, its nonce, or 'unsafe-inline' does not appear in the script-src directive of the Content Security Policy."
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "fixture": "photo_foro_all_details_multiscript",
+      "messages": [
+        {
+          "type": "error",
+          "text": "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."
+        },
+        {
+          "type": "error",
+          "text": "Refused to execute a script because its hash, its nonce, or 'unsafe-inline' does not appear in the script-src directive of the Content Security Policy."
+        }
+      ]
+    }
+  ],
+  "physical_phone_camera": "NOT TESTED",
+  "native_Windows": "NOT TESTED",
+  "billing_dashboard": "NOT ACCESSED; public injected metadata says free; current quota, payment settings and team usage are not inferred",
+  "observed_cold_load_recoveries": [],
+  "all_application_runtime_files_verified": true,
+  "root_public_without_login": true,
+  "public_Netlify_HD_download_cases": 13,
+  "runtime_independence_from_GitHub_verified": true,
+  "anonymous_access_without_login_verified": true,
+  "HTML_CSP_unchanged": true,
+  "provider_CSP_note": "Netlify public HUD creates a srcdoc iframe. Its inline style/script are refused by the existing strict application CSP in all three engines. These console messages are retained, not suppressed. No application pageerror; actual PNG/TXT, 21 viewport checks and unobstructed download control verified. No badge-hiding code, CSP weakening or paid feature was added.",
+  "no_personal_fragment_or_payload_in_HTTP": true,
+  "cold_load_retry_count": 0,
+  "cold_load_note": "A prior complete attempt and an independent eight-load WebKit probe observed an intermittent fonts-not-ready refusal with no failed HTTP requests. Existing visible Retry recovered in the probe. This is retained as an unresolved WebKit startup limitation, NOT blamed on connectivity or silently fixed.",
+  "seconds": 83.65
+}

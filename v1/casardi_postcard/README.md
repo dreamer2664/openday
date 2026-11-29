@@ -4,9 +4,9 @@
 
 Avvio nuovo: **`AVVIA_CARTOLINA_QR_STATICO.exe`**, oppure direttamente l’HTML completo. Il nuovo ZIP contiene soltanto un avvio locale e il creatore completo: **nessun servizio HTTP, Cloudflare/ngrok, backend o database**. Sul PC non serve Internet; sul telefono sì per caricare il ricevitore pubblico e generare il PNG 3000 × 2000.
 
-**[Guida QR statico](docs/QR_STATICO.md)** · **[Netlify: passaggio obbligatorio del proprietario](docs/NETLIFY_PASSAGGIO_PROPRIETARIO.md)** · [Collaudi](TEST_REPORT.md)
+**[Guida QR statico](docs/QR_STATICO.md)** · **[Netlify attivo e collaudi](docs/NETLIFY_PASSAGGIO_PROPRIETARIO.md)** · [Collaudi](TEST_REPORT.md)
 
-Il QR contiene la ricetta completa, non il file binario del PC: stessi dettagli e risorse originali, ma possibili differenze nei pixel fra browser. Non scade dopo dieci minuti e non è revocato da Nuova cartolina. Nessun dato personale superfluo. La riserva Netlify non viene mostrata finché non è realmente autorizzata, pubblica e verificata.
+Il QR contiene la ricetta completa, non il file binario del PC: stessi dettagli e risorse originali, ma possibili differenze nei pixel fra browser. Non scade dopo dieci minuti e non è revocato da Nuova cartolina. Nessun dato personale superfluo. **Riserva Netlify ora attiva e verificata:** https://ricevitore.netlify.app/v1/. Il nuovo pacchetto `Cartolina_Casardi_QR_Doppio_GitHub_Netlify_2026-27.zip` mostra due QR con lo stesso stato; il precedente pacchetto a un solo QR resta conservato. Nessun nuovo upload Netlify richiesto.
 
 Il sito EIPASS `openday/main:/docs` resta distinto; la ricezione usa un repository dedicato. I nuovi report sono `docs/test-results/static-qr-*.json` e `static-launcher-*.json`, senza ribattezzare i vecchi test. Il difetto Android/Arena resta non dichiarato risolto. L’esecuzione nativa Windows e i telefoni fisici non sono stati provati.
 

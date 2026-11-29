@@ -21,7 +21,7 @@ La cartella `/v1/` è una pubblicazione congelata del formato v1/revisione `2157
 
 ## Copia Netlify indipendente
 
-Questo stesso contenuto può essere pubblicato come sito statico, senza build, funzioni, form o database. `_headers` e `netlify.toml` sono per Netlify; GitHub Pages non applica `_headers`. Prima dell’uso verificare piano Free senza addebiti automatici, quota disponibile, sito **Public**, badge eventualmente obbligatorio dei nuovi progetti Free e apertura anonima in un browser pulito. Non è previsto un failover automatico prima del caricamento dell’HTML. Finché il proprietario non completa il passaggio account/visibilità e non viene verificata una vera URL, non esiste una riserva Netlify attiva.
+Questo stesso contenuto può essere pubblicato come sito statico, senza build, funzioni, form o database. `_headers` e `netlify.toml` sono per Netlify; GitHub Pages non applica `_headers`. Prima dell’uso verificare piano Free senza addebiti automatici, quota disponibile, sito **Public**, badge eventualmente obbligatorio dei nuovi progetti Free e apertura anonima in un browser pulito. Non è previsto un failover automatico prima del caricamento dell’HTML. **Riserva effettiva ora pubblicata e verificata:** https://ricevitore.netlify.app/v1/. Tredici PNG HD e TXT realmente scaricati nei tre motori con ogni altro origin HTTP proibito. Lo script del badge del fornitore viene aggiunto all’HTML; gli inline del suo iframe sono bloccati dalla CSP esistente, senza cambi di policy o rimozioni del badge. Nessuna dipendenza runtime da GitHub. Un rifiuto intermittente dei font in WebKit automatizzato è documentato e recuperabile con Riprova; non si dichiara risolto. Quota/account privato non ispezionati.
 
 ## Licenze, non tutte MIT/CC0
 

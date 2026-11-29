@@ -56,7 +56,7 @@ async def main(a):
         report['checks'].append({'engine':engine,'scope':'Independent backup HTTPS origin fixture with GitHub disallowed','fixture':f['label'],'requests':len(seen),'non_backup_origin_requests':0,'PNG_pixels_match_original_same_engine':True,'result':'PASS'})
        finally:await ctx.close()
      finally:await browser.close()
-   assert not report['javascript_errors'],report['javascript_errors'];report.update(result='PASS',Windows_ZIP_sha256=sha(a.windows.read_bytes()),Netlify_ZIP_sha256=sha(a.netlify.read_bytes()),Windows_actual_execution='NOT TESTED',Netlify_actual_deployment='NOT DEPLOYED; owner authorization required',physical_phone_camera='NOT TESTED')
+   assert not report['javascript_errors'],report['javascript_errors'];report.update(result='PASS',Windows_ZIP_sha256=sha(a.windows.read_bytes()),Netlify_ZIP_sha256=sha(a.netlify.read_bytes()),Windows_actual_execution='NOT TESTED',Netlify_actual_deployment='Not exercised by this archive fixture harness; actual owner deployment separately verified in static-qr-netlify-https.json',physical_phone_camera='NOT TESTED')
  except Exception as e:report.update(error=str(e),traceback=traceback.format_exc());print(report['traceback'],flush=True)
  report['seconds']=round(time.monotonic()-start,2);(OUT/'static-qr-extracted-smoke.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');print(json.dumps({k:v for k,v in report.items() if k not in ['checks','traceback']},ensure_ascii=False,indent=2));return 0 if report['result']=='PASS' else 1
 if __name__=='__main__':

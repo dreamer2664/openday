@@ -11,7 +11,7 @@
       "headers": {
         "Content-Type": "application/octet-stream",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-0\"",
+        "ETag": "\"6b0c280d-0\"",
         "Server": "GitHub.com"
       }
     },
@@ -23,19 +23,19 @@
       "headers": {
         "Content-Type": "application/octet-stream",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-87f\"",
+        "ETag": "\"6b0c280d-87f\"",
         "Server": "GitHub.com"
       }
     },
     {
       "path": "README.md",
       "HTTP": 200,
-      "bytes": 3363,
-      "sha256": "6f87f789c973f6da09e46a7116b1942e4c948d2bd018b2bdab846f939c4da334",
+      "bytes": 3767,
+      "sha256": "d9294bc8584133602875d06a156b70337bd821dd28b1c1b1e43ec1a92bddc712",
       "headers": {
         "Content-Type": "text/markdown; charset=utf-8",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-d23\"",
+        "ETag": "\"6b0c280d-eb7\"",
         "Server": "GitHub.com"
       }
     },
@@ -47,7 +47,7 @@
       "headers": {
         "Content-Type": "text/markdown; charset=utf-8",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-ab14\"",
+        "ETag": "\"6b0c280d-ab14\"",
         "Server": "GitHub.com"
       }
     },
@@ -59,7 +59,7 @@
       "headers": {
         "Content-Type": "application/octet-stream",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-124\"",
+        "ETag": "\"6b0c280d-124\"",
         "Server": "GitHub.com"
       }
     },
@@ -71,7 +71,7 @@
       "headers": {
         "Content-Type": "text/html; charset=utf-8",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-2f7\"",
+        "ETag": "\"6b0c280d-2f7\"",
         "Server": "GitHub.com"
       }
     },
@@ -83,19 +83,19 @@
       "headers": {
         "Content-Type": "application/toml",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-6b\"",
+        "ETag": "\"6b0c280d-6b\"",
         "Server": "GitHub.com"
       }
     },
     {
       "path": "routing.json",
       "HTTP": 200,
-      "bytes": 99,
-      "sha256": "e28e73eabec4b3c997d315c1bcb81edefc288bff1765d78bea2b34c8a413b7af",
+      "bytes": 131,
+      "sha256": "4aea3c24b3412e1f8a5bb66be262d417fcd842f5fab1fdab0ae4da093faa7498",
       "headers": {
         "Content-Type": "application/json; charset=utf-8",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-63\"",
+        "ETag": "\"6b0c280d-83\"",
         "Server": "GitHub.com"
       }
     },
@@ -107,7 +107,7 @@
       "headers": {
         "Content-Type": "application/javascript; charset=utf-8",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-1ed4\"",
+        "ETag": "\"6b0c280d-1ed4\"",
         "Server": "GitHub.com"
       }
     },
@@ -119,7 +119,7 @@
       "headers": {
         "Content-Type": "application/javascript; charset=utf-8",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-65368\"",
+        "ETag": "\"6b0c280d-65368\"",
         "Server": "GitHub.com"
       }
     },
@@ -131,7 +131,7 @@
       "headers": {
         "Content-Type": "font/woff",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-845c\"",
+        "ETag": "\"6b0c280d-845c\"",
         "Server": "GitHub.com"
       }
     },
@@ -143,7 +143,7 @@
       "headers": {
         "Content-Type": "font/woff",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-cd14\"",
+        "ETag": "\"6b0c280d-cd14\"",
         "Server": "GitHub.com"
       }
     },
@@ -155,7 +155,7 @@
       "headers": {
         "Content-Type": "font/woff",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-43174\"",
+        "ETag": "\"6b0c280d-43174\"",
         "Server": "GitHub.com"
       }
     },
@@ -167,7 +167,7 @@
       "headers": {
         "Content-Type": "text/css; charset=utf-8",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-19c\"",
+        "ETag": "\"6b0c280d-19c\"",
         "Server": "GitHub.com"
       }
     },
@@ -179,7 +179,7 @@
       "headers": {
         "Content-Type": "image/png",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-117a7\"",
+        "ETag": "\"6b0c280d-117a7\"",
         "Server": "GitHub.com"
       }
     },
@@ -191,7 +191,7 @@
       "headers": {
         "Content-Type": "image/jpeg",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-1418f7\"",
+        "ETag": "\"6b0c280d-1418f7\"",
         "Server": "GitHub.com"
       }
     },
@@ -203,7 +203,7 @@
       "headers": {
         "Content-Type": "image/png",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-12ce7\"",
+        "ETag": "\"6b0c280d-12ce7\"",
         "Server": "GitHub.com"
       }
     },
@@ -215,7 +215,7 @@
       "headers": {
         "Content-Type": "image/jpeg",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-ff2f7\"",
+        "ETag": "\"6b0c280d-ff2f7\"",
         "Server": "GitHub.com"
       }
     },
@@ -227,7 +227,7 @@
       "headers": {
         "Content-Type": "image/png",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-1a03a\"",
+        "ETag": "\"6b0c280d-1a03a\"",
         "Server": "GitHub.com"
       }
     },
@@ -239,7 +239,7 @@
       "headers": {
         "Content-Type": "image/jpeg",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-d48c\"",
+        "ETag": "\"6b0c280d-d48c\"",
         "Server": "GitHub.com"
       }
     },
@@ -251,7 +251,7 @@
       "headers": {
         "Content-Type": "image/png",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-11c30\"",
+        "ETag": "\"6b0c280d-11c30\"",
         "Server": "GitHub.com"
       }
     },
@@ -263,7 +263,7 @@
       "headers": {
         "Content-Type": "image/jpeg",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-1339de\"",
+        "ETag": "\"6b0c280d-1339de\"",
         "Server": "GitHub.com"
       }
     },
@@ -275,7 +275,7 @@
       "headers": {
         "Content-Type": "image/png",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-10484\"",
+        "ETag": "\"6b0c280d-10484\"",
         "Server": "GitHub.com"
       }
     },
@@ -287,7 +287,7 @@
       "headers": {
         "Content-Type": "image/jpeg",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-e7a06\"",
+        "ETag": "\"6b0c280d-e7a06\"",
         "Server": "GitHub.com"
       }
     },
@@ -299,7 +299,7 @@
       "headers": {
         "Content-Type": "image/png",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-11644\"",
+        "ETag": "\"6b0c280d-11644\"",
         "Server": "GitHub.com"
       }
     },
@@ -311,7 +311,7 @@
       "headers": {
         "Content-Type": "image/jpeg",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-10f419\"",
+        "ETag": "\"6b0c280d-10f419\"",
         "Server": "GitHub.com"
       }
     },
@@ -323,7 +323,7 @@
       "headers": {
         "Content-Type": "image/png",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-1266e\"",
+        "ETag": "\"6b0c280d-1266e\"",
         "Server": "GitHub.com"
       }
     },
@@ -335,7 +335,7 @@
       "headers": {
         "Content-Type": "image/jpeg",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-1c2d36\"",
+        "ETag": "\"6b0c280d-1c2d36\"",
         "Server": "GitHub.com"
       }
     },
@@ -347,7 +347,7 @@
       "headers": {
         "Content-Type": "image/png",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-170a8\"",
+        "ETag": "\"6b0c280d-170a8\"",
         "Server": "GitHub.com"
       }
     },
@@ -359,7 +359,7 @@
       "headers": {
         "Content-Type": "image/jpeg",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-1cf906\"",
+        "ETag": "\"6b0c280d-1cf906\"",
         "Server": "GitHub.com"
       }
     },
@@ -371,7 +371,7 @@
       "headers": {
         "Content-Type": "image/png",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-144f3\"",
+        "ETag": "\"6b0c280d-144f3\"",
         "Server": "GitHub.com"
       }
     },
@@ -383,7 +383,7 @@
       "headers": {
         "Content-Type": "image/jpeg",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-146e7d\"",
+        "ETag": "\"6b0c280d-146e7d\"",
         "Server": "GitHub.com"
       }
     },
@@ -395,7 +395,7 @@
       "headers": {
         "Content-Type": "image/png",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-11ec2\"",
+        "ETag": "\"6b0c280d-11ec2\"",
         "Server": "GitHub.com"
       }
     },
@@ -407,7 +407,7 @@
       "headers": {
         "Content-Type": "image/jpeg",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-18f628\"",
+        "ETag": "\"6b0c280d-18f628\"",
         "Server": "GitHub.com"
       }
     },
@@ -419,7 +419,7 @@
       "headers": {
         "Content-Type": "image/png",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-10927\"",
+        "ETag": "\"6b0c280d-10927\"",
         "Server": "GitHub.com"
       }
     },
@@ -431,7 +431,7 @@
       "headers": {
         "Content-Type": "image/jpeg",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-120cdc\"",
+        "ETag": "\"6b0c280d-120cdc\"",
         "Server": "GitHub.com"
       }
     },
@@ -443,7 +443,7 @@
       "headers": {
         "Content-Type": "image/png",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-1411c\"",
+        "ETag": "\"6b0c280d-1411c\"",
         "Server": "GitHub.com"
       }
     },
@@ -455,7 +455,7 @@
       "headers": {
         "Content-Type": "image/jpeg",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-1129e5\"",
+        "ETag": "\"6b0c280d-1129e5\"",
         "Server": "GitHub.com"
       }
     },
@@ -467,7 +467,7 @@
       "headers": {
         "Content-Type": "text/html; charset=utf-8",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-1380\"",
+        "ETag": "\"6b0c280d-1380\"",
         "Server": "GitHub.com"
       }
     },
@@ -479,7 +479,7 @@
       "headers": {
         "Content-Type": "text/css; charset=utf-8",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-8f7\"",
+        "ETag": "\"6b0c280d-8f7\"",
         "Server": "GitHub.com"
       }
     },
@@ -491,7 +491,7 @@
       "headers": {
         "Content-Type": "application/javascript; charset=utf-8",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-150c\"",
+        "ETag": "\"6b0c280d-150c\"",
         "Server": "GitHub.com"
       }
     },
@@ -503,7 +503,7 @@
       "headers": {
         "Content-Type": "application/javascript; charset=utf-8",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-5f30\"",
+        "ETag": "\"6b0c280d-5f30\"",
         "Server": "GitHub.com"
       }
     },
@@ -515,7 +515,7 @@
       "headers": {
         "Content-Type": "application/javascript; charset=utf-8",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-99bc\"",
+        "ETag": "\"6b0c280d-99bc\"",
         "Server": "GitHub.com"
       }
     },
@@ -527,7 +527,7 @@
       "headers": {
         "Content-Type": "image/png",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-1470\"",
+        "ETag": "\"6b0c280d-1470\"",
         "Server": "GitHub.com"
       }
     },
@@ -539,7 +539,7 @@
       "headers": {
         "Content-Type": "image/png",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-1470\"",
+        "ETag": "\"6b0c280d-1470\"",
         "Server": "GitHub.com"
       }
     },
@@ -551,7 +551,7 @@
       "headers": {
         "Content-Type": "image/png",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-2089\"",
+        "ETag": "\"6b0c280d-2089\"",
         "Server": "GitHub.com"
       }
     },
@@ -563,7 +563,7 @@
       "headers": {
         "Content-Type": "image/png",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-2089\"",
+        "ETag": "\"6b0c280d-2089\"",
         "Server": "GitHub.com"
       }
     },
@@ -575,7 +575,7 @@
       "headers": {
         "Content-Type": "image/png",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-1470\"",
+        "ETag": "\"6b0c280d-1470\"",
         "Server": "GitHub.com"
       }
     },
@@ -587,7 +587,7 @@
       "headers": {
         "Content-Type": "image/png",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-1470\"",
+        "ETag": "\"6b0c280d-1470\"",
         "Server": "GitHub.com"
       }
     },
@@ -599,7 +599,7 @@
       "headers": {
         "Content-Type": "image/png",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-1149\"",
+        "ETag": "\"6b0c280d-1149\"",
         "Server": "GitHub.com"
       }
     },
@@ -611,7 +611,7 @@
       "headers": {
         "Content-Type": "image/png",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-1149\"",
+        "ETag": "\"6b0c280d-1149\"",
         "Server": "GitHub.com"
       }
     },
@@ -623,7 +623,7 @@
       "headers": {
         "Content-Type": "image/png",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-1c21\"",
+        "ETag": "\"6b0c280d-1c21\"",
         "Server": "GitHub.com"
       }
     },
@@ -635,7 +635,7 @@
       "headers": {
         "Content-Type": "image/png",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-1c21\"",
+        "ETag": "\"6b0c280d-1c21\"",
         "Server": "GitHub.com"
       }
     },
@@ -647,7 +647,7 @@
       "headers": {
         "Content-Type": "image/png",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-fb1\"",
+        "ETag": "\"6b0c280d-fb1\"",
         "Server": "GitHub.com"
       }
     },
@@ -659,7 +659,7 @@
       "headers": {
         "Content-Type": "image/png",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-3a24c\"",
+        "ETag": "\"6b0c280d-3a24c\"",
         "Server": "GitHub.com"
       }
     },
@@ -671,7 +671,7 @@
       "headers": {
         "Content-Type": "image/png",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-1796\"",
+        "ETag": "\"6b0c280d-1796\"",
         "Server": "GitHub.com"
       }
     },
@@ -683,7 +683,7 @@
       "headers": {
         "Content-Type": "image/png",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-1796\"",
+        "ETag": "\"6b0c280d-1796\"",
         "Server": "GitHub.com"
       }
     },
@@ -695,7 +695,7 @@
       "headers": {
         "Content-Type": "image/png",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-13e5\"",
+        "ETag": "\"6b0c280d-13e5\"",
         "Server": "GitHub.com"
       }
     },
@@ -707,7 +707,7 @@
       "headers": {
         "Content-Type": "image/png",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-13e5\"",
+        "ETag": "\"6b0c280d-13e5\"",
         "Server": "GitHub.com"
       }
     },
@@ -719,19 +719,19 @@
       "headers": {
         "Content-Type": "application/javascript; charset=utf-8",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-1450\"",
+        "ETag": "\"6b0c280d-1450\"",
         "Server": "GitHub.com"
       }
     },
     {
       "path": "MANIFEST.json",
       "HTTP": 200,
-      "bytes": 9750,
-      "sha256": "80aa42dc6d45c9943081c6e1ac85334dcb40352a6c1e9f15447c4f121a8af775",
+      "bytes": 9751,
+      "sha256": "25577c6b82fbc4e7e602a18083486c9be2541e88a132a08db732df97a72f0505",
       "headers": {
         "Content-Type": "application/json; charset=utf-8",
         "Cache-Control": "max-age=600",
-        "ETag": "\"6b0c0d94-2616\"",
+        "ETag": "\"6b0c280d-2617\"",
         "Server": "GitHub.com"
       }
     }
@@ -746,7 +746,7 @@
       "RGBA_sha256": "47b4f04fc6fc8b9c093705f9a68bb86837ceb4c278948b3373bd3037e7a85415",
       "same_engine_pixels_match_original": true,
       "HTTP_requests": 14,
-      "cold_HTTP_decoded_body_bytes": 920170,
+      "cold_HTTP_decoded_body_bytes": 920202,
       "resources": [
         {
           "path": "/cartolina-casardi-ricezione/v1/",
@@ -757,12 +757,12 @@
           "decoded_body_bytes": 412
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/receiver.js",
-          "decoded_body_bytes": 5388
+          "path": "/cartolina-casardi-ricezione/v1/receiver.css",
+          "decoded_body_bytes": 2295
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/wire.js",
-          "decoded_body_bytes": 5200
+          "path": "/cartolina-casardi-ricezione/v1/receiver.js",
+          "decoded_body_bytes": 5388
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/composition.js",
@@ -777,12 +777,16 @@
           "decoded_body_bytes": 24368
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/receiver.css",
-          "decoded_body_bytes": 2295
+          "path": "/cartolina-casardi-ricezione/v1/wire.js",
+          "decoded_body_bytes": 5200
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/data.js",
           "decoded_body_bytes": 414568
+        },
+        {
+          "path": "/cartolina-casardi-ricezione/routing.json",
+          "decoded_body_bytes": 131
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/fonts/casardi-pixel.woff",
@@ -793,10 +797,6 @@
           "decoded_body_bytes": 52500
         },
         {
-          "path": "/cartolina-casardi-ricezione/routing.json",
-          "decoded_body_bytes": 99
-        },
-        {
           "path": "/cartolina-casardi-ricezione/v1/fonts/garamond.woff",
           "decoded_body_bytes": 274804
         },
@@ -805,7 +805,7 @@
           "decoded_body_bytes": 54412
         }
       ],
-      "load_render_download_ms": 2213
+      "load_render_download_ms": 2317
     },
     {
       "engine": "chromium",
@@ -816,43 +816,43 @@
       "RGBA_sha256": "fb301255d356829368e363eba3c61fe47898d99020a460bcf6537d45af65522f",
       "same_engine_pixels_match_original": true,
       "HTTP_requests": 20,
-      "cold_HTTP_decoded_body_bytes": 972389,
+      "cold_HTTP_decoded_body_bytes": 972421,
       "resources": [
         {
           "path": "/cartolina-casardi-ricezione/v1/",
           "decoded_body_bytes": 4992
         },
         {
+          "path": "/cartolina-casardi-ricezione/v1/receiver.css",
+          "decoded_body_bytes": 2295
+        },
+        {
           "path": "/cartolina-casardi-ricezione/v1/fonts.css",
           "decoded_body_bytes": 412
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/receiver.css",
-          "decoded_body_bytes": 2295
+          "path": "/cartolina-casardi-ricezione/v1/data.js",
+          "decoded_body_bytes": 414568
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/composition.js",
           "decoded_body_bytes": 7892
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/sprites.js",
-          "decoded_body_bytes": 39356
-        },
-        {
-          "path": "/cartolina-casardi-ricezione/v1/receiver.js",
-          "decoded_body_bytes": 5388
-        },
-        {
           "path": "/cartolina-casardi-ricezione/v1/wire.js",
           "decoded_body_bytes": 5200
+        },
+        {
+          "path": "/cartolina-casardi-ricezione/v1/sprites.js",
+          "decoded_body_bytes": 39356
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/render.js",
           "decoded_body_bytes": 24368
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/data.js",
-          "decoded_body_bytes": 414568
+          "path": "/cartolina-casardi-ricezione/v1/receiver.js",
+          "decoded_body_bytes": 5388
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/fonts/casardi-pixel.woff",
@@ -868,7 +868,7 @@
         },
         {
           "path": "/cartolina-casardi-ricezione/routing.json",
-          "decoded_body_bytes": 99
+          "decoded_body_bytes": 131
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/images/pantheon-nes.png",
@@ -879,27 +879,27 @@
           "decoded_body_bytes": 5093
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/stickers/lira-nes.png",
-          "decoded_body_bytes": 7201
-        },
-        {
-          "path": "/cartolina-casardi-ricezione/v1/stickers/alloro-nes.png",
-          "decoded_body_bytes": 5232
-        },
-        {
-          "path": "/cartolina-casardi-ricezione/v1/stickers/pegaso-nes.png",
-          "decoded_body_bytes": 6038
-        },
-        {
           "path": "/cartolina-casardi-ricezione/v1/stickers/libro-nes.png",
           "decoded_body_bytes": 4425
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/stickers/capitello-nes.png",
           "decoded_body_bytes": 5232
+        },
+        {
+          "path": "/cartolina-casardi-ricezione/v1/stickers/lira-nes.png",
+          "decoded_body_bytes": 7201
+        },
+        {
+          "path": "/cartolina-casardi-ricezione/v1/stickers/pegaso-nes.png",
+          "decoded_body_bytes": 6038
+        },
+        {
+          "path": "/cartolina-casardi-ricezione/v1/stickers/alloro-nes.png",
+          "decoded_body_bytes": 5232
         }
       ],
-      "load_render_download_ms": 1110
+      "load_render_download_ms": 1176
     },
     {
       "engine": "chromium",
@@ -910,7 +910,7 @@
       "RGBA_sha256": "bd2b6dff15e81aead5678e05494b4055478c913a4201e50b6e7a14ee273294fa",
       "same_engine_pixels_match_original": true,
       "HTTP_requests": 20,
-      "cold_HTTP_decoded_body_bytes": 972389,
+      "cold_HTTP_decoded_body_bytes": 972421,
       "resources": [
         {
           "path": "/cartolina-casardi-ricezione/v1/",
@@ -929,20 +929,20 @@
           "decoded_body_bytes": 39356
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/composition.js",
-          "decoded_body_bytes": 7892
+          "path": "/cartolina-casardi-ricezione/v1/render.js",
+          "decoded_body_bytes": 24368
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/wire.js",
           "decoded_body_bytes": 5200
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/render.js",
-          "decoded_body_bytes": 24368
-        },
-        {
           "path": "/cartolina-casardi-ricezione/v1/receiver.js",
           "decoded_body_bytes": 5388
+        },
+        {
+          "path": "/cartolina-casardi-ricezione/v1/composition.js",
+          "decoded_body_bytes": 7892
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/data.js",
@@ -953,16 +953,16 @@
           "decoded_body_bytes": 33884
         },
         {
+          "path": "/cartolina-casardi-ricezione/routing.json",
+          "decoded_body_bytes": 131
+        },
+        {
           "path": "/cartolina-casardi-ricezione/v1/fonts/cinzel.woff",
           "decoded_body_bytes": 52500
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/fonts/garamond.woff",
           "decoded_body_bytes": 274804
-        },
-        {
-          "path": "/cartolina-casardi-ricezione/routing.json",
-          "decoded_body_bytes": 99
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/images/pantheon-nes.png",
@@ -973,27 +973,27 @@
           "decoded_body_bytes": 5093
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/stickers/alloro-nes.png",
-          "decoded_body_bytes": 5232
-        },
-        {
           "path": "/cartolina-casardi-ricezione/v1/stickers/pegaso-nes.png",
           "decoded_body_bytes": 6038
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/stickers/libro-nes.png",
-          "decoded_body_bytes": 4425
+          "path": "/cartolina-casardi-ricezione/v1/stickers/alloro-nes.png",
+          "decoded_body_bytes": 5232
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/stickers/lira-nes.png",
           "decoded_body_bytes": 7201
         },
         {
+          "path": "/cartolina-casardi-ricezione/v1/stickers/libro-nes.png",
+          "decoded_body_bytes": 4425
+        },
+        {
           "path": "/cartolina-casardi-ricezione/v1/stickers/capitello-nes.png",
           "decoded_body_bytes": 5232
         }
       ],
-      "load_render_download_ms": 531
+      "load_render_download_ms": 1205
     },
     {
       "engine": "chromium",
@@ -1004,59 +1004,59 @@
       "RGBA_sha256": "fb92b9088f15686ef0230a76ce37ee300352f1008ead7c47bea07d3e87ea3803",
       "same_engine_pixels_match_original": true,
       "HTTP_requests": 20,
-      "cold_HTTP_decoded_body_bytes": 2797737,
+      "cold_HTTP_decoded_body_bytes": 2797769,
       "resources": [
         {
           "path": "/cartolina-casardi-ricezione/v1/",
           "decoded_body_bytes": 4992
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/receiver.css",
-          "decoded_body_bytes": 2295
+          "path": "/cartolina-casardi-ricezione/v1/fonts.css",
+          "decoded_body_bytes": 412
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/sprites.js",
-          "decoded_body_bytes": 39356
+          "path": "/cartolina-casardi-ricezione/v1/receiver.css",
+          "decoded_body_bytes": 2295
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/wire.js",
           "decoded_body_bytes": 5200
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/composition.js",
-          "decoded_body_bytes": 7892
-        },
-        {
-          "path": "/cartolina-casardi-ricezione/v1/fonts.css",
-          "decoded_body_bytes": 412
-        },
-        {
-          "path": "/cartolina-casardi-ricezione/v1/data.js",
-          "decoded_body_bytes": 414568
+          "path": "/cartolina-casardi-ricezione/v1/sprites.js",
+          "decoded_body_bytes": 39356
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/render.js",
           "decoded_body_bytes": 24368
         },
         {
+          "path": "/cartolina-casardi-ricezione/v1/composition.js",
+          "decoded_body_bytes": 7892
+        },
+        {
           "path": "/cartolina-casardi-ricezione/v1/receiver.js",
           "decoded_body_bytes": 5388
         },
         {
-          "path": "/cartolina-casardi-ricezione/routing.json",
-          "decoded_body_bytes": 99
-        },
-        {
-          "path": "/cartolina-casardi-ricezione/v1/fonts/casardi-pixel.woff",
-          "decoded_body_bytes": 33884
+          "path": "/cartolina-casardi-ricezione/v1/data.js",
+          "decoded_body_bytes": 414568
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/fonts/cinzel.woff",
           "decoded_body_bytes": 52500
         },
         {
+          "path": "/cartolina-casardi-ricezione/v1/fonts/casardi-pixel.woff",
+          "decoded_body_bytes": 33884
+        },
+        {
           "path": "/cartolina-casardi-ricezione/v1/fonts/garamond.woff",
           "decoded_body_bytes": 274804
+        },
+        {
+          "path": "/cartolina-casardi-ricezione/routing.json",
+          "decoded_body_bytes": 131
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/images/foro-photo.jpg",
@@ -1067,11 +1067,7 @@
           "decoded_body_bytes": 5093
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/stickers/lira-photo.png",
-          "decoded_body_bytes": 7201
-        },
-        {
-          "path": "/cartolina-casardi-ricezione/v1/stickers/alloro-photo.png",
+          "path": "/cartolina-casardi-ricezione/v1/stickers/capitello-photo.png",
           "decoded_body_bytes": 5232
         },
         {
@@ -1079,15 +1075,19 @@
           "decoded_body_bytes": 4425
         },
         {
+          "path": "/cartolina-casardi-ricezione/v1/stickers/alloro-photo.png",
+          "decoded_body_bytes": 5232
+        },
+        {
           "path": "/cartolina-casardi-ricezione/v1/stickers/pegaso-photo.png",
           "decoded_body_bytes": 6038
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/stickers/capitello-photo.png",
-          "decoded_body_bytes": 5232
+          "path": "/cartolina-casardi-ricezione/v1/stickers/lira-photo.png",
+          "decoded_body_bytes": 7201
         }
       ],
-      "load_render_download_ms": 2916
+      "load_render_download_ms": 3043
     },
     {
       "engine": "chromium",
@@ -1098,7 +1098,7 @@
       "RGBA_sha256": "945a2f29c7c0369f136f21571777ea1b13ba7264f3eef3daf2b3e57f4f505da9",
       "same_engine_pixels_match_original": true,
       "HTTP_requests": 21,
-      "cold_HTTP_decoded_body_bytes": 3039797,
+      "cold_HTTP_decoded_body_bytes": 3039829,
       "resources": [
         {
           "path": "/cartolina-casardi-ricezione/v1/",
@@ -1109,32 +1109,32 @@
           "decoded_body_bytes": 412
         },
         {
+          "path": "/cartolina-casardi-ricezione/v1/receiver.css",
+          "decoded_body_bytes": 2295
+        },
+        {
           "path": "/cartolina-casardi-ricezione/v1/sprites.js",
           "decoded_body_bytes": 39356
+        },
+        {
+          "path": "/cartolina-casardi-ricezione/v1/data.js",
+          "decoded_body_bytes": 414568
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/composition.js",
           "decoded_body_bytes": 7892
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/receiver.css",
-          "decoded_body_bytes": 2295
-        },
-        {
-          "path": "/cartolina-casardi-ricezione/v1/receiver.js",
-          "decoded_body_bytes": 5388
+          "path": "/cartolina-casardi-ricezione/v1/render.js",
+          "decoded_body_bytes": 24368
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/wire.js",
           "decoded_body_bytes": 5200
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/render.js",
-          "decoded_body_bytes": 24368
-        },
-        {
-          "path": "/cartolina-casardi-ricezione/v1/data.js",
-          "decoded_body_bytes": 414568
+          "path": "/cartolina-casardi-ricezione/v1/receiver.js",
+          "decoded_body_bytes": 5388
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/fonts/casardi-pixel.woff",
@@ -1145,12 +1145,12 @@
           "decoded_body_bytes": 52500
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/fonts/garamond.woff",
-          "decoded_body_bytes": 274804
+          "path": "/cartolina-casardi-ricezione/routing.json",
+          "decoded_body_bytes": 131
         },
         {
-          "path": "/cartolina-casardi-ricezione/routing.json",
-          "decoded_body_bytes": 99
+          "path": "/cartolina-casardi-ricezione/v1/fonts/garamond.woff",
+          "decoded_body_bytes": 274804
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/images/foro-photo.jpg",
@@ -1161,20 +1161,20 @@
           "decoded_body_bytes": 5093
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/stickers/capitello-photo.png",
-          "decoded_body_bytes": 5232
-        },
-        {
-          "path": "/cartolina-casardi-ricezione/v1/stickers/alloro-photo.png",
-          "decoded_body_bytes": 5232
+          "path": "/cartolina-casardi-ricezione/v1/stickers/lira-photo.png",
+          "decoded_body_bytes": 7201
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/stickers/pegaso-photo.png",
           "decoded_body_bytes": 6038
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/stickers/lira-photo.png",
-          "decoded_body_bytes": 7201
+          "path": "/cartolina-casardi-ricezione/v1/stickers/capitello-photo.png",
+          "decoded_body_bytes": 5232
+        },
+        {
+          "path": "/cartolina-casardi-ricezione/v1/stickers/alloro-photo.png",
+          "decoded_body_bytes": 5232
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/stickers/astrolabio-photo.png",
@@ -1185,7 +1185,7 @@
           "decoded_body_bytes": 238156
         }
       ],
-      "load_render_download_ms": 4282
+      "load_render_download_ms": 6918
     },
     {
       "engine": "firefox",
@@ -1196,7 +1196,7 @@
       "RGBA_sha256": "95d695700176a508b466f3e6492afa38877e946d2c2d12eb2c7a4336a563f115",
       "same_engine_pixels_match_original": true,
       "HTTP_requests": 14,
-      "cold_HTTP_decoded_body_bytes": 920170,
+      "cold_HTTP_decoded_body_bytes": 920202,
       "resources": [
         {
           "path": "/cartolina-casardi-ricezione/v1/",
@@ -1207,24 +1207,16 @@
           "decoded_body_bytes": 412
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/sprites.js",
-          "decoded_body_bytes": 39356
-        },
-        {
-          "path": "/cartolina-casardi-ricezione/v1/receiver.js",
-          "decoded_body_bytes": 5388
-        },
-        {
-          "path": "/cartolina-casardi-ricezione/v1/data.js",
-          "decoded_body_bytes": 414568
+          "path": "/cartolina-casardi-ricezione/v1/receiver.css",
+          "decoded_body_bytes": 2295
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/wire.js",
           "decoded_body_bytes": 5200
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/receiver.css",
-          "decoded_body_bytes": 2295
+          "path": "/cartolina-casardi-ricezione/v1/data.js",
+          "decoded_body_bytes": 414568
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/composition.js",
@@ -1235,12 +1227,20 @@
           "decoded_body_bytes": 24368
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/fonts/cinzel.woff",
-          "decoded_body_bytes": 52500
+          "path": "/cartolina-casardi-ricezione/v1/sprites.js",
+          "decoded_body_bytes": 39356
+        },
+        {
+          "path": "/cartolina-casardi-ricezione/v1/receiver.js",
+          "decoded_body_bytes": 5388
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/fonts/casardi-pixel.woff",
           "decoded_body_bytes": 33884
+        },
+        {
+          "path": "/cartolina-casardi-ricezione/v1/fonts/cinzel.woff",
+          "decoded_body_bytes": 52500
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/fonts/garamond.woff",
@@ -1248,14 +1248,14 @@
         },
         {
           "path": "/cartolina-casardi-ricezione/routing.json",
-          "decoded_body_bytes": 99
+          "decoded_body_bytes": 131
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/images/casardi-photo.jpg",
           "decoded_body_bytes": 54412
         }
       ],
-      "load_render_download_ms": 2227
+      "load_render_download_ms": 3224
     },
     {
       "engine": "firefox",
@@ -1266,11 +1266,15 @@
       "RGBA_sha256": "eac856792a440fc785470a47d9292a7890f17bbb6d5352049f42191b978c3c87",
       "same_engine_pixels_match_original": true,
       "HTTP_requests": 20,
-      "cold_HTTP_decoded_body_bytes": 972389,
+      "cold_HTTP_decoded_body_bytes": 972421,
       "resources": [
         {
           "path": "/cartolina-casardi-ricezione/v1/",
           "decoded_body_bytes": 4992
+        },
+        {
+          "path": "/cartolina-casardi-ricezione/v1/fonts.css",
+          "decoded_body_bytes": 412
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/sprites.js",
@@ -1281,8 +1285,12 @@
           "decoded_body_bytes": 2295
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/fonts.css",
-          "decoded_body_bytes": 412
+          "path": "/cartolina-casardi-ricezione/v1/composition.js",
+          "decoded_body_bytes": 7892
+        },
+        {
+          "path": "/cartolina-casardi-ricezione/v1/render.js",
+          "decoded_body_bytes": 24368
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/data.js",
@@ -1293,32 +1301,24 @@
           "decoded_body_bytes": 5388
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/render.js",
-          "decoded_body_bytes": 24368
-        },
-        {
           "path": "/cartolina-casardi-ricezione/v1/wire.js",
           "decoded_body_bytes": 5200
-        },
-        {
-          "path": "/cartolina-casardi-ricezione/v1/composition.js",
-          "decoded_body_bytes": 7892
-        },
-        {
-          "path": "/cartolina-casardi-ricezione/v1/fonts/casardi-pixel.woff",
-          "decoded_body_bytes": 33884
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/fonts/cinzel.woff",
           "decoded_body_bytes": 52500
         },
         {
-          "path": "/cartolina-casardi-ricezione/routing.json",
-          "decoded_body_bytes": 99
+          "path": "/cartolina-casardi-ricezione/v1/fonts/casardi-pixel.woff",
+          "decoded_body_bytes": 33884
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/fonts/garamond.woff",
           "decoded_body_bytes": 274804
+        },
+        {
+          "path": "/cartolina-casardi-ricezione/routing.json",
+          "decoded_body_bytes": 131
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/images/pantheon-nes.png",
@@ -1333,6 +1333,10 @@
           "decoded_body_bytes": 5232
         },
         {
+          "path": "/cartolina-casardi-ricezione/v1/stickers/pegaso-nes.png",
+          "decoded_body_bytes": 6038
+        },
+        {
           "path": "/cartolina-casardi-ricezione/v1/stickers/lira-nes.png",
           "decoded_body_bytes": 7201
         },
@@ -1341,15 +1345,11 @@
           "decoded_body_bytes": 4425
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/stickers/pegaso-nes.png",
-          "decoded_body_bytes": 6038
-        },
-        {
           "path": "/cartolina-casardi-ricezione/v1/stickers/capitello-nes.png",
           "decoded_body_bytes": 5232
         }
       ],
-      "load_render_download_ms": 646
+      "load_render_download_ms": 1406
     },
     {
       "engine": "firefox",
@@ -1360,43 +1360,43 @@
       "RGBA_sha256": "b8c49eaae4bbe55e41cc966ee0214e1780f922d35697f140ef0e8adbe136f838",
       "same_engine_pixels_match_original": true,
       "HTTP_requests": 20,
-      "cold_HTTP_decoded_body_bytes": 972389,
+      "cold_HTTP_decoded_body_bytes": 972421,
       "resources": [
         {
           "path": "/cartolina-casardi-ricezione/v1/",
           "decoded_body_bytes": 4992
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/receiver.js",
-          "decoded_body_bytes": 5388
-        },
-        {
           "path": "/cartolina-casardi-ricezione/v1/fonts.css",
           "decoded_body_bytes": 412
-        },
-        {
-          "path": "/cartolina-casardi-ricezione/v1/wire.js",
-          "decoded_body_bytes": 5200
-        },
-        {
-          "path": "/cartolina-casardi-ricezione/v1/composition.js",
-          "decoded_body_bytes": 7892
-        },
-        {
-          "path": "/cartolina-casardi-ricezione/v1/sprites.js",
-          "decoded_body_bytes": 39356
-        },
-        {
-          "path": "/cartolina-casardi-ricezione/v1/render.js",
-          "decoded_body_bytes": 24368
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/receiver.css",
           "decoded_body_bytes": 2295
         },
         {
+          "path": "/cartolina-casardi-ricezione/v1/composition.js",
+          "decoded_body_bytes": 7892
+        },
+        {
           "path": "/cartolina-casardi-ricezione/v1/data.js",
           "decoded_body_bytes": 414568
+        },
+        {
+          "path": "/cartolina-casardi-ricezione/v1/render.js",
+          "decoded_body_bytes": 24368
+        },
+        {
+          "path": "/cartolina-casardi-ricezione/v1/receiver.js",
+          "decoded_body_bytes": 5388
+        },
+        {
+          "path": "/cartolina-casardi-ricezione/v1/wire.js",
+          "decoded_body_bytes": 5200
+        },
+        {
+          "path": "/cartolina-casardi-ricezione/v1/sprites.js",
+          "decoded_body_bytes": 39356
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/fonts/casardi-pixel.woff",
@@ -1408,7 +1408,7 @@
         },
         {
           "path": "/cartolina-casardi-ricezione/routing.json",
-          "decoded_body_bytes": 99
+          "decoded_body_bytes": 131
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/fonts/garamond.woff",
@@ -1443,7 +1443,7 @@
           "decoded_body_bytes": 4425
         }
       ],
-      "load_render_download_ms": 755
+      "load_render_download_ms": 1465
     },
     {
       "engine": "firefox",
@@ -1454,23 +1454,31 @@
       "RGBA_sha256": "79250449416494d7bc5de7d493b38ee9c2f481bb4eadd71f2491cdab0f8af778",
       "same_engine_pixels_match_original": true,
       "HTTP_requests": 20,
-      "cold_HTTP_decoded_body_bytes": 2797737,
+      "cold_HTTP_decoded_body_bytes": 2797769,
       "resources": [
         {
           "path": "/cartolina-casardi-ricezione/v1/",
           "decoded_body_bytes": 4992
         },
         {
+          "path": "/cartolina-casardi-ricezione/v1/fonts.css",
+          "decoded_body_bytes": 412
+        },
+        {
           "path": "/cartolina-casardi-ricezione/v1/sprites.js",
           "decoded_body_bytes": 39356
+        },
+        {
+          "path": "/cartolina-casardi-ricezione/v1/receiver.css",
+          "decoded_body_bytes": 2295
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/data.js",
           "decoded_body_bytes": 414568
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/receiver.css",
-          "decoded_body_bytes": 2295
+          "path": "/cartolina-casardi-ricezione/v1/render.js",
+          "decoded_body_bytes": 24368
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/composition.js",
@@ -1481,24 +1489,8 @@
           "decoded_body_bytes": 5200
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/render.js",
-          "decoded_body_bytes": 24368
-        },
-        {
           "path": "/cartolina-casardi-ricezione/v1/receiver.js",
           "decoded_body_bytes": 5388
-        },
-        {
-          "path": "/cartolina-casardi-ricezione/v1/fonts.css",
-          "decoded_body_bytes": 412
-        },
-        {
-          "path": "/cartolina-casardi-ricezione/routing.json",
-          "decoded_body_bytes": 99
-        },
-        {
-          "path": "/cartolina-casardi-ricezione/v1/fonts/garamond.woff",
-          "decoded_body_bytes": 274804
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/fonts/cinzel.woff",
@@ -1509,6 +1501,14 @@
           "decoded_body_bytes": 33884
         },
         {
+          "path": "/cartolina-casardi-ricezione/routing.json",
+          "decoded_body_bytes": 131
+        },
+        {
+          "path": "/cartolina-casardi-ricezione/v1/fonts/garamond.woff",
+          "decoded_body_bytes": 274804
+        },
+        {
           "path": "/cartolina-casardi-ricezione/v1/images/foro-photo.jpg",
           "decoded_body_bytes": 1898758
         },
@@ -1517,27 +1517,27 @@
           "decoded_body_bytes": 5093
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/stickers/pegaso-photo.png",
-          "decoded_body_bytes": 6038
-        },
-        {
           "path": "/cartolina-casardi-ricezione/v1/stickers/alloro-photo.png",
           "decoded_body_bytes": 5232
+        },
+        {
+          "path": "/cartolina-casardi-ricezione/v1/stickers/libro-photo.png",
+          "decoded_body_bytes": 4425
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/stickers/lira-photo.png",
           "decoded_body_bytes": 7201
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/stickers/capitello-photo.png",
-          "decoded_body_bytes": 5232
+          "path": "/cartolina-casardi-ricezione/v1/stickers/pegaso-photo.png",
+          "decoded_body_bytes": 6038
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/stickers/libro-photo.png",
-          "decoded_body_bytes": 4425
+          "path": "/cartolina-casardi-ricezione/v1/stickers/capitello-photo.png",
+          "decoded_body_bytes": 5232
         }
       ],
-      "load_render_download_ms": 2543
+      "load_render_download_ms": 4947
     },
     {
       "engine": "webkit",
@@ -1548,7 +1548,7 @@
       "RGBA_sha256": "0c3c4fcfa72992141130f49b99b19a80b0f472d8106801508ad3e8e20bdc71a0",
       "same_engine_pixels_match_original": true,
       "HTTP_requests": 14,
-      "cold_HTTP_decoded_body_bytes": 920170,
+      "cold_HTTP_decoded_body_bytes": 920202,
       "resources": [
         {
           "path": "/cartolina-casardi-ricezione/v1/",
@@ -1559,20 +1559,20 @@
           "decoded_body_bytes": 412
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/wire.js",
-          "decoded_body_bytes": 5200
-        },
-        {
           "path": "/cartolina-casardi-ricezione/v1/sprites.js",
           "decoded_body_bytes": 39356
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/receiver.css",
-          "decoded_body_bytes": 2295
-        },
-        {
           "path": "/cartolina-casardi-ricezione/v1/composition.js",
           "decoded_body_bytes": 7892
+        },
+        {
+          "path": "/cartolina-casardi-ricezione/v1/wire.js",
+          "decoded_body_bytes": 5200
+        },
+        {
+          "path": "/cartolina-casardi-ricezione/v1/receiver.css",
+          "decoded_body_bytes": 2295
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/render.js",
@@ -1587,27 +1587,27 @@
           "decoded_body_bytes": 5388
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/fonts/casardi-pixel.woff",
-          "decoded_body_bytes": 33884
+          "path": "/cartolina-casardi-ricezione/routing.json",
+          "decoded_body_bytes": 131
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/fonts/cinzel.woff",
           "decoded_body_bytes": 52500
         },
         {
-          "path": "/cartolina-casardi-ricezione/routing.json",
-          "decoded_body_bytes": 99
-        },
-        {
           "path": "/cartolina-casardi-ricezione/v1/fonts/garamond.woff",
           "decoded_body_bytes": 274804
+        },
+        {
+          "path": "/cartolina-casardi-ricezione/v1/fonts/casardi-pixel.woff",
+          "decoded_body_bytes": 33884
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/images/casardi-photo.jpg",
           "decoded_body_bytes": 54412
         }
       ],
-      "load_render_download_ms": 2913
+      "load_render_download_ms": 4152
     },
     {
       "engine": "webkit",
@@ -1618,7 +1618,7 @@
       "RGBA_sha256": "adbc2149a7aedca8a725dc2b8490b84e69bd2a2a85501ed0321ff6a4cd697f2a",
       "same_engine_pixels_match_original": true,
       "HTTP_requests": 20,
-      "cold_HTTP_decoded_body_bytes": 972389,
+      "cold_HTTP_decoded_body_bytes": 972421,
       "resources": [
         {
           "path": "/cartolina-casardi-ricezione/v1/",
@@ -1633,28 +1633,28 @@
           "decoded_body_bytes": 2295
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/wire.js",
-          "decoded_body_bytes": 5200
+          "path": "/cartolina-casardi-ricezione/v1/data.js",
+          "decoded_body_bytes": 414568
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/sprites.js",
           "decoded_body_bytes": 39356
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/render.js",
-          "decoded_body_bytes": 24368
-        },
-        {
           "path": "/cartolina-casardi-ricezione/v1/composition.js",
           "decoded_body_bytes": 7892
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/receiver.js",
-          "decoded_body_bytes": 5388
+          "path": "/cartolina-casardi-ricezione/v1/render.js",
+          "decoded_body_bytes": 24368
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/data.js",
-          "decoded_body_bytes": 414568
+          "path": "/cartolina-casardi-ricezione/v1/wire.js",
+          "decoded_body_bytes": 5200
+        },
+        {
+          "path": "/cartolina-casardi-ricezione/v1/receiver.js",
+          "decoded_body_bytes": 5388
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/fonts/casardi-pixel.woff",
@@ -1666,7 +1666,7 @@
         },
         {
           "path": "/cartolina-casardi-ricezione/routing.json",
-          "decoded_body_bytes": 99
+          "decoded_body_bytes": 131
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/fonts/garamond.woff",
@@ -1685,23 +1685,23 @@
           "decoded_body_bytes": 5232
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/stickers/capitello-nes.png",
-          "decoded_body_bytes": 5232
-        },
-        {
-          "path": "/cartolina-casardi-ricezione/v1/stickers/lira-nes.png",
-          "decoded_body_bytes": 7201
-        },
-        {
           "path": "/cartolina-casardi-ricezione/v1/stickers/libro-nes.png",
           "decoded_body_bytes": 4425
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/stickers/pegaso-nes.png",
           "decoded_body_bytes": 6038
+        },
+        {
+          "path": "/cartolina-casardi-ricezione/v1/stickers/lira-nes.png",
+          "decoded_body_bytes": 7201
+        },
+        {
+          "path": "/cartolina-casardi-ricezione/v1/stickers/capitello-nes.png",
+          "decoded_body_bytes": 5232
         }
       ],
-      "load_render_download_ms": 888
+      "load_render_download_ms": 1978
     },
     {
       "engine": "webkit",
@@ -1712,7 +1712,7 @@
       "RGBA_sha256": "6181ebcc3fc6dc343f04e28f10c03ed4bde85b777c8e45eb4739cf68b3179d6e",
       "same_engine_pixels_match_original": true,
       "HTTP_requests": 20,
-      "cold_HTTP_decoded_body_bytes": 972389,
+      "cold_HTTP_decoded_body_bytes": 972421,
       "resources": [
         {
           "path": "/cartolina-casardi-ricezione/v1/",
@@ -1731,24 +1731,24 @@
           "decoded_body_bytes": 414568
         },
         {
+          "path": "/cartolina-casardi-ricezione/v1/sprites.js",
+          "decoded_body_bytes": 39356
+        },
+        {
           "path": "/cartolina-casardi-ricezione/v1/composition.js",
           "decoded_body_bytes": 7892
+        },
+        {
+          "path": "/cartolina-casardi-ricezione/v1/render.js",
+          "decoded_body_bytes": 24368
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/wire.js",
           "decoded_body_bytes": 5200
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/sprites.js",
-          "decoded_body_bytes": 39356
-        },
-        {
           "path": "/cartolina-casardi-ricezione/v1/receiver.js",
           "decoded_body_bytes": 5388
-        },
-        {
-          "path": "/cartolina-casardi-ricezione/v1/render.js",
-          "decoded_body_bytes": 24368
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/fonts/casardi-pixel.woff",
@@ -1760,7 +1760,7 @@
         },
         {
           "path": "/cartolina-casardi-ricezione/routing.json",
-          "decoded_body_bytes": 99
+          "decoded_body_bytes": 131
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/fonts/garamond.woff",
@@ -1779,12 +1779,12 @@
           "decoded_body_bytes": 5232
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/stickers/libro-nes.png",
-          "decoded_body_bytes": 4425
-        },
-        {
           "path": "/cartolina-casardi-ricezione/v1/stickers/lira-nes.png",
           "decoded_body_bytes": 7201
+        },
+        {
+          "path": "/cartolina-casardi-ricezione/v1/stickers/libro-nes.png",
+          "decoded_body_bytes": 4425
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/stickers/capitello-nes.png",
@@ -1795,7 +1795,7 @@
           "decoded_body_bytes": 6038
         }
       ],
-      "load_render_download_ms": 829
+      "load_render_download_ms": 1831
     },
     {
       "engine": "webkit",
@@ -1806,7 +1806,7 @@
       "RGBA_sha256": "e2501fed8d0781f23aebfa3ee293217c0c73c2ed2683945ed7bba5dedb52fd7b",
       "same_engine_pixels_match_original": true,
       "HTTP_requests": 20,
-      "cold_HTTP_decoded_body_bytes": 2797737,
+      "cold_HTTP_decoded_body_bytes": 2797769,
       "resources": [
         {
           "path": "/cartolina-casardi-ricezione/v1/",
@@ -1817,36 +1817,32 @@
           "decoded_body_bytes": 412
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/sprites.js",
-          "decoded_body_bytes": 39356
-        },
-        {
-          "path": "/cartolina-casardi-ricezione/v1/receiver.js",
-          "decoded_body_bytes": 5388
-        },
-        {
-          "path": "/cartolina-casardi-ricezione/v1/wire.js",
-          "decoded_body_bytes": 5200
-        },
-        {
-          "path": "/cartolina-casardi-ricezione/v1/composition.js",
-          "decoded_body_bytes": 7892
+          "path": "/cartolina-casardi-ricezione/v1/receiver.css",
+          "decoded_body_bytes": 2295
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/data.js",
           "decoded_body_bytes": 414568
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/receiver.css",
-          "decoded_body_bytes": 2295
+          "path": "/cartolina-casardi-ricezione/v1/sprites.js",
+          "decoded_body_bytes": 39356
+        },
+        {
+          "path": "/cartolina-casardi-ricezione/v1/composition.js",
+          "decoded_body_bytes": 7892
+        },
+        {
+          "path": "/cartolina-casardi-ricezione/v1/wire.js",
+          "decoded_body_bytes": 5200
+        },
+        {
+          "path": "/cartolina-casardi-ricezione/v1/receiver.js",
+          "decoded_body_bytes": 5388
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/render.js",
           "decoded_body_bytes": 24368
-        },
-        {
-          "path": "/cartolina-casardi-ricezione/routing.json",
-          "decoded_body_bytes": 99
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/fonts/casardi-pixel.woff",
@@ -1855,6 +1851,10 @@
         {
           "path": "/cartolina-casardi-ricezione/v1/fonts/cinzel.woff",
           "decoded_body_bytes": 52500
+        },
+        {
+          "path": "/cartolina-casardi-ricezione/routing.json",
+          "decoded_body_bytes": 131
         },
         {
           "path": "/cartolina-casardi-ricezione/v1/fonts/garamond.woff",
@@ -1873,10 +1873,6 @@
           "decoded_body_bytes": 5232
         },
         {
-          "path": "/cartolina-casardi-ricezione/v1/stickers/libro-photo.png",
-          "decoded_body_bytes": 4425
-        },
-        {
           "path": "/cartolina-casardi-ricezione/v1/stickers/lira-photo.png",
           "decoded_body_bytes": 7201
         },
@@ -1887,14 +1883,18 @@
         {
           "path": "/cartolina-casardi-ricezione/v1/stickers/pegaso-photo.png",
           "decoded_body_bytes": 6038
+        },
+        {
+          "path": "/cartolina-casardi-ricezione/v1/stickers/libro-photo.png",
+          "decoded_body_bytes": 4425
         }
       ],
-      "load_render_download_ms": 4262
+      "load_render_download_ms": 5241
     }
   ],
   "physical_phone_camera": "NOT TESTED",
   "native_Windows_execution": "NOT TESTED",
-  "Netlify": "NOT DEPLOYED",
+  "Netlify": "Exercised separately in static-qr-netlify-https.json; this suite exercises actual GitHub Pages",
   "HTTP_token_fragment_not_sent": true,
   "public_root_200": true,
   "public_files_verified": 61,
@@ -1902,6 +1902,7 @@
   "no_HTTP_personal_state_fragment": true,
   "no_external_runtime_origin": true,
   "no_credentials_or_account_for_visitors": true,
-  "public_version_manifest_sha256": "80aa42dc6d45c9943081c6e1ac85334dcb40352a6c1e9f15447c4f121a8af775",
-  "seconds": 35.82
+  "public_version_manifest_sha256": "25577c6b82fbc4e7e602a18083486c9be2541e88a132a08db732df97a72f0505",
+  "seconds": 53.88,
+  "output_metadata_correction": "Removed obsolete pre-deployment Netlify label from this GitHub-only harness. No test result, runtime input, comparison or scenario was altered."
 }

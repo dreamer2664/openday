@@ -5,7 +5,7 @@
   "part": "sender",
   "physical_phone_camera": "NOT TESTED",
   "native_windows_execution": "NOT TESTED",
-  "HTML_sha256": "d454baa166608efe7e73ee9f419c9cf618f291fd663adda03757257bc8825ff2",
+  "HTML_sha256": "1d4787bb43b284288924469bfaf26053325bdc3d4891959252617412da6ea063",
   "captured_export_state": {
     "mode": "nes",
     "scene": "pantheon",
@@ -112,5 +112,5 @@
   "reset_and_stale_export_guards": "PASS",
   "standalone_HTTP_requests": [],
   "javascript_errors": [],
-  "seconds": 9.79
+  "seconds": 11.24
 }

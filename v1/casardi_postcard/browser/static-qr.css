@@ -1,2 +1,6 @@
 /* Static distribution UI; existing creator/layout CSS remains intact. */
 .static-qr-box{margin:24px 0;padding:clamp(14px,3vw,26px);border:2px solid #82e4c4;background:#141e32}.static-qr-box h3{line-height:1.7}.static-qr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}.static-qr-card{min-width:0}.static-qr-image{max-width:440px;width:100%;background:white;margin:16px auto}.static-qr-image svg{display:block;width:100%;height:auto;aspect-ratio:1}.static-qr-box .secondary,.static-qr-box a{margin:8px 8px 8px 0}.static-qr-box p{overflow-wrap:anywhere}.static-error{color:#ffc5b5}.static-qr-zoom{width:min(850px,96vw);max-width:96vw;background:#101426;color:#f6efd9;border:2px solid #82e4c4;padding:20px}.static-qr-zoom::backdrop{background:#000c}.static-qr-zoom svg{display:block;width:min(100%,75vh);height:auto;margin:16px auto}.static-qr-zoom button{float:right}.static-privacy{padding:12px 16px;border-left:3px solid #f1c675;background:#1a2034;font-size:12px;line-height:1.8}.static-info code{overflow-wrap:anywhere}
+
+/* Give both ordinary QR panels clearance from the existing fixed save bar
+   when the operator scrolls to them; dialogs use the browser top layer. */
+.static-qr-image{scroll-margin-block:120px}

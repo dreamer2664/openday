@@ -1,0 +1,12 @@
+{
+  "result": "PASS",
+  "source_files_verified": 820,
+  "missing": [],
+  "baseline_ZIP_sha256": "41ce4beff796d24aaaf823c9ab99ec411df4043cc696a8961167c59eb94bff76",
+  "previous_delta_sha256": "047eeaf54b3cce4850d6442d56cb99f111114107973bf76fc8fdb7008beb8e37",
+  "two_host_delta_sha256": "424ff3201b0e66b715f0072b82c95421c4738565cd267ecaa9d2a8eaee4a35e4",
+  "regenerated_HTML_sha256": "1d4787bb43b284288924469bfaf26053325bdc3d4891959252617412da6ea063",
+  "regenerated_site_manifest_sha256": "25577c6b82fbc4e7e602a18083486c9be2541e88a132a08db732df97a72f0505",
+  "Windows_EXE_downloaded_hash_verified_not_executed": true,
+  "tests_not_rerun": "Reconstruction/integrity only. Browser/Go QA evidence is separate."
+}

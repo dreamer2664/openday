@@ -18,7 +18,7 @@ def get(url):
   return response.status,response.url,response.read(),{k:response.headers[k] for k in ['Content-Type','Cache-Control','Content-Encoding','ETag','Server'] if k in response.headers}
 async def main(a):
  primary=json.loads((ROOT/'STATIC_QR_CONFIG.json').read_text())['primary'];sitebase=primary.removesuffix('v1/');manifest=json.loads((a.site/'MANIFEST.json').read_text());fixtures=json.loads((OUT/'static-qr-fixtures.json').read_text());local=json.loads((OUT/'static-qr-receiver-browser.json').read_text());expected={(x['engine'],x['fixture']):x['RGBA_sha256'] for x in local['cases']}
- report={'result':'FAIL','scope':'Actual anonymous public HTTPS, no route fixture or account credentials','primary':primary,'site_files':[],'browser_cases':[],'physical_phone_camera':'NOT TESTED','native_Windows_execution':'NOT TESTED','Netlify':'NOT DEPLOYED','HTTP_token_fragment_not_sent':True};start=time.monotonic()
+ report={'result':'FAIL','scope':'Actual anonymous public HTTPS, no route fixture or account credentials','primary':primary,'site_files':[],'browser_cases':[],'physical_phone_camera':'NOT TESTED','native_Windows_execution':'NOT TESTED','Netlify':'Exercised separately in static-qr-netlify-https.json; this suite exercises actual GitHub Pages','HTTP_token_fragment_not_sent':True};start=time.monotonic()
  try:
   # Every published file, including all 24 background/style variants, stickers
   # and fonts, is downloaded anonymously and compared to the tested build.

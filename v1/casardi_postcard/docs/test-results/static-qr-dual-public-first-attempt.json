@@ -1,0 +1,17 @@
+{
+  "result": "FAIL",
+  "scope": "Exact final ZIP to two actual public independent HTTPS hosts; no receiver response fixtures",
+  "archive_sha256": "e42924fe9ce15df4f269d6f94370528781073aae56f02960dc326fc8f7d75bd9",
+  "creator_cases": [],
+  "actual_public_receiver_cases": [],
+  "maximum_state_QR_checks": [],
+  "visible_retry_observations": [],
+  "provider_console_diagnostics": [],
+  "native_Windows": "NOT TESTED",
+  "physical_phone_camera": "NOT TESTED",
+  "Android_Arena_drag": "Not declared fixed",
+  "HTML_sha256": "a64a4489630ab2844f64361d2957662317f5b07f1a03ad553f71985dd6d1dfcf",
+  "error": "Independent ZXing decode did not match the QR URL",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/user/.cache/casardi-static-release/restored/casardi_postcard/scripts/static_qr_dual_public_test.py\", line 47, in main\n    scan(await pc.locator('#static-'+host+'-qr').screenshot(),links[host]);assert await pc.evaluate('u=>CasardiWire.decode(u.split(\"#\")[1])',links[host])==job\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/.cache/casardi-static-release/restored/casardi_postcard/scripts/static_qr_browser_test.py\", line 23, in scan\n    assert found and found.text==want,'Independent ZXing decode did not match the QR URL'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Independent ZXing decode did not match the QR URL\n",
+  "seconds": 10.02
+}

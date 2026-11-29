@@ -26,7 +26,8 @@ globalThis.CasardiStaticQR=(()=>{
   // deliberately unused and removed: this edition calls no bridge endpoints.
   document.getElementById('local-service-config')?.remove();
   for(const id of ['#transfer-box','#service-controls','#transfer-local-only'])if($(id))$(id).hidden=true;
-  $('#static-enlarge').addEventListener('click',()=>{const s=$('#static-primary-qr svg');if(!s)return;$('#static-zoom-image').replaceChildren(s.cloneNode(true));$('#static-qr-zoom').showModal();});$('#static-zoom-close').addEventListener('click',()=>$('#static-qr-zoom').close());
+  for(const [button,image] of [['#static-enlarge','#static-primary-qr svg'],['#static-backup-enlarge','#static-backup-qr svg']])$(button).addEventListener('click',()=>{const s=$(image);if(!s)return;$('#static-zoom-image').replaceChildren(s.cloneNode(true));$('#static-qr-zoom').showModal();});
+  $('#static-zoom-close').addEventListener('click',()=>$('#static-qr-zoom').close());
  }
  return{init,publish,clear};
 })();

@@ -1,0 +1,264 @@
+{
+  "result": "PASS",
+  "scope": "Netlify activation and complete final two-host package, not physical devices or native Windows",
+  "primary": "https://dreamer2664.github.io/cartolina-casardi-ricezione/v1/",
+  "backup": "https://ricevitore.netlify.app/v1/",
+  "runtime_artifacts": {
+    "Windows_ZIP": {
+      "file": "Cartolina_Casardi_QR_Doppio_GitHub_Netlify_2026-27.zip",
+      "bytes": 19308350,
+      "sha256": "e3e8c8920fbb221974341cdb2ea26d7b8f68dbc619e465644300743f8757593d",
+      "members": 27,
+      "ZIP_CRC_and_member_SHA256_verified": true
+    },
+    "HTML_bytes": 24887621,
+    "HTML_sha256": "1d4787bb43b284288924469bfaf26053325bdc3d4891959252617412da6ea063",
+    "Windows_launcher_sha256": "d577e77d3ce9e6fc687cff75915741b54ebf72fc572aa3ec03c564652dea28ba"
+  },
+  "actual_public_Netlify": {
+    "anonymous_no_login": true,
+    "public_files_verified": 58,
+    "non_public_deploy_metadata": 3,
+    "HD_cases": 13,
+    "all_other_HTTP_origins_prohibited": true,
+    "viewports": 21,
+    "final_complete_suite_retries": 0,
+    "provider_CSP_diagnostics_retained": true,
+    "seconds": 83.65
+  },
+  "final_ZIP_to_both_actual_hosts": {
+    "offline_creator_flows": 6,
+    "actual_public_HD_cases": 12,
+    "independent_ZXing_decodes": 36,
+    "worst_QR_checks": 12,
+    "producer_reset_and_closed_before_reception": true,
+    "same_engine_pixels_equal_in_all_12_cases": true,
+    "same_engine_binary_equality_cases": 8,
+    "visible_font_retries": [],
+    "actual_primary_error_link_to_Netlify": {
+      "result": "PASS",
+      "primary_background_failure_intentionally_injected": true,
+      "actual_other_host_popup_and_PNG": true,
+      "same_token": true
+    },
+    "seconds": 104.56
+  },
+  "final_extracted_ZIP_test": {
+    "result": "PASS",
+    "scope": "Exact extracted runtime ZIP + independent Netlify ZIP served by HTTPS route fixture, NOT native Windows or deployed Netlify",
+    "checks": [
+      {
+        "engine": "chromium",
+        "scope": "Offline extracted creator",
+        "mode": "photo",
+        "real_PNG_and_QR": true,
+        "external_HTTP_requests": 0,
+        "widths_without_horizontal_overflow": [
+          320,
+          390,
+          768,
+          1366
+        ],
+        "result": "PASS"
+      },
+      {
+        "engine": "chromium",
+        "scope": "Offline extracted creator",
+        "mode": "nes",
+        "real_PNG_and_QR": true,
+        "external_HTTP_requests": 0,
+        "widths_without_horizontal_overflow": [
+          320,
+          390,
+          768,
+          1366
+        ],
+        "result": "PASS"
+      },
+      {
+        "engine": "chromium",
+        "scope": "Independent backup HTTPS origin fixture with GitHub disallowed",
+        "fixture": "default",
+        "requests": 14,
+        "non_backup_origin_requests": 0,
+        "PNG_pixels_match_original_same_engine": true,
+        "result": "PASS"
+      },
+      {
+        "engine": "chromium",
+        "scope": "Independent backup HTTPS origin fixture with GitHub disallowed",
+        "fixture": "worst_28_four_byte_symbols",
+        "requests": 20,
+        "non_backup_origin_requests": 0,
+        "PNG_pixels_match_original_same_engine": true,
+        "result": "PASS"
+      },
+      {
+        "engine": "firefox",
+        "scope": "Offline extracted creator",
+        "mode": "photo",
+        "real_PNG_and_QR": true,
+        "external_HTTP_requests": 0,
+        "widths_without_horizontal_overflow": [
+          320,
+          390,
+          768,
+          1366
+        ],
+        "result": "PASS"
+      },
+      {
+        "engine": "firefox",
+        "scope": "Offline extracted creator",
+        "mode": "nes",
+        "real_PNG_and_QR": true,
+        "external_HTTP_requests": 0,
+        "widths_without_horizontal_overflow": [
+          320,
+          390,
+          768,
+          1366
+        ],
+        "result": "PASS"
+      },
+      {
+        "engine": "firefox",
+        "scope": "Independent backup HTTPS origin fixture with GitHub disallowed",
+        "fixture": "default",
+        "requests": 14,
+        "non_backup_origin_requests": 0,
+        "PNG_pixels_match_original_same_engine": true,
+        "result": "PASS"
+      },
+      {
+        "engine": "firefox",
+        "scope": "Independent backup HTTPS origin fixture with GitHub disallowed",
+        "fixture": "worst_28_four_byte_symbols",
+        "requests": 20,
+        "non_backup_origin_requests": 0,
+        "PNG_pixels_match_original_same_engine": true,
+        "result": "PASS"
+      },
+      {
+        "engine": "webkit",
+        "scope": "Offline extracted creator",
+        "mode": "photo",
+        "real_PNG_and_QR": true,
+        "external_HTTP_requests": 0,
+        "widths_without_horizontal_overflow": [
+          320,
+          390,
+          768,
+          1366
+        ],
+        "result": "PASS"
+      },
+      {
+        "engine": "webkit",
+        "scope": "Offline extracted creator",
+        "mode": "nes",
+        "real_PNG_and_QR": true,
+        "external_HTTP_requests": 0,
+        "widths_without_horizontal_overflow": [
+          320,
+          390,
+          768,
+          1366
+        ],
+        "result": "PASS"
+      },
+      {
+        "engine": "webkit",
+        "scope": "Independent backup HTTPS origin fixture with GitHub disallowed",
+        "fixture": "default",
+        "requests": 14,
+        "non_backup_origin_requests": 0,
+        "PNG_pixels_match_original_same_engine": true,
+        "result": "PASS"
+      },
+      {
+        "engine": "webkit",
+        "scope": "Independent backup HTTPS origin fixture with GitHub disallowed",
+        "fixture": "worst_28_four_byte_symbols",
+        "requests": 20,
+        "non_backup_origin_requests": 0,
+        "PNG_pixels_match_original_same_engine": true,
+        "result": "PASS"
+      }
+    ],
+    "javascript_errors": [],
+    "HTML_sha256": "1d4787bb43b284288924469bfaf26053325bdc3d4891959252617412da6ea063",
+    "Windows_ZIP_sha256": "e3e8c8920fbb221974341cdb2ea26d7b8f68dbc619e465644300743f8757593d",
+    "Netlify_ZIP_sha256": "76b5b0e4464bb2b79022d1a84925801291141bbd3316c72e1d22487b7d48824d",
+    "Windows_actual_execution": "NOT TESTED",
+    "Netlify_actual_deployment": "Not exercised by this archive fixture harness; actual owner deployment separately verified in static-qr-netlify-https.json",
+    "physical_phone_camera": "NOT TESTED",
+    "seconds": 45.45
+  },
+  "local_regression": {
+    "sender": {
+      "result": "PASS",
+      "HTML_sha256": "1d4787bb43b284288924469bfaf26053325bdc3d4891959252617412da6ea063",
+      "seconds": 11.24,
+      "HD_pixel_comparisons_and_downloads": null
+    },
+    "receiver": {
+      "result": "PASS",
+      "HTML_sha256": "1d4787bb43b284288924469bfaf26053325bdc3d4891959252617412da6ea063",
+      "seconds": 109.59,
+      "HD_pixel_comparisons_and_downloads": 36
+    },
+    "failures": {
+      "result": "PASS",
+      "HTML_sha256": "1d4787bb43b284288924469bfaf26053325bdc3d4891959252617412da6ea063",
+      "seconds": 26.5,
+      "HD_pixel_comparisons_and_downloads": null
+    }
+  },
+  "receiver_publication": {
+    "result": "PASS",
+    "previous_commit": "fc171e6b8213531f254874239629b31c57177f58",
+    "new_commit": "e1e62492fe7f8106770a9c4dacf4835047a70c3a",
+    "changed_root_paths": [
+      "MANIFEST.json",
+      "README.md",
+      "routing.json"
+    ],
+    "v1_files_preserved": 52,
+    "Netlify_deployment": "Owner-published; no Netlify account modification performed",
+    "all_remote_blobs_match": true,
+    "source_head": "e1e62492fe7f8106770a9c4dacf4835047a70c3a",
+    "anonymous_public_routing_and_manifest_verified": true,
+    "GitHub_Pages_same_v1_preserved": true
+  },
+  "fresh_compact_delta_reconstruction": {
+    "result": "PASS",
+    "source_files_verified": 820,
+    "missing": [],
+    "baseline_ZIP_sha256": "41ce4beff796d24aaaf823c9ab99ec411df4043cc696a8961167c59eb94bff76",
+    "previous_delta_sha256": "047eeaf54b3cce4850d6442d56cb99f111114107973bf76fc8fdb7008beb8e37",
+    "two_host_delta_sha256": "424ff3201b0e66b715f0072b82c95421c4738565cd267ecaa9d2a8eaee4a35e4",
+    "regenerated_HTML_sha256": "1d4787bb43b284288924469bfaf26053325bdc3d4891959252617412da6ea063",
+    "regenerated_site_manifest_sha256": "25577c6b82fbc4e7e602a18083486c9be2541e88a132a08db732df97a72f0505",
+    "Windows_EXE_downloaded_hash_verified_not_executed": true,
+    "tests_not_rerun": "Reconstruction/integrity only. Browser/Go QA evidence is separate."
+  },
+  "preservation": {
+    "all_473_original_assets": true,
+    "original_rendering_editor_and_main_CSS": true,
+    "all_52_frozen_receiver_v1_files": true,
+    "same_wire_revision": "2157100e",
+    "historical_packages_not_replaced": true,
+    "changes_to_creator_beyond_host_config": "Backup enlarge button + shared modal handler + QR scroll clearance. No drag/editor changes."
+  },
+  "limitations": [
+    "An intermittent font-readiness refusal was observed in automated WebKit; existing visible Retry recovered. Cause not declared fixed. Initial evidence retained.",
+    "Netlify injects a provider HUD; strict CSP blocks its iframe inline style/script. Console diagnostics retained; no CSP weakening or badge-removal code.",
+    "Account billing dashboard and current quota not accessed; public metadata declares free.",
+    "No automatic failover if first HTML cannot load: use the second QR.",
+    "Pixel equality only within same engine and tested cases; not a cross-engine/binary guarantee.",
+    "Windows native execution and physical phones/cameras/native sharing not tested; EXE unsigned.",
+    "Original Android/Arena drag defect not declared fixed."
+  ],
+  "source_and_download_publication": "Verified separately after normal cartolina push in Verifica_pubblicazione_Doppio_QR_Casardi.json; no new Netlify account operation or deployment performed by the agent"
+}

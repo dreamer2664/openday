@@ -1,0 +1,1251 @@
+[
+  {
+    "iteration": 0,
+    "result": "PASS",
+    "diagnostics": {
+      "status": "La tua cartolina è pronta.",
+      "fonts": [
+        {
+          "family": "Cinzel",
+          "status": "loaded"
+        },
+        {
+          "family": "Garamond",
+          "status": "loaded"
+        },
+        {
+          "family": "Pixel",
+          "status": "loaded"
+        }
+      ],
+      "sheets": [
+        {
+          "href": "https://ricevitore.netlify.app/v1/fonts.css",
+          "disabled": false,
+          "rules": 3
+        },
+        {
+          "href": "https://ricevitore.netlify.app/v1/receiver.css",
+          "disabled": false,
+          "rules": 32
+        }
+      ],
+      "loads": [
+        {
+          "family": "Cinzel",
+          "len": 1
+        },
+        {
+          "family": "Garamond",
+          "len": 1
+        },
+        {
+          "family": "Pixel",
+          "len": 1
+        }
+      ]
+    },
+    "responses": [
+      {
+        "url": "https://ricevitore.netlify.app/v1/",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/receiver.css",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts.css",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/data.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/sprites.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/composition.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/render.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/receiver.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/wire.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/.netlify/scripts/hud?variant=public",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts/casardi-pixel.woff",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts/cinzel.woff",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts/garamond.woff",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/routing.json",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/images/foro-photo.jpg",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/teatro-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/alloro-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/capitello-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/lira-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/pegaso-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/libro-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "blob:https://ricevitore.netlify.app/f2424374-4cf9-4d5c-9f2e-3b0d751a7782",
+        "HTTP": 200
+      }
+    ],
+    "failed_requests": [],
+    "console": [
+      {
+        "type": "error",
+        "text": "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."
+      },
+      {
+        "type": "error",
+        "text": "Refused to execute a script because its hash, its nonce, or 'unsafe-inline' does not appear in the script-src directive of the Content Security Policy."
+      }
+    ]
+  },
+  {
+    "iteration": 1,
+    "result": "PASS",
+    "diagnostics": {
+      "status": "La tua cartolina è pronta.",
+      "fonts": [
+        {
+          "family": "Cinzel",
+          "status": "loaded"
+        },
+        {
+          "family": "Garamond",
+          "status": "loaded"
+        },
+        {
+          "family": "Pixel",
+          "status": "loaded"
+        }
+      ],
+      "sheets": [
+        {
+          "href": "https://ricevitore.netlify.app/v1/fonts.css",
+          "disabled": false,
+          "rules": 3
+        },
+        {
+          "href": "https://ricevitore.netlify.app/v1/receiver.css",
+          "disabled": false,
+          "rules": 32
+        }
+      ],
+      "loads": [
+        {
+          "family": "Cinzel",
+          "len": 1
+        },
+        {
+          "family": "Garamond",
+          "len": 1
+        },
+        {
+          "family": "Pixel",
+          "len": 1
+        }
+      ]
+    },
+    "responses": [
+      {
+        "url": "https://ricevitore.netlify.app/v1/",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts.css",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/receiver.css",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/data.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/composition.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/sprites.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/.netlify/scripts/hud?variant=public",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/receiver.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/wire.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/render.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts/casardi-pixel.woff",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts/cinzel.woff",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/routing.json",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts/garamond.woff",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/images/foro-photo.jpg",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/teatro-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/lira-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/libro-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/capitello-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/alloro-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/pegaso-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "blob:https://ricevitore.netlify.app/f512bda7-a210-4641-908e-0aa2de84061b",
+        "HTTP": 200
+      }
+    ],
+    "failed_requests": [],
+    "console": [
+      {
+        "type": "error",
+        "text": "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."
+      },
+      {
+        "type": "error",
+        "text": "Refused to execute a script because its hash, its nonce, or 'unsafe-inline' does not appear in the script-src directive of the Content Security Policy."
+      }
+    ]
+  },
+  {
+    "iteration": 2,
+    "result": "PASS",
+    "diagnostics": {
+      "status": "La tua cartolina è pronta.",
+      "fonts": [
+        {
+          "family": "Cinzel",
+          "status": "loaded"
+        },
+        {
+          "family": "Garamond",
+          "status": "loaded"
+        },
+        {
+          "family": "Pixel",
+          "status": "loaded"
+        }
+      ],
+      "sheets": [
+        {
+          "href": "https://ricevitore.netlify.app/v1/fonts.css",
+          "disabled": false,
+          "rules": 3
+        },
+        {
+          "href": "https://ricevitore.netlify.app/v1/receiver.css",
+          "disabled": false,
+          "rules": 32
+        }
+      ],
+      "loads": [
+        {
+          "family": "Cinzel",
+          "len": 1
+        },
+        {
+          "family": "Garamond",
+          "len": 1
+        },
+        {
+          "family": "Pixel",
+          "len": 1
+        }
+      ]
+    },
+    "responses": [
+      {
+        "url": "https://ricevitore.netlify.app/v1/",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts.css",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/sprites.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/.netlify/scripts/hud?variant=public",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/data.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/receiver.css",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/receiver.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/render.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/composition.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/wire.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts/casardi-pixel.woff",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts/cinzel.woff",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/routing.json",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts/garamond.woff",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/images/foro-photo.jpg",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/teatro-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/pegaso-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/lira-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/libro-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/capitello-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/alloro-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "blob:https://ricevitore.netlify.app/2e48d22f-4d94-4bbc-ae4a-bf2799138dd2",
+        "HTTP": 200
+      }
+    ],
+    "failed_requests": [],
+    "console": [
+      {
+        "type": "error",
+        "text": "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."
+      },
+      {
+        "type": "error",
+        "text": "Refused to execute a script because its hash, its nonce, or 'unsafe-inline' does not appear in the script-src directive of the Content Security Policy."
+      }
+    ]
+  },
+  {
+    "iteration": 3,
+    "result": "PASS",
+    "diagnostics": {
+      "status": "La tua cartolina è pronta.",
+      "fonts": [
+        {
+          "family": "Cinzel",
+          "status": "loaded"
+        },
+        {
+          "family": "Garamond",
+          "status": "loaded"
+        },
+        {
+          "family": "Pixel",
+          "status": "loaded"
+        }
+      ],
+      "sheets": [
+        {
+          "href": "https://ricevitore.netlify.app/v1/fonts.css",
+          "disabled": false,
+          "rules": 3
+        },
+        {
+          "href": "https://ricevitore.netlify.app/v1/receiver.css",
+          "disabled": false,
+          "rules": 32
+        }
+      ],
+      "loads": [
+        {
+          "family": "Cinzel",
+          "len": 1
+        },
+        {
+          "family": "Garamond",
+          "len": 1
+        },
+        {
+          "family": "Pixel",
+          "len": 1
+        }
+      ]
+    },
+    "responses": [
+      {
+        "url": "https://ricevitore.netlify.app/v1/",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts.css",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/receiver.css",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/data.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/.netlify/scripts/hud?variant=public",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/sprites.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/receiver.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/wire.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/render.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/composition.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts/cinzel.woff",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts/casardi-pixel.woff",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts/garamond.woff",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/routing.json",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/images/foro-photo.jpg",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/teatro-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/alloro-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/pegaso-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/lira-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/libro-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/capitello-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "blob:https://ricevitore.netlify.app/a6ad14af-8936-4581-9540-95b7e543340d",
+        "HTTP": 200
+      }
+    ],
+    "failed_requests": [],
+    "console": [
+      {
+        "type": "error",
+        "text": "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."
+      },
+      {
+        "type": "error",
+        "text": "Refused to execute a script because its hash, its nonce, or 'unsafe-inline' does not appear in the script-src directive of the Content Security Policy."
+      }
+    ]
+  },
+  {
+    "iteration": 4,
+    "result": "FAIL",
+    "diagnostics": {
+      "status": "Non riesco a caricare tutti i font. Controlla Internet e premi Riprova: non genero una copia con font sostitutivi.",
+      "fonts": [
+        {
+          "family": "Cinzel",
+          "status": "loaded"
+        },
+        {
+          "family": "Garamond",
+          "status": "unloaded"
+        },
+        {
+          "family": "Pixel",
+          "status": "loaded"
+        }
+      ],
+      "sheets": [
+        {
+          "href": "https://ricevitore.netlify.app/v1/fonts.css",
+          "disabled": false,
+          "rules": 3
+        },
+        {
+          "href": "https://ricevitore.netlify.app/v1/receiver.css",
+          "disabled": false,
+          "rules": 32
+        }
+      ],
+      "loads": [
+        {
+          "family": "Cinzel",
+          "len": 1
+        },
+        {
+          "family": "Garamond",
+          "len": 1
+        },
+        {
+          "family": "Pixel",
+          "len": 1
+        }
+      ]
+    },
+    "responses": [
+      {
+        "url": "https://ricevitore.netlify.app/v1/",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/.netlify/scripts/hud?variant=public",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/receiver.css",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/data.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/receiver.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/sprites.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/composition.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/wire.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/render.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts.css",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/routing.json",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts/casardi-pixel.woff",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts/cinzel.woff",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts/garamond.woff",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/receiver.css",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/sprites.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/.netlify/scripts/hud?variant=public",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/data.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/composition.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/receiver.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/wire.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts.css",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/render.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/routing.json",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts/cinzel.woff",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts/garamond.woff",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts/casardi-pixel.woff",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/images/foro-photo.jpg",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/teatro-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/libro-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/pegaso-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/capitello-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/lira-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/alloro-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "blob:https://ricevitore.netlify.app/1d3c729c-d9e2-4237-936e-6ebcddf59bb7",
+        "HTTP": 200
+      }
+    ],
+    "failed_requests": [],
+    "console": [
+      {
+        "type": "error",
+        "text": "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."
+      },
+      {
+        "type": "error",
+        "text": "Refused to execute a script because its hash, its nonce, or 'unsafe-inline' does not appear in the script-src directive of the Content Security Policy."
+      },
+      {
+        "type": "error",
+        "text": "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."
+      },
+      {
+        "type": "error",
+        "text": "Refused to execute a script because its hash, its nonce, or 'unsafe-inline' does not appear in the script-src directive of the Content Security Policy."
+      }
+    ],
+    "UI_retry": "PASS"
+  },
+  {
+    "iteration": 5,
+    "result": "PASS",
+    "diagnostics": {
+      "status": "La tua cartolina è pronta.",
+      "fonts": [
+        {
+          "family": "Cinzel",
+          "status": "loaded"
+        },
+        {
+          "family": "Garamond",
+          "status": "loaded"
+        },
+        {
+          "family": "Pixel",
+          "status": "loaded"
+        }
+      ],
+      "sheets": [
+        {
+          "href": "https://ricevitore.netlify.app/v1/fonts.css",
+          "disabled": false,
+          "rules": 3
+        },
+        {
+          "href": "https://ricevitore.netlify.app/v1/receiver.css",
+          "disabled": false,
+          "rules": 32
+        }
+      ],
+      "loads": [
+        {
+          "family": "Cinzel",
+          "len": 1
+        },
+        {
+          "family": "Garamond",
+          "len": 1
+        },
+        {
+          "family": "Pixel",
+          "len": 1
+        }
+      ]
+    },
+    "responses": [
+      {
+        "url": "https://ricevitore.netlify.app/v1/",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts.css",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/receiver.css",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/composition.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/data.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/render.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/wire.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/receiver.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/.netlify/scripts/hud?variant=public",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/sprites.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts/casardi-pixel.woff",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts/cinzel.woff",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/routing.json",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts/garamond.woff",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/images/foro-photo.jpg",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/teatro-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/alloro-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/lira-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/pegaso-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/libro-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/capitello-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "blob:https://ricevitore.netlify.app/97c6f799-8917-4697-bcbf-ff2daf98d288",
+        "HTTP": 200
+      }
+    ],
+    "failed_requests": [],
+    "console": [
+      {
+        "type": "error",
+        "text": "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."
+      },
+      {
+        "type": "error",
+        "text": "Refused to execute a script because its hash, its nonce, or 'unsafe-inline' does not appear in the script-src directive of the Content Security Policy."
+      }
+    ]
+  },
+  {
+    "iteration": 6,
+    "result": "PASS",
+    "diagnostics": {
+      "status": "La tua cartolina è pronta.",
+      "fonts": [
+        {
+          "family": "Cinzel",
+          "status": "loaded"
+        },
+        {
+          "family": "Garamond",
+          "status": "loaded"
+        },
+        {
+          "family": "Pixel",
+          "status": "loaded"
+        }
+      ],
+      "sheets": [
+        {
+          "href": "https://ricevitore.netlify.app/v1/fonts.css",
+          "disabled": false,
+          "rules": 3
+        },
+        {
+          "href": "https://ricevitore.netlify.app/v1/receiver.css",
+          "disabled": false,
+          "rules": 32
+        }
+      ],
+      "loads": [
+        {
+          "family": "Cinzel",
+          "len": 1
+        },
+        {
+          "family": "Garamond",
+          "len": 1
+        },
+        {
+          "family": "Pixel",
+          "len": 1
+        }
+      ]
+    },
+    "responses": [
+      {
+        "url": "https://ricevitore.netlify.app/v1/",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/receiver.css",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/data.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/composition.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/wire.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/.netlify/scripts/hud?variant=public",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/receiver.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts.css",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/sprites.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/render.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/routing.json",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts/casardi-pixel.woff",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts/cinzel.woff",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts/garamond.woff",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/images/foro-photo.jpg",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/teatro-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/lira-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/libro-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/alloro-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/pegaso-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/capitello-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "blob:https://ricevitore.netlify.app/c96ce4fb-9abe-4bef-99ff-b40d4ec9e230",
+        "HTTP": 200
+      }
+    ],
+    "failed_requests": [],
+    "console": [
+      {
+        "type": "error",
+        "text": "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."
+      },
+      {
+        "type": "error",
+        "text": "Refused to execute a script because its hash, its nonce, or 'unsafe-inline' does not appear in the script-src directive of the Content Security Policy."
+      }
+    ]
+  },
+  {
+    "iteration": 7,
+    "result": "PASS",
+    "diagnostics": {
+      "status": "La tua cartolina è pronta.",
+      "fonts": [
+        {
+          "family": "Cinzel",
+          "status": "loaded"
+        },
+        {
+          "family": "Garamond",
+          "status": "loaded"
+        },
+        {
+          "family": "Pixel",
+          "status": "loaded"
+        }
+      ],
+      "sheets": [
+        {
+          "href": "https://ricevitore.netlify.app/v1/fonts.css",
+          "disabled": false,
+          "rules": 3
+        },
+        {
+          "href": "https://ricevitore.netlify.app/v1/receiver.css",
+          "disabled": false,
+          "rules": 32
+        }
+      ],
+      "loads": [
+        {
+          "family": "Cinzel",
+          "len": 1
+        },
+        {
+          "family": "Garamond",
+          "len": 1
+        },
+        {
+          "family": "Pixel",
+          "len": 1
+        }
+      ]
+    },
+    "responses": [
+      {
+        "url": "https://ricevitore.netlify.app/v1/",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/.netlify/scripts/hud?variant=public",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/sprites.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/data.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts.css",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/composition.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/receiver.css",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/render.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/wire.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/receiver.js",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts/cinzel.woff",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/routing.json",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts/casardi-pixel.woff",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/fonts/garamond.woff",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/images/foro-photo.jpg",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/teatro-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/libro-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/lira-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/alloro-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/capitello-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "https://ricevitore.netlify.app/v1/stickers/pegaso-photo.png",
+        "HTTP": 200
+      },
+      {
+        "url": "blob:https://ricevitore.netlify.app/b76f3adb-9842-4c2f-868a-52592fc301a7",
+        "HTTP": 200
+      }
+    ],
+    "failed_requests": [],
+    "console": [
+      {
+        "type": "error",
+        "text": "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."
+      },
+      {
+        "type": "error",
+        "text": "Refused to execute a script because its hash, its nonce, or 'unsafe-inline' does not appear in the script-src directive of the Content Security Policy."
+      }
+    ]
+  }
+]
