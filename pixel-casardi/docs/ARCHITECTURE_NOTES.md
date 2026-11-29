@@ -6,7 +6,7 @@ Il livello è un blockout Three.js modulare (`js/world.js`, logica `js/main.js`)
 
 ## Ipotesi dichiarate
 
-La fonte ufficiale conferma due piani e ingresso principale. Il dossier secondario riporta alcuni tratti del fronte e l'insufficienza di planimetrie affidabili. La distribuzione dei locali, la posizione della scala, la lunghezza dei corridoi, l'arredo e il collegamento verticale del prototipo sono **blockout ipotetici di gameplay**, non un rilievo dell'edificio. Le stanze non documentate sono presentate come aule generiche e non etichettate come laboratori/biblioteca/Aula Magna autentici.
+La fonte ufficiale conferma due piani e ingresso principale. L'ispezione di panorami Street View multi-punto ha fornito riferimenti esterni su intonaco chiaro, zoccolo lapideo, finestre, alberature, siepi e un ingresso laterale; la vista diretta del portone principale non era disponibile. Il dossier secondario integra alcuni tratti del fronte, senza sostituire rilievi o planimetrie. La distribuzione dei locali, la posizione della scala, la lunghezza dei corridoi, l'arredo e il collegamento verticale del prototipo sono **blockout ipotetici di gameplay**, non un rilievo dell'edificio. Le stanze non documentate sono presentate come aule generiche e non etichettate come laboratori/biblioteca/Aula Magna autentici.
 
 ## Interazioni / movimento
 
@@ -18,4 +18,4 @@ La fonte ufficiale conferma due piani e ingresso principale. Il dossier secondar
 
 ## Limiti noti
 
-La geometria non è un rilievo metrico né una ricostruzione completa; alcune pareti e connessioni sono semplificate. Le collisioni sono volumi AABB leggeri, non un motore fisico generale. Non sono inclusi dettagli autentici degli ambienti non documentati. Il percorso principale è stato verificato con la suite browser automatizzata (`npm run qa:pixel`); rimangono da provare dispositivi fisici e l'accuratezza tramite un'ispezione Street View completa.
+La geometria non è un rilievo metrico né una ricostruzione completa; alcune pareti e connessioni sono semplificate. Le collisioni sono volumi AABB leggeri, non un motore fisico generale. Non sono inclusi dettagli autentici degli ambienti non documentati. Il percorso principale è stato verificato con la suite browser automatizzata (`npm run qa:pixel`); rimangono da provare dispositivi fisici, le quote dimensionali e la vista frontale diretta dell'ingresso principale. L'ispezione Street View ha documentato più punti esterni adiacenti, non un rilievo completo del lotto.
