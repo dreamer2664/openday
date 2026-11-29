@@ -1,0 +1,41 @@
+[
+  {
+    "query": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=%22Liceo+Classico+Alfredo+Casardi+Barletta%22&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Csha1&format=json",
+    "date": "2026-11-29",
+    "status": 200
+  },
+  {
+    "query": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=%22Palazzo+della+Marra%22+Barletta&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Csha1&format=json",
+    "date": "2026-11-29",
+    "status": 200
+  },
+  {
+    "query": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=%22Teatro+Curci%22+Barletta&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize%7Csha1&format=json",
+    "date": "2026-11-29",
+    "status": 200
+  },
+  {
+    "query": "https://api.openverse.org/v1/images/?q=Liceo+Casardi&page_size=20&license=cc0%2Cby%2Cby-sa",
+    "date": "2026-11-29",
+    "status": 200
+  },
+  {
+    "openverse": [
+      {
+        "id": "ffb5cc8e-fbdb-45bf-933f-62329a90a009",
+        "pagina": "https://commons.wikimedia.org/w/index.php?curid=153324459",
+        "titolo": "Liceo Classico Alfredo Casardi Barletta",
+        "licenza": "cc0"
+      }
+    ]
+  },
+  {
+    "query": "https://archive.org/metadata/liceo-casardi-barletta",
+    "date": "2026-11-29",
+    "status": 200
+  },
+  {
+    "archive": "liceo-casardi-barletta",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+]
