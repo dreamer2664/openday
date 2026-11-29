@@ -310,6 +310,15 @@ export class World {
     return mesh;
   }
 
+  cylinder(parent, x, y, z, radiusTop, radiusBottom, height, material, segments = 8) {
+    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radiusTop, radiusBottom, height, segments), this.materials[material] || this.materials.wood);
+    mesh.position.set(x, y, z);
+    mesh.castShadow = false;
+    mesh.receiveShadow = false;
+    parent.add(mesh);
+    return mesh;
+  }
+
   cone(parent, x, y, z, radius, height, material, sides = 6) {
     const key = `${radius.toFixed(2)}|${height.toFixed(2)}|${sides}`;
     if (!this.coneGeometries.has(key)) {
@@ -495,6 +504,13 @@ export class World {
     for (const x of [-1.86, -0.62, 0.62, 1.86]) this.box(s, x, 6.46, -7.42, 0.07, 1.68, 0.06, 'frame');
     this.box(s, 0, 5.95, -7.43, 5.5, 0.06, 0.06, 'frame');
 
+    // Vestibolo vero dietro il portone: pavimento e soffitto cuciono la soglia al corridoio interno.
+    this.floor(0, 0.06, -7.45, 3.1, 2.25, 'floor');
+    this.floor(0, 3.88, -7.45, 3.1, 2.25, 'limestone');
+    for (const x of [-1.55, 1.55]) {
+      this.box(s, x, 1.55, -7.95, 0.16, 3.1, 1.0, 'wall');
+      this.colliders.push({ x, z: -7.95, w: 0.16, d: 1.0, level: 0 });
+    }
     // Loggia d'ingresso profonda: l'anta è interattiva, il piano alto resta vetrato.
     this.door(0, 0, -7.64, 0, 'Ingresso principale', 'enter', 2.72, 2.84);
     this.box(s, 0, 3.22, -7.82, 3.6, 0.1, 0.1, 'limestone');
@@ -506,19 +522,19 @@ export class World {
     this.addFlag(0.38, 6.3, -7.56, [0x1c3e91, 0xf6d44e, 0x1c3e91]);
 
     // Ampia scalinata frontale e plinti laterali, visibili nelle viste Street View.
-    const stairWidth = 8.2;
-    const riser = 0.2;
-    const tread = 0.54;
+    const stairWidth = 5.4;
+    const riser = 0.12;
+    const tread = 0.46;
     for (let i = 0; i < 7; i++) {
       const h = (i + 1) * riser;
       const z = -9.12 - (i + 0.5) * tread;
       this.box(s, 0, h / 2, z, stairWidth, h, tread, i % 2 ? 'stone' : 'limestone');
-      this.box(s, 0, h + 0.025, z - tread * 0.02, stairWidth + 0.08, 0.05, tread + 0.06, 'trim');
+      this.box(s, 0, h + 0.018, z - tread * 0.02, stairWidth + 0.06, 0.036, tread + 0.05, 'trim');
     }
     for (const side of [-1, 1]) {
-      this.box(s, side * 5.45, 0.42, -10.1, 2.2, 0.84, 2.2, 'stone');
-      this.box(s, side * 5.45, 0.89, -10.1, 2.45, 0.12, 2.42, 'limestone');
-      this.box(s, side * 6.95, 0.58, -10.8, 0.22, 1.16, 1.2, 'plinth');
+      this.box(s, side * 4.45, 0.15, -10.1, 0.92, 0.3, 1.15, 'stone');
+      this.box(s, side * 4.45, 0.33, -10.1, 1.02, 0.06, 1.24, 'limestone');
+      this.box(s, side * 5.15, 0.2, -10.48, 0.12, 0.4, 0.32, 'plinth');
     }
 
     // Targa laterale di orientamento (testo generico, senza attribuzioni a spazi non verificati).
@@ -544,16 +560,29 @@ export class World {
         this.floor(0, floorY, 1.7, 25, 17, 'floor');
         this.floor(0, level + 3.9, 1.7, 25, 17, 'limestone');
       } else {
-        this.floor(-5.3, floorY, 1.7, 14.4, 17, 'floor');
+        // Al primo piano il documento temporaneo del 2021 mostra un impianto ad ali
+        // laterali e fasce di distribuzione attorno a una corte centrale; la sagoma è
+        // reinterpretata in scala di gioco, senza dichiarare quote o partizioni fedeli.
+        this.floor(-6.55, floorY, 1.7, 10.1, 17, 'floor');
         this.floor(8.6, floorY, 1.7, 7.8, 17, 'floor');
-        this.floor(3.3, floorY, -5.65, 2.9, 2, 'floor');
-        this.floor(3.3, floorY, 7.2, 2.9, 5.8, 'floor');
-        this.floor(-5.3, level + 3.9, 1.7, 14.4, 17, 'limestone');
+        this.floor(3.3, floorY, 4.6, 3.0, 11.2, 'floor');
+        this.floor(0, floorY, -5.65, 25, 2.0, 'floor');
+        this.floor(0, floorY, 9.25, 25, 1.9, 'floor');
+        this.floor(-6.55, level + 3.9, 1.7, 10.1, 17, 'limestone');
         this.floor(8.6, level + 3.9, 1.7, 7.8, 17, 'limestone');
+        this.floor(3.3, level + 3.9, 4.6, 3.0, 11.2, 'limestone');
+        this.floor(0, level + 3.9, -5.65, 25, 2.0, 'limestone');
+        this.floor(0, level + 3.9, 9.25, 25, 1.9, 'limestone');
       }
     }
-    // Il soffitto del piano alto chiude il blockout di gioco; la copertura interna non è documentata.
-    this.floor(0, 8.1, 1.7, 25, 17, 'limestone');
+    // Soglie/parapetti bassi lungo la corte reinterpretata: indicano il bordo senza fingere dettagli storici.
+    for (const x of [-1.5, 1.8]) this.box(s, x, 4.82, 1.85, 0.1, 1.12, 12.6, 'metalLight');
+    // Copertura non documentata: aperture lasciate in corrispondenza della corte reinterpretata.
+    this.floor(-6.55, 8.1, 1.7, 10.1, 17, 'limestone');
+    this.floor(8.6, 8.1, 1.7, 7.8, 17, 'limestone');
+    this.floor(3.3, 8.1, 4.6, 3.0, 11.2, 'limestone');
+    this.floor(0, 8.1, -5.65, 25, 2.0, 'limestone');
+    this.floor(0, 8.1, 9.25, 25, 1.9, 'limestone');
 
     // Guscio perimetrale; le finestre esterne sono dettagli visivi e non colliders separati.
     for (const y of [1.5, 5.7]) {
@@ -595,17 +624,51 @@ export class World {
           this.box(s, rx, level + 2.0, z + 1.91, 2.3, 0.88, 0.035, 'board');
           this.box(s, rx, level + 2.86, z + 1.87, 2.35, 0.07, 0.08, 'chalk');
 
-          // Due file da tre banchi; geometrie e materiali condivisi per contenere il costo.
-          for (let row = 0; row < 2; row++) {
-            for (let col = 0; col < 3; col++) {
-              const dx = rx + (col - 1) * 1.72;
-              const dz = z + (row - 0.5) * 1.26;
-              this.wall(dx, level + 0.78, dz, 0.92, 0.14, 0.58, 'woodLight');
-              for (const legX of [-0.37, 0.37]) {
-                for (const legZ of [-0.2, 0.2]) this.wall(dx + legX, level + 0.43, dz + legZ, 0.08, 0.75, 0.08, 'wood');
+          // Una sala è allestita come prova d'ensemble: la foto ufficiale del 2023 documenta
+          // sedie, leggii, strumenti e finestre alte nella scuola, ma non ne prova la posizione in pianta.
+          const ensembleRoom = level === 0 && side === -1 && z === -4.6;
+          const multimediaRoom = level === 4.2 && side === -1 && z === -4.6;
+          if (ensembleRoom) {
+            // Due file di sedie orientate verso il direttore, lasciando un passaggio centrale.
+            for (let row = 0; row < 3; row++) {
+              for (let col = 0; col < 4; col++) {
+                const cx = rx - 2.05 + col * 1.35 + (row === 1 ? 0.18 : 0);
+                const cz = z - 1.15 + row * 1.25;
+                this.box(s, cx, level + 0.58, cz, 0.52, 0.12, 0.5, 'woodLight');
+                this.box(s, cx, level + 0.87, cz + 0.18, 0.5, 0.52, 0.1, 'woodLight');
+                for (const dx of [-0.19, 0.19]) this.box(s, cx + dx, level + 0.29, cz, 0.055, 0.58, 0.055, 'metalLight');
+                this.colliders.push({ x: cx, z: cz, w: 0.64, d: 0.62, level: 0 });
+                // Leggio da orchestra: piano inclinato stilizzato su treppiede sottile.
+                const sx = cx + (col % 2 ? 0.23 : -0.23), sz = cz - 0.37;
+                this.box(s, sx, level + 1.12, sz, 0.42, 0.42, 0.07, 'black');
+                this.box(s, sx, level + 0.68, sz + 0.03, 0.045, 0.86, 0.045, 'metal');
+                this.box(s, sx - 0.13, level + 0.3, sz, 0.035, 0.58, 0.035, 'metal');
+                this.box(s, sx + 0.13, level + 0.3, sz, 0.035, 0.58, 0.035, 'metal');
               }
-              this.wall(dx, level + 0.48, dz + 0.55, 0.55, 0.48, 0.48, 'navy');
-              this.box(s, dx, level + 1.0, dz - 0.48, 0.72, 0.08, 0.28, 'wood');
+            }
+            // Due alte bucature reinterpretate sul muro di fondo, ispirate alla foto documentale.
+            for (const wx of [rx - 1.35, rx + 1.35]) {
+              this.box(s, wx, level + 1.88, z + 2.035, 0.98, 2.12, 0.035, 'glass');
+              for (const dx of [-0.52, 0.52]) this.box(s, wx + dx, level + 1.88, z + 1.99, 0.08, 2.28, 0.08, 'frame');
+              this.box(s, wx, level + 1.88, z + 1.98, 0.06, 2.16, 0.06, 'frame');
+              this.box(s, wx, level + 1.8, z + 1.96, 0.98, 0.06, 0.08, 'frame');
+            }
+            // Armadio vetrato laterale come elemento secondario osservato nella stessa inquadratura.
+            this.box(s, rx - 2.45, level + 1.1, z + 1.92, 1.12, 2.05, 0.18, 'frame');
+            this.box(s, rx - 2.45, level + 1.1, z + 1.81, 0.94, 1.72, 0.035, 'glass');
+            for (let i = 0; i < 4; i++) this.box(s, rx - 2.45, level + 0.45 + i * 0.37, z + 1.78, 0.88, 0.045, 0.12, 'woodLight');
+          } else {
+            for (let row = 0; row < 2; row++) {
+              for (let col = 0; col < 3; col++) {
+                const dx = rx + (col - 1) * 1.72;
+                const dz = z + (row - 0.5) * 1.26;
+                this.wall(dx, level + 0.78, dz, 0.92, 0.14, 0.58, 'woodLight');
+                for (const legX of [-0.37, 0.37]) {
+                  for (const legZ of [-0.2, 0.2]) this.wall(dx + legX, level + 0.43, dz + legZ, 0.08, 0.75, 0.08, 'wood');
+                }
+                this.wall(dx, level + 0.48, dz + 0.55, 0.55, 0.48, 0.48, 'navy');
+                this.box(s, dx, level + 1.0, dz - 0.48, 0.72, 0.08, 0.28, 'wood');
+              }
             }
           }
         }
@@ -619,22 +682,10 @@ export class World {
           pillar.userData.decorative = true;
         }
       }
-      for (const z of [-4.6, 0.2, 5]) {
-        const plaque = this.box(s, 0, level + 2.48, z - 0.95, 0.82, 0.35, 0.08, 'signBlue');
-        plaque.userData.roomPlaque = true;
-        const roomLabel = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 0.28), this.materials.roomSign);
-        roomLabel.position.set(0, level + 2.48, z - 1.0);
-        roomLabel.rotation.y = Math.PI;
-        s.add(roomLabel);
-      }
+      // Evitiamo targhe in asse al corridoio: i prompt contestuali sulle porte identificano già i varchi.
     }
 
-    // Vestibolo: pannelli di orientamento e luce a soffitto, senza nomi di locali non documentati.
-    this.box(s, 0, 2.2, -5.95, 4.3, 1.3, 0.12, 'signBlue');
-    const hallSign = new THREE.Mesh(new THREE.PlaneGeometry(4.0, 1.12), this.materials.banner);
-    hallSign.position.set(0, 2.2, -6.04);
-    hallSign.rotation.y = Math.PI;
-    s.add(hallSign);
+    // Colonne e luci sobrie nel vestibolo; niente pannelli sospesi davanti al varco.
     for (const x of [-3.4, 3.4]) {
       this.box(s, x, 2.8, -1.8, 0.14, 2.8, 0.14, 'limestone');
       this.box(s, x, 3.4, 2.5, 0.14, 2.8, 0.14, 'limestone');

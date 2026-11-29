@@ -1,27 +1,51 @@
-# Report QA — 29 novembre 2026
+# Report QA — Pixel Casardi Explorer
 
-## Stato del repository durante le prove
+Aggiornato: 29 novembre 2026. Ramo di lavoro: `pixel-casardi-explorer`. Stato: verifiche finali locali; nessun commit/push in questo checkpoint.
 
-- Branch: `pixel-casardi-explorer`.
-- Commit di base della revisione: `4cfa7c3c710fe1bf1005b842d620107458c5d2ed`.
-- Le modifiche di Explorer sono circoscritte a `pixel-casardi/`; il gioco 2D non è stato modificato.
+## Risultati funzionali verificati
 
-## Verifiche eseguite sull’ultima revisione
+- **Avvio e rendering:** Playwright/Chromium headless con WebGL SwiftShader; pagina, texture canvas, Three.js locale e UI avviati senza errori JS o richieste asset fallite.
+- **Percorso desktop senza teletrasporto d’ingresso:** esterno → prompt porta → apertura via click → cammino fisico nella soglia e nell’atrio → scala salita/discesa a piedi → porta aula chiusa blocca, apertura e attraversamento → ritorno al vestibolo → riallineamento al portone → uscita camminando sullo stesso varco. L’interazione non sposta più la posizione del giocatore.
+- **Collisioni:** collider di pareti e arredi base; aggiunti collider per le sedute della sala d’ensemble, applicati al solo piano corretto. Il test controlla anche il passaggio diretto in una seduta e l’area di corte non pavimentata al piano superiore.
+- **Touch/responsive:** viewport 390×844, pad virtuale, rotazione camera via gesture CDP, apertura del portone via E touch e attraversamento fisico con il pad avanti (controllo di piano e posizione), prompt ingresso, resize a 360×720, reset R e reload.
+- **Visual audit:** 100 screenshot distinti generati dall’applicazione, non da immagini cartografiche: 10 zone (fronte, obliqui, vie laterali, corte, atrio, sala d’ensemble, pianerottolo, aula alta) × 10 angoli controllati. Manifesto delle posizioni: `screenshots/matrix/manifest.csv`; immagini: `screenshots/matrix/`. Sono state ispezionate quattro tavole di contatto per orientare i punti di vista e individuare occlusioni, superfici vuote e campiture da correggere.
+- **Prestazioni:** una precedente misura non deterministica nel Chromium headless/SwiftShader indicava circa 47 FPS a 1280×720 con canvas interno 435×244. Non equivale a benchmark su hardware reale; la resa a bassa risoluzione è volutamente pixelata.
 
-- `node --check pixel-casardi/js/main.js`, `js/world.js` e `tests/smoke.mjs` — superati.
-- `npm run qa:pixel` — **PASS** dopo gli ultimi cambi a porta, blockout e cattura schermate.
-  - Chromium headless con WebGL/SwiftShader: avvio della scena senza errori JS, errori console o richieste asset fallite.
-  - Desktop: esterno → prompt ingresso → apertura del portone → atrio → salita a piedi → aula con porta chiusa (collisione) → apertura/attraversamento → aggiramento arredi → ritorno lungo la scala → uscita.
-  - Touch viewport 390×844: visibilità controlli, rotazione tramite gesture CDP, movimento sul pad e prompt ingresso; resize a 360×720, reset R e reload verificati.
-- `npm run qa` — **PASS** sulla suite del gioco 2D preesistente: 673 playtest, 341 controlli di testo, 195 controlli di regressione e 42 controlli touch/multi-touch; zero fallimenti.
-- Il test Explorer può produrre screenshot con `PIXEL_SCREENSHOT_DIR=pixel-casardi/docs/screenshots/final npm run qa:pixel`. Sei immagini finali (cinque viste desktop e una viewport touch 390×844) sono state aperte e ispezionate; il confronto pre-modifiche è in `docs/screenshots/baseline/`.
-- Una misurazione diagnostica in Chromium headless ha riportato 47 FPS dopo il warm-up alla viewport 1280×720 con canvas interno 435×244. Il valore varia sensibilmente tra sessioni e **non** è una garanzia di prestazioni su dispositivi reali.
+## Comandi e ultimo stato
 
-## Limiti non verificati
+- `node --check pixel-casardi/js/main.js` — PASS.
+- `node --check pixel-casardi/js/world.js` — PASS.
+- `node --check pixel-casardi/tests/smoke.mjs` — PASS.
+- `node --check pixel-casardi/tests/visual-matrix.mjs` — PASS.
+- `npm run qa:pixel` — PASS, inclusa prova di passaggio fisico attraverso la porta. Tre run consecutive complete sono passate prima degli ultimi aggiornamenti documentali/screenshot; successivi run singoli hanno passato la stessa suite.
+- `npm run qa:pixel:visual` — PASS, 100 viste e nessun errore pagina.
+- `npm run qa` — PASS sulla suite del gioco 2D preesistente: 673 test di gameplay, 341 controlli testo, 195 regressioni e 42 controlli touch/multitouch, zero fallimenti. Questi test non certificano l’Explorer 3D.
+- `git diff --check` — PASS dopo gli aggiornamenti del report e del worklog; nessun commit di consegna creato.
 
-- Nessuna prova su computer scolastico, telefono o tablet fisico; touch/gesture sono simulati dal browser.
-- L’esplorazione interattiva completa di un panorama Google Maps non è riuscita (pagina nera); sono state viste in Chromium le 17 thumbnail Street View raccolte nell’indice secondario, raggruppate sulle quattro strade, e tre viste satellitari dall’alto. Queste sono evidenze dell’esterno, non una pianta.
-- La distribuzione degli interni resta un blockout ipotetico in assenza di planimetria as-built verificata.
-- Non è stato eseguito `npm run build`; la consegna resta sul branch `pixel-casardi-explorer`.
+Schermate del percorso: `screenshots/final/`; confronto precedente: `screenshots/baseline/`.
 
-**Esito:** smoke test Explorer e regressioni del gioco preesistente superati sull’ultima revisione locale. Accuratezza metrica, interni e prestazioni su hardware reale restano da verificare.
+## Ricerca architettonica usata
+
+- 17 panorami Street View multi-punto e viste satellitari, documentati nel registro fonti; osservazione esterna da più lati, non rilievo metrico.
+- Reperita e aperta una planimetria ufficiale del primo piano del 2021 per la gestione temporanea dei percorsi durante i lavori all’atrio. Documenta ali, ambienti nominati, Aula Magna/esedra, servizi, scale e accessi. La geometria giocabile è stata avvicinata in forma semplificata, ma non è ancora una trascrizione completa della tavola.
+- Aperta una fotografia ufficiale d’ensemble del 2023; la sala giocabile riprende oggetti osservati senza incorporare la foto e senza rivendicare la posizione in pianta.
+
+## Limiti e punteggi di autovalutazione (1 insufficiente – 5 forte)
+
+| Area | Valutazione | Motivazione |
+|---|---:|---|
+| Riconoscibilità della facciata | 3/5 | Buona lettura pixel-art di campata, ingresso, fascia e aperture; quote e gradinata non misurate. Targa presente ma in parte occlusa dalla trabeazione nell'inquadratura frontale. |
+| Lati e contesto | 2/5 | Sono presenti lati, recinzione e corte; diversi volumi sono schematici e richiedono confronto puntuale con i panorami e la planimetria. |
+| Planimetria piano superiore | 2/5 | La fonte primaria è ora reperita, ma la mappa giocabile non riproduce tutte le aule/uffici, accessi, scale e sagoma. |
+| Interni documentati | 2/5 | Una singola sala d’ensemble stilizzata; non abbiamo una documentazione sufficiente per ricreare con certezza l’intero edificio. |
+| Continuità e interazioni | 4/5 | Entrata e uscita ora sono attraversamenti fisici; porte, collisioni e scala sono testate, sebbene alcune geometrie restino semplificate. |
+| Pixel art e UI | 3/5 | Palette e texture procedurali coerenti; restano sovrapposizioni visive e segnaletica piccola in alcuni angoli. |
+| Robustezza hardware | 2/5 | Test browser automatizzati e touch simulato; nessun dispositivo fisico disponibile per verifica. |
+
+## Problemi ancora aperti
+
+- Non è stata trovata una planimetria as-built corrente: la tavola disponibile è dichiaratamente legata ai lavori e ai flussi temporanei 2021.
+- Non è ancora modellata fedelmente la distribuzione delle 19 aule della tavola; Aula Magna/esedra, locali amministrativi e corridoi devono essere confrontati e riorganizzati rispetto a questa fonte.
+- L’interno non riproduce ancora un percorso autenticato in ogni dettaglio; l’esplorazione secondaria è un blockout prudente.
+- Non sono stati testati mouse/touch fisici, computer della scuola, dispositivi mobili, accessibilità o prestazioni in una rete Open Day.
+- Non viene dichiarata accuratezza dimensionale, aggiornamento dei percorsi d’emergenza o certificazione architettonica.

@@ -27,8 +27,8 @@ Aprire `http://localhost:8080/pixel-casardi/`. Richiede un browser moderno con W
 
 ## Stato e accuratezza
 
-Implementati esterno riconoscibile nei tratti documentati, ingresso interattivo, corridoio, aule generiche con porte animate, piano superiore collegato e uscita. Le fonti confermano indirizzo e numero piani, ma non una planimetria utilizzabile; quindi corridoi, scale e distribuzione interna sono un blockout dichiarato come ipotesi di gioco. Vedere `docs/RESEARCH_SOURCES.md` e `docs/ARCHITECTURE_NOTES.md`.
+Implementati esterno riconoscibile nei tratti documentati, ingresso interattivo, corridoi/aule visitabili, piano superiore e uscita. La ricerca ha reperito una pianta ufficiale del primo piano (2021) relativa a percorsi temporanei durante lavori all’atrio; essa documenta Aula Magna/esedra, ali di aule e locali, ma non è un rilievo aggiornato né metrico. Una sala d’ensemble usa elementi visibili in una foto scolastica ufficiale del 2023, senza attribuire quella stanza a una posizione reale nella pianta. La geometria interna giocabile resta semplificata e prudente. Vedere `docs/RESEARCH_SOURCES.md` e `docs/ARCHITECTURE_NOTES.md`.
 
 ## Test
 
-`npm run qa:pixel` esegue uno smoke test browser desktop + touch (richiede `npm install` e `npx playwright install chromium`). Per salvare le schermate del percorso: `PIXEL_SCREENSHOT_DIR=pixel-casardi/docs/screenshots/final npm run qa:pixel`. `npm run qa` resta la suite del gioco preesistente. Dettagli ed esiti: `docs/TEST_REPORT.md`.
+`npm run qa:pixel` esegue uno smoke test browser desktop + touch (richiede `npm install` e `npx playwright install chromium`). Per salvare le schermate del percorso: `PIXEL_SCREENSHOT_DIR=pixel-casardi/docs/screenshots/final npm run qa:pixel`. `npm run qa:pixel:visual` rigenera la matrice di 100 inquadrature in-app in `docs/screenshots/matrix/` e il manifesto delle posizioni. `npm run qa` resta la suite del gioco preesistente. Dettagli ed esiti: `docs/TEST_REPORT.md`.

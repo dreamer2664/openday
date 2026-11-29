@@ -1,39 +1,64 @@
 # Worklog — Pixel Casardi Explorer
 
-## Checkpoint 29 novembre 2026
+## Checkpoint precedente — 29 novembre 2026
 
-### Repository
+Il primo ciclo di ricerca e miglioramento, le 17 viste Street View catalogate, le schermate baseline/finali e i test iniziali sono conservati nel commit remoto `3826a854`. Vedere i dettagli nello storico di questa sezione tramite Git.
 
-- Clone: `/home/user/openday`, branch `pixel-casardi-explorer`.
-- Commit di base: `4cfa7c3c710fe1bf1005b842d620107458c5d2ed`.
-- Il clone era pulito all’inizio del lavoro. Nessun `reset --hard`; le modifiche di questa revisione sono circoscritte a `pixel-casardi/`.
+## Checkpoint successore — 29 novembre 2026
 
-### Ricerca visiva
+### Integrità Git e branch
 
-- Verificata la scheda ufficiale e l’indirizzo della sede centrale.
-- In Chromium sono state viste 17 immagini Street View 1024×640 della raccolta secondaria, organizzate lungo Via Ferdinando I d’Aragona (da est e da ovest), Via Ruggiero Vitrani, Via Libertà e Via Alfredo Casardi. Il panorama Maps aperto direttamente risultava nero; le thumbnail sono state caricate nella galleria locale Chromium (`/home/user/research/casardi-streetview/chromium-survey.png`). Un campione di Via Libertà orientato verso un edificio diverso è stato escluso dalle deduzioni sul Casardi.
-- In Chromium sono state viste tre inquadrature satellitari dall’alto (`/home/user/research/casardi-streetview/google-satellite-{overview,close,roof}.png`). L’API OSM del way 45379408 riporta `building=school`, `roof:shape=flat` e 32 nodi. Questi elementi sostengono solo la sagoma/contesto esterni, non la pianta interna.
-- Le immagini cartografiche non sono state copiate nel progetto né usate come texture; fonti e incertezze sono state annotate in `docs/RESEARCH_SOURCES.md`.
+- Branch di lavoro confermato: `pixel-casardi-explorer`; `main` e `raccoltacasardi` non modificati.
+- All’avvio il branch remoto era avanzato da `4cfa7c3` a `3826a85`, mentre il workspace conteneva il commit locale `4ca189e` della verifica Street View. È stato preservato il commit locale e integrato il nuovo HEAD remoto con un merge commit `204d4ce`; nessun reset/force-push.
+- Il commit `4ca189e` rimane conservato nella storia come genitore del merge. Le risoluzioni dei conflitti hanno mantenuto la versione più recente del modello/documentazione del branch e il lavoro locale è proseguito sopra il merge.
 
-### Modifiche implementate
+### Ricerca aggiuntiva: documento primario del primo piano
 
-- Aggiornata la scena esterna con texture pixel-art procedurali, facciata e ingresso, contesto di corte/campi e volumi perimetrali stilizzati. Nessun asset o font CDN aggiunto.
-- Aggregati i box statici in geometrie per materiale; mantenuti separati i battenti e i gruppi animati.
-- Modificato il telaio delle porte da pannello pieno a montanti/lintel, così l’anta aperta non lascia una lastra opaca dietro il passaggio; resa generica la segnaletica non verificata.
-- Aggiunto un soffitto di blockout al piano superiore, esplicitamente documentato come ipotesi; ridotta la risoluzione interna del renderer per contenere il costo grafico.
-- Migliorati HUD, schermata iniziale, fallback WebGL, resize e controlli touch. Estesa la smoke suite desktop/touch e aggiunta la cattura opzionale di screenshot.
-- Le geometrie di atrio, corridoi, aule, scale e arredi restano ipotesi di gameplay: nessuna pianta as-built è stata reperita.
+- Cercato nel sito ufficiale il riferimento a `casardi planim.P.P. – percorsi ingresso per lavori soffitto atrio casardi`, raggiunto dalla pagina di avviso scolastica del 17 settembre 2021.
+- Il PDF collegato dall’URL moderno restituiva 404, ma il link canonico del sito storico sotto `/wp-old/wp-content/uploads/2021/09/` ha fornito un PDF valido (377.406 byte). Il documento è stato aperto, renderizzato e letto pagina per pagina.
+- La tavola è esplicitamente “Pianta piano primo”. Mostra: ali di aule numerate lungo Via Vitrani e Via Casardi; Aula 1 multimediale, Aula Magna e volume esedrato; presidenza/segreteria, archivio, servizi e scale; ingresso A su Via d’Aragona, ingresso B su Via Vitrani e accesso da Via Libertà. Distingue il volume della scuola media G. De Nittis nel grande spazio centrale. La stessa tavola dichiara che i flussi sono temporanei, “nelle more” di lavori di messa in sicurezza dell’atrio: è evidenza reale di piano e adiacenze, non prova delle procedure attuali o quote as-built.
+- Reperta e ispezionata una foto interna ufficiale pubblicata il 5 gennaio 2024, relativa a un’immagine del 26 novembre 2023 dell’evento European Orchestra: si vedono sedie, leggii, strumenti, finestre alte e armadi vetrati. La pagina ufficiale indica CC BY 4.0 salvo diversa specifica. La foto non localizza l’ambiente sulla pianta e non è stata incorporata nel gioco.
+- La brochure ufficiale 2021/22, citata come fonte della foto del laboratorio multimediale, restituisce attualmente 404 all’URL trovato: non si è spacciata la foto del repository secondario per verifica diretta.
+- Fonti, URL, osservazioni, data e limiti sono registrati in `docs/RESEARCH_SOURCES.md`; limiti e criterio di modellazione sono in `docs/ARCHITECTURE_NOTES.md` e `README.md`.
 
-### Verifiche e checkpoint
+### Cicli di modello/verifica svolti
 
-- Le prime esecuzioni di `npm run qa:pixel` hanno riprodotto un prompt d’ingresso vuoto; la diagnostica Chromium indicava movimento insufficiente e circa 11 FPS in una revisione intermedia. Dopo le modifiche di rendering e l’attesa esplicita del prompt nello smoke test, l’ultima revisione supera la suite. Non si attribuisce il risultato a una singola ottimizzazione senza un benchmark controllato.
-- `node --check` su `main.js`, `world.js` e `tests/smoke.mjs` — PASS.
-- `npm run qa:pixel` — PASS; percorso desktop, porte/collisioni, scala, touch, resize, reset e reload verificati con Chromium/SwiftShader.
-- `npm run qa` — PASS sulla suite 2D: 673 + 341 + 195 + 42 verifiche, zero fallimenti.
-- Baseline e schermate finali sono salvate in `docs/screenshots/baseline/` e `docs/screenshots/final/` e sono state ispezionate visivamente. Una misura diagnostica post-warm-up ha riportato circa 48 FPS in una scena esterna nel Chromium headless a risoluzione interna ridotta; è indicativa del solo ambiente SwiftShader, non dell’hardware scolastico.
+1. Audit della scena aggiornata sul branch remoto con le sei immagini finali e la baseline precedente. L’audit ha evidenziato un’entrata dall’esterno resa come teletrasporto, immagini laterali e della corte con angoli mal inquadrati, corridoio/aule generici e soglia della scala da verificare.
+2. Sostituito un’aula non documentata con un allestimento d’ensemble stilizzato (sedute, leggii, finestre alte, armadi vetrati) riferito alla foto ufficiale del 2023; le sedute hanno collider solo al piano interessato. Il locale è esplicitamente presentato come ricostruzione di dettaglio d’ambiente, non come stanza localizzata in pianta.
+3. Reinterpretato il primo piano con vuoto/corte centrale limitata, corridoi laterali e fasce di collegamento, in accordo generale con la pianta a U; aggiunti parapetti visivi e bloccata la camminata sulla zona senza pavimento. Restano approssimazioni di scala e disposizione: non sono state riprodotte le 19 aule della tavola.
+4. Ridimensionate alzata e larghezza della gradinata esterna per ridurre l’occlusione del prospetto nel punto di partenza.
+5. Rimossa la transizione con teletrasporto al portone: ora la porta deve essere aperta e il personaggio attraversa fisicamente la soglia; l’uscita avviene allo stesso modo. Aggiunto vestibolo con pavimento, copertura e spalle. La smoke test si avvicina, apre il portone, cammina nell’atrio, percorre la scala, visita un’aula, ridiscende e cammina all’esterno.
+6. Creato audit ripetibile `tests/visual-matrix.mjs`, 10 zone × 10 angoli distinti, con manifest CSV e 100 immagini del modello renderizzato nell’app in `docs/screenshots/matrix/`. La prima matrice rivelò framing non utile (troppo cielo/pareti e camere collocate troppo vicine); i punti di vista sono stati ricalibrati e l’intera matrice rigenerata. L’ispezione delle quattro tavole di contatto ha verificato fronte obliquo, lati, corte, atrio, sala d’ensemble, pianerottolo e aula superiore.
+7. Aggiornate le sei schermate finali del percorso Playwright. Nuovi screenshot rigenerati dopo il ciclo porta/vestibolo.
 
-### Passi ancora aperti
+### Test aggiornati
 
-- Provare l’Explorer su un computer e dispositivi touch reali.
-- Verificare la pianta e gli interni con planimetria aggiornata o fotografie originali attribuite ai locali.
-- La consegna Git è stata preparata sullo stesso branch, senza riscrivere la storia; l’hash di consegna è nel log del branch.
+- `node --check` su `main.js`, `world.js`, `tests/smoke.mjs`, `tests/visual-matrix.mjs` — PASS.
+- `npm run qa:pixel` — PASS dopo la transizione fisica. Tre run consecutive della suite sono passate, oltre a ulteriori run singoli. Controlla WebGL, ingresso/uscita attraversati camminando, porte, collisioni, scala bidirezionale, aula, mobili, bordo della corte, touch, resize, reset e reload.
+- `npm run qa:pixel:visual` — PASS: 100 screenshot in-app, 10 aree × 10 inquadrature, nessun errore pagina; manifest in `docs/screenshots/matrix/manifest.csv`.
+- `npm run qa` — PASS sulla suite del gioco 2D preesistente: 673 test gioco + 341 testo + 195 regressione + 42 mobile/multitouch, zero fallimenti. Non è prova della fedeltà del 3D.
+- `git diff --check` e controlli sintattici — PASS prima dell’ultimo ciclo di modifiche alla porta; da rieseguire sullo stato finale.
+
+### Chiusura di questo checkpoint — 29 novembre 2026
+
+- La smoke test era inizialmente fallita sul riconoscimento dell'ingresso stanza, ma il log Playwright ha confermato posizione `x=6.067, z=0.449`, piano 2 e prompt `CHIUDI · Aula`: la porta era stata attraversata correttamente. Il test era quindi disallineato dopo l'apertura. Rimosso l'orientamento camera forzato che faceva puntare lo screenshot dell'atrio verso il portone; la cattura ora mostra il corridoio e la scala da dentro. Rimossa la diagnostica temporanea.
+- `npm run qa:pixel` — PASS, percorso completo desktop e prove touch.
+- Corretto il collision check del vestibolo: il passaggio centrale è percorribile solo con il portone aperto. Aggiornato il pannello Orientamento con istruzione esplicita di camminare attraverso la soglia e nota sulla provenienza/limiti della pianta 2021.
+- Aggiunto test touch: aprire il portone con il controllo E e attraversare la soglia tenendo il pad avanti; verificato livello e posizione, senza teletrasporto.
+- `npm run qa:pixel:visual` — PASS dopo i ritocchi finali: 100 viste (10 zone × 10 angoli), nessun errore pagina.
+- `npm run qa` — PASS: 673 gameplay, 341 testi, 195 regressioni, 42 mobile/multitouch.
+- `node --check` sui quattro file JS/MJS modificati e `git diff --check` — PASS.
+- Non eseguiti commit/push; branch confermato `pixel-casardi-explorer`, avanti di 2 commit rispetto a origin e con modifiche locali. Nessun merge o rebase effettuato in questo checkpoint.
+
+## Passi ancora aperti, da non dichiarare risolti
+
+- La geometria del primo piano è ispirata alla pianta, non ne è una trascrizione: disposizione/numero aule, Aula Magna, uffici e collegamenti vanno ancora riallineati e testati senza compromettere il percorso giocabile.
+- Le texture della scuola G. De Nittis e i corpi di contesto del cortile sono schematici; l’identità dei corpi e le distanze vanno confrontate meglio con la tavola e con le fonti visuali.
+- Rimane da verificare che il punto di vista frontale non sia eccessivamente occluso dalla gradinata e che i parapetti di corte non producano collisioni indesiderate nei percorsi non coperti dalla smoke test.
+- La foto dell’ensemble è una singola immagine d’evento, non prova un locale permanente. Nessuna foto autentica è stata incorporata.
+- Nessun test su hardware reale, smartphone/tablet fisici, navigazione con mouse fisico, performance su computer Open Day, misure architettoniche o stato attuale dei percorsi d’emergenza.
+- Nessun merge verso `main`. Il push deve attendere una verifica finale della divergenza e delle credenziali autorizzate; non esporre token.
+
+### Prossima operazione precisa
+
+Rivedere la matrice delle 100 viste dopo la rigenerazione delle schermate finali; produrre una variante del blockout del primo piano che rispetti in modo più riconoscibile le due ali, l’Aula Magna/esedra e l’aula multimediale della planimetria temporanea, tenendo esplicitamente separate le parti ipotetiche. Poi verificare le collisioni e il percorso con più run, rigenerare report/screenshot, controllare il diff finale, creare un commit circoscritto sullo stesso branch e tentare il push senza sovrascrivere il branch remoto.

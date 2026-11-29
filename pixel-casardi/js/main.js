@@ -138,17 +138,9 @@ if (renderer) {
         setNotice('Per uscire, torna prima al piano terra.');
       } else if (!target.open) {
         target.open = true;
-        setNotice('Portone aperto. Clicca ancora o premi E per attraversarlo.');
-      } else if (level === 0) {
-        player.set(0, 1.65, -5.5);
-        level = 1;
-        setNotice('Ingresso principale · sei nell’atrio.');
-        setObjective();
-      } else if (level === 1) {
-        player.set(0, 1.65, -11.6);
-        level = 0;
-        setNotice('Sei di nuovo all’esterno.');
-        setObjective();
+        setNotice('Portone aperto. Attraversa il varco per entrare o uscire.');
+      } else {
+        setNotice(level === 0 ? 'Portone aperto · cammina attraverso la soglia.' : 'Portone aperto · torna all’esterno attraversando la soglia.');
       }
       return;
     }
@@ -233,12 +225,21 @@ if (renderer) {
     if (level === 0) {
       if (!(x > -24 && x < 24 && z > -22 && z < 17)) return false;
       const insideFootprint = Math.abs(x) < 14.4 && z > -8.35 && z < 10.25;
-      return !insideFootprint;
+      const entryOpen = world.interact.some((item) => item.type === 'door' && item.target === 'enter' && item.open);
+      // L'unico varco percorribile nel guscio esterno è il portone centrale, se aperto.
+      if (insideFootprint) return entryOpen && Math.abs(x) < 1.35 && z > -8.6 && z < -6.35;
+      return true;
     }
     if (level === 1 || level === 2) {
-      if (x < -11.9 || x > 11.9 || z < -6.45 || z > 9.7) return false;
+      if (x < -11.9 || x > 11.9 || z > 9.7) return false;
+      const vestibule = Math.abs(x) < 1.35 && z > -8.6 && z < -6.35;
+      const entryOpen = world.interact.some((item) => item.type === 'door' && item.target === 'enter' && item.open);
+      if (z < -6.45 && (!vestibule || !entryOpen)) return false;
+      // Il piano della corte interna è lasciato aperto nel modello: impedisci di camminare sul vuoto.
+      if (level === 2 && x > -1.5 && x < 1.8 && z > -4.55 && z < 8.25) return false;
       const radius = 0.24;
       for (const collider of world.colliders) {
+        if (collider.level !== undefined && collider.level !== level - 1) continue;
         if (Math.abs(x - collider.x) < collider.w / 2 + radius && Math.abs(z - collider.z) < collider.d / 2 + radius) return false;
       }
       // Varco centrale sulla parete frontale dell'atrio.
@@ -274,6 +275,17 @@ if (renderer) {
     const nextZ = player.z + dz;
     if (canMove(nextX, player.z)) player.x = nextX;
     if (canMove(player.x, nextZ)) player.z = nextZ;
+
+    // Cambio di zona alla soglia attraversata a piedi: nessun teletrasporto sull'ingresso.
+    if (level === 0 && Math.abs(player.x) < 1.3 && player.z > -7.25 && world.interact.some((item) => item.target === 'enter' && item.open)) {
+      level = 1;
+      setObjective();
+      setNotice('Ingresso principale · sei nell’atrio.');
+    } else if (level === 1 && Math.abs(player.x) < 1.3 && player.z < -8.05 && world.interact.some((item) => item.target === 'enter' && item.open)) {
+      level = 0;
+      setObjective();
+      setNotice('Sei di nuovo all’esterno.');
+    }
 
     if (level === 1 && player.x > 1.45 && player.x < 5.15 && player.z > -4.2 && player.z < 4.2) {
       player.y = 1.65 + 4.2 * Math.max(0, Math.min(1, (player.z + 3.7) / 7.2));
@@ -350,7 +362,10 @@ if (renderer) {
         : near.type === 'door'
           ? `${near.open ? 'CHIUDI' : 'APRI'} · ${near.name}`
           : near.name;
-      promptEl.textContent = `[E] ${text}`;
+      const openThreshold = near.type === 'door' && near.target === 'enter' && near.open;
+      promptEl.textContent = openThreshold
+        ? `CAMMINA · ${level === 0 ? 'ENTRA' : 'ESCI'} · ${near.name}`
+        : `[E] ${text}`;
       promptEl.style.display = 'block';
     } else {
       promptEl.style.display = 'none';
@@ -378,7 +393,8 @@ if (renderer) {
             triangles += (object.geometry.index?.count ?? object.geometry.getAttribute('position')?.count ?? 0) / 3;
           }
         });
-        return { x: player.x, z: player.z, y: player.y, yaw, level, started, near: near?.name || null, colliders: world.colliders.length, fps, meshes, staticMeshes, instances, triangles, drawCalls: renderer.info.render.calls, keys: [...keys], lookAt: (nextYaw, nextPitch = 0) => { yaw = nextYaw; pitch = Math.max(-0.72, Math.min(0.72, nextPitch)); } };
+        return { x: player.x, z: player.z, y: player.y, yaw, level, started, near: near?.name || null, colliders: world.colliders.length, fps, meshes, staticMeshes, instances, triangles, drawCalls: renderer.info.render.calls, keys: [...keys], lookAt: (nextYaw, nextPitch = 0) => { yaw = nextYaw; pitch = Math.max(-0.72, Math.min(0.72, nextPitch)); },
+        inspectPose: (x, y, z, nextYaw, nextPitch = 0, nextLevel = 1) => { player.set(x, y, z); yaw = nextYaw; pitch = Math.max(-0.72, Math.min(0.72, nextPitch)); level = nextLevel; keys.clear(); } };
       },
     });
   }

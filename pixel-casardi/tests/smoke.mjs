@@ -66,12 +66,15 @@ try {
   assert.match(await page.locator('#prompt').innerText(), /ENTRA/i);
   await page.waitForTimeout(500);
   await capture(page, '02-ingresso-aperto.png');
-  await page.keyboard.press('KeyE');
-  await page.waitForTimeout(120);
+  await hold('KeyW', 700);
+  await page.waitForFunction(() => window.__pixelDebug.level === 1, null, { timeout: 2500 });
+  assert((await page.evaluate(() => window.__pixelDebug.z)) > -7.3, 'soglia attraversata camminando, senza teletrasporto');
   assert.match(await page.locator('#floor').innerText(), /PIANO TERRA/);
-  await capture(page, '03-atrio.png');
 
-  // Walk up the staircase to the upper floor.
+  // Raggiungi il corridoio, lasciando il battente aperto arretrare dietro la camera.
+  await hold('KeyW', 260);
+  await capture(page, '03-atrio.png');
+  // Gira verso il corridoio della scala e sali a piedi.
   await hold('KeyA', 540);
   await hold('KeyW', 450);
   await hold('KeyW', 1750);
@@ -104,14 +107,24 @@ try {
   await hold('KeyS', 250);
   await hold('KeyD', 220);
   await hold('KeyD', 200);
-  for (let i = 0; i < 6 && await page.evaluate(() => window.__pixelDebug.level) === 2; i++) await hold('KeyS', 600);
+  for (let i = 0; i < 12 && await page.evaluate(() => window.__pixelDebug.level) === 2; i++) await hold('KeyS', 600);
   assert.equal(await page.evaluate(() => window.__pixelDebug.level), 1, 'ritorno al piano terra lungo la scala');
   await hold('KeyS', 1200);
   await hold('KeyD', 700);
   assert.match(await page.locator('#prompt').innerText(), /ESCI/i);
-  await page.keyboard.press('KeyE');
-  await page.waitForTimeout(100);
-  assert.equal(await page.evaluate(() => window.__pixelDebug.level), 0, 'uscita all’esterno');
+  // Riallineati al varco centrale prima di attraversare la soglia verso la strada.
+  await hold('KeyA', 300);
+  await hold('KeyS', 650);
+  await page.waitForFunction(() => window.__pixelDebug.level === 0, null, { timeout: 4000 });
+  assert((await page.evaluate(() => window.__pixelDebug.z)) < -8.0, 'uscita dall’atrio camminando attraverso il portone');
+  // Regressione puntuale: gli elementi dell'allestimento documentato bloccano il giocatore al piano terra.
+  await page.evaluate(() => window.__pixelDebug.inspectPose(-6.55, 1.65, -2.0, 0, 0, 1));
+  await hold('KeyW', 750);
+  assert((await page.evaluate(() => window.__pixelDebug.z)) > -2.85, 'seduta/leggio impedisce il passaggio diretto');
+  // Il bordo della corte aperta al primo piano non è attraversabile come pavimento invisibile.
+  await page.evaluate(() => window.__pixelDebug.inspectPose(-1.7, 5.85, 0, 0, 0, 2));
+  await hold('KeyD', 500);
+  assert((await page.evaluate(() => window.__pixelDebug.x)) < -1.5, 'bordo della corte aperta blocca il movimento');
   assert.deepEqual(errors, [], 'nessun errore desktop, console o asset');
   await page.close();
 
@@ -150,6 +163,12 @@ try {
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   assert((await mobile.evaluate(() => window.__pixelDebug.z)) > -19.5, 'pad virtuale muove il giocatore');
   assert.match(await mobile.locator('#prompt').innerText(), /APRI.*Ingresso/i);
+  await mobile.locator('#touchUse').tap();
+  await mobile.waitForFunction(() => document.querySelector('#prompt').textContent.includes('CAMMINA'), null, { timeout: 2000 });
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: touchX, y: touchY, id: 11, radiusX: 6, radiusY: 6, force: 1 }] });
+  await mobile.waitForFunction(() => window.__pixelDebug.level === 1, null, { timeout: 5000 });
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  assert((await mobile.evaluate(() => window.__pixelDebug.z)) > -7.3, 'ingresso touch attraversato camminando, non teletrasportato');
 
   await mobile.setViewportSize({ width: 360, height: 720 });
   assert(await mobile.locator('#touch').isVisible(), 'layout touch resta visibile dopo resize');
