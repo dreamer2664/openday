@@ -99,4 +99,4 @@ Poi apri `http://localhost:8080` nel browser.
 
 ## Nuova esperienza 3D: Pixel Casardi Explorer
 
-È disponibile una pagina sperimentale 3D indipendente dal platform esistente: `pixel-casardi/`. Avvio locale: `python3 -m http.server 8080`, quindi apri `http://localhost:8080/pixel-casardi/`. Include controlli WASD/frecce, visuale mouse, porte e passaggio tra piani. La ricostruzione degli interni è un blockout dichiaratamente ipotetico in assenza di planimetrie verificate. Fonti e limiti: `pixel-casardi/docs/RESEARCH_SOURCES.md`; istruzioni: `pixel-casardi/README.md`.
+È disponibile un'esperienza 3D autonoma: `pixel-casardi/`. Avvio locale: `python3 -m http.server 8080`, quindi apri `http://localhost:8080/pixel-casardi/`. Include WASD/frecce, mouse, porte, collisioni, aule e passaggio percorribile tra i piani. Gli interni sono un blockout dichiaratamente ipotetico in assenza di planimetrie verificate. E2E browser: `npm install && npx playwright install chromium && npm run qa:pixel`. Fonti e limiti: `pixel-casardi/docs/RESEARCH_SOURCES.md`; istruzioni: `pixel-casardi/README.md`.

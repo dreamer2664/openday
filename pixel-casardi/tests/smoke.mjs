@@ -1,0 +1,125 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import net from 'node:net';
+import { chromium } from 'playwright';
+
+const freePort = () => new Promise((resolve, reject) => {
+  const socket = net.createServer();
+  socket.once('error', reject);
+  socket.listen(0, '127.0.0.1', () => {
+    const port = socket.address().port;
+    socket.close(() => resolve(port));
+  });
+});
+
+const port = await freePort();
+const server = spawn('python3', ['-m', 'http.server', String(port), '--bind', '127.0.0.1'], {
+  cwd: new URL('..', import.meta.url), stdio: 'ignore'
+});
+const base = `http://127.0.0.1:${port}`;
+let browser;
+try {
+  let ready = false;
+  for (let i = 0; i < 100; i++) {
+    try { if ((await fetch(base)).ok) { ready = true; break; } } catch {}
+    await new Promise(resolve => setTimeout(resolve, 100));
+  }
+  assert(ready, 'server statico non avviato');
+  browser = await chromium.launch({ headless: true, args: ['--no-sandbox', '--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader'] });
+
+  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  const errors = [];
+  page.on('pageerror', e => errors.push(`JS: ${e.message}`));
+  page.on('console', m => { if (m.type() === 'error') errors.push(`console: ${m.text()}`); });
+  page.on('requestfailed', r => errors.push(`asset: ${r.url()}`));
+  await page.goto(`${base}/?debug`);
+  await page.waitForTimeout(250);
+  assert.equal(await page.title(), 'Pixel Casardi Explorer');
+  assert(await page.locator('#start').isVisible());
+  await page.locator('#startBtn').click();
+  assert(!(await page.locator('#start').isVisible()));
+
+  const hold = async (code, ms) => {
+    await page.keyboard.down(code);
+    await page.waitForTimeout(ms);
+    await page.keyboard.up(code);
+    await page.waitForTimeout(70);
+  };
+
+  // Outside -> entrance -> lobby.
+  await hold('KeyW', 2800);
+  assert.match(await page.locator('#prompt').innerText(), /APRI.*Ingresso/i);
+  await page.locator('#world').click({ position: { x: 640, y: 360 } });
+  await page.waitForFunction(() => document.querySelector('#prompt').textContent.includes('ENTRA'), null, { timeout: 2500 });
+  assert.match(await page.locator('#prompt').innerText(), /ENTRA/i);
+  await page.keyboard.press('KeyE');
+  await page.waitForTimeout(120);
+  assert.match(await page.locator('#floor').innerText(), /PIANO TERRA/);
+
+  // Walk up the staircase to the upper floor.
+  await hold('KeyA', 540);
+  await hold('KeyW', 450);
+  await hold('KeyW', 1750);
+  assert.equal(await page.evaluate(() => window.__pixelDebug.level), 2, 'scala salita a piedi');
+
+  // A closed classroom door blocks movement; opening it permits entry.
+  await hold('KeyS', 1100);
+  await hold('KeyA', 500);
+  assert.match(await page.locator('#prompt').innerText(), /APRI.*Aula/i);
+  await hold('KeyA', 300);
+  assert((await page.evaluate(() => window.__pixelDebug.x)) < 4.6, 'porta chiusa blocca il passaggio');
+  await page.keyboard.press('KeyE');
+  await page.waitForTimeout(80);
+  await hold('KeyA', 650);
+  assert((await page.evaluate(() => window.__pixelDebug.x)) > 5, 'ingresso stanza dopo apertura porta');
+  await hold('KeyA', 400);
+  assert((await page.evaluate(() => window.__pixelDebug.x)) < 8.4, 'banco ostacola il passaggio diretto');
+
+  // Return to the hall, walk down, and exit through the same entrance.
+  await hold('KeyW', 250); // aggira banchi e sedie lungo il lato dell'aula
+  await hold('KeyD', 450);
+  await hold('KeyS', 250);
+  await hold('KeyD', 220);
+  await hold('KeyD', 200);
+  for (let i = 0; i < 6 && await page.evaluate(() => window.__pixelDebug.level) === 2; i++) await hold('KeyS', 600);
+  assert.equal(await page.evaluate(() => window.__pixelDebug.level), 1, 'ritorno al piano terra lungo la scala');
+  await hold('KeyS', 1200);
+  await hold('KeyD', 700);
+  assert.match(await page.locator('#prompt').innerText(), /ESCI/i);
+  await page.keyboard.press('KeyE');
+  await page.waitForTimeout(100);
+  assert.equal(await page.evaluate(() => window.__pixelDebug.level), 0, 'uscita all’esterno');
+  assert.deepEqual(errors, [], 'nessun errore desktop, console o asset');
+  await page.close();
+
+  // Narrow touch viewport: camera drag and virtual walking pad.
+  const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  mobile.on('pageerror', e => errors.push(`mobile JS: ${e.message}`));
+  mobile.on('console', m => { if (m.type() === 'error') errors.push(`mobile console: ${m.text()}`); });
+  mobile.on('requestfailed', r => errors.push(`mobile asset: ${r.url()}`));
+  await mobile.goto(`${base}/?debug`);
+  await mobile.waitForTimeout(200);
+  assert(await mobile.locator('#touch').isVisible(), 'pad touch visibile');
+  await mobile.locator('#startBtn').tap();
+  const cdp = await mobile.context().newCDPSession(mobile);
+  const yawBefore = await mobile.evaluate(() => window.__pixelDebug.yaw);
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 180, y: 420, id: 7, radiusX: 3, radiusY: 3, force: 1 }] });
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 220, y: 420, id: 7, radiusX: 3, radiusY: 3, force: 1 }] });
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await mobile.waitForTimeout(80);
+  assert.notEqual(await mobile.evaluate(() => window.__pixelDebug.yaw), yawBefore, 'drag touch ruota la camera');
+
+  const pad = mobile.locator('[data-move="forward"]');
+  const rect = await pad.boundingBox();
+  await mobile.mouse.move(rect.x + rect.width / 2, rect.y + rect.height / 2);
+  await mobile.mouse.down();
+  await mobile.waitForTimeout(2200);
+  await mobile.mouse.up();
+  assert((await mobile.evaluate(() => window.__pixelDebug.z)) > -19.5, 'pad virtuale muove il giocatore');
+  assert.match(await mobile.locator('#prompt').innerText(), /APRI.*Ingresso/i);
+  assert.deepEqual(errors, [], 'nessun errore mobile');
+  console.log('PASS: WebGL, percorso completo desktop, collisione/porta, scala in entrambe le direzioni, touch camera e joystick.');
+} finally {
+  if (browser) await browser.close();
+  server.kill('SIGTERM');
+}

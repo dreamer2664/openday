@@ -2,20 +2,17 @@
 
 ## Verifiche eseguite
 
-- `node --check pixel-casardi/js/main.js` — superato.
-- `node --check pixel-casardi/js/world.js` — superato.
-- `npm run build` (build già esistente del gioco Open Day) — superato; ha sincronizzato le build esistenti, non compila il nuovo explorer.
-- Revisione statica di percorsi e input desktop/touch — effettuata.
-- `npm run qa` del gioco 2D già presente — superato: 673 playtest + 341 controlli testo + 195 regressioni + 42 controlli touch; questi test non coprono Pixel Casardi Explorer.
-- Server statico di prova: richieste HTTP 200 per pagina, modulo JavaScript e bundle locale Three.js.
+- `node --check pixel-casardi/js/main.js` e `node --check pixel-casardi/js/world.js` — superati.
+- `npm run qa:pixel` — superato. Avvio/render WebGL in Chromium headless con SwiftShader; nessun errore JavaScript o asset mancante.
+- Percorso desktop automatizzato end-to-end: esterno → apertura portone → ingresso → scala percorsa a piedi → primo piano → porta aula chiusa (collisione impedisce il passaggio) → apertura e attraversamento → ritorno in corridoio → discesa → uscita — superato.
+- Test viewport mobile 390×844 con touch: menu e pad visibili, trascinamento camera simulato via CDP, movimento virtuale e prompt portone — superato.
+- HTTP 200 per pagina, moduli e libreria locale Three.js.
+- `npm run build` e `npm run qa` del gioco 2D preesistente — superati (673 playtest + 341 controlli testo + 195 regressioni + 42 controlli touch); non sono test specifici dell'Explorer.
 
-## Non ancora verificato
+## Limiti ancora da verificare
 
-- Avvio/render WebGL effettivo in browser e assenza errori console.
-- Percorso completo con tastiera e pointer lock.
-- Ingresso/uscita contestuali, porte e attraversamento collisioni nelle aule.
-- Salita/discesa senza glitch al gradino/pianerottolo.
-- Test smartphone/tablet e prestazioni su hardware scolastico.
-- Confronto diretto multi-angolo con Google Street View.
+- Prestazioni su un vero computer scolastico e su diversi telefoni/tablet; il test WebGL è stato headless/SwiftShader, non un test su hardware fisico.
+- Rotazione camera con mouse fisico e trascinamento touch reale su dispositivo.
+- Confronto diretto multi-angolo con Google Street View. La distribuzione degli interni resta un blockout ipotetico in assenza di planimetria verificata.
 
-**Esito onesto:** build del repository esistente ok e sorgenti del prototipo senza errori sintattici; l'accettazione end-to-end del nuovo gioco non è ancora certificata. Gli interni sono in parte una topologia di gioco ipotetica, chiaramente documentata.
+**Esito aggiornato:** il percorso desktop completo e l'input touch di base sono stati provati in browser automatizzato. Restano test su dispositivi fisici e l'audit di accuratezza architettonica; non sono stati dichiarati completati.
