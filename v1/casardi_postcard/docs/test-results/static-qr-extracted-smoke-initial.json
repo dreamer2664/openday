@@ -1,0 +1,131 @@
+{
+  "result": "FAIL",
+  "scope": "Exact extracted runtime ZIP + independent Netlify ZIP served by HTTPS route fixture, NOT native Windows or deployed Netlify",
+  "checks": [
+    {
+      "engine": "chromium",
+      "scope": "Offline extracted creator",
+      "mode": "photo",
+      "real_PNG_and_QR": true,
+      "external_HTTP_requests": 0,
+      "widths_without_horizontal_overflow": [
+        320,
+        390,
+        768,
+        1366
+      ],
+      "result": "PASS"
+    },
+    {
+      "engine": "chromium",
+      "scope": "Offline extracted creator",
+      "mode": "nes",
+      "real_PNG_and_QR": true,
+      "external_HTTP_requests": 0,
+      "widths_without_horizontal_overflow": [
+        320,
+        390,
+        768,
+        1366
+      ],
+      "result": "PASS"
+    },
+    {
+      "engine": "chromium",
+      "scope": "Independent backup HTTPS origin fixture with GitHub disallowed",
+      "fixture": "default",
+      "requests": 14,
+      "non_backup_origin_requests": 0,
+      "PNG_pixels_match_original_same_engine": true,
+      "result": "PASS"
+    },
+    {
+      "engine": "chromium",
+      "scope": "Independent backup HTTPS origin fixture with GitHub disallowed",
+      "fixture": "worst_28_four_byte_symbols",
+      "requests": 20,
+      "non_backup_origin_requests": 0,
+      "PNG_pixels_match_original_same_engine": true,
+      "result": "PASS"
+    },
+    {
+      "engine": "firefox",
+      "scope": "Offline extracted creator",
+      "mode": "photo",
+      "real_PNG_and_QR": true,
+      "external_HTTP_requests": 0,
+      "widths_without_horizontal_overflow": [
+        320,
+        390,
+        768,
+        1366
+      ],
+      "result": "PASS"
+    },
+    {
+      "engine": "firefox",
+      "scope": "Offline extracted creator",
+      "mode": "nes",
+      "real_PNG_and_QR": true,
+      "external_HTTP_requests": 0,
+      "widths_without_horizontal_overflow": [
+        320,
+        390,
+        768,
+        1366
+      ],
+      "result": "PASS"
+    },
+    {
+      "engine": "firefox",
+      "scope": "Independent backup HTTPS origin fixture with GitHub disallowed",
+      "fixture": "default",
+      "requests": 14,
+      "non_backup_origin_requests": 0,
+      "PNG_pixels_match_original_same_engine": true,
+      "result": "PASS"
+    },
+    {
+      "engine": "firefox",
+      "scope": "Independent backup HTTPS origin fixture with GitHub disallowed",
+      "fixture": "worst_28_four_byte_symbols",
+      "requests": 20,
+      "non_backup_origin_requests": 0,
+      "PNG_pixels_match_original_same_engine": true,
+      "result": "PASS"
+    },
+    {
+      "engine": "webkit",
+      "scope": "Offline extracted creator",
+      "mode": "photo",
+      "real_PNG_and_QR": true,
+      "external_HTTP_requests": 0,
+      "widths_without_horizontal_overflow": [
+        320,
+        390,
+        768,
+        1366
+      ],
+      "result": "PASS"
+    },
+    {
+      "engine": "webkit",
+      "scope": "Offline extracted creator",
+      "mode": "nes",
+      "real_PNG_and_QR": true,
+      "external_HTTP_requests": 0,
+      "widths_without_horizontal_overflow": [
+        320,
+        390,
+        768,
+        1366
+      ],
+      "result": "PASS"
+    }
+  ],
+  "javascript_errors": [],
+  "HTML_sha256": "d454baa166608efe7e73ee9f419c9cf618f291fd663adda03757257bc8825ff2",
+  "error": "Locator expected to be visible\nActual value: hidden \nCall log:\n  - Expect \"to_be_visible\" locator(\"#result\") with timeout 5000ms\n  - waiting for locator(\"#result\")\n    14 × locator resolved to <section hidden=\"\" id=\"result\" aria-label=\"PNG della tua cartolina\">…</section>\n       - unexpected value \"hidden\"\n\nAria snapshot:\n- main:\n  - paragraph: LICEO ALFREDO CASARDI · BARLETTA\n  - heading \"Un ricordo, tutto tuo.\" [level=1]\n  - status: Loading error.\n  - heading \"Non ho generato una copia incompleta.\" [level=2]\n  - paragraph: Controlla la connessione e premi Riprova. Il codice personale rimane nel collegamento; non devi ricreare il personaggio.\n  - button \"Riprova caricamento\"\n  - link \"Apri l’altro collegamento disponibile\":\n    - /url: https://dreamer2664.github.io/cartolina-casardi-ricezione/v1/#ASFXEA4AAAAAAAAQDICAbMAAAACeQcIT\n  - region \"Crediti del progetto\":\n    - text: Ideazione e creazione\n    - strong: CARLO RELLA\n  - group: Privacy e durata del collegamento\n  - group: Fonti e licenze dei materiali\n  - text: Open Day 2026/27 · Ricezione statica v1 · nessun tunnel o account del visitatore.\n  - link \"Progetto, sorgenti e documentazione\":\n    - /url: https://github.com/dreamer2664/openday/tree/cartolina",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/user/.cache/casardi-static-release/casardi_postcard/scripts/static_qr_extracted_test.py\", line 52, in main\n    await page.route('**/*',route);await page.goto('https://qa-independent-copy.netlify.app/v1/#'+f['token']);await ready(page);raw=await download(page);assert png_check(raw,f['job'])==expected[(engine,f['label'])];assert not forbidden and all('#' not in u for u in seen)\n                                                                                                              ^^^^^^^^^^^^^^^^^\n  File \"/home/user/.cache/casardi-static-release/casardi_postcard/scripts/static_qr_browser_test.py\", line 43, in ready\n    await expect(page.locator('#result') if success else page.locator('#failure')).to_be_visible()\n  File \"/usr/local/lib/python3.13/site-packages/playwright/async_api/_generated.py\", line 14740, in to_be_visible\n    await self._impl_obj.to_be_visible(\n        timeout=to_milliseconds(timeout), visible=visible\n    )\n  File \"/usr/local/lib/python3.13/site-packages/playwright/_impl/assertions.py\", line 869, in to_be_visible\n    await self._expect_impl(\n    ...<5 lines>...\n    )\n  File \"/usr/local/lib/python3.13/site-packages/playwright/_impl/assertions.py\", line 122, in _expect_impl\n    _record_soft_or_raise(\n    ~~~~~~~~~~~~~~~~~~~~~^\n        AssertionError(\n        ^^^^^^^^^^^^^^^\n    ...<2 lines>...\n        self._is_soft,\n        ^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/site-packages/playwright/_impl/_assertions.py\", line 50, in _record_soft_or_raise\n    raise error\nAssertionError: Locator expected to be visible\nActual value: hidden \nCall log:\n  - Expect \"to_be_visible\" locator(\"#result\") with timeout 5000ms\n  - waiting for locator(\"#result\")\n    14 × locator resolved to <section hidden=\"\" id=\"result\" aria-label=\"PNG della tua cartolina\">…</section>\n       - unexpected value \"hidden\"\n\nAria snapshot:\n- main:\n  - paragraph: LICEO ALFREDO CASARDI · BARLETTA\n  - heading \"Un ricordo, tutto tuo.\" [level=1]\n  - status: Loading error.\n  - heading \"Non ho generato una copia incompleta.\" [level=2]\n  - paragraph: Controlla la connessione e premi Riprova. Il codice personale rimane nel collegamento; non devi ricreare il personaggio.\n  - button \"Riprova caricamento\"\n  - link \"Apri l’altro collegamento disponibile\":\n    - /url: https://dreamer2664.github.io/cartolina-casardi-ricezione/v1/#ASFXEA4AAAAAAAAQDICAbMAAAACeQcIT\n  - region \"Crediti del progetto\":\n    - text: Ideazione e creazione\n    - strong: CARLO RELLA\n  - group: Privacy e durata del collegamento\n  - group: Fonti e licenze dei materiali\n  - text: Open Day 2026/27 · Ricezione statica v1 · nessun tunnel o account del visitatore.\n  - link \"Progetto, sorgenti e documentazione\":\n    - /url: https://github.com/dreamer2664/openday/tree/cartolina\n",
+  "seconds": 38.0
+}

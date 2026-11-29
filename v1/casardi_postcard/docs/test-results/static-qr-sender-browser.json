@@ -1,0 +1,116 @@
+{
+  "result": "PASS",
+  "edition": "static-qr-1",
+  "scope": "Integrated creator + separately built receiver over local HTTP, Linux automated browsers",
+  "part": "sender",
+  "physical_phone_camera": "NOT TESTED",
+  "native_windows_execution": "NOT TESTED",
+  "HTML_sha256": "d454baa166608efe7e73ee9f419c9cf618f291fd663adda03757257bc8825ff2",
+  "captured_export_state": {
+    "mode": "nes",
+    "scene": "pantheon",
+    "name": "À & < > # ? / + % 😀",
+    "character": {
+      "build": "snello",
+      "skin": "chiara",
+      "face": "ovale",
+      "eye_shape": "classici",
+      "eyes": "castani",
+      "brows": "naturali",
+      "nose": "piccolo",
+      "mouth": "sottili",
+      "expression": "neutra",
+      "hair": "corti",
+      "hair_color": "nero",
+      "beard": "none",
+      "top": "cyber_jacket",
+      "top_color": "antracite",
+      "inner_color": "ciano",
+      "bottom": "cargo",
+      "bottom_color": "jeans-scuro",
+      "belt_color": "nero",
+      "shoes": "tech_boots",
+      "shoes_color": "nero",
+      "hat": "none",
+      "hat_color": "nero",
+      "glasses": "none",
+      "accessory": "none",
+      "accessory_color": "argento",
+      "held": "none",
+      "pose": "rilassata"
+    },
+    "companion": {
+      "animal": "drago",
+      "variant": "smeraldo",
+      "pose": "seduto"
+    },
+    "composition": {
+      "actor": {
+        "x": 434,
+        "y": 372,
+        "scale": 135
+      },
+      "plaque": {
+        "theme": "pergamena",
+        "ornament": "logo_casardi",
+        "position": "bottom-right",
+        "track": "musicale"
+      },
+      "stickers": [
+        {
+          "id": "alloro",
+          "x": 510,
+          "y": 80,
+          "size": 76,
+          "rotation": 0
+        },
+        {
+          "id": "lira",
+          "x": 500,
+          "y": 302,
+          "size": 76,
+          "rotation": 0
+        },
+        {
+          "id": "libro",
+          "x": 310,
+          "y": 68,
+          "size": 76,
+          "rotation": 0
+        },
+        {
+          "id": "teatro",
+          "x": 310,
+          "y": 318,
+          "size": 76,
+          "rotation": 0
+        },
+        {
+          "id": "logo_casardi",
+          "x": 95,
+          "y": 165,
+          "size": 88,
+          "rotation": 0
+        },
+        {
+          "id": "pegaso",
+          "x": 88,
+          "y": 302,
+          "size": 132,
+          "rotation": -30
+        }
+      ]
+    }
+  },
+  "captured_url_chars": 165,
+  "real_creator_png_download": true,
+  "actual_SVG_ZXing_decodes": 8,
+  "max_url_chars": 350,
+  "max_QR_Q_version": 17,
+  "max_modules": 85,
+  "backup_UI": "PASS with explicit QA-only URL, NOT a Netlify deployment",
+  "reset_and_stale_export_guards": "PASS",
+  "standalone_HTTP_requests": [],
+  "javascript_errors": [],
+  "seconds": 9.79
+}

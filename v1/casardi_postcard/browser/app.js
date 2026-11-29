@@ -19,6 +19,7 @@
  function selected(n,yes){n.classList.toggle('selected',yes);n.setAttribute('aria-pressed',String(yes));}
  function job(){return{mode:state.mode,scene:state.scene,name:R.cleanName(state.name),character:{...state.character},companion:state.companion?{...state.companion}:null,composition:CasardiComposition.normalize(state.composition)};}
  function discardFile(invalidate=true){
+  CasardiStaticQR.clear();
   if(invalidate)CasardiBridge.clear();
   release(fileURL);release(creditsURL);fileURL=creditsURL=null;state.file=null;$('#result').hidden=true;$('#save').removeAttribute('href');$('#open-image').removeAttribute('href');$('#save-credits').removeAttribute('href');$('#save-image').removeAttribute('src');$('#share').hidden=true;
  }
@@ -114,7 +115,7 @@
    const filename='cartolina-casardi-'+data.scene+'-'+(data.mode==='nes'?'pixel':'foto')+'.png';state.file=new File([blob],filename,{type:'image/png'});fileURL=URL.createObjectURL(blob);creditsURL=URL.createObjectURL(new Blob([R.credit(data).text],{type:'text/plain;charset=utf-8'}));
    $('#save').href=fileURL;$('#save').download=filename;$('#open-image').href=fileURL;$('#save-image').src=fileURL;$('#save-credits').href=creditsURL;$('#file-details').textContent='PNG · 3000 × 2000 px · '+(blob.size/1048576).toLocaleString('it-IT',{maximumFractionDigits:1})+' MB · Crediti inclusi nei metadati';
    let canShare=false;try{canShare=!!navigator.share&&!!navigator.canShare?.({files:[state.file]});}catch(_){}$('#share').hidden=!canShare;
-   $('#progress').value=1;$('#result').hidden=false;CasardiBridge.publish(state.file);$('#result').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
+   $('#progress').value=1;$('#result').hidden=false;CasardiStaticQR.publish(data);$('#result').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
   }catch(e){if(e.name!=='AbortError'&&epoch===state.epoch)notice(e.message||'Non riesco a generare il PNG. Chiudi altre schede e riprova.',true);}
   finally{R.dispose(c);if(epoch===state.epoch){state.busy=false;editor.setBusy(false);$('#export').disabled=false;$('#export').innerHTML='Genera PNG 3000 × 2000 <span aria-hidden="true">↓</span>';$('#export-progress').hidden=true;}}
  });
@@ -146,7 +147,7 @@
   try{
    if(!HTMLCanvasElement.prototype.toBlob||!window.TextEncoder||!window.Blob||!window.File)throw new Error('Questo browser non dispone delle funzioni necessarie. Apri il file completo in una versione recente di Chrome, Edge, Firefox o Safari.');
    $('#sample-photo').src=$('#style-photo').src=PORTABLE.examples.photo;$('#sample-nes').src=$('#style-nes').src=PORTABLE.examples.nes;mode();scenes();animals();companionOptions();live();credits();worldStrip();await R.fontsReady();
-   CasardiBridge.init();state.ready=true;$('#start').disabled=false;$('#start').innerHTML='Inizia <span aria-hidden="true">→</span>';
+   CasardiStaticQR.init();state.ready=true;$('#start').disabled=false;$('#start').innerHTML='Inizia <span aria-hidden="true">→</span>';
   }catch(e){$('#boot-error').textContent=(e.message||'Preparazione non riuscita.')+' Se stai visualizzando un allegato, scaricalo e aprilo in un browser, non nell’anteprima dell’app File.';$('#boot-error').hidden=false;$('#start').textContent='Browser non disponibile';}
  }
  boot();

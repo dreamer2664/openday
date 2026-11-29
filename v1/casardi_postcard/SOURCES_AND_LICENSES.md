@@ -362,3 +362,14 @@ Corona d’alloro, Pegaso alato, lira classica, libro aperto, maschere teatrali,
 ### Sostituire o rimuovere il logo senza inventarlo
 
 L’operatore può non selezionarlo: l’impostazione iniziale è senza marchio. Per una versione grafica ufficiale più recente o vettoriale, il manutentore deve riceverla dall’istituto con indicazioni di riuso, sostituire i due PNG `logo_casardi`, aggiornare provenienza e SHA-256 nel manifest, quindi ricostruire HTML, rilanciare test e distribuire il pacchetto verificato. Non rigenerare il logo con IA e non attribuire a un nuovo file la provenienza del vecchio. La pagina di ricerca e i master intermedi non sono dipendenze runtime.
+
+
+## Edizione statica QR senza tunnel · static-qr-1
+
+Questa edizione conserva byte per byte i 473 asset precedenti, il motore JavaScript di sprite/rendering/composizione/editor e i font/immagini già incorporati nella base `66c0471`. Il ricevitore separa gli stessi byte in file locali senza un’ulteriore ricompressione o cambio di licenza. I crediti nel PNG e nel TXT sono generati dalle funzioni originali. Il file `LICENSE` continua a riguardare solo il codice originale, non l’intero sito indistintamente.
+
+Il nuovo componente browser **qrcode-generator 2.0.4**, Copyright (c) 2009 **Kazuhiko Arase**, è incluso localmente in `browser/vendor/qrcode-generator-2.0.4.js`, **MIT**. Fonte: https://github.com/kazuhikoarase/qrcode-generator e pacchetto npm https://registry.npmjs.org/qrcode-generator/-/qrcode-generator-2.0.4.tgz . Integrità SHA-512 del tarball e SHA-256 del JS verificati nel rapporto preliminare. Il pacchetto upstream non contiene un file LICENSE separato: avviso/copyright della libreria e testo MIT standard sono in `assets/licenses/dependencies/qrcode-generator-2.0.4-MIT.txt` e nell’Info del creatore. Non si richiede una libreria o un servizio QR remoto.
+
+`launcher-static/` è codice originale MIT e usa esclusivamente la libreria standard **Go 1.27.4** e le API ShellExecuteW/MessageBoxW di Windows. Il runtime Go **BSD-3-Clause**, con avviso già incluso in `assets/licenses/dependencies/Go-BSD-3-Clause.txt`, rimane nel nuovo EXE. L’avviso è stato confrontato con il LICENSE della toolchain ufficiale verificata. Il launcher apre un file HTML locale ed esce: non incorpora `skip2/go-qrcode`, un server HTTP, il componente Cloudflare, un interprete o dipendenze scaricate a runtime. I vecchi componenti descritti sopra restano nella storia/sorgente di ripristino, non sono runtime dell’avvio statico né del ricevitore pubblico.
+
+Il creatore completo e il ricevitore mantengono **Ideazione e creazione: CARLO RELLA**, distinta dai diritti e dalle attribuzioni dei materiali. Non è stato aggiunto un watermark al PNG. La ricostruzione statica non rende il collegamento cifrato o revocabile e non promette pixel identici fra browser, né una disponibilità gratuita senza quote. Guida in `docs/QR_STATICO.md`; stato reale di pubblicazione e limiti nei nuovi report.

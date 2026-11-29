@@ -1,0 +1,152 @@
+{
+  "result": "PASS",
+  "scope": "Exact extracted runtime ZIP + independent Netlify ZIP served by HTTPS route fixture, NOT native Windows or deployed Netlify",
+  "checks": [
+    {
+      "engine": "chromium",
+      "scope": "Offline extracted creator",
+      "mode": "photo",
+      "real_PNG_and_QR": true,
+      "external_HTTP_requests": 0,
+      "widths_without_horizontal_overflow": [
+        320,
+        390,
+        768,
+        1366
+      ],
+      "result": "PASS"
+    },
+    {
+      "engine": "chromium",
+      "scope": "Offline extracted creator",
+      "mode": "nes",
+      "real_PNG_and_QR": true,
+      "external_HTTP_requests": 0,
+      "widths_without_horizontal_overflow": [
+        320,
+        390,
+        768,
+        1366
+      ],
+      "result": "PASS"
+    },
+    {
+      "engine": "chromium",
+      "scope": "Independent backup HTTPS origin fixture with GitHub disallowed",
+      "fixture": "default",
+      "requests": 14,
+      "non_backup_origin_requests": 0,
+      "PNG_pixels_match_original_same_engine": true,
+      "result": "PASS"
+    },
+    {
+      "engine": "chromium",
+      "scope": "Independent backup HTTPS origin fixture with GitHub disallowed",
+      "fixture": "worst_28_four_byte_symbols",
+      "requests": 20,
+      "non_backup_origin_requests": 0,
+      "PNG_pixels_match_original_same_engine": true,
+      "result": "PASS"
+    },
+    {
+      "engine": "firefox",
+      "scope": "Offline extracted creator",
+      "mode": "photo",
+      "real_PNG_and_QR": true,
+      "external_HTTP_requests": 0,
+      "widths_without_horizontal_overflow": [
+        320,
+        390,
+        768,
+        1366
+      ],
+      "result": "PASS"
+    },
+    {
+      "engine": "firefox",
+      "scope": "Offline extracted creator",
+      "mode": "nes",
+      "real_PNG_and_QR": true,
+      "external_HTTP_requests": 0,
+      "widths_without_horizontal_overflow": [
+        320,
+        390,
+        768,
+        1366
+      ],
+      "result": "PASS"
+    },
+    {
+      "engine": "firefox",
+      "scope": "Independent backup HTTPS origin fixture with GitHub disallowed",
+      "fixture": "default",
+      "requests": 14,
+      "non_backup_origin_requests": 0,
+      "PNG_pixels_match_original_same_engine": true,
+      "result": "PASS"
+    },
+    {
+      "engine": "firefox",
+      "scope": "Independent backup HTTPS origin fixture with GitHub disallowed",
+      "fixture": "worst_28_four_byte_symbols",
+      "requests": 20,
+      "non_backup_origin_requests": 0,
+      "PNG_pixels_match_original_same_engine": true,
+      "result": "PASS"
+    },
+    {
+      "engine": "webkit",
+      "scope": "Offline extracted creator",
+      "mode": "photo",
+      "real_PNG_and_QR": true,
+      "external_HTTP_requests": 0,
+      "widths_without_horizontal_overflow": [
+        320,
+        390,
+        768,
+        1366
+      ],
+      "result": "PASS"
+    },
+    {
+      "engine": "webkit",
+      "scope": "Offline extracted creator",
+      "mode": "nes",
+      "real_PNG_and_QR": true,
+      "external_HTTP_requests": 0,
+      "widths_without_horizontal_overflow": [
+        320,
+        390,
+        768,
+        1366
+      ],
+      "result": "PASS"
+    },
+    {
+      "engine": "webkit",
+      "scope": "Independent backup HTTPS origin fixture with GitHub disallowed",
+      "fixture": "default",
+      "requests": 14,
+      "non_backup_origin_requests": 0,
+      "PNG_pixels_match_original_same_engine": true,
+      "result": "PASS"
+    },
+    {
+      "engine": "webkit",
+      "scope": "Independent backup HTTPS origin fixture with GitHub disallowed",
+      "fixture": "worst_28_four_byte_symbols",
+      "requests": 20,
+      "non_backup_origin_requests": 0,
+      "PNG_pixels_match_original_same_engine": true,
+      "result": "PASS"
+    }
+  ],
+  "javascript_errors": [],
+  "HTML_sha256": "d454baa166608efe7e73ee9f419c9cf618f291fd663adda03757257bc8825ff2",
+  "Windows_ZIP_sha256": "d48ab941033b08183adb84d14566b68361e80c7464bcd14e04d7e2471b144a2e",
+  "Netlify_ZIP_sha256": "657c514c4e1acabd53074420c99742add36aa54c2ff3ac4c351e0d60d8825929",
+  "Windows_actual_execution": "NOT TESTED",
+  "Netlify_actual_deployment": "NOT DEPLOYED; owner authorization required",
+  "physical_phone_camera": "NOT TESTED",
+  "seconds": 31.68
+}

@@ -1,0 +1,26 @@
+{
+  "scope": "QA harness corrections, not relabelled application fixes",
+  "entries": [
+    {
+      "attempt": "Initial static launcher build",
+      "result": "FAIL",
+      "cause": "Relative --go path was resolved again after subprocess cwd changed. Fixed maintainer script to resolve the compiler path first. No binary was produced by the failed attempt."
+    },
+    {
+      "attempt": "Initial receiver smoke wait",
+      "result": "FAIL",
+      "cause": "Playwright wait_for_function with a string invokes eval, correctly blocked by real receiver CSP. Test changed to DOM assertions without weakening production CSP."
+    },
+    {
+      "attempt": "Initial cold-body accounting",
+      "result": "SUPERSEDED",
+      "cause": "Chromium/WebKit response event includes local blob: download/image bodies. New complete 36-case run counts HTTP(S) responses only. No local PNG bytes are counted as hosting traffic."
+    },
+    {
+      "attempt": "Initial independent Netlify ZIP origin fixture",
+      "result": "FAIL",
+      "evidence": "static-qr-extracted-smoke-initial.json",
+      "cause": "WebKit routes blob: image URLs through Playwright glob; harness wrongly aborted them as an external hosting origin. Diagnostic observed blob:https://qa-independent-copy.netlify.app/... and timed out because that diagnostic handler tried to read it as an archive member. Harness now continues local blob:/data: URLs and rejects non-backup HTTP origins. Application assets/renderer/receiver unchanged for this correction."
+    }
+  ]
+}

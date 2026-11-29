@@ -1,0 +1,22 @@
+{
+  "result": "PASS",
+  "edition": "static-qr-1",
+  "html_bytes": 24887071,
+  "html_sha256": "d454baa166608efe7e73ee9f419c9cf618f291fd663adda03757257bc8825ff2",
+  "embedded_payload_unchanged": true,
+  "wire_revision": "2157100e",
+  "site_files": 61,
+  "site_total_bytes": 16958128,
+  "source_engine_sha256": {
+    "sprites.js": "6ebfa143997192a8dc569ce7237b257bfd690197bd8d264a114bb8418c725989",
+    "composition.js": "d06c41e21797ba7295b66ab26507ee43cc8b3f866c4adfee0ae4688cd16d2b1f",
+    "render.js": "5104e281b886ab8989342f9f8f1921aa4e242de089f32bd924681d7abc629f16"
+  },
+  "background_and_sticker_original_embedded_bytes": 40,
+  "fonts_original_byte_exact": 3,
+  "primary": "https://dreamer2664.github.io/cartolina-casardi-ricezione/v1/",
+  "backup": null,
+  "no_remote_runtime_dependencies_in_sender": true,
+  "native_windows": "NOT TESTED",
+  "physical_phone": "NOT TESTED"
+}

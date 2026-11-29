@@ -1,0 +1,1350 @@
+{
+  "result": "PASS",
+  "edition": "static-qr-1",
+  "scope": "Integrated creator + separately built receiver over local HTTP, Linux automated browsers",
+  "part": "receiver",
+  "physical_phone_camera": "NOT TESTED",
+  "native_windows_execution": "NOT TESTED",
+  "HTML_sha256": "d454baa166608efe7e73ee9f419c9cf618f291fd663adda03757257bc8825ff2",
+  "cases": [
+    {
+      "engine": "chromium",
+      "fixture": "default",
+      "result": "PASS",
+      "PNG_bytes": 3751211,
+      "RGBA_sha256": "47b4f04fc6fc8b9c093705f9a68bb86837ceb4c278948b3373bd3037e7a85415",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "casardi-photo.jpg"
+      ],
+      "load_render_download_ms": 2633
+    },
+    {
+      "engine": "chromium",
+      "fixture": "all_details_28_latin",
+      "result": "PASS",
+      "PNG_bytes": 488867,
+      "RGBA_sha256": "fb301255d356829368e363eba3c61fe47898d99020a460bcf6537d45af65522f",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "pantheon-nes.png"
+      ],
+      "load_render_download_ms": 552
+    },
+    {
+      "engine": "chromium",
+      "fixture": "worst_28_four_byte_symbols",
+      "result": "PASS",
+      "PNG_bytes": 490359,
+      "RGBA_sha256": "bd2b6dff15e81aead5678e05494b4055478c913a4201e50b6e7a14ee273294fa",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "pantheon-nes.png"
+      ],
+      "load_render_download_ms": 555
+    },
+    {
+      "engine": "chromium",
+      "fixture": "photo_foro_all_details_multiscript",
+      "result": "PASS",
+      "PNG_bytes": 12501188,
+      "RGBA_sha256": "fb92b9088f15686ef0230a76ce37ee300352f1008ead7c47bea07d3e87ea3803",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "foro-photo.jpg"
+      ],
+      "load_render_download_ms": 4164
+    },
+    {
+      "engine": "chromium",
+      "fixture": "catalogue_photo_casardi",
+      "result": "PASS",
+      "PNG_bytes": 2857942,
+      "RGBA_sha256": "9720e9f34aceb35c958ff64974518b92b81354b09c9a071eeb467eb355e5fd82",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "casardi-photo.jpg"
+      ],
+      "load_render_download_ms": 2904
+    },
+    {
+      "engine": "chromium",
+      "fixture": "catalogue_photo_pantheon",
+      "result": "PASS",
+      "PNG_bytes": 10527496,
+      "RGBA_sha256": "d2563ec2c8d3cd63c54133de135458c2f20c9552fa052a753c2908a2614575e5",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "pantheon-photo.jpg"
+      ],
+      "load_render_download_ms": 3350
+    },
+    {
+      "engine": "chromium",
+      "fixture": "catalogue_photo_foro",
+      "result": "PASS",
+      "PNG_bytes": 12494907,
+      "RGBA_sha256": "4edd954ba48a50a0915360749a7f72b5ea09540ad8ddcb9c58fb26b50fed4312",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "foro-photo.jpg"
+      ],
+      "load_render_download_ms": 3725
+    },
+    {
+      "engine": "chromium",
+      "fixture": "catalogue_photo_epidauro",
+      "result": "PASS",
+      "PNG_bytes": 10018429,
+      "RGBA_sha256": "617410009bfe520fe14ee0e227271b247683826cb6b82430af1d9ecdbaa6f2fe",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "epidauro-photo.jpg"
+      ],
+      "load_render_download_ms": 4031
+    },
+    {
+      "engine": "chromium",
+      "fixture": "catalogue_photo_biblioteca",
+      "result": "PASS",
+      "PNG_bytes": 8610721,
+      "RGBA_sha256": "18d1db66871f8949a22965d866c9c0f4006009f2abaa3af6eebe214811fd5586",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "biblioteca-photo.jpg"
+      ],
+      "load_render_download_ms": 3169
+    },
+    {
+      "engine": "chromium",
+      "fixture": "catalogue_photo_paestum",
+      "result": "PASS",
+      "PNG_bytes": 9081116,
+      "RGBA_sha256": "9c0fd3bc8e2ee93caf08e80d71374d0c50f7b445222df0a2fb6817f8bb640f84",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "paestum-photo.jpg"
+      ],
+      "load_render_download_ms": 2911
+    },
+    {
+      "engine": "chromium",
+      "fixture": "catalogue_photo_colosseo",
+      "result": "PASS",
+      "PNG_bytes": 9822848,
+      "RGBA_sha256": "3471b3882a8ca0cf690e986d4dd56644f6dcbd7bfa362cadcfdfdf36b9bec420",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "colosseo-photo.jpg"
+      ],
+      "load_render_download_ms": 3009
+    },
+    {
+      "engine": "chromium",
+      "fixture": "catalogue_photo_acropoli",
+      "result": "PASS",
+      "PNG_bytes": 9905623,
+      "RGBA_sha256": "ffdf7489110e5f65ca5896cd4b568bd13c25d25b587f7681497cc36caf00c639",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "acropoli-photo.jpg"
+      ],
+      "load_render_download_ms": 3035
+    },
+    {
+      "engine": "chromium",
+      "fixture": "catalogue_photo_pompei",
+      "result": "PASS",
+      "PNG_bytes": 9897240,
+      "RGBA_sha256": "a92c5e1f6191ea47f66967d2d467784c1165598f88a26c87ede4887d909aeabd",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "pompei-photo.jpg"
+      ],
+      "load_render_download_ms": 3056
+    },
+    {
+      "engine": "chromium",
+      "fixture": "catalogue_photo_taormina",
+      "result": "PASS",
+      "PNG_bytes": 10614847,
+      "RGBA_sha256": "8111606e5aecbab701d63184a3816a48897099e8050737b40bf4b4172f091182",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "taormina-photo.jpg"
+      ],
+      "load_render_download_ms": 3072
+    },
+    {
+      "engine": "chromium",
+      "fixture": "catalogue_photo_casteldelmonte",
+      "result": "PASS",
+      "PNG_bytes": 8355515,
+      "RGBA_sha256": "6fe8698ef816940f4dd3c3b072b3afdb7b1f728dca856d08899abf74ed8d87a2",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "casteldelmonte-photo.jpg"
+      ],
+      "load_render_download_ms": 2987
+    },
+    {
+      "engine": "chromium",
+      "fixture": "catalogue_photo_castellobarletta",
+      "result": "PASS",
+      "PNG_bytes": 8287462,
+      "RGBA_sha256": "4949359e40369b48c5a55bc6f287bcb63137dbc843e266ec4e830030fa7bddbb",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "castellobarletta-photo.jpg"
+      ],
+      "load_render_download_ms": 2969
+    },
+    {
+      "engine": "chromium",
+      "fixture": "catalogue_nes_casardi",
+      "result": "PASS",
+      "PNG_bytes": 648709,
+      "RGBA_sha256": "5af72c6fa1c19649a007d15719f5b85816ae132a0a7a2786acebb13da3f41c9c",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "casardi-nes.png"
+      ],
+      "load_render_download_ms": 502
+    },
+    {
+      "engine": "chromium",
+      "fixture": "catalogue_nes_pantheon",
+      "result": "PASS",
+      "PNG_bytes": 491308,
+      "RGBA_sha256": "3ae753c64d3e40efa4b7eaaa88872e053ae8500615b87056e9c785f64fb0d826",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "pantheon-nes.png"
+      ],
+      "load_render_download_ms": 498
+    },
+    {
+      "engine": "chromium",
+      "fixture": "catalogue_nes_foro",
+      "result": "PASS",
+      "PNG_bytes": 568934,
+      "RGBA_sha256": "b8f3cdfb70093190a56afcd1b6101e8be8cece8d5492f0e8122c9d130f3f21b7",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "foro-nes.png"
+      ],
+      "load_render_download_ms": 505
+    },
+    {
+      "engine": "chromium",
+      "fixture": "catalogue_nes_epidauro",
+      "result": "PASS",
+      "PNG_bytes": 520092,
+      "RGBA_sha256": "6a68107623cd189ea0c66d135522b1cabef56d08bd8290d78be9b26da9a481b6",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "epidauro-nes.png"
+      ],
+      "load_render_download_ms": 514
+    },
+    {
+      "engine": "chromium",
+      "fixture": "catalogue_nes_biblioteca",
+      "result": "PASS",
+      "PNG_bytes": 480995,
+      "RGBA_sha256": "c956a3a892b6d570a034089cd92435eec7ed01cb3866852a8e6e8d7e3d4a39fe",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "biblioteca-nes.png"
+      ],
+      "load_render_download_ms": 526
+    },
+    {
+      "engine": "chromium",
+      "fixture": "catalogue_nes_paestum",
+      "result": "PASS",
+      "PNG_bytes": 518220,
+      "RGBA_sha256": "c5bced6af5820388fd7b37da0720be8038c58a7af0bdbb5d9d872fa32a466e22",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "paestum-nes.png"
+      ],
+      "load_render_download_ms": 538
+    },
+    {
+      "engine": "chromium",
+      "fixture": "catalogue_nes_colosseo",
+      "result": "PASS",
+      "PNG_bytes": 489495,
+      "RGBA_sha256": "01b4eb2199dd170a91ba144b528a3cd65b6f4f56d7990a50801ee9a9cfa65939",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "colosseo-nes.png"
+      ],
+      "load_render_download_ms": 494
+    },
+    {
+      "engine": "chromium",
+      "fixture": "catalogue_nes_acropoli",
+      "result": "PASS",
+      "PNG_bytes": 501762,
+      "RGBA_sha256": "2c6f97160a41b95c726015737181c5dc045257271f8919ea057e63ace5c5695e",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "acropoli-nes.png"
+      ],
+      "load_render_download_ms": 526
+    },
+    {
+      "engine": "chromium",
+      "fixture": "catalogue_nes_pompei",
+      "result": "PASS",
+      "PNG_bytes": 489664,
+      "RGBA_sha256": "c8a3292716e1ffed8865e19c98857f84cc3705c7c0f3d59e54903e640c1249f7",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "pompei-nes.png"
+      ],
+      "load_render_download_ms": 520
+    },
+    {
+      "engine": "chromium",
+      "fixture": "catalogue_nes_taormina",
+      "result": "PASS",
+      "PNG_bytes": 550462,
+      "RGBA_sha256": "628ecdefde71dd806279839fb75559f3d059a16161a826004fadb93f1b1c9f31",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "taormina-nes.png"
+      ],
+      "load_render_download_ms": 497
+    },
+    {
+      "engine": "chromium",
+      "fixture": "catalogue_nes_casteldelmonte",
+      "result": "PASS",
+      "PNG_bytes": 510529,
+      "RGBA_sha256": "5c71c60fbb24f840e16bfde245ab730b0f6dc0ebc746175d3a5e1c73f375d95e",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "casteldelmonte-nes.png"
+      ],
+      "load_render_download_ms": 509
+    },
+    {
+      "engine": "chromium",
+      "fixture": "catalogue_nes_castellobarletta",
+      "result": "PASS",
+      "PNG_bytes": 490499,
+      "RGBA_sha256": "e8e65aa5d507fb43e312d5a329190548613dc5a3934bb75a8f0583c1c4ad1343",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "castellobarletta-nes.png"
+      ],
+      "load_render_download_ms": 537
+    },
+    {
+      "engine": "firefox",
+      "fixture": "default",
+      "result": "PASS",
+      "PNG_bytes": 3120527,
+      "RGBA_sha256": "95d695700176a508b466f3e6492afa38877e946d2c2d12eb2c7a4336a563f115",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "casardi-photo.jpg"
+      ],
+      "load_render_download_ms": 2736
+    },
+    {
+      "engine": "firefox",
+      "fixture": "all_details_28_latin",
+      "result": "PASS",
+      "PNG_bytes": 667887,
+      "RGBA_sha256": "eac856792a440fc785470a47d9292a7890f17bbb6d5352049f42191b978c3c87",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "pantheon-nes.png"
+      ],
+      "load_render_download_ms": 586
+    },
+    {
+      "engine": "firefox",
+      "fixture": "worst_28_four_byte_symbols",
+      "result": "PASS",
+      "PNG_bytes": 669425,
+      "RGBA_sha256": "b8c49eaae4bbe55e41cc966ee0214e1780f922d35697f140ef0e8adbe136f838",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "pantheon-nes.png"
+      ],
+      "load_render_download_ms": 796
+    },
+    {
+      "engine": "firefox",
+      "fixture": "photo_foro_all_details_multiscript",
+      "result": "PASS",
+      "PNG_bytes": 10909067,
+      "RGBA_sha256": "79250449416494d7bc5de7d493b38ee9c2f481bb4eadd71f2491cdab0f8af778",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "foro-photo.jpg"
+      ],
+      "load_render_download_ms": 3425
+    },
+    {
+      "engine": "webkit",
+      "fixture": "default",
+      "result": "PASS",
+      "PNG_bytes": 2466244,
+      "RGBA_sha256": "0c3c4fcfa72992141130f49b99b19a80b0f472d8106801508ad3e8e20bdc71a0",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "casardi-photo.jpg"
+      ],
+      "load_render_download_ms": 3761
+    },
+    {
+      "engine": "webkit",
+      "fixture": "all_details_28_latin",
+      "result": "PASS",
+      "PNG_bytes": 335980,
+      "RGBA_sha256": "adbc2149a7aedca8a725dc2b8490b84e69bd2a2a85501ed0321ff6a4cd697f2a",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "pantheon-nes.png"
+      ],
+      "load_render_download_ms": 848
+    },
+    {
+      "engine": "webkit",
+      "fixture": "worst_28_four_byte_symbols",
+      "result": "PASS",
+      "PNG_bytes": 337915,
+      "RGBA_sha256": "6181ebcc3fc6dc343f04e28f10c03ed4bde85b777c8e45eb4739cf68b3179d6e",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "pantheon-nes.png"
+      ],
+      "load_render_download_ms": 787
+    },
+    {
+      "engine": "webkit",
+      "fixture": "photo_foro_all_details_multiscript",
+      "result": "PASS",
+      "PNG_bytes": 11031944,
+      "RGBA_sha256": "e2501fed8d0781f23aebfa3ee293217c0c73c2ed2683945ed7bba5dedb52fd7b",
+      "same_engine_pixels_equal_original": true,
+      "actual_download_3000x2000": true,
+      "original_credits_and_300dpi": true,
+      "selected_background_requests": [
+        "foro-photo.jpg"
+      ],
+      "load_render_download_ms": 5012
+    }
+  ],
+  "viewports": [
+    {
+      "engine": "chromium",
+      "width": 320,
+      "horizontal_overflow": false
+    },
+    {
+      "engine": "chromium",
+      "width": 360,
+      "horizontal_overflow": false
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "horizontal_overflow": false
+    },
+    {
+      "engine": "chromium",
+      "width": 430,
+      "horizontal_overflow": false
+    },
+    {
+      "engine": "chromium",
+      "width": 768,
+      "horizontal_overflow": false
+    },
+    {
+      "engine": "chromium",
+      "width": 1024,
+      "horizontal_overflow": false
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "horizontal_overflow": false
+    },
+    {
+      "engine": "firefox",
+      "width": 320,
+      "horizontal_overflow": false
+    },
+    {
+      "engine": "firefox",
+      "width": 360,
+      "horizontal_overflow": false
+    },
+    {
+      "engine": "firefox",
+      "width": 390,
+      "horizontal_overflow": false
+    },
+    {
+      "engine": "firefox",
+      "width": 430,
+      "horizontal_overflow": false
+    },
+    {
+      "engine": "firefox",
+      "width": 768,
+      "horizontal_overflow": false
+    },
+    {
+      "engine": "firefox",
+      "width": 1024,
+      "horizontal_overflow": false
+    },
+    {
+      "engine": "firefox",
+      "width": 1440,
+      "horizontal_overflow": false
+    },
+    {
+      "engine": "webkit",
+      "width": 320,
+      "horizontal_overflow": false
+    },
+    {
+      "engine": "webkit",
+      "width": 360,
+      "horizontal_overflow": false
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "horizontal_overflow": false
+    },
+    {
+      "engine": "webkit",
+      "width": 430,
+      "horizontal_overflow": false
+    },
+    {
+      "engine": "webkit",
+      "width": 768,
+      "horizontal_overflow": false
+    },
+    {
+      "engine": "webkit",
+      "width": 1024,
+      "horizontal_overflow": false
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "horizontal_overflow": false
+    }
+  ],
+  "cold_response_payloads": [
+    {
+      "engine": "chromium",
+      "fixture": "default",
+      "cold_body_bytes": 920170,
+      "requests": 14,
+      "resources": [
+        {
+          "path": "/v1/",
+          "bytes": 4992
+        },
+        {
+          "path": "/v1/receiver.css",
+          "bytes": 2295
+        },
+        {
+          "path": "/v1/fonts.css",
+          "bytes": 412
+        },
+        {
+          "path": "/v1/fonts/casardi-pixel.woff",
+          "bytes": 33884
+        },
+        {
+          "path": "/v1/composition.js",
+          "bytes": 7892
+        },
+        {
+          "path": "/v1/sprites.js",
+          "bytes": 39356
+        },
+        {
+          "path": "/v1/render.js",
+          "bytes": 24368
+        },
+        {
+          "path": "/v1/wire.js",
+          "bytes": 5200
+        },
+        {
+          "path": "/v1/receiver.js",
+          "bytes": 5388
+        },
+        {
+          "path": "/v1/data.js",
+          "bytes": 414568
+        },
+        {
+          "path": "/v1/fonts/cinzel.woff",
+          "bytes": 52500
+        },
+        {
+          "path": "/routing.json",
+          "bytes": 99
+        },
+        {
+          "path": "/v1/fonts/garamond.woff",
+          "bytes": 274804
+        },
+        {
+          "path": "/v1/images/casardi-photo.jpg",
+          "bytes": 54412
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "fixture": "worst_28_four_byte_symbols",
+      "cold_body_bytes": 972389,
+      "requests": 20,
+      "resources": [
+        {
+          "path": "/v1/",
+          "bytes": 4992
+        },
+        {
+          "path": "/v1/fonts.css",
+          "bytes": 412
+        },
+        {
+          "path": "/v1/receiver.css",
+          "bytes": 2295
+        },
+        {
+          "path": "/v1/sprites.js",
+          "bytes": 39356
+        },
+        {
+          "path": "/v1/composition.js",
+          "bytes": 7892
+        },
+        {
+          "path": "/v1/render.js",
+          "bytes": 24368
+        },
+        {
+          "path": "/v1/data.js",
+          "bytes": 414568
+        },
+        {
+          "path": "/v1/fonts/casardi-pixel.woff",
+          "bytes": 33884
+        },
+        {
+          "path": "/v1/receiver.js",
+          "bytes": 5388
+        },
+        {
+          "path": "/v1/fonts/cinzel.woff",
+          "bytes": 52500
+        },
+        {
+          "path": "/v1/wire.js",
+          "bytes": 5200
+        },
+        {
+          "path": "/routing.json",
+          "bytes": 99
+        },
+        {
+          "path": "/v1/fonts/garamond.woff",
+          "bytes": 274804
+        },
+        {
+          "path": "/v1/images/pantheon-nes.png",
+          "bytes": 73410
+        },
+        {
+          "path": "/v1/stickers/teatro-nes.png",
+          "bytes": 5093
+        },
+        {
+          "path": "/v1/stickers/alloro-nes.png",
+          "bytes": 5232
+        },
+        {
+          "path": "/v1/stickers/pegaso-nes.png",
+          "bytes": 6038
+        },
+        {
+          "path": "/v1/stickers/lira-nes.png",
+          "bytes": 7201
+        },
+        {
+          "path": "/v1/stickers/libro-nes.png",
+          "bytes": 4425
+        },
+        {
+          "path": "/v1/stickers/capitello-nes.png",
+          "bytes": 5232
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "fixture": "photo_foro_all_details_multiscript",
+      "cold_body_bytes": 2797737,
+      "requests": 20,
+      "resources": [
+        {
+          "path": "/v1/",
+          "bytes": 4992
+        },
+        {
+          "path": "/v1/fonts.css",
+          "bytes": 412
+        },
+        {
+          "path": "/v1/receiver.css",
+          "bytes": 2295
+        },
+        {
+          "path": "/v1/composition.js",
+          "bytes": 7892
+        },
+        {
+          "path": "/v1/data.js",
+          "bytes": 414568
+        },
+        {
+          "path": "/v1/sprites.js",
+          "bytes": 39356
+        },
+        {
+          "path": "/v1/wire.js",
+          "bytes": 5200
+        },
+        {
+          "path": "/v1/receiver.js",
+          "bytes": 5388
+        },
+        {
+          "path": "/v1/render.js",
+          "bytes": 24368
+        },
+        {
+          "path": "/v1/fonts/casardi-pixel.woff",
+          "bytes": 33884
+        },
+        {
+          "path": "/v1/fonts/cinzel.woff",
+          "bytes": 52500
+        },
+        {
+          "path": "/routing.json",
+          "bytes": 99
+        },
+        {
+          "path": "/v1/fonts/garamond.woff",
+          "bytes": 274804
+        },
+        {
+          "path": "/v1/images/foro-photo.jpg",
+          "bytes": 1898758
+        },
+        {
+          "path": "/v1/stickers/teatro-photo.png",
+          "bytes": 5093
+        },
+        {
+          "path": "/v1/stickers/pegaso-photo.png",
+          "bytes": 6038
+        },
+        {
+          "path": "/v1/stickers/alloro-photo.png",
+          "bytes": 5232
+        },
+        {
+          "path": "/v1/stickers/lira-photo.png",
+          "bytes": 7201
+        },
+        {
+          "path": "/v1/stickers/libro-photo.png",
+          "bytes": 4425
+        },
+        {
+          "path": "/v1/stickers/capitello-photo.png",
+          "bytes": 5232
+        }
+      ]
+    },
+    {
+      "engine": "firefox",
+      "fixture": "default",
+      "cold_body_bytes": 920170,
+      "requests": 14,
+      "resources": [
+        {
+          "path": "/v1/",
+          "bytes": 4992
+        },
+        {
+          "path": "/v1/fonts.css",
+          "bytes": 412
+        },
+        {
+          "path": "/v1/receiver.css",
+          "bytes": 2295
+        },
+        {
+          "path": "/v1/composition.js",
+          "bytes": 7892
+        },
+        {
+          "path": "/v1/sprites.js",
+          "bytes": 39356
+        },
+        {
+          "path": "/v1/data.js",
+          "bytes": 414568
+        },
+        {
+          "path": "/v1/render.js",
+          "bytes": 24368
+        },
+        {
+          "path": "/v1/receiver.js",
+          "bytes": 5388
+        },
+        {
+          "path": "/v1/wire.js",
+          "bytes": 5200
+        },
+        {
+          "path": "/v1/fonts/casardi-pixel.woff",
+          "bytes": 33884
+        },
+        {
+          "path": "/v1/fonts/cinzel.woff",
+          "bytes": 52500
+        },
+        {
+          "path": "/routing.json",
+          "bytes": 99
+        },
+        {
+          "path": "/v1/fonts/garamond.woff",
+          "bytes": 274804
+        },
+        {
+          "path": "/v1/images/casardi-photo.jpg",
+          "bytes": 54412
+        }
+      ]
+    },
+    {
+      "engine": "firefox",
+      "fixture": "worst_28_four_byte_symbols",
+      "cold_body_bytes": 972389,
+      "requests": 20,
+      "resources": [
+        {
+          "path": "/v1/",
+          "bytes": 4992
+        },
+        {
+          "path": "/v1/fonts.css",
+          "bytes": 412
+        },
+        {
+          "path": "/v1/receiver.css",
+          "bytes": 2295
+        },
+        {
+          "path": "/v1/data.js",
+          "bytes": 414568
+        },
+        {
+          "path": "/v1/sprites.js",
+          "bytes": 39356
+        },
+        {
+          "path": "/v1/composition.js",
+          "bytes": 7892
+        },
+        {
+          "path": "/v1/render.js",
+          "bytes": 24368
+        },
+        {
+          "path": "/v1/wire.js",
+          "bytes": 5200
+        },
+        {
+          "path": "/v1/receiver.js",
+          "bytes": 5388
+        },
+        {
+          "path": "/v1/fonts/casardi-pixel.woff",
+          "bytes": 33884
+        },
+        {
+          "path": "/v1/fonts/cinzel.woff",
+          "bytes": 52500
+        },
+        {
+          "path": "/routing.json",
+          "bytes": 99
+        },
+        {
+          "path": "/v1/fonts/garamond.woff",
+          "bytes": 274804
+        },
+        {
+          "path": "/v1/images/pantheon-nes.png",
+          "bytes": 73410
+        },
+        {
+          "path": "/v1/stickers/teatro-nes.png",
+          "bytes": 5093
+        },
+        {
+          "path": "/v1/stickers/alloro-nes.png",
+          "bytes": 5232
+        },
+        {
+          "path": "/v1/stickers/pegaso-nes.png",
+          "bytes": 6038
+        },
+        {
+          "path": "/v1/stickers/lira-nes.png",
+          "bytes": 7201
+        },
+        {
+          "path": "/v1/stickers/libro-nes.png",
+          "bytes": 4425
+        },
+        {
+          "path": "/v1/stickers/capitello-nes.png",
+          "bytes": 5232
+        }
+      ]
+    },
+    {
+      "engine": "firefox",
+      "fixture": "photo_foro_all_details_multiscript",
+      "cold_body_bytes": 2797737,
+      "requests": 20,
+      "resources": [
+        {
+          "path": "/v1/",
+          "bytes": 4992
+        },
+        {
+          "path": "/v1/fonts.css",
+          "bytes": 412
+        },
+        {
+          "path": "/v1/receiver.css",
+          "bytes": 2295
+        },
+        {
+          "path": "/v1/data.js",
+          "bytes": 414568
+        },
+        {
+          "path": "/v1/sprites.js",
+          "bytes": 39356
+        },
+        {
+          "path": "/v1/composition.js",
+          "bytes": 7892
+        },
+        {
+          "path": "/v1/render.js",
+          "bytes": 24368
+        },
+        {
+          "path": "/v1/wire.js",
+          "bytes": 5200
+        },
+        {
+          "path": "/v1/receiver.js",
+          "bytes": 5388
+        },
+        {
+          "path": "/routing.json",
+          "bytes": 99
+        },
+        {
+          "path": "/v1/fonts/cinzel.woff",
+          "bytes": 52500
+        },
+        {
+          "path": "/v1/fonts/garamond.woff",
+          "bytes": 274804
+        },
+        {
+          "path": "/v1/fonts/casardi-pixel.woff",
+          "bytes": 33884
+        },
+        {
+          "path": "/v1/images/foro-photo.jpg",
+          "bytes": 1898758
+        },
+        {
+          "path": "/v1/stickers/teatro-photo.png",
+          "bytes": 5093
+        },
+        {
+          "path": "/v1/stickers/alloro-photo.png",
+          "bytes": 5232
+        },
+        {
+          "path": "/v1/stickers/pegaso-photo.png",
+          "bytes": 6038
+        },
+        {
+          "path": "/v1/stickers/lira-photo.png",
+          "bytes": 7201
+        },
+        {
+          "path": "/v1/stickers/libro-photo.png",
+          "bytes": 4425
+        },
+        {
+          "path": "/v1/stickers/capitello-photo.png",
+          "bytes": 5232
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "fixture": "default",
+      "cold_body_bytes": 920170,
+      "requests": 14,
+      "resources": [
+        {
+          "path": "/v1/",
+          "bytes": 4992
+        },
+        {
+          "path": "/v1/fonts.css",
+          "bytes": 412
+        },
+        {
+          "path": "/v1/receiver.css",
+          "bytes": 2295
+        },
+        {
+          "path": "/v1/data.js",
+          "bytes": 414568
+        },
+        {
+          "path": "/v1/sprites.js",
+          "bytes": 39356
+        },
+        {
+          "path": "/v1/composition.js",
+          "bytes": 7892
+        },
+        {
+          "path": "/v1/render.js",
+          "bytes": 24368
+        },
+        {
+          "path": "/v1/wire.js",
+          "bytes": 5200
+        },
+        {
+          "path": "/v1/receiver.js",
+          "bytes": 5388
+        },
+        {
+          "path": "/routing.json",
+          "bytes": 99
+        },
+        {
+          "path": "/v1/fonts/casardi-pixel.woff",
+          "bytes": 33884
+        },
+        {
+          "path": "/v1/fonts/cinzel.woff",
+          "bytes": 52500
+        },
+        {
+          "path": "/v1/fonts/garamond.woff",
+          "bytes": 274804
+        },
+        {
+          "path": "/v1/images/casardi-photo.jpg",
+          "bytes": 54412
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "fixture": "worst_28_four_byte_symbols",
+      "cold_body_bytes": 972389,
+      "requests": 20,
+      "resources": [
+        {
+          "path": "/v1/",
+          "bytes": 4992
+        },
+        {
+          "path": "/v1/fonts.css",
+          "bytes": 412
+        },
+        {
+          "path": "/v1/receiver.css",
+          "bytes": 2295
+        },
+        {
+          "path": "/v1/data.js",
+          "bytes": 414568
+        },
+        {
+          "path": "/v1/sprites.js",
+          "bytes": 39356
+        },
+        {
+          "path": "/v1/composition.js",
+          "bytes": 7892
+        },
+        {
+          "path": "/v1/render.js",
+          "bytes": 24368
+        },
+        {
+          "path": "/v1/wire.js",
+          "bytes": 5200
+        },
+        {
+          "path": "/v1/receiver.js",
+          "bytes": 5388
+        },
+        {
+          "path": "/routing.json",
+          "bytes": 99
+        },
+        {
+          "path": "/v1/fonts/casardi-pixel.woff",
+          "bytes": 33884
+        },
+        {
+          "path": "/v1/fonts/cinzel.woff",
+          "bytes": 52500
+        },
+        {
+          "path": "/v1/fonts/garamond.woff",
+          "bytes": 274804
+        },
+        {
+          "path": "/v1/images/pantheon-nes.png",
+          "bytes": 73410
+        },
+        {
+          "path": "/v1/stickers/teatro-nes.png",
+          "bytes": 5093
+        },
+        {
+          "path": "/v1/stickers/pegaso-nes.png",
+          "bytes": 6038
+        },
+        {
+          "path": "/v1/stickers/lira-nes.png",
+          "bytes": 7201
+        },
+        {
+          "path": "/v1/stickers/alloro-nes.png",
+          "bytes": 5232
+        },
+        {
+          "path": "/v1/stickers/libro-nes.png",
+          "bytes": 4425
+        },
+        {
+          "path": "/v1/stickers/capitello-nes.png",
+          "bytes": 5232
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "fixture": "photo_foro_all_details_multiscript",
+      "cold_body_bytes": 2797737,
+      "requests": 20,
+      "resources": [
+        {
+          "path": "/v1/",
+          "bytes": 4992
+        },
+        {
+          "path": "/v1/fonts.css",
+          "bytes": 412
+        },
+        {
+          "path": "/v1/receiver.css",
+          "bytes": 2295
+        },
+        {
+          "path": "/v1/data.js",
+          "bytes": 414568
+        },
+        {
+          "path": "/v1/sprites.js",
+          "bytes": 39356
+        },
+        {
+          "path": "/v1/composition.js",
+          "bytes": 7892
+        },
+        {
+          "path": "/v1/render.js",
+          "bytes": 24368
+        },
+        {
+          "path": "/v1/wire.js",
+          "bytes": 5200
+        },
+        {
+          "path": "/v1/receiver.js",
+          "bytes": 5388
+        },
+        {
+          "path": "/v1/fonts/casardi-pixel.woff",
+          "bytes": 33884
+        },
+        {
+          "path": "/v1/fonts/cinzel.woff",
+          "bytes": 52500
+        },
+        {
+          "path": "/routing.json",
+          "bytes": 99
+        },
+        {
+          "path": "/v1/fonts/garamond.woff",
+          "bytes": 274804
+        },
+        {
+          "path": "/v1/images/foro-photo.jpg",
+          "bytes": 1898758
+        },
+        {
+          "path": "/v1/stickers/teatro-photo.png",
+          "bytes": 5093
+        },
+        {
+          "path": "/v1/stickers/alloro-photo.png",
+          "bytes": 5232
+        },
+        {
+          "path": "/v1/stickers/lira-photo.png",
+          "bytes": 7201
+        },
+        {
+          "path": "/v1/stickers/capitello-photo.png",
+          "bytes": 5232
+        },
+        {
+          "path": "/v1/stickers/libro-photo.png",
+          "bytes": 4425
+        },
+        {
+          "path": "/v1/stickers/pegaso-photo.png",
+          "bytes": 6038
+        }
+      ]
+    }
+  ],
+  "javascript_errors": [],
+  "HD_pixel_comparisons_and_downloads": 36,
+  "no_personal_fragment_in_HTTP": true,
+  "no_external_runtime_origin": true,
+  "no_project_storage": true,
+  "seconds": 100.76
+}

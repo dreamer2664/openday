@@ -49,6 +49,13 @@ def font_bytes(path,rename=None):
     font.flavor='woff';buf=io.BytesIO();font.save(buf);return buf.getvalue()
 
 def main():
+    # Frozen static-QR edition: reuse the approved embedded bytes instead of
+    # re-encoding art/fonts or building the historical tunnel bridge into it.
+    # The original generator below is retained for old, config-less checkouts.
+    if (ROOT/'STATIC_QR_CONFIG.json').is_file():
+        from scripts.build_static_qr import build
+        build(ROOT.parent/'ricevitore-statico')
+        return
     for name in ('layout-editor.js','layout-editor.css'):shutil.copyfile(ROOT/'browser'/name,ROOT/'web/static'/name)
     sprites=generate(ROOT);(ROOT/'browser/sprites.js').write_text(sprites,encoding='utf-8')
     lpc,lpc_credits=bundle()

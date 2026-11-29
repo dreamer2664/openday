@@ -1,0 +1,18 @@
+{
+  "result": "PASS",
+  "edition": "static-qr-1",
+  "compiler": "go version go1.27.4 linux/amd64",
+  "build_host": "Linux x86_64",
+  "target": "windows/amd64 GUI, CGO_ENABLED=0",
+  "file": "AVVIA_CARTOLINA_QR_STATICO.exe",
+  "bytes": 1911808,
+  "sha256": "d577e77d3ce9e6fc687cff75915741b54ebf72fc572aa3ec03c564652dea28ba",
+  "source_sha256": "f181a3a2b4bfb5a71a0242da894e4916d4edeb96b387ce850d6755864f8d035f",
+  "unit_tests_pass": 14,
+  "race_detector": "PASS on Linux",
+  "windows_dependency_count": 72,
+  "no_net_or_http_or_exec_dependency": true,
+  "runtime": "One local file URL opened through Windows ShellExecuteW, then process exits. No listener or child service.",
+  "native_windows_execution": "NOT TESTED",
+  "code_signing": "Unsigned. Windows SmartScreen/AV handling NOT TESTED."
+}

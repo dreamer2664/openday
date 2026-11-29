@@ -1,3 +1,13 @@
+# Nuovi collaudi · QR senza tunnel · static-qr-1
+
+I report `docs/test-results/static-qr-*.json` documentano build, integrità, codec, scansioni sintetiche, creatore reale, ricostruzione mobile e recupero errori. I report `static-launcher-*.json`/`.jsonl` riguardano il nuovo avvio Windows senza listener. Il rapporto pubblico separato deve attestare la vera pubblicazione HTTPS; i test locali non la sostituiscono. Vedi [guida](docs/QR_STATICO.md).
+
+La compilazione Windows non è esecuzione Windows; i browser Linux e viewport touch non sono telefoni/camere fisici. Identità di pixel verificata nello stesso motore, non garantita fra tutti i motori. Netlify non è attivo senza autorizzazione/account e URL Public verificata. Il problema Android/Arena resta non dichiarato risolto.
+
+**Tutti i risultati seguenti sono storici**, con i rispettivi input/hash originari; non sono stati rietichettati come test della nuova edizione.
+
+---
+
 # Aggiornamento crediti del progetto
 
 **Ideazione e creazione: CARLO RELLA.** Visibile nella schermata iniziale e in Info; nessun watermark aggiunto al PNG.

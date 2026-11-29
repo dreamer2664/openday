@@ -1,3 +1,21 @@
+# Cartolina Casardi · nuova edizione QR senza tunnel
+
+**Edizione `static-qr-1` · Ideazione e creazione: CARLO RELLA.**
+
+Avvio nuovo: **`AVVIA_CARTOLINA_QR_STATICO.exe`**, oppure direttamente l’HTML completo. Il nuovo ZIP contiene soltanto un avvio locale e il creatore completo: **nessun servizio HTTP, Cloudflare/ngrok, backend o database**. Sul PC non serve Internet; sul telefono sì per caricare il ricevitore pubblico e generare il PNG 3000 × 2000.
+
+**[Guida QR statico](docs/QR_STATICO.md)** · **[Netlify: passaggio obbligatorio del proprietario](docs/NETLIFY_PASSAGGIO_PROPRIETARIO.md)** · [Collaudi](TEST_REPORT.md)
+
+Il QR contiene la ricetta completa, non il file binario del PC: stessi dettagli e risorse originali, ma possibili differenze nei pixel fra browser. Non scade dopo dieci minuti e non è revocato da Nuova cartolina. Nessun dato personale superfluo. La riserva Netlify non viene mostrata finché non è realmente autorizzata, pubblica e verificata.
+
+Il sito EIPASS `openday/main:/docs` resta distinto; la ricezione usa un repository dedicato. I nuovi report sono `docs/test-results/static-qr-*.json` e `static-launcher-*.json`, senza ribattezzare i vecchi test. Il difetto Android/Arena resta non dichiarato risolto. L’esecuzione nativa Windows e i telefoni fisici non sono stati provati.
+
+---
+
+## Documentazione storica conservata: non sono istruzioni per la nuova edizione
+
+La sezione seguente descrive esclusivamente la consegna tunnel del commit `66c0471`, recuperabile dal suo ZIP immutabile. Non usare il vecchio EXE con il nuovo HTML. I vecchi sorgenti e avvisi sono conservati per ripristino, non eseguiti dall’avvio statico.
+
 # Cartolina Casardi · PC con QR Internet
 
 **Creatore 3.3.1 + servizio `qr-internet-1` · Open Day 2026/27.**

@@ -1,0 +1,60 @@
+{"Time":"2026-11-29T11:13:27.171535884Z","Action":"start","Package":"casardi/postcard-static-launcher"}
+{"Time":"2026-11-29T11:13:27.180063669Z","Action":"run","Package":"casardi/postcard-static-launcher","Test":"TestFileURIs"}
+{"Time":"2026-11-29T11:13:27.180124422Z","Action":"output","Package":"casardi/postcard-static-launcher","Test":"TestFileURIs","Output":"=== RUN   TestFileURIs\n","OutputType":"frame"}
+{"Time":"2026-11-29T11:13:27.180149684Z","Action":"run","Package":"casardi/postcard-static-launcher","Test":"TestFileURIs/C:\\Cartolina_Casardi\\Cartolina.html"}
+{"Time":"2026-11-29T11:13:27.18015302Z","Action":"output","Package":"casardi/postcard-static-launcher","Test":"TestFileURIs/C:\\Cartolina_Casardi\\Cartolina.html","Output":"=== RUN   TestFileURIs/C:\\Cartolina_Casardi\\Cartolina.html\n","OutputType":"frame"}
+{"Time":"2026-11-29T11:13:27.180294353Z","Action":"output","Package":"casardi/postcard-static-launcher","Test":"TestFileURIs/C:\\Cartolina_Casardi\\Cartolina.html","Output":"--- PASS: TestFileURIs/C:\\Cartolina_Casardi\\Cartolina.html (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-29T11:13:27.18031488Z","Action":"pass","Package":"casardi/postcard-static-launcher","Test":"TestFileURIs/C:\\Cartolina_Casardi\\Cartolina.html","Elapsed":0}
+{"Time":"2026-11-29T11:13:27.180326374Z","Action":"run","Package":"casardi/postcard-static-launcher","Test":"TestFileURIs/D:\\Scuola_à_\u0026_#_%\\Cartolina.html"}
+{"Time":"2026-11-29T11:13:27.180330021Z","Action":"output","Package":"casardi/postcard-static-launcher","Test":"TestFileURIs/D:\\Scuola_à_\u0026_#_%\\Cartolina.html","Output":"=== RUN   TestFileURIs/D:\\Scuola_à_\u0026_#_%\\Cartolina.html\n","OutputType":"frame"}
+{"Time":"2026-11-29T11:13:27.180413332Z","Action":"output","Package":"casardi/postcard-static-launcher","Test":"TestFileURIs/D:\\Scuola_à_\u0026_#_%\\Cartolina.html","Output":"--- PASS: TestFileURIs/D:\\Scuola_à_\u0026_#_%\\Cartolina.html (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-29T11:13:27.180471412Z","Action":"pass","Package":"casardi/postcard-static-launcher","Test":"TestFileURIs/D:\\Scuola_à_\u0026_#_%\\Cartolina.html","Elapsed":0}
+{"Time":"2026-11-29T11:13:27.180490249Z","Action":"run","Package":"casardi/postcard-static-launcher","Test":"TestFileURIs/\\\\pc-scuola\\stand_condiviso\\cartolina.html"}
+{"Time":"2026-11-29T11:13:27.180494236Z","Action":"output","Package":"casardi/postcard-static-launcher","Test":"TestFileURIs/\\\\pc-scuola\\stand_condiviso\\cartolina.html","Output":"=== RUN   TestFileURIs/\\\\pc-scuola\\stand_condiviso\\cartolina.html\n","OutputType":"frame"}
+{"Time":"2026-11-29T11:13:27.180655085Z","Action":"output","Package":"casardi/postcard-static-launcher","Test":"TestFileURIs/\\\\pc-scuola\\stand_condiviso\\cartolina.html","Output":"--- PASS: TestFileURIs/\\\\pc-scuola\\stand_condiviso\\cartolina.html (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-29T11:13:27.180757325Z","Action":"pass","Package":"casardi/postcard-static-launcher","Test":"TestFileURIs/\\\\pc-scuola\\stand_condiviso\\cartolina.html","Elapsed":0}
+{"Time":"2026-11-29T11:13:27.180776582Z","Action":"run","Package":"casardi/postcard-static-launcher","Test":"TestFileURIs//tmp/à_scuola_#1/Cartolina.html"}
+{"Time":"2026-11-29T11:13:27.180780029Z","Action":"output","Package":"casardi/postcard-static-launcher","Test":"TestFileURIs//tmp/à_scuola_#1/Cartolina.html","Output":"=== RUN   TestFileURIs//tmp/à_scuola_#1/Cartolina.html\n","OutputType":"frame"}
+{"Time":"2026-11-29T11:13:27.180919929Z","Action":"output","Package":"casardi/postcard-static-launcher","Test":"TestFileURIs//tmp/à_scuola_#1/Cartolina.html","Output":"--- PASS: TestFileURIs//tmp/à_scuola_#1/Cartolina.html (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-29T11:13:27.18094022Z","Action":"pass","Package":"casardi/postcard-static-launcher","Test":"TestFileURIs//tmp/à_scuola_#1/Cartolina.html","Elapsed":0}
+{"Time":"2026-11-29T11:13:27.180968413Z","Action":"output","Package":"casardi/postcard-static-launcher","Test":"TestFileURIs","Output":"--- PASS: TestFileURIs (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-29T11:13:27.180972215Z","Action":"pass","Package":"casardi/postcard-static-launcher","Test":"TestFileURIs","Elapsed":0}
+{"Time":"2026-11-29T11:13:27.180994074Z","Action":"run","Package":"casardi/postcard-static-launcher","Test":"TestLaunchOnlyPairedLocalHTML"}
+{"Time":"2026-11-29T11:13:27.18099946Z","Action":"output","Package":"casardi/postcard-static-launcher","Test":"TestLaunchOnlyPairedLocalHTML","Output":"=== RUN   TestLaunchOnlyPairedLocalHTML\n","OutputType":"frame"}
+{"Time":"2026-11-29T11:13:27.1813874Z","Action":"output","Package":"casardi/postcard-static-launcher","Test":"TestLaunchOnlyPairedLocalHTML","Output":"--- PASS: TestLaunchOnlyPairedLocalHTML (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-29T11:13:27.181453299Z","Action":"pass","Package":"casardi/postcard-static-launcher","Test":"TestLaunchOnlyPairedLocalHTML","Elapsed":0}
+{"Time":"2026-11-29T11:13:27.181552731Z","Action":"run","Package":"casardi/postcard-static-launcher","Test":"TestMissingDirectoryEmptyWrongEdition"}
+{"Time":"2026-11-29T11:13:27.181557078Z","Action":"output","Package":"casardi/postcard-static-launcher","Test":"TestMissingDirectoryEmptyWrongEdition","Output":"=== RUN   TestMissingDirectoryEmptyWrongEdition\n","OutputType":"frame"}
+{"Time":"2026-11-29T11:13:27.181629433Z","Action":"run","Package":"casardi/postcard-static-launcher","Test":"TestMissingDirectoryEmptyWrongEdition/missing"}
+{"Time":"2026-11-29T11:13:27.181636506Z","Action":"output","Package":"casardi/postcard-static-launcher","Test":"TestMissingDirectoryEmptyWrongEdition/missing","Output":"=== RUN   TestMissingDirectoryEmptyWrongEdition/missing\n","OutputType":"frame"}
+{"Time":"2026-11-29T11:13:27.181908075Z","Action":"output","Package":"casardi/postcard-static-launcher","Test":"TestMissingDirectoryEmptyWrongEdition/missing","Output":"--- PASS: TestMissingDirectoryEmptyWrongEdition/missing (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-29T11:13:27.181950184Z","Action":"pass","Package":"casardi/postcard-static-launcher","Test":"TestMissingDirectoryEmptyWrongEdition/missing","Elapsed":0}
+{"Time":"2026-11-29T11:13:27.181953864Z","Action":"run","Package":"casardi/postcard-static-launcher","Test":"TestMissingDirectoryEmptyWrongEdition/directory"}
+{"Time":"2026-11-29T11:13:27.181956372Z","Action":"output","Package":"casardi/postcard-static-launcher","Test":"TestMissingDirectoryEmptyWrongEdition/directory","Output":"=== RUN   TestMissingDirectoryEmptyWrongEdition/directory\n","OutputType":"frame"}
+{"Time":"2026-11-29T11:13:27.182092432Z","Action":"output","Package":"casardi/postcard-static-launcher","Test":"TestMissingDirectoryEmptyWrongEdition/directory","Output":"--- PASS: TestMissingDirectoryEmptyWrongEdition/directory (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-29T11:13:27.182146478Z","Action":"pass","Package":"casardi/postcard-static-launcher","Test":"TestMissingDirectoryEmptyWrongEdition/directory","Elapsed":0}
+{"Time":"2026-11-29T11:13:27.182185066Z","Action":"run","Package":"casardi/postcard-static-launcher","Test":"TestMissingDirectoryEmptyWrongEdition/empty"}
+{"Time":"2026-11-29T11:13:27.182189313Z","Action":"output","Package":"casardi/postcard-static-launcher","Test":"TestMissingDirectoryEmptyWrongEdition/empty","Output":"=== RUN   TestMissingDirectoryEmptyWrongEdition/empty\n","OutputType":"frame"}
+{"Time":"2026-11-29T11:13:27.182430055Z","Action":"output","Package":"casardi/postcard-static-launcher","Test":"TestMissingDirectoryEmptyWrongEdition/empty","Output":"--- PASS: TestMissingDirectoryEmptyWrongEdition/empty (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-29T11:13:27.182446629Z","Action":"pass","Package":"casardi/postcard-static-launcher","Test":"TestMissingDirectoryEmptyWrongEdition/empty","Elapsed":0}
+{"Time":"2026-11-29T11:13:27.182450025Z","Action":"run","Package":"casardi/postcard-static-launcher","Test":"TestMissingDirectoryEmptyWrongEdition/wrong-edition"}
+{"Time":"2026-11-29T11:13:27.182452472Z","Action":"output","Package":"casardi/postcard-static-launcher","Test":"TestMissingDirectoryEmptyWrongEdition/wrong-edition","Output":"=== RUN   TestMissingDirectoryEmptyWrongEdition/wrong-edition\n","OutputType":"frame"}
+{"Time":"2026-11-29T11:13:27.182633154Z","Action":"output","Package":"casardi/postcard-static-launcher","Test":"TestMissingDirectoryEmptyWrongEdition/wrong-edition","Output":"--- PASS: TestMissingDirectoryEmptyWrongEdition/wrong-edition (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-29T11:13:27.182683863Z","Action":"pass","Package":"casardi/postcard-static-launcher","Test":"TestMissingDirectoryEmptyWrongEdition/wrong-edition","Elapsed":0}
+{"Time":"2026-11-29T11:13:27.182780659Z","Action":"run","Package":"casardi/postcard-static-launcher","Test":"TestMissingDirectoryEmptyWrongEdition/incomplete-config"}
+{"Time":"2026-11-29T11:13:27.18278556Z","Action":"output","Package":"casardi/postcard-static-launcher","Test":"TestMissingDirectoryEmptyWrongEdition/incomplete-config","Output":"=== RUN   TestMissingDirectoryEmptyWrongEdition/incomplete-config\n","OutputType":"frame"}
+{"Time":"2026-11-29T11:13:27.183095396Z","Action":"output","Package":"casardi/postcard-static-launcher","Test":"TestMissingDirectoryEmptyWrongEdition/incomplete-config","Output":"--- PASS: TestMissingDirectoryEmptyWrongEdition/incomplete-config (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-29T11:13:27.183101156Z","Action":"pass","Package":"casardi/postcard-static-launcher","Test":"TestMissingDirectoryEmptyWrongEdition/incomplete-config","Elapsed":0}
+{"Time":"2026-11-29T11:13:27.183106901Z","Action":"run","Package":"casardi/postcard-static-launcher","Test":"TestMissingDirectoryEmptyWrongEdition/oversized"}
+{"Time":"2026-11-29T11:13:27.183109026Z","Action":"output","Package":"casardi/postcard-static-launcher","Test":"TestMissingDirectoryEmptyWrongEdition/oversized","Output":"=== RUN   TestMissingDirectoryEmptyWrongEdition/oversized\n","OutputType":"frame"}
+{"Time":"2026-11-29T11:13:27.183251566Z","Action":"output","Package":"casardi/postcard-static-launcher","Test":"TestMissingDirectoryEmptyWrongEdition/oversized","Output":"--- PASS: TestMissingDirectoryEmptyWrongEdition/oversized (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-29T11:13:27.183257658Z","Action":"pass","Package":"casardi/postcard-static-launcher","Test":"TestMissingDirectoryEmptyWrongEdition/oversized","Elapsed":0}
+{"Time":"2026-11-29T11:13:27.183286195Z","Action":"output","Package":"casardi/postcard-static-launcher","Test":"TestMissingDirectoryEmptyWrongEdition","Output":"--- PASS: TestMissingDirectoryEmptyWrongEdition (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-29T11:13:27.18334265Z","Action":"pass","Package":"casardi/postcard-static-launcher","Test":"TestMissingDirectoryEmptyWrongEdition","Elapsed":0}
+{"Time":"2026-11-29T11:13:27.183382956Z","Action":"run","Package":"casardi/postcard-static-launcher","Test":"TestDefaultBrowserFailureReported"}
+{"Time":"2026-11-29T11:13:27.183390033Z","Action":"output","Package":"casardi/postcard-static-launcher","Test":"TestDefaultBrowserFailureReported","Output":"=== RUN   TestDefaultBrowserFailureReported\n","OutputType":"frame"}
+{"Time":"2026-11-29T11:13:27.18373818Z","Action":"output","Package":"casardi/postcard-static-launcher","Test":"TestDefaultBrowserFailureReported","Output":"--- PASS: TestDefaultBrowserFailureReported (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-29T11:13:27.183743684Z","Action":"pass","Package":"casardi/postcard-static-launcher","Test":"TestDefaultBrowserFailureReported","Elapsed":0}
+{"Time":"2026-11-29T11:13:27.183746416Z","Action":"output","Package":"casardi/postcard-static-launcher","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-11-29T11:13:28.184908772Z","Action":"output","Package":"casardi/postcard-static-launcher","Output":"ok  \tcasardi/postcard-static-launcher\t1.013s\n"}
+{"Time":"2026-11-29T11:13:28.184954356Z","Action":"pass","Package":"casardi/postcard-static-launcher","Elapsed":1.013}

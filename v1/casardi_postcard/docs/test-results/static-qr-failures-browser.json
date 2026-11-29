@@ -1,0 +1,90 @@
+{
+  "result": "PASS",
+  "edition": "static-qr-1",
+  "scope": "Integrated creator + separately built receiver over local HTTP, Linux automated browsers",
+  "part": "failures",
+  "physical_phone_camera": "NOT TESTED",
+  "native_windows_execution": "NOT TESTED",
+  "HTML_sha256": "d454baa166608efe7e73ee9f419c9cf618f291fd663adda03757257bc8825ff2",
+  "checks": [
+    {
+      "name": "Missing, corrupted, oversized and URL-escaped invalid tokens: bounded refusal, no postcard assets requested",
+      "result": "PASS",
+      "cases": 5
+    },
+    {
+      "name": "Resource failure → clear error, no incomplete PNG → Retry recovers",
+      "result": "PASS",
+      "resource": "data.js"
+    },
+    {
+      "name": "Resource failure → clear error, no incomplete PNG → Retry recovers",
+      "result": "PASS",
+      "resource": "receiver.js"
+    },
+    {
+      "name": "Resource failure → clear error, no incomplete PNG → Retry recovers",
+      "result": "PASS",
+      "resource": "fonts.css"
+    },
+    {
+      "name": "Resource failure → clear error, no incomplete PNG → Retry recovers",
+      "result": "PASS",
+      "resource": "fonts/cinzel.woff"
+    },
+    {
+      "name": "Resource failure → clear error, no incomplete PNG → Retry recovers",
+      "result": "PASS",
+      "resource": "images/pantheon-nes.png"
+    },
+    {
+      "name": "Resource failure → clear error, no incomplete PNG → Retry recovers",
+      "result": "PASS",
+      "resource": "stickers/alloro-nes.png"
+    },
+    {
+      "name": "Optional routing.json HTTP 503: reconstruction and download still succeed",
+      "result": "PASS"
+    },
+    {
+      "name": "No connectivity before HTML: browser navigation fails as expected; reconnect + reopen succeeds; no automatic failover claimed",
+      "result": "PASS"
+    },
+    {
+      "name": "90-second rendering watchdog reaches a recoverable error (timer accelerated to 150 ms only in QA)",
+      "result": "PASS"
+    },
+    {
+      "name": "Web Share capability fixture; ordinary PNG download remains available",
+      "result": "PASS",
+      "fixture": "supported"
+    },
+    {
+      "name": "Web Share capability fixture; ordinary PNG download remains available",
+      "result": "PASS",
+      "fixture": "abort"
+    },
+    {
+      "name": "Web Share capability fixture; ordinary PNG download remains available",
+      "result": "PASS",
+      "fixture": "error"
+    },
+    {
+      "name": "Web Share capability fixture; ordinary PNG download remains available",
+      "result": "PASS",
+      "fixture": "unsupported"
+    },
+    {
+      "name": "Hash-only new scan and four repeated reloads reconstruct the correct new postcard",
+      "result": "PASS"
+    }
+  ],
+  "expected_missing_script_exceptions": [
+    "PORTABLE is not defined",
+    "CasardiSprites is not defined",
+    "CASARDI_WIRE_SCHEMA is not defined",
+    "CasardiRender is not defined"
+  ],
+  "physical_Web_Share": "NOT TESTED; feature fixtures only",
+  "seconds": 19.6
+}

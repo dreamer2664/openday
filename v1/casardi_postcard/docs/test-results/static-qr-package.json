@@ -1,0 +1,22 @@
+{
+  "result": "PASS",
+  "edition": "static-qr-1",
+  "HTML_sha256": "d454baa166608efe7e73ee9f419c9cf618f291fd663adda03757257bc8825ff2",
+  "Windows": {
+    "file": "Cartolina_Casardi_QR_Statico_2026-27.zip",
+    "bytes": 19307446,
+    "sha256": "d48ab941033b08183adb84d14566b68361e80c7464bcd14e04d7e2471b144a2e",
+    "members": 27,
+    "ZIP_CRC_and_member_SHA256_verified": true
+  },
+  "Netlify": {
+    "file": "Ricevitore_Casardi_Netlify_pronto.zip",
+    "bytes": 16500510,
+    "sha256": "657c514c4e1acabd53074420c99742add36aa54c2ff3ac4c351e0d60d8825929",
+    "members": 61,
+    "ZIP_CRC_and_member_SHA256_verified": true
+  },
+  "Netlify_deployment": "NOT DEPLOYED; independent static archive only",
+  "no_credentials_or_tunnel_tools_in_archives": true,
+  "immutable_v1_manifest_sha256": "80aa42dc6d45c9943081c6e1ac85334dcb40352a6c1e9f15447c4f121a8af775"
+}

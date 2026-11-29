@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101426">
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+kf1sAAAAASUVORK5CYII=">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Cartolina Casardi · PC e telefono · Open Day 2026/27</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Cartolina Casardi · QR senza tunnel · Open Day 2026/27</title>
 <style>/*__CSS__*/</style>
 </head>
 <body>
@@ -20,9 +20,9 @@
    <p class="lead">Un luogo vero. Il tuo personaggio.<br>Un ricordo, tutto tuo.</p>
    <p class="intro">Esplora dodici luoghi in fotografia o in un mondo di pixel. Componi il tuo avatar, scegli un piccolo compagno e crea una cartolina ad alta risoluzione.</p>
    <button class="primary big" id="start" disabled>Preparazione… <span aria-hidden="true">→</span></button>
-   <p class="offline-badge"><span aria-hidden="true">●</span> File unico · PC e telefono · Funziona offline</p>
+   <p class="offline-badge"><span aria-hidden="true">●</span> File unico · Creazione offline · Ricezione su Internet</p>
    <p id="boot-error" role="alert" hidden></p>
-   <p class="welcome-note">Nessun account, nessun dato inviato. Nome e animale facoltativi. Nessun limite di tempo per creare.</p>
+   <p class="welcome-note">Creazione offline. Il QR contiene le scelte e il nome facoltativo: il telefono ricostruisce la cartolina con Internet. Nessun tunnel o account del visitatore.</p>
    <button class="text-button" id="welcome-info">Come aprire e salvare · Crediti e licenze</button>
   </div>
   <div class="welcome-art" aria-label="Esempi reali dei due stili">
@@ -76,7 +76,7 @@
     <h2>Vuoi firmarla?</h2><p class="sub">Basta un nome o un nickname. Puoi anche lasciare il campo vuoto.</p>
     <label class="name-field" for="nickname">Nome o nickname <span>Facoltativo · massimo 28 caratteri</span></label>
     <input id="nickname" type="text" maxlength="56" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="es. Giulia" aria-describedby="name-note">
-    <p class="hint" id="name-note">Non inserire cognome, contatti o altri dati personali. Il nome comparirà solo nell’immagine che scegli di salvare.</p>
+    <p class="hint" id="name-note">Non inserire cognome, contatti o altri dati personali. Se lo inserisci, il nome comparirà nell’immagine e sarà incluso nel QR personale. Il collegamento non ha scadenza automatica.</p>
    </section>
    <section class="pane" data-pane="3" hidden>
     <h2 class="creator-title">Il tuo personaggio.</h2>
@@ -92,24 +92,17 @@
     <h2>La tua cartolina.</h2><p class="sub">Sposta il personaggio sulla cartolina. Se vuoi, aggiungi gli ultimi tocchi qui sotto, poi genera il PNG HD.</p>
     <div class="preview-wrap"><img id="final-preview" alt="Anteprima completa della cartolina"><div class="loading" id="preview-loading" hidden><span class="spinner" aria-hidden="true"></span><span>Composizione dell’anteprima…</span></div></div>
     <div id="composition-panel"></div>
+    <p class="static-privacy">Generando il PNG comparirà anche un QR personale con tutte le scelte, incluso il nome se inserito. È un link riutilizzabile senza scadenza automatica: evita dati personali superflui.</p>
     <div class="preview-actions"><button class="secondary" id="edit">Modifica</button><button class="primary" id="export" disabled>Genera PNG 3000 × 2000 <span aria-hidden="true">↓</span></button></div>
     <div id="export-progress" class="export-progress" role="status" hidden><label for="progress">Generazione locale del PNG…</label><progress id="progress" max="1" value="0"></progress><p>Non chiudere la pagina. Puoi annullare con Ricomincia.</p></div>
     <section class="result" id="result" hidden aria-labelledby="result-title">
      <p class="eyebrow">FILE PRONTO</p><h3 id="result-title">Portala con te.</h3><p id="file-details" role="status"></p>
-     <section id="transfer-box" class="transfer-box" hidden aria-labelledby="transfer-title">
-      <p class="eyebrow">DAL PC AL TELEFONO</p><h3 id="transfer-title">Scansiona e scarica.</h3>
-      <p id="transfer-status" role="status" aria-live="polite"></p>
-      <div id="transfer-loading" class="transfer-loading" hidden><span class="spinner" aria-hidden="true"></span> Preparazione del QR…</div>
-      <div id="transfer-code" class="transfer-code" hidden><img id="transfer-qr" alt="QR del PNG finale da scaricare sul telefono"><div><strong>Questo QR apre la cartolina già pronta.</strong><p id="transfer-time" class="transfer-time"></p><a id="transfer-link" target="_blank" rel="noopener noreferrer" class="transfer-link"></a><p class="hint" id="transfer-help">Per reti diverse, attiva QR Internet. Il salvataggio sul PC è sempre disponibile qui sotto.</p></div></div>
-      <button id="transfer-internet" class="secondary">Attiva QR Internet · telefono su altra rete</button>
-      <button id="transfer-retry" class="secondary" hidden>Crea un nuovo QR per questo PNG</button>
-     </section>
+     <section id="static-qr-box" class="static-qr-box" hidden aria-labelledby="static-qr-title"><p class="eyebrow">QR SENZA TUNNEL</p><h3 id="static-qr-title">Portala sul telefono.</h3><p id="static-qr-status" role="status" aria-live="polite"></p><div class="static-qr-grid"><article class="static-qr-card"><strong>Collegamento principale · GitHub Pages</strong><div id="static-primary-qr" class="static-qr-image"></div><a id="static-primary-link" class="secondary" target="_blank" rel="noopener noreferrer">Apri la cartolina sul sito</a><button id="static-enlarge" class="secondary">Ingrandisci QR</button></article><article id="static-backup-card" class="static-qr-card" hidden><strong>Riserva indipendente · Netlify</strong><div id="static-backup-qr" class="static-qr-image"></div><a id="static-backup-link" class="secondary" target="_blank" rel="noopener noreferrer">Apri la riserva</a></article></div><p id="static-backup-pending" class="hint">La riserva Netlify non è ancora autorizzata e verificata: non viene mostrato un link fittizio.</p><p id="static-qr-size" class="hint"></p><p id="static-qr-error" class="static-error" role="alert"></p><p class="static-privacy">Il QR contiene le scelte e il nome, se presente, non il PNG del PC. Non scade dopo dieci minuti: chi possiede il link può ricostruirlo finché il sito resta pubblicato. Nuova cartolina nasconde questo QR sul PC ma non revoca il link consegnato. Font e rendering possono differire tra browser.</p></section>
      <div class="save-actions"><a class="primary" id="save" download="cartolina-casardi.png">Scarica PNG <span aria-hidden="true">↓</span></a><button class="secondary" id="share" hidden>Condividi / Salva…</button><a class="secondary" id="open-image" target="_blank" rel="noopener">Apri l’immagine</a></div>
      <p class="hint">Su telefono: se il download non parte, apri l’immagine e usa la pressione prolungata o il menu Condividi del browser per salvarla. Le opzioni dipendono dal sistema.</p>
      <details class="image-fallback"><summary>Mostra il PNG da salvare con pressione prolungata</summary><img id="save-image" alt="PNG finale: tieni premuto per salvarlo sul telefono"></details>
      <a class="text-button" id="save-credits" download="crediti-cartolina.txt">Scarica anche i crediti di foto e personaggio</a>
-     <p id="transfer-local-only" class="standalone-transfer-note">Stai usando il file autonomo: il PNG è salvabile su questo dispositivo. Un normale QR non può contenere il PNG HD né rendere remoto il file locale: anche su Android serve un servizio raggiungibile. Nessun cloud o accoppiamento a due QR è stato aggiunto. Per trasferirlo dal PC a un altro telefono con il servizio Windows già incluso (LAN o QR Internet facoltativo), sul PC apri <strong>AVVIA_CARTOLINA_WINDOWS.exe</strong> dal pacchetto completo: si apre lo studio con il servizio locale, senza terminale né Python.</p>
-     <p class="privacy-note" id="result-privacy">Il file viene creato qui, non caricato online. Le copie già scaricate restano sul dispositivo.</p>
+     <p class="privacy-note" id="result-privacy">Il PNG viene creato qui, senza upload. Il QR contiene la ricetta completa; il telefono scarica le risorse dall’hosting e genera il proprio PNG. Il PC può essere chiuso dopo la scansione.</p>
      <button class="secondary new-button" id="new">Ho finito · Nuova cartolina</button>
     </section>
    </section>
@@ -127,34 +120,7 @@
     <p class="project-credits-copy"><span>Ideazione e creazione</span><strong>CARLO RELLA</strong></p>
    </section>
    <p class="hint">Il credito riguarda l’ideazione e la creazione del progetto. Le attribuzioni e le licenze di fotografie, personaggi, font e altri materiali sono conservate nelle sezioni dedicate qui sotto.</p>
-   <section id="service-controls" class="service-controls" hidden>
-    <h3>Servizio dello stand · QR LAN o Internet</h3>
-    <p>Il <strong>QR della cartolina già pronta</strong> compare dopo «Genera PNG». Il PNG resta nella RAM del PC, non su disco. Per telefoni su 4G/5G o un’altra Wi-Fi attiva la modalità Internet.</p>
-    <section class="internet-controls" aria-labelledby="internet-title">
-     <h4 id="internet-title">QR Internet · reti diverse</h4>
-     <p>Download HTTPS tramite <strong>Cloudflare Quick Tunnel</strong>, fornitore esterno. PC e telefono devono avere Internet; il PC e questo programma devono restare accesi. Il primo avvio scarica circa 55 MB nella cache dell’utente, verificati con SHA-256. Non richiede account, terminale o privilegi amministratore.</p>
-     <p>È una soluzione temporanea senza garanzia di disponibilità. Solo il download viene esposto: non i controlli del PC. Chi possiede il link può scaricare il PNG fino alla scadenza o a «Nuova cartolina». Non è una cifratura end-to-end rispetto a Cloudflare, né una promessa di assenza di log del fornitore.</p>
-     <p id="internet-status" role="status" aria-live="polite"></p>
-     <div class="internet-actions"><button id="internet-start" class="secondary">Attiva QR Internet · anche 4G/5G</button><button id="internet-stop" class="secondary" hidden>Disattiva QR Internet · torna a LAN</button></div>
-    </section>
-    <h4>QR LAN · stessa rete locale</h4>
-    <label id="network-select-wrap" for="network-ip">Scheda di rete del PC<select id="network-ip"></select></label>
-    <p id="network-missing" class="hint" hidden>Nessun indirizzo privato rilevato per il QR LAN. Puoi usare QR Internet, oppure collegare il PC alla LAN autorizzata e riaprire il programma.</p>
-    <details class="creator-qr-info"><summary>QR LAN distinto: creare una nuova cartolina sul telefono</summary><p>Questo apre il creatore completo, <strong>non il PNG già generato</strong>. Richiede sempre la stessa rete locale del PC per il primo caricamento; non viene pubblicato dal tunnel Internet.</p><img id="creator-qr" alt="QR LAN del creatore completo per telefono"><a id="creator-link" target="_blank" rel="noopener noreferrer"></a></details>
-    <p class="hint">Non aprire porte sul router e non disattivare firewall, antivirus o policy. Se la scuola blocca i tunnel, serve l’autorizzazione dell’IT. Il QR LAN resta un’alternativa separata.</p>
-    <button id="service-stop" class="secondary">Arresta servizio locale</button><p id="service-warning" role="alert" hidden></p>
-   </section>
-   <h3>Un solo file, anche sul telefono</h3>
-   <p>Questa è l’app completa, non una pagina di solo download. Foto, ricostruzioni, sprite, font e licenze sono incorporati. Non servono Python, terminale, installazioni o connessione a Internet.</p>
-   <p><strong>PC:</strong> scarica il file .html, poi aprilo con doppio clic in un browser recente. Se si apre un editor di testo, usa «Apri con» → browser.</p>
-   <p><strong>Telefono:</strong> trasferisci o scarica lo stesso .html e aprilo in un browser capace di eseguire file HTML locali. L’anteprima di un allegato o dell’app File può non eseguire JavaScript, in particolare su iPhone/iPad. Se non compare «Inizia», apri la versione telefono sulla Wi-Fi del PC dello stand: <code>http://IP-DEL-PC:8080/telefono</code>, con il server dello stand avviato. Nessun comando va eseguito sul telefono.</p>
-   <h3>Salvataggio e privacy</h3>
-   <p>Il PNG è composto su un canvas a 3000 × 2000 pixel, indipendente dallo schermo. Gli sprite rimangono nitidi; la versione NES nasce sulla griglia 600 × 400 e viene ingrandita ×5 senza interpolazione.</p>
-   <p>«Condividi / Salva…» compare solo se il browser supporta la condivisione di file. In alternativa usa «Scarica PNG», «Apri l’immagine» o la pressione prolungata sul PNG. Non tutti i browser mobili trattano i file locali nello stesso modo.</p>
-   <p>Nome e scelte restano nella memoria della pagina. Non ci sono analytics, cookie, cronologia dei progetti o salvataggi automatici. La creazione offline non invia dati online. Soltanto attivando QR Internet nel servizio Windows il download del PNG transita da Cloudflare, come indicato prima dell’attivazione. «Ricomincia» libera il PNG della pagina e azzera le scelte; non può cancellare le copie già salvate in Download o Foto. La chiusura o ricarica della pagina perde le modifiche.</p>
-   <p><strong>PC Windows dello stand:</strong> estrai tutto lo ZIP e apri <code>AVVIA_CARTOLINA_WINDOWS.exe</code>. Il browser si apre da solo e, dopo la generazione, mostra il QR del PNG. Non servono Python, installazioni o comandi. Il file HTML aperto da solo rimane autonomo, ma non può ospitare un PNG per un altro dispositivo. Il servizio non può eliminare copie già scaricate. Per reti diverse usa QR Internet, con connessione autorizzata; il solo file HTML non avvia un tunnel.</p>
-   <h3>Compatibilità dichiarata</h3>
-   <p>Verificata tramite i test documentati con Chromium, anche con viewport e touch emulati. Un’emulazione non è una prova su un telefono fisico. Safari/iOS, Firefox, hardware touch e Wi-Fi della scuola vanno verificati prima dell’evento. Servono JavaScript, Canvas e memoria sufficiente; sui telefoni meno recenti la generazione può richiedere più tempo.</p>
+   <section class="static-info"><h3>QR senza tunnel · come funziona</h3><p>Apri questo HTML o il nuovo avvio Windows senza server. La creazione e il QR sono locali: il PC non deve avere Internet e può essere chiuso dopo la generazione del collegamento. Sul telefono serve Internet per aprire il ricevitore e caricare le risorse. Nessuna stessa Wi-Fi, database o registrazione del visitatore.</p><p>Il telefono ricostruisce la cartolina con lo stesso motore e le risorse originali, non riceve il file binario del PC. Restano 3000 × 2000 px e tutti i dettagli; browser, font di sistema e protezioni privacy possono causare differenze nei pixel.</p><h3>Privacy e durata</h3><p>Nome facoltativo, personaggio e composizione sono nel frammento del link, dopo #. L’app non li carica in un database. Chi possiede il QR può ricostruire la cartolina finché la revisione è online. Non esiste la revoca del vecchio trasferimento a dieci minuti: Ricomincia nasconde il codice del visitatore precedente, ma non annulla i link già condivisi. Browser e scanner possono conservare il link; l’hosting riceve le normali informazioni di connessione, incluso l’IP.</p><h3>Salvataggio</h3><p>Scarica PNG salva su questo dispositivo. Sul telefono la pagina dedicata offre Scarica PNG, Apri immagine e la condivisione di file se supportata. Per Foto/Galleria usa, se necessario, il menu del browser o la pressione prolungata. Nessuna installazione richiesta.</p><h3>Windows e compatibilità</h3><p>Il nuovo avvio Windows deve aprire soltanto il file completo nel browser, senza listener HTTP o tunnel. Puoi sempre aprire direttamente <code>Cartolina_Casardi_PC_e_Telefono.html</code>. Le precedenti consegne con servizio LAN/Cloudflare restano nella storia Git, non vengono attivate da questa edizione.</p><p>QA con Chromium, Firefox e WebKit su Linux e viewport/touch emulati. Non equivale a esecuzione Windows nativa, fotocamera Android fisica o Safari su iPhone. Il vecchio problema del creatore Android/Arena non è dichiarato risolto.</p><h3>Riserva indipendente</h3><p>La riserva sarà mostrata soltanto dopo una pubblicazione Netlify Free e Public verificata. Due hosting non sono failover automatico: se il sito principale non carica, va usato il secondo QR già disponibile sul PC. Le quote gratuite non garantiscono disponibilità illimitata.</p></section>
    <h3>Fotografie autentiche</h3>
    <p>Il Casardi è documentato con una foto storica del 1936, nativa 707 × 491 pixel: non è una foto attuale né un’immagine realmente acquisita a 3000 pixel. Le altre fonti incorporate sono ottimizzate in JPEG, lato massimo 3000 pixel, qualità 86. I file originali con hash e i riferimenti completi sono nel pacchetto sorgente.</p>
    <div id="credits-list"></div>
@@ -166,10 +132,22 @@
    <h3>Codice, disegni e font</h3>
    <p>Codice originale: MIT. Nuova base dei personaggi: Universal LPC, con veri livelli disegnati da artisti e licenze per parte OGA-BY 3.0 / CC-BY-SA 3.0; <strong>non è tutta CC0</strong>. Crediti completi sotto e nei metadati di ogni PNG. Equipaggiamento fantascientifico originale e companion: CC0. Le ricostruzioni NES e le cartoline composte si distribuiscono come adattamenti CC BY-SA 4.0, conservando crediti e licenze dei riferimenti e dei materiali originali. Nessun personaggio o asset di videogiochi commerciali. Font Cinzel, EB Garamond e Press Start 2P: SIL OFL 1.1, incorporati in WOFF come sottoinsiemi Unicode U+0000–U+052F. Il sottoinsieme modificato di Press Start 2P è rinominato internamente «Casardi Pixel», nel rispetto del nome riservato; i font originali non sono modificati.</p>
    <details><summary>Autori e licenze delle parti LPC incluse</summary><pre id="lpc-credits" class="lpc-credits"></pre></details>
+   <details><summary>Libreria QR locale — qrcode-generator 2.0.4, MIT</summary><pre>QR Code Generator for JavaScript
+Copyright (c) 2009 Kazuhiko Arase
+
+The distributed upstream JavaScript header and npm metadata declare the MIT license. The complete standard MIT text is reproduced below; the npm tarball does not contain a separate LICENSE file.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the &quot;Software&quot;), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+</pre></details>
    <details><summary>Testi completi delle licenze incorporate</summary><div id="license-texts"></div></details>
   </div>
  </section>
 </div>
+<dialog id="static-qr-zoom" class="static-qr-zoom" aria-labelledby="static-zoom-title"><button id="static-zoom-close" class="secondary">Chiudi ×</button><h2 id="static-zoom-title">Scansiona con la fotocamera</h2><div id="static-zoom-image"></div><p>Non serve la stessa Wi-Fi. Apri il link e scarica il PNG sul telefono.</p></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden><span></span><button aria-label="Chiudi messaggio">×</button></div>
 <noscript><div class="noscript">Per creare la cartolina occorre aprire questo HTML completo in un browser con JavaScript attivo. L’anteprima statica di un allegato non è sufficiente.</div></noscript>
 <script id="embedded-data" type="application/json">/*__DATA__*/</script>

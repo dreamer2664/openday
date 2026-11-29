@@ -1,0 +1,122 @@
+{
+  "result": "PRIMARY_PUBLISHED_AND_TESTED_NETLIFY_OWNER_ACTION_REQUIRED",
+  "edition": "static-qr-1",
+  "credit": "Ideazione e creazione: CARLO RELLA",
+  "receiver_repository": "https://github.com/dreamer2664/cartolina-casardi-ricezione",
+  "receiver_commit": "fc171e6b8213531f254874239629b31c57177f58",
+  "receiver_public_url": "https://dreamer2664.github.io/cartolina-casardi-ricezione/v1/",
+  "anonymous_demo_without_name": "https://dreamer2664.github.io/cartolina-casardi-ricezione/v1/#ASFXEA4AAAAAAAAQDICAbMAAAACeQcIT",
+  "source_repository": "https://github.com/dreamer2664/openday/tree/cartolina/v1/casardi_postcard",
+  "source_publication_receipt": "Source/download commit will be recorded after guarded normal push; receiver already public and verified.",
+  "artifacts": {
+    "result": "PASS",
+    "edition": "static-qr-1",
+    "HTML_sha256": "d454baa166608efe7e73ee9f419c9cf618f291fd663adda03757257bc8825ff2",
+    "Windows": {
+      "file": "Cartolina_Casardi_QR_Statico_2026-27.zip",
+      "bytes": 19307446,
+      "sha256": "d48ab941033b08183adb84d14566b68361e80c7464bcd14e04d7e2471b144a2e",
+      "members": 27,
+      "ZIP_CRC_and_member_SHA256_verified": true
+    },
+    "Netlify": {
+      "file": "Ricevitore_Casardi_Netlify_pronto.zip",
+      "bytes": 16500510,
+      "sha256": "657c514c4e1acabd53074420c99742add36aa54c2ff3ac4c351e0d60d8825929",
+      "members": 61,
+      "ZIP_CRC_and_member_SHA256_verified": true
+    },
+    "Netlify_deployment": "NOT DEPLOYED; independent static archive only",
+    "no_credentials_or_tunnel_tools_in_archives": true,
+    "immutable_v1_manifest_sha256": "80aa42dc6d45c9943081c6e1ac85334dcb40352a6c1e9f15447c4f121a8af775"
+  },
+  "tests": {
+    "original_assets_byte_exact": 473,
+    "random_round_trips": 10000,
+    "single_bit_mutations_rejected": 1328,
+    "valid_CRC_adversarial_payloads": 10000,
+    "synthetic_QR_ZXing_decodes": 16,
+    "creator_UI_SVG_QR_ZXing_decodes": 8,
+    "local_HD_pixel_comparisons_and_actual_downloads": 36,
+    "actual_public_HTTPS_files_byte_verified": 61,
+    "actual_public_HD_pixel_comparisons_and_downloads": 13,
+    "receiver_viewport_widths": [
+      320,
+      360,
+      390,
+      430,
+      768,
+      1024,
+      1440
+    ],
+    "recovery_groups": 15,
+    "extracted_creator_cases_three_engines_two_styles": 6,
+    "independent_backup_origin_fixture_cases": 6,
+    "Go_launcher_tests_and_subtests": 14,
+    "Windows_PE_AMD64_GUI_cross_compile": "PASS",
+    "Windows_launch_dependencies_without_net_http_or_exec": "PASS"
+  },
+  "measured_delivery": {
+    "static_site_files": 61,
+    "static_site_bytes": 16958128,
+    "default_cold_HTTP_decoded_body_bytes": 920170,
+    "default_HTTP_requests": 14,
+    "maximum_tested_cold_HTTP_decoded_body_bytes": 3039797,
+    "maximum_tested_HTTP_requests": 21,
+    "PNG_is_generated_locally_not_downloaded_from_host": true,
+    "metrics_scope": "Decoded HTTP response bodies, no blob: PNG bytes; not metered CDN billable-transfer guarantees"
+  },
+  "wire": {
+    "revision": "2157100e",
+    "maximum_state_bytes": 166,
+    "maximum_token_chars": 222,
+    "actual_primary_URL_chars": [
+      94,
+      101,
+      209,
+      284
+    ],
+    "actual_primary_max_QR_Q_version": 15,
+    "actual_primary_max_modules": 77,
+    "synthetic_valid_base_limit_URL_chars": 350,
+    "synthetic_QR_Q_version": 17,
+    "quiet_zone_modules_each_side": 4,
+    "compression": false,
+    "CRC_is_not_authentication_or_encryption": true
+  },
+  "Netlify": {
+    "state": "PREPARED_NOT_DEPLOYED",
+    "independent_archive_sha256": "657c514c4e1acabd53074420c99742add36aa54c2ff3ac4c351e0d60d8825929",
+    "real_account_plan_authorization_and_public_access": "NOT AVAILABLE",
+    "mandatory_owner_step": "Deploy prepared ZIP in own Free account, claim project, set Production Public, then provide real HTTPS .netlify.app URL; never send account password or tokens.",
+    "after_owner_step": "Verify anonymous availability, badge/CSP and independent runtime before enabling backup QR and rebuilding creator.",
+    "Free_credit_based_plan": {
+      "monthly_hard_cap": 300,
+      "successful_production_deploy": 15,
+      "per_GB_bandwidth": 20,
+      "per_10000_requests": 2,
+      "exhaustion": "All team projects may pause; actual team usage not inspected."
+    }
+  },
+  "limitations": {
+    "cross_engine_pixel_identity": "NOT guaranteed; different engines measured different pixels",
+    "link_expiry_or_per_visitor_revocation": "NOT implemented; static links remain reusable while version is published",
+    "automatic_failover_before_HTML_load": "NOT implemented",
+    "physical_Android_iPhone_camera_4G": "NOT TESTED",
+    "native_Windows_SmartScreen_antivirus_ShellExecute": "NOT TESTED",
+    "native_mobile_Web_Share": "NOT TESTED; capability fixtures passed",
+    "Android_Arena_drag_bug": "Unresolved, not claimed fixed",
+    "infinite_free_hosting_availability": "NOT guaranteed"
+  },
+  "preservation": {
+    "historical_ZIP_sha256": "41ce4beff796d24aaaf823c9ab99ec411df4043cc696a8961167c59eb94bff76",
+    "historical_HTML_sha256": "3256960e1b23c446775c7fa00909ca01d40a3996c18a63c23e14d6e10d7f39e6",
+    "existing_openday_Pages_source": {
+      "branch": "main",
+      "path": "/docs"
+    },
+    "existing_openday_Pages_url": "https://dreamer2664.github.io/openday/",
+    "original_service_exe_preserved": true,
+    "new_Windows_package_bundles_old_service_or_tunnel": false
+  }
+}

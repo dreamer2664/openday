@@ -1,0 +1,68 @@
+{
+  "result": "PASS",
+  "scope": "Integrated static-qr-1 codec, candidate creator and real primary base URL",
+  "checks": [
+    {
+      "name": "10,000 seeded complete state round-trips, all 27 appearance fields, all scenes/styles and 0–6 stickers",
+      "result": "PASS"
+    },
+    {
+      "name": "Every published character choice and colour value passed through original normalizer and encoded/decoded",
+      "result": "PASS"
+    },
+    {
+      "name": "Real compact encoder plus local JavaScript QR encoder; worst state fits 166 bytes",
+      "result": "PASS",
+      "label": "worst_28_four_byte_symbols",
+      "url_chars": 284,
+      "state_bytes": 166,
+      "modules": 77,
+      "QR_version": 15
+    },
+    {
+      "name": "Every single-bit corruption of maximum payload rejected before rendering",
+      "result": "PASS",
+      "mutations": 1328
+    },
+    {
+      "name": "Malformed, oversized, incompatible, unknown-field and out-of-range state rejected; official logo rotation protected",
+      "result": "PASS"
+    },
+    {
+      "name": "10,000 adversarial valid-CRC payloads, half also with correct version/revision, terminate with bounded parsing",
+      "result": "PASS"
+    }
+  ],
+  "random_round_trips": 10000,
+  "mutated_bits_rejected": 1328,
+  "QR_cases": [
+    {
+      "label": "default",
+      "url_chars": 94,
+      "state_bytes": 24,
+      "modules": 49,
+      "QR_version": 8
+    },
+    {
+      "label": "typical",
+      "url_chars": 101,
+      "state_bytes": 29,
+      "modules": 49,
+      "QR_version": 8
+    },
+    {
+      "label": "all_details_28_latin",
+      "url_chars": 209,
+      "state_bytes": 110,
+      "modules": 69,
+      "QR_version": 13
+    },
+    {
+      "label": "worst_28_four_byte_symbols",
+      "url_chars": 284,
+      "state_bytes": 166,
+      "modules": 77,
+      "QR_version": 15
+    }
+  ]
+}

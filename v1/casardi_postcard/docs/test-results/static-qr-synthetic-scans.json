@@ -1,0 +1,121 @@
+{
+  "result": "PASS",
+  "edition": "static-qr-1",
+  "synthetic_independent_ZXing_decodes": 16,
+  "cases": [
+    {
+      "fixture": "default",
+      "condition": "four_pixels_per_module",
+      "URL_chars": 94,
+      "QR_version_Q": 8,
+      "result": "PASS"
+    },
+    {
+      "fixture": "default",
+      "condition": "320px_display",
+      "URL_chars": 94,
+      "QR_version_Q": 8,
+      "result": "PASS"
+    },
+    {
+      "fixture": "default",
+      "condition": "440px_blur_0.6",
+      "URL_chars": 94,
+      "QR_version_Q": 8,
+      "result": "PASS"
+    },
+    {
+      "fixture": "default",
+      "condition": "rotated_8_degrees",
+      "URL_chars": 94,
+      "QR_version_Q": 8,
+      "result": "PASS"
+    },
+    {
+      "fixture": "typical",
+      "condition": "four_pixels_per_module",
+      "URL_chars": 101,
+      "QR_version_Q": 8,
+      "result": "PASS"
+    },
+    {
+      "fixture": "typical",
+      "condition": "320px_display",
+      "URL_chars": 101,
+      "QR_version_Q": 8,
+      "result": "PASS"
+    },
+    {
+      "fixture": "typical",
+      "condition": "440px_blur_0.6",
+      "URL_chars": 101,
+      "QR_version_Q": 8,
+      "result": "PASS"
+    },
+    {
+      "fixture": "typical",
+      "condition": "rotated_8_degrees",
+      "URL_chars": 101,
+      "QR_version_Q": 8,
+      "result": "PASS"
+    },
+    {
+      "fixture": "all_details_28_latin",
+      "condition": "four_pixels_per_module",
+      "URL_chars": 209,
+      "QR_version_Q": 13,
+      "result": "PASS"
+    },
+    {
+      "fixture": "all_details_28_latin",
+      "condition": "320px_display",
+      "URL_chars": 209,
+      "QR_version_Q": 13,
+      "result": "PASS"
+    },
+    {
+      "fixture": "all_details_28_latin",
+      "condition": "440px_blur_0.6",
+      "URL_chars": 209,
+      "QR_version_Q": 13,
+      "result": "PASS"
+    },
+    {
+      "fixture": "all_details_28_latin",
+      "condition": "rotated_8_degrees",
+      "URL_chars": 209,
+      "QR_version_Q": 13,
+      "result": "PASS"
+    },
+    {
+      "fixture": "worst_28_four_byte_symbols",
+      "condition": "four_pixels_per_module",
+      "URL_chars": 284,
+      "QR_version_Q": 15,
+      "result": "PASS"
+    },
+    {
+      "fixture": "worst_28_four_byte_symbols",
+      "condition": "320px_display",
+      "URL_chars": 284,
+      "QR_version_Q": 15,
+      "result": "PASS"
+    },
+    {
+      "fixture": "worst_28_four_byte_symbols",
+      "condition": "440px_blur_0.6",
+      "URL_chars": 284,
+      "QR_version_Q": 15,
+      "result": "PASS"
+    },
+    {
+      "fixture": "worst_28_four_byte_symbols",
+      "condition": "rotated_8_degrees",
+      "URL_chars": 284,
+      "QR_version_Q": 15,
+      "result": "PASS"
+    }
+  ],
+  "physical_phone_camera": "NOT TESTED",
+  "maximum_real_primary_URL_chars": 284
+}
