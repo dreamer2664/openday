@@ -1,0 +1,50 @@
+name: Deploy Pixel Casardi Explorer
+
+on:
+  push:
+    branches: [pixel-casardi-explorer]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout published site source
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main-site
+      - name: Checkout Explorer branch
+        uses: actions/checkout@v4
+        with:
+          ref: pixel-casardi-explorer
+          path: explorer-source
+      - name: Assemble Pages artifact
+        run: |
+          mkdir -p _site
+          cp -a main-site/docs/. _site/
+          cp -a explorer-source/pixel-casardi _site/pixel-casardi
+          test -f _site/pixel-casardi/index.html
+          test -f _site/pixel-casardi/js/main.js
+          test -f _site/pixel-casardi/vendor/three.module.js
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
