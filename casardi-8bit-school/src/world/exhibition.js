@@ -1,3 +1,4 @@
+import {GRADE} from './envelope.js';
 // Free-standing exhibition pieces, NOT a reconstruction of school furnishings.
 import * as T from 'three';
 import { canvas, drawSprite } from './art.js';
@@ -143,24 +144,6 @@ export function collection(scene, b, sim, sign) {
     ['note', -4.679, H + 2.2, 2.25, -Math.PI / 2],
   ])
     sign.panel(new T.MeshBasicMaterial({ map: mural(key) }), x, y, z, 3.6, 1.7, ang);
-  // Painted civic pennants on the PUBLIC historical quotation, all ornament is invented.
-  for (const [x, colors] of [
-    [-2.05, ['#33745e', '#f2e6c7', '#c76552']],
-    [2.05, ['#383f74', '#626799', '#383f74']],
-  ]) {
-    bx('brass', x, 4.28, 8.98, 0.06, 1.19, 0.06);
-    for (let i = 0; i < 3; i++)
-      bx(
-        'ink',
-        x + 0.13 + i * 0.225,
-        4.46 - i * 0.055,
-        8.98 + i * 0.05,
-        0.23,
-        0.55,
-        0.037,
-        colors[i],
-      );
-  }
   for (const side of [-1, 1]) {
     for (const z of [-5.9, -1.4]) {
       const x = side * (4.5 - 0.213);
@@ -183,12 +166,12 @@ export function collection(scene, b, sim, sign) {
     [-3.7, -12.4, 'frame', 'STAMPA', '#b5a3b7'],
     [4.4, -12.4, 'book', 'CARTA', '#8fae97'],
   ]) {
-    bx('wood', x, 0.8, z, 0.14, 1.6, 0.14);
-    bx('stone', x, 0.09, z, 0.68, 0.18, 0.5);
-    bx('ink', x, 1.65, z, 0.96, 1.2, 0.13, ink);
-    sign.poster(k, title, 'GIARDINO / ARTE', col, x, 1.65, z - 0.071, 0.91, 1.15, Math.PI);
-    sign.plate('EX LIBRIS', x, 1.65, z + 0.071, 0.88, 0.4);
-    sim.box(x, z, 0.96, 0.5, 0, 2.26, 'cartello');
+    bx('wood', x, GRADE+0.8, z, 0.14, 1.6, 0.14);
+    bx('stone', x, GRADE+0.09, z, 0.68, 0.18, 0.5);
+    bx('ink', x, GRADE+1.65, z, 0.96, 1.2, 0.13, ink);
+    sign.poster(k, title, 'GIARDINO / ARTE', col, x, GRADE+1.65, z - 0.071, 0.91, 1.15, Math.PI);
+    sign.plate('EX LIBRIS', x, GRADE+1.65, z + 0.071, 0.88, 0.4);
+    sim.box(x, z, 0.96, 0.5, GRADE, GRADE+2.26, 'cartello');
   }
   const rampMat = new T.MeshLambertMaterial({ color: '#68675e' });
   for (const s of [-1, 1]) {

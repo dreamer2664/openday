@@ -87,6 +87,10 @@ export function makeWorld(canvas, sim) {
       h = d.h,
       t = d.id === 'd-fronte',
       col = t ? '#385e58' : rooms.find((r) => r.id === d.room).accent;
+    if(t){
+       b.box('ink',w/2,h/2,0,w-.032,h,.112,'#54483f');
+       for(const side of [-1,1]){const z=side*.064;for(const xx of [.255,.745])for(const [yc,hc]of[[.29,.44],[.75,.35]]){b.box('ink',w*xx,h*yc,z,w*.408,h*hc,.034,'#69584b');b.box('ink',w*xx,h*yc,z+side*.019,w*.347,h*hc-.13,.016,'#5d5045')}b.box('ink',w*.5,h*.5,z+side*.023,.043,h*.92,.03,'#423d3b');b.box('brass',w*.83,1.01,z+side*.061,.175,.057,.073)}
+    }else{
     b.box('ink', w / 2, h / 2, 0, w - 0.035, h, 0.105, col);
     for (const s of [-1, 1]) {
       const z = s * 0.066;
@@ -105,6 +109,7 @@ export function makeWorld(canvas, sim) {
       b.box('ink', w / 2, h * 0.41, z, w * 0.72, h * 0.21, 0.036, t ? '#527567' : '#b7a085');
       b.box('brass', w * 0.84, 0.99, z + s * 0.035, 0.22, 0.062, 0.056);
       b.box('ink', w / 2, 0.14, z, w * 0.81, 0.14, 0.024, '#c99e65');
+    }
     }
     b.finish();
     g.traverse((m) => {

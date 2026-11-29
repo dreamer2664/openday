@@ -1,4 +1,4 @@
-import { rooms, H, ST, exhibits } from './layout.js';
+import { rooms, H, ST, exhibits, B } from './layout.js';
 import { seed } from './art.js';
 export function furniture(b, sim, sign, hit) {
   const r = seed(174),
@@ -118,9 +118,9 @@ export function furniture(b, sim, sign, hit) {
     sim.box(x, 4.5, 0.72, 0.53, H, H + 1.65, 'leggio');
   }
   for (const z of [-3.78, 0.04, 3.86]) {
-    box('ink', -12.7, H + 2.42, z, 0.16, 1.41, 0.84, '#ac949e');
+    box('ink', B.left+.30, H + 2.42, z, 0.16, 1.41, 0.84, '#ac949e');
     for (let j = 0; j < 4; j++)
-      box('ink', -12.607, H + 2.42, z - 0.32 + j * 0.21, 0.042, 1.25, 0.055, '#877c90');
+      box('ink', B.left+.393, H + 2.42, z - 0.32 + j * 0.21, 0.042, 1.25, 0.055, '#877c90');
   }
   // Archive: print racks, a long reading bench, a framed original historical photograph.
   shelf(5.0, 5.66, H, 2.8, Math.PI / 2);

@@ -1,3 +1,4 @@
+import {GRADE} from './envelope.js';
 import * as T from 'three';
 import { canvas, seed, drawSprite } from './art.js';
 import { texture } from './materials.js';
@@ -157,15 +158,14 @@ function pineArt(variant) {
     }
   });
 }
-export function landscape(scene, b, sim) {
+export function landscape(scene, batch, sim) {
+  // Display ground, not a street network. Artwork is registered to exhibition grade.
+  const b={box:(k,x,y,z,w,h,d,tint,rot)=>batch.box(k,x,y+GRADE,z,w,h,d,tint,rot)};
   const r = seed(250);
   const green = '#4a7968',
     benchCol = '#774f43';
   b.box('gravel', 0, -0.27, 0, 108, 0.34, 102);
   b.box('pave', 0, -0.106, 0, 48, 0.18, 40);
-  b.box('road', 0, -0.11, 21.5, 59, 0.19, 4.9);
-  for (let i = -6; i <= 6; i++) b.box('trim', i * 4, -0.009, 21.5, 1.3, 0.012, 0.11);
-  for (const z of [18.83, 24.1]) b.box('stone', 0, -0.021, z, 53, 0.17, 0.32);
   // An invented print garden with planters; no modeled neighbourhood or real circulation data.
   const treeM = [0, 1, 2].map(
     (v) =>
@@ -194,25 +194,16 @@ export function landscape(scene, b, sim) {
   function tree(x, z, h, i) {
     const s = new T.Sprite(treeM[i % 3]);
     s.scale.set(h * 0.84, h, 1);
-    s.position.set(x, h * 0.47, z);
+    s.position.set(x, GRADE+h * 0.47, z);
     scene.add(s);
     const shade = new T.Mesh(new T.PlaneGeometry(h * 0.9, h * 0.42), shadowMat);
-    shade.position.set(x + 0.53, 0.025, z - 0.48);
+    shade.position.set(x + 0.53, GRADE+.025, z - 0.48);
     shade.rotation.x = -Math.PI / 2;
     scene.add(shade);
     sim.box(x, z, 0.57, 0.57, 0, h, 'albero');
   }
   [
-    [-18, 11, 7.7],
-    [17.5, 10.8, 8.3],
-    [-19, -2, 7.4],
-    [19, -4, 6.7],
-    [-18, -12.4, 7.2],
-    [16.5, -13.1, 7.1],
-    [-8, -15.3, 6.5],
-    [12.9, -16.7, 6.8],
-    [-23, 17.8, 7.7],
-    [23, 18.1, 7.1],
+    [-18.15,8.7,7.6],[19.05,5.9,7.1],[-18.6,-13.2,6.7],[17.8,-15.7,6.6]
   ].forEach(([x, z, h], i) => tree(x, z, h, i));
   function planter(x, z, w, d) {
     b.box('stone', x, 0.16, z, w, 0.32, d);
@@ -233,7 +224,7 @@ export function landscape(scene, b, sim) {
     }
   }
   for (const side of [-1, 1]) {
-    planter(side * 8.2, 9.1, 5.3, 0.98);
+
     planter(side * 9.4, -12.6, 4.1, 1.7);
   }
   planter(0, -15.9, 5.9, 1.5);
@@ -256,41 +247,5 @@ export function landscape(scene, b, sim) {
     for (const x0 of [-0.83, 0.83]) local(x0, 0.65, -0.23, 0.08, 0.65, 0.08, '#39494a');
     sim.box(x, z, a ? 0.62 : 2.2, a ? 2.2 : 0.62, 0, 1, 'panca');
   }
-  bench(-7, 12.2);
-  bench(7, -10.5);
-  bench(-15.2, -1, Math.PI / 2);
-  bench(15.4, 0.6, -Math.PI / 2);
-  for (const [x, z] of [
-    [-13.8, 16],
-    [13.8, 16],
-    [-15, -9],
-    [14.7, -11],
-  ]) {
-    b.box('ink', x, 1.55, z, 0.13, 3.1, 0.13, '#3b4c53');
-    b.box('ink', x, 0.1, z, 0.4, 0.2, 0.4, '#4b5661');
-    b.box('ink', x, 3.28, z, 0.39, 0.45, 0.39, '#ffe5a7');
-    b.box('ink', x, 3.53, z, 0.51, 0.09, 0.51, '#354951');
-    b.box('ink', x, 3.06, z, 0.45, 0.09, 0.45, '#354951');
-    sim.box(x, z, 0.22, 0.22, 0, 3.6, 'lampione');
-  }
-  for (let i = -6; i <= 6; i++) {
-    for (const s of [-1, 1]) {
-      const x = i * 7.9,
-        z = s * (40 + r() * 6),
-        h = 4 + r() * 8;
-      b.box(
-        'ink',
-        x,
-        h / 2 - 0.2,
-        z,
-        6.7,
-        h,
-        5.8,
-        ['#94a4a0', '#bba39b', '#a6b6a8'][Math.abs(i) % 3],
-      );
-      b.box('ink', s * 43, h / 2 - 0.2, x, 5.8, h, 7.5, '#acb4af');
-      for (let j = -1; j <= 1; j++)
-        b.box('ink', x + j * 1.6, h * 0.65, z - s * 2.93, 0.73, 1.2, 0.06, '#778e91');
-    }
-  }
+  bench(7,-10.55);bench(-8.7,-10.48);
 }

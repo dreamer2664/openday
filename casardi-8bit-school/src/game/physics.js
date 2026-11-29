@@ -1,3 +1,4 @@
+import {outerWalls,pierRing,FORM,frontAt,streetHeight} from '../world/envelope.js';
 import { B, H, EYE, R, ST, START, doors } from '../world/layout.js';
 export const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 export function doorSegment(d, amount = d.amount || 0) {
@@ -39,10 +40,8 @@ export function createSimulation() {
             ? box((a + b) / 2, coord, b - a, 0.38, y, y + H, id)
             : box(coord, (a + b) / 2, 0.38, b - a, y, y + H, id);
     };
-    line('x', f, B.left, B.right, l ? null : 0, doorStates[0].w, 'facciata');
-    line('x', b, B.left, B.right, null, 0, 'retro');
+    for(const w of outerWalls())line(w.axis,w.plane,w.lo,w.hi,w.face==='center'&&!l?0:null,doorStates[0].w,w.face==='center'?'facciata':w.face);
     for (const side of [-1, 1]) {
-      line('z', side * B.right, b, f, null, 0, 'lato');
       const d = doorStates.find((d) => d.floor === l && d.x === side * c);
       line('z', d.x, b, f, d.z, d.w, 'parete sala');
     }
@@ -59,14 +58,18 @@ export function createSimulation() {
     );
   box(0, ST.start + 0.06, ST.half * 2 + 0.22, 0.1, H - 0.04, H + 0.94, 'parapetto alto');
   box(0, ST.end - 0.02, ST.half * 2, 0.1, 0, H - 0.3, 'sottoscala');
-  for (const side of [-1, 1]) box(side * 2.05, 8.35, 0.69, 0.99, 0, H * 2 + 1, 'risalto storico');
+  for(const side of [-1,1]){
+    const poly=pierRing(side,.04);const xs=poly.map(q=>q[0]),zs=poly.map(q=>q[1]);const xmin=Math.min(...xs),xmax=Math.max(...xs),zmin=Math.min(...zs),zmax=Math.max(...zs);walls.push({x:(xmin+xmax)/2,z:(zmin+zmax)/2,w:xmax-xmin,d:zmax-zmin,y0:0,y1:FORM.finTop,id:'lama',poly});
+  }
   function blocked(x, z, y, ignore = '', margin = R) {
     if (Math.abs(x) > 26 - margin || Math.abs(z) > 24 - margin) return true;
     for (const o of walls) {
       if (o.id === ignore || y + 0.08 >= o.y1 || y + EYE <= o.y0) continue;
       const dx = Math.max(Math.abs(x - o.x) - o.w / 2, 0),
         dz = Math.max(Math.abs(z - o.z) - o.d / 2, 0);
-      if (dx * dx + dz * dz < margin * margin) return true;
+      if(dx*dx+dz*dz>=margin*margin)continue;
+      if(!o.poly)return true;
+      let inside=true;for(let i=0;i<o.poly.length;i++){const a=o.poly[i],b=o.poly[(i+1)%o.poly.length];if((b[0]-a[0])*(z-a[1])-(b[1]-a[1])*(x-a[0])<0)inside=false;if(dist2(x,z,[...a,...b])<margin*margin)return true}if(inside)return true;
     }
     for (const d of doorStates) {
       if (d.id === ignore || y + 0.08 >= d.floor * H + d.h || y + EYE <= d.floor * H) continue;
@@ -76,7 +79,7 @@ export function createSimulation() {
   }
   function advance(x, z) {
     const on = Math.abs(x) <= ST.half && z >= ST.end && z <= ST.start;
-    const ny = on ? stairHeight(z) : p.y >= H - 0.28 ? H : 0;
+    const outside=x<B.left||x>B.right||z<B.back||z>frontAt(x); const ny=on?stairHeight(z):outside?streetHeight(x,z):p.y>=H-.28?H:0;
     if (Math.abs(ny - p.y) > 0.34 || blocked(x, z, ny)) return false;
     p.x = x;
     p.z = z;

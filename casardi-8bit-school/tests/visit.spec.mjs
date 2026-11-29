@@ -1,3 +1,4 @@
+import {GRADE} from '../src/world/envelope.js';
 import { test, expect } from '@playwright/test';
 const state = (p) => p.evaluate(() => window.__visit.state());
 const tick = (p, n) => p.evaluate((n) => window.__visit.step(n), n);
@@ -337,7 +338,7 @@ test('tour touch verticale: portone, rampa, pianerottolo e ritorno senza fixture
     expect((await state(p)).p.y).toBe(4.2);
     await walk(1, 310);
     expect((await state(p)).where.id).toBe('esterno');
-    expect((await state(p)).p.y).toBe(0);
+    expect((await state(p)).p.y).toBe(GRADE);
   } finally {
     await ctx.close();
   }

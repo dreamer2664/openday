@@ -10,6 +10,7 @@ export function texture(a, repeat = false) {
   return t;
 }
 const pal = {
+  facade:['#ead2b8','#e3cbb0','#efdbc3'], limestone:['#e4dfd0','#cec9bd','#ede8da'], baseStone:['#b0a998','#988f82','#bcb5a5'], roofMat:['#aeb2ae','#a7aaa6','#b5b8b1'],
   plaster: ['#f4dfbb', '#edd5b0', '#f9e4c2'],
   stone: ['#dfb58d', '#c99e7c', '#ebc5a3'],
   trim: ['#ffe6b5', '#ebce9e', '#fcdfad'],
@@ -36,7 +37,7 @@ export function materials() {
           c.fillStyle = i % 3 ? hi : shadow;
           c.fillRect((r() * 32) | 0, (r() * 32) | 0, 1 + ((r() * 2) | 0), 1);
         }
-        if (['stone', 'pave', 'plank', 'wood'].includes(k)) {
+        if (['stone', 'pave', 'plank', 'wood','limestone','baseStone'].includes(k)) {
           c.fillStyle = shadow;
           for (let j = 0; j < 2; j++) {
             c.fillRect(0, j * 16, 32, 1);
@@ -85,7 +86,7 @@ export class Batch {
       sn = Math.sin(rot);
     const col = new T.Color(tint);
     const unitSize =
-      { plaster: 2.2, stone: 1.8, trim: 2, wood: 1.4, plank: 1.4, pave: 2, gravel: 1.8, road: 3 }[
+      { facade:2.45,limestone:2.65,baseStone:2.52,roofMat:3,plaster: 2.2, stone: 1.8, trim: 2, wood: 1.4, plank: 1.4, pave: 2, gravel: 1.8, road: 3 }[
         k
       ] || 1.05;
     for (let i = 0; i < 24; i++) {
@@ -101,6 +102,16 @@ export class Batch {
       a.u.push((nx ? pz : px) / unitSize, (ny ? pz : py) / unitSize);
     }
     for (const i of idx) a.i.push(o + i);
+  }
+  // Closed convex prism. Side UVs follow the perimeter; caps have distinct windings.
+  prism(k,ring,y0,y1,tint='#ffffff',tile=2.4){
+    const a=(this.data[k]??={p:[],n:[],c:[],u:[],i:[]}),col=new T.Color(tint);
+    const vert=(x,y,z,nx,ny,nz,u,v)=>{const i=a.p.length/3;a.p.push(x,y,z);a.n.push(nx,ny,nz);a.c.push(col.r,col.g,col.b);a.u.push(u,v);return i};
+    const mx=ring.reduce((s,p)=>s+p[0],0)/ring.length,mz=ring.reduce((s,p)=>s+p[1],0)/ring.length;let u=0;
+    for(let i=0;i<ring.length;i++){const [x,z]=ring[i],[xx,zz]=ring[(i+1)%ring.length];const dx=xx-x,dz=zz-z,len=Math.hypot(dx,dz),nx=dz/len,nz=-dx/len;
+      const o=vert(x,y0,z,nx,0,nz,u,y0/tile);vert(x,y1,z,nx,0,nz,u,y1/tile);vert(xx,y1,zz,nx,0,nz,u+len/tile,y1/tile);vert(xx,y0,zz,nx,0,nz,u+len/tile,y0/tile);a.i.push(o,o+1,o+2,o,o+2,o+3);u+=len/tile;
+      for(const [y,n] of [[y0,-1],[y1,1]]){const c=vert(mx,y,mz,0,n,0,mx/tile,mz/tile),p=vert(x,y,z,0,n,0,x/tile,z/tile),q=vert(xx,y,zz,0,n,0,xx/tile,zz/tile);if(n===1)a.i.push(c,q,p);else a.i.push(c,p,q)}
+    }
   }
   finish() {
     for (const [k, a] of Object.entries(this.data)) {
