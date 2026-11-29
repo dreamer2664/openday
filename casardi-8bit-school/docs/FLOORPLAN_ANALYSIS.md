@@ -17,3 +17,6 @@ Origine al centro del pavimento della mostra, Y verticale, X verso la destra di 
 **Fonte di tutte le dimensioni della tabella: scelte di level design**, non stime della sede. Spessore nominale visivo dei muri 0,38 u esterni e 0,30 u delle partizioni. I muri solidi vengono costruiti *intorno* a finestre e varchi: non si sovrappongono due disegni indipendenti alle due facce del muro. La rampa ha 24 alzate visive da 0,175 u e uno sviluppo di 8 u; una superficie continua equivalente evita sussulti. La soletta superiore ha un’apertura fisica; i parapetti hanno collider distinti.
 
 **Schema annotato consultabile**: durante la visita premi `G`. Il disegno indica adiacenze, nomi di sala, livello, timbri e «sei qui». Non è in scala e non consente di cambiare posizione. Le verifiche della congruenza di questa scena sono in `qa/CONTROLLI_VISIVI.csv` e nei test di percorso; non si assegna loro valore di certificazione architettonica.
+
+## Aggiornamento R3, successivo alla relazione originaria
+Ora è disponibile una tavola fotografata tre volte; riporta «Pianta Piano Primo» e «Atrio interno». La corte aperta del gioco interpreta questa seconda indicazione senza trasferire l’elaborato operativo. Per la scala del modello R3, non della sede, e le due vedute a pari camera, vedere [Revisione della corte](corte/REVISIONE.md).

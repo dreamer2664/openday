@@ -1,0 +1,41 @@
+ID,Soggetto,Camera gioco,Bersaglio gioco,Esito revisione,SHA256 frame
+C01,Corte al primo ingresso,"[2.6, 1.43, -12.37]","[0.8, 2.13, -36.6]",Percorso visivo dal primo ingresso verso il palco e la stella.,0bcb481d7d75e706c615dc50eba696361f03fc907b444284b8ff5fba9d2fe4ef
+C02,Vista dal belvedere,"[-1.45, 5.72, -11.56]","[-1.2, 1.53, -26.85]",Il parapetto in primo piano colloca la vista al livello sopra il cortile.,25a5fcb647bfc36b7284fa1127b9583f054bcc3f6ba72a169286a037114f074b
+C03,Dal giardino verso il palco,"[11.46, 2.32, -16.38]","[0.33, 2.41, -39.92]",Il pino è una quinta laterale e non nasconde il palco.,d2175d6e83a66bdd27df12c413a86ceaadcda3538b4acebdd34c480d6bda4bdb
+C04,La nuova loggia oltre il mosaico,"[6.75, 2.02, -24.42]","[-19.9, 2.76, -22.93]",La facciata su due livelli distingue la loggia dall’atelier.,6b4a172ee5a4cfcb96ac23f3e34f2741f8ab49b574482af797cee9de25b0d7e3
+C05,Tre quinte dalla scena,"[1.14, 2.32, -41.75]","[-0.92, 2.73, -12.48]",Dal teatro il corpo della mostra chiude il lato opposto.,ec847c6ecfcbcf70f0b08c41f0628e7de4ea52d55e7e9e8d49e9ff6006c17ca0
+C06,Stella a otto raggi,"[3.34, 6.95, -16.54]","[-0.5, 0.12, -24]",Si vede la stella a otto raggi senza interrompere il piano calpestabile.,9d6dc530915845a07a4b9eb27445eb74192dd87a12f5462cd04b89d5c6616c90
+C07,Scala tra sedute e pedane,"[-11.06, 1.37, -31.44]","[-4.69, 1.7, -42.55]","Le sedute, i gradoni e il fondale danno tre riferimenti di scala.",5de63b70a9646ddcb62d75077656c0f30712b9b5cf7aa8d53b73d68fe7ddd03a
+C08,Altezza delle ali rispetto alla corte,"[10.65, 4.07, -34.49]","[-11.4, 3.18, -13.75]",In obliquo si leggono le diverse altezze delle ali.,64834cc2d15ecf627de5bde1cc18b2e0e12766930a901ed7f80ed32bacd5d7d6
+L01,Intero ordine della loggia,"[-9.1, 2.66, -7.9]","[-20.2, 3.18, -20.76]",Ordine delle campate e portico coperto continui.,7280b155fd24fdefc2dad06827353ba213b74fdcb14599ab4543bc3b767c2008
+L02,Passaggio tra i pilastri,"[-19.25, 1.26, -9.85]","[-20.55, 1.96, -31.25]","Colonne, tavoli e luce di fondo rendono percepibile la lunghezza della loggia.",47cb36ce87045a44a09950c8c1fe0cc5a8ca33a87bbbce061981e8188ae2f67c
+L03,Pannelli e libri alla quota di lettura,"[-24.72, 1.58, -19.95]","[-28.59, 1.66, -23.25]",Scaffale spostato e stampa ridotta sulla parete piena: non si coprono più.,8ba57db6dd8949a5533e74b1a945edb93d2f08231dd41c633c377754edcfd3d8
+L04,"Volume alto, stendardi e spigolo di ritorno","[-14.05, 4.57, -28.2]","[-18.95, 6.25, -18.65]",Gli stendardi introducono intervalli e non simulano altre porte.,41bb34577a4b74950e13e8e7eaed94b274781d80cafcf177bdf0855c0f9311f1
+L05,Atelier aperto verso la corte,"[9.8, 2.65, -33.38]","[21, 2.53, -22.1]",Il padiglione resta aperto sul mosaico; la chioma incornicia il margine.,7373e0c998bb904af3838f97e80c62996af31da2f1a40cf62235d14a5a71528a
+L06,Portico sonoro dall’interno,"[18.18, 1.38, -11.9]","[23.1, 1.98, -23.2]","Si leggono travi, pavimento distinto e postazione sonora.",2fa44b5fb160584bc259f5444e66407708ccc3973c0d55cd6d2d2e6f4c13dbc1
+L07,Il carillon nel padiglione,"[20.4, 1.5, -17.9]","[24.37, 1.33, -21.78]","Tasti e tubi del carillon ora visibili accanto al leggio, non un cartello isolato.",6622ec6e7f9870bb64ef10fccb2f4b012161aba4a8b4dbcafb7866e60ef21794
+L08,Tre lucernari sull’atelier,"[14.1, 8.25, -9.35]","[24.2, 5.59, -22.5]",Tre sopraluce ritmano la copertura più bassa dell’atelier.,014934a0823a757b6d9b822d2e69c36c35a0e97a3a1304e297fc1a1f2e88e1bf
+T01,Palco e sipario dalla platea,"[1.34, 1.42, -28.95]","[0.4, 3.54, -41.46]",Nella ripresa arretrata l’insegna non è più tagliata.,4e3762d3d19b34521f2951c2d00e3614913cf85b1f29e1b9f4618f5d38c126e0
+T02,Accesso con pedate visibili,"[-6.84, 1.45, -36.85]","[-3.03, 0.88, -41.65]",Le quattro pedate e il pavimento rialzato si distinguono dal selciato.,34da3dfc02685e58d0a224b5d0545d2cf5ccd8fa2916cbdfb720c4ac5271ade0
+T03,Loggia di raccordo alla quinta,"[-17.18, 1.6, -33.6]","[-16.05, 2.58, -41.44]",Passaggio coperto di collegamento tra loggia e teatro.,9128ec21950f0989da9d829eaded80c5a55bed9514b3b0469834e90d8ac68095
+T04,Padiglione teatrale in obliquo,"[11.55, 3.17, -35.75]","[-1.3, 3.53, -44.34]",La scena aperta è distinguibile in tre quarti.,78f367dd5454550e15c73dec4d1c146c0460387e8aab7c704cabf9a33c13dbea
+T05,Dipinto originale sul fondale,"[0.28, 3.21, -41.4]","[0.55, 3.52, -47.6]",Fondale della lira e tralci originali visibili a sipario aperto.,94e67ca380f9b510627721e1a47da1822c87fc5f4d887d2a9def79cdc4848824
+T06,Comando del sipario,"[5.47, 2.12, -42.68]","[3.6, 1.55, -45]",Leggio SIPARIO distinto dallo sfondo; moto verificato a parte.,e2b2a33f911608c13fc03b655c2bd78e916f50f30fb47dc2bc687edfa8a196b0
+T07,Dalla quinta verso il cortile,"[11.35, 2.48, -44.15]","[-1.25, 2.78, -19.27]",Dal lato del palco si vede tutta la profondità della corte.,bc11ada2c39535016d3b8aab95d1d5f1af84afcc8f8eaf66945c07aa8e3dfb57
+T08,Padiglioni dal passaggio orientale,"[17.85, 1.5, -36.65]","[6.4, 2.4, -29.3]",Riorientata dalla parete della testata verso il passaggio e la corte.,273222ef70110f289240ba83bace3fdaea6e0ae510bc60cef6e6c0379d847fce
+A01,"Campo largo, ingombro maggiore","[35, 33, 28]","[0, 2.7, -17]",Stessa camera della R2: segna l’aumento di ingombro senza alterare il portale.,b98d0299f8a4ab69935ead6b1b732a008f6948b3c86cea882725f3aff277decc
+A02,Corte e corpo anteriore dal fondo,"[-27, 31, -59]","[0, 2, -19]",Dal fondo emerge il centro vuoto tra i tre nuovi padiglioni.,b239e90c417d49a9a9f827ef03b92298a27d254ab689c38ecfff9483c11d6104
+A03,"Corte zenitale, solo render","[0, 39, -19.8]","[-0.4, 0, -23.9]",Vista zenitale del solo gioco: nessuna immagine satellitare.,6df1e327c2f9f719a65d7e974dfc62697f3e2f237d3e22fd48034f271847d14f
+A04,Ali a quote differenti,"[25.6, 14.1, -49.8]","[-3, 2.5, -18.1]","Si distinguono teatro, atelier e loggia di altezze diverse.",ba65df78ff49c974ea1b0c6361bf27fcc4ec2ca8854b4a902b3559bc50874217
+A05,Rapporto tra terrazza e corte,"[-15.5, 12.35, -31.64]","[0.2, 3, -9.4]",La terrazza sopraelevata si affaccia sul selciato.,9a576deba0f0709c137ad157f4717dac244a2492db07d7cd1af1e3dc99ff1599
+A06,Quinte oltre il prospetto R2,"[-26.8, 10.7, 19]","[0.8, 4.27, -6.6]",Il prospetto R2 rimane anteposto alle nuove ali laterali.,00450e44363f8915bfe368f0fd4d567aeded9ee93ee50f0bb68eec1bdc25d6fa
+S01,Dall’atrio: porta della corte,"[2.76, 1.52, -4.04]","[2.65, 1.97, -8]",Porta interna color petrolio con targa e contorno visibile.,269e4109b09da6be5686d4ef06476795054be60eb932afd71e0237b509456c65
+S02,Gradino zero e rampa dolce,"[2.63, 1.52, -7.12]","[2.68, 1.06, -13]",Rampa verso la corte e targa bifronte leggibile nel verso corretto.,b91fd0c9ff9a36668974e02cb1209455906f53bc42afd80d87daf16f571fd741
+S03,Rientro dalla corte,"[0.9, 1.53, -13.9]","[2.48, 2.42, -7.8]",Cambiata diagonale: il pilastro non copre più la porta di rientro.,b5ad563d8af5c80d8c3638b88bf53daa6eb6c1e23f70a1c7bce5b3cd874ff5b7
+S04,Dal ballatoio verso il belvedere,"[-0.43, 5.73, -5.6]","[0.18, 5.57, -14.9]",Varco alto continuo dal ballatoio al belvedere.,933a0952baf4b13b690f37bdfdbdb2427ee8273235a2e261093616c75960b549
+S05,Protezione al bordo del belvedere,"[3.07, 5.72, -9.85]","[-2.3, 4.7, -12.45]",Parapetto sui bordi esposti e sostegni a terra.,7e088bcc1f5eaeb5b43cf719fd972277f5d1eb91b2b04970ad54c574496ae875
+P01,Partenza alternativa nella corte,"[3.95, 1.22, -13.72]","[0.65, 2.45, -41.7]",La partenza nella corte mostra palco e mosaico alla quota del giocatore.,d678a6904ab543ba67ce736c1d426500c45e9513117db7100fef0b0f3f8ae324
+P02,Il fronte R2 rimane riconoscibile,"[1.67, 2.61, 23.1]","[0.72, 4.03, 5.16]","Portale storico conservato, senza scalare il personaggio.",6f6161781d9ec33ea3fe1ea352fa9dd3af53b7fa87987d48adce09dfe9ce2c06
+P03,Verso i padiglioni dalla passeggiata,"[-32.95, 1.25, -43.4]","[-20.12, 3.4, -34.25]","Passeggiata esterna al nuovo ingombro, senza compenetrare le testate.",c0beec1f007d77bee81ee3272ee8b7b2a66ed550015864d4219f16574068a997
+P04,Il portico lascia libera la visuale,"[-17.88, 1.22, -27.21]","[-2.84, 1.5, -24.28]",Dalla loggia rimane libera la vista verso l’altra ala.,bafef82a996080495773624e4f2ea1f1b52a33de2f0cb0420f0429c78d7759e1
+P05,"Ballatoio, panorama e percorso di ritorno","[0.6, 5.72, -11.72]","[0.05, 4.17, -7.25]",Il varco verso il ballatoio rimane accessibile anche al ritorno.,10b72abf1dfbfa3ab74916f2d1cf1d08a2f80c40fa6e90c7c2b217c0e1ff5e61

@@ -10,3 +10,6 @@
 - **Distribuzione** — `npm run build` crea la build statica; `tools/standalone.mjs` incorpora JS/CSS/immagini/caratteri e avvisi di licenza nell’HTML consegnato. Gli hook QA sono eliminati dal bundle di produzione. Nessun token o strumento di ricerca è richiesto per visitare la mostra; nessun tracciamento o backend.
 
 La cartolina iniziale è un’illustrazione, non il rendering della scena. L’atlante e i test usano invece il vero framebuffer WebGL, mentre la navigazione è verificata separatamente con eventi di input reali. La posizione della camera nelle tavole QA non è un comando disponibile al visitatore.
+
+### Estensione R3
+`world/corte-data.js` mantiene ingombri, zone, rampe, passaggi e ostacoli della mostra. `world/corte.js` genera i tre padiglioni, il belvedere e il sipario; `world/corte-art.js` disegna mosaico e stampe originali. La parte mobile del sipario modifica il render solo mentre anima. `ui/corte.js` gestisce quaderno e carillon, senza toccare la chiave dei tre timbri. La scelta iniziale di ingresso non è disponibile durante una visita.

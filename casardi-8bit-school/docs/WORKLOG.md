@@ -23,3 +23,8 @@ Orari UTC della sandbox; nessuna simulazione dell’obiettivo 4–5 ore.
 - 17:06 UTC: fetch e verifica di `b0d68f1`, scheda istituzionale e immagini effettivamente aperte. Chromium di sistema + Xvfb installati; nessuna cattura cartografica o attribuzione di un corpo De Nittis.
 - `2eaafab`: conservati audit, fonti, matrice e 40 viste baseline con giro nel gioco. `a5833b5`: volumi e articolazione architettonica del portale, campate e podio.
 - Verificate le tavole dei tre cicli; finalizzati giunti, materiali, chiome, nuova tavola del titolo e confronto offline. Collaudo finale 10/10 Node e 24/24 Playwright, 64 sonde mesh, 9 viewport, due avvii della release offline e fallback. Nessun orario o misura del campus trasferito nella scena.
+
+## Ampliamento R3 · 29 novembre 2026
+- 17:37 UTC — Branch R2 `50c8e9d` pulito e allineato. Tre immagini fornite della stessa tavola: presa in considerazione esclusivamente l’indicazione architettonica generale di «Atrio interno». Nessun file fotografico copiato nel progetto; nessuna verifica satellitare dichiarata. Due vedute R2 registrate prima di modificare il mondo.
+- Nuovo impianto espositivo autonomo: 56,5 × 56 u nominali contro 28,24 × 16, corte 34 × 28 u; connessioni effettive al piano terreno e al belvedere. Studio e revisione di 40 camere, correzioni a scaffali, insegne, strumento e inquadrature.
+- 17:54 UTC circa — Completati 14 test Node e 27 browser, camminate senza fixture, prova mobile nativa emulata fino al palco sull’HTML offline e video reale di 24 s. Rapporti, note sulle fonti e limiti in `corte/REVISIONE.md`.
