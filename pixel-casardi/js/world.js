@@ -2,13 +2,13 @@ import * as THREE from '../vendor/three.module.js';
 
 // Palette coerente: intonaco caldo, pietra chiara, fascia granata e metallo verde scuro.
 const COLORS = {
-  plaster: 0xd5c5a5,
-  plasterLight: 0xe4d6b9,
-  plasterShade: 0xbda985,
-  limestone: 0xd7d0bd,
-  limestoneLight: 0xeee5d1,
-  plinth: 0x9a9b8c,
-  red: 0x9f4037,
+  plaster: 0xe3d6c0,
+  plasterLight: 0xeee4d2,
+  plasterShade: 0xcdbd9f,
+  limestone: 0xe3ddcf,
+  limestoneLight: 0xf2ecdf,
+  plinth: 0xa8a69a,
+  red: 0x773b35,
   roof: 0x5c625f,
   wood: 0x4a3027,
   woodLight: 0x76513d,
@@ -71,7 +71,7 @@ function makePixelTexture(kind, base, accents = []) {
   }
 
   const palette = accents.length ? accents : [base];
-  const specks = kind === 'plaster' ? 75 : kind === 'grass' ? 135 : 48;
+  const specks = kind === 'plaster' ? 32 : kind === 'grass' ? 135 : kind === 'stone' ? 36 : 42;
   for (let i = 0; i < specks; i++) {
     const color = palette[Math.floor(random() * palette.length)];
     ctx.fillStyle = hex(color);
@@ -89,7 +89,7 @@ function makePixelTexture(kind, base, accents = []) {
   return texture;
 }
 
-function makeSignMaterial(lines, { background = '#293d4c', foreground = '#f2e6c8', accent = '#d95743' } = {}) {
+function makeSignMaterial(lines, { background = '#293d4c', foreground = '#f2e6c8', accent = '#d95743', border = '#e9c475' } = {}) {
   const canvas = document.createElement('canvas');
   canvas.width = 512;
   canvas.height = 144;
@@ -99,7 +99,7 @@ function makeSignMaterial(lines, { background = '#293d4c', foreground = '#f2e6c8
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.fillStyle = accent;
   ctx.fillRect(0, 0, 12, canvas.height);
-  ctx.strokeStyle = '#e9c475';
+  ctx.strokeStyle = border;
   ctx.lineWidth = 5;
   ctx.strokeRect(7, 7, 498, 130);
   ctx.textAlign = 'center';
@@ -146,9 +146,9 @@ export class World {
         color: 0xffffff,
       });
     };
-    textured('wall', 'plaster', COLORS.plaster, [0xcbb995, 0xdfd0ad, 0xd1c09c, 0xe0d3b5]);
-    textured('plasterLight', 'plaster', COLORS.plasterLight, [0xe1d3b3, 0xf0e5ca, 0xd7c6a2]);
-    textured('stone', 'stone', COLORS.limestone, [0xc7c1b0, 0xe4ddc9, 0xd5cebb]);
+    textured('wall', 'plaster', COLORS.plaster, [0xd6c8ad, 0xe9ddc7, 0xdccfb4, 0xeee4d1]);
+    textured('plasterLight', 'plaster', COLORS.plasterLight, [0xe8dec9, 0xf5eedf, 0xded2bb]);
+    textured('stone', 'stone', COLORS.limestone, [0xd3cdbf, 0xeee8da, 0xe1dbcd]);
     textured('plinth', 'plinth', COLORS.plinth, [0x858a80, 0xa9a797, 0x777f77, 0xb5b19f]);
     textured('floor', 'floor', COLORS.floor, [0x9f9275, 0xc8ba96, 0xb6a785]);
     textured('wood', 'wood', COLORS.wood, [0x3c2923, 0x654332, 0x83563e]);
@@ -168,6 +168,7 @@ export class World {
       glass: COLORS.glass,
       glassLight: COLORS.glassLight,
       frame: COLORS.frame,
+      windowFrame: 0x82735e,
       metal: COLORS.metal,
       metalLight: COLORS.metalLight,
       floor: COLORS.floor,
@@ -190,11 +191,14 @@ export class World {
       chalk: 0xd4d6c6,
       board: 0x36534b,
       signBlue: 0x334c5c,
+      entryShade: 0x847b68,
     };
     for (const [name, color] of Object.entries(colors)) {
       if (!this.materials[name]) this.materials[name] = new THREE.MeshLambertMaterial({ color });
     }
-    this.materials.sign = makeSignMaterial(['LICEO CLASSICO STATALE', 'ALFREDO CASARDI', 'BARLETTA']);
+    this.materials.sign = makeSignMaterial(['LICEO CLASSICO STATALE', 'A. CASARDI'], {
+      background: '#dedbd0', foreground: '#353a36', accent: '#77776e', border: '#77776e',
+    });
     this.materials.roomSign = makeSignMaterial(['AULA · AMBIENTE GENERICO'], {
       background: '#344b57', foreground: '#f3e6c2', accent: '#bd5544',
     });
@@ -335,10 +339,10 @@ export class World {
   frontWindow(x, y, z, { width = 1.45, height = 1.92, barred = false } = {}) {
     const front = z - 0.19;
     this.box(this.scene, x, y, z - 0.08, width + 0.3, height + 0.28, 0.12, 'limestone');
-    this.box(this.scene, x, y, front, width, height, 0.1, 'frame');
+    this.box(this.scene, x, y, front, width, height, 0.1, 'windowFrame');
     this.box(this.scene, x, y, front - 0.07, width - 0.18, height - 0.18, 0.035, 'glass');
-    this.box(this.scene, x, y, front - 0.095, 0.065, height - 0.2, 0.035, 'frame');
-    this.box(this.scene, x, y + 0.28, front - 0.098, width - 0.2, 0.055, 0.035, 'frame');
+    this.box(this.scene, x, y, front - 0.095, 0.065, height - 0.2, 0.035, 'windowFrame');
+    this.box(this.scene, x, y + 0.28, front - 0.098, width - 0.2, 0.055, 0.035, 'windowFrame');
     this.box(this.scene, x, y - height / 2 - 0.15, z - 0.25, width + 0.44, 0.13, 0.32, 'trim');
     this.box(this.scene, x, y + height / 2 + 0.12, z - 0.22, width + 0.36, 0.1, 0.22, 'trim');
     if (barred) {
@@ -352,10 +356,10 @@ export class World {
   sideWindow(x, y, z, side, { width = 1.48, height = 1.85, barred = false } = {}) {
     const face = x + side * 0.2;
     this.box(this.scene, x + side * 0.08, y, z, 0.16, height + 0.26, width + 0.28, 'limestone');
-    this.box(this.scene, face, y, z, 0.11, height, width, 'frame');
+    this.box(this.scene, face, y, z, 0.11, height, width, 'windowFrame');
     this.box(this.scene, face + side * 0.07, y, z, 0.035, height - 0.18, width - 0.18, 'glass');
-    this.box(this.scene, face + side * 0.095, y, z, 0.035, height - 0.2, 0.06, 'frame');
-    this.box(this.scene, face + side * 0.095, y + 0.25, z, 0.035, 0.055, width - 0.2, 'frame');
+    this.box(this.scene, face + side * 0.095, y, z, 0.035, height - 0.2, 0.06, 'windowFrame');
+    this.box(this.scene, face + side * 0.095, y + 0.25, z, 0.035, 0.055, width - 0.2, 'windowFrame');
     this.box(this.scene, x + side * 0.25, y - height / 2 - 0.14, z, 0.3, 0.12, width + 0.42, 'trim');
     if (barred) {
       for (let i = -2; i <= 2; i++) {
@@ -389,6 +393,12 @@ export class World {
     }
     this.box(leaf, width / 2, height / 2, 0.083, 0.035, height - 0.18, 0.035, 'frame');
     this.box(leaf, width * 0.82, height * 0.47, 0.13, 0.07, 0.08, 0.08, 'gold');
+    if (target === 'enter') {
+      // Piccolo riquadro vetrato nella porta d’ingresso, osservato nelle panoramiche frontali.
+      this.box(leaf, width / 2, 1.18, 0.091, 0.48, 0.72, 0.035, 'glass');
+      for (const dx of [-0.27, 0.27]) this.box(leaf, width / 2 + dx, 1.18, 0.115, 0.045, 0.78, 0.035, 'frame');
+      for (const yy of [0.78, 1.58]) this.box(leaf, width / 2, yy, 0.115, 0.58, 0.045, 0.035, 'frame');
+    }
 
     const item = {
       object: group,
@@ -418,15 +428,14 @@ export class World {
   }
 
   addPine(x, z, scale = 1) {
-    const trunkH = 2.7 * scale;
+    // Pino domestico (Pinus pinea) osservato nelle Street View: fusto alto e chioma
+    // espansa a ombrello, non la sagoma conica da abete del blockout iniziale.
+    const trunkH = 4.15 * scale;
     this.box(this.scene, x, trunkH / 2, z, 0.42 * scale, trunkH, 0.42 * scale, 'wood');
-    const layers = [
-      { y: 2.5, r: 1.45, h: 2.55, m: 'pine' },
-      { y: 3.65, r: 1.22, h: 2.3, m: 'pineLight' },
-      { y: 4.72, r: 0.95, h: 2.0, m: 'pine' },
-      { y: 5.66, r: 0.68, h: 1.7, m: 'pineLight' },
-    ];
-    for (const layer of layers) this.cone(this.scene, x, layer.y * scale, z, layer.r * scale, layer.h * scale, layer.m, 5);
+    this.cylinder(this.scene, x, 4.72 * scale, z, 2.35 * scale, 3.45 * scale, 1.08 * scale, 'pine', 8);
+    this.cylinder(this.scene, x + 0.12 * scale, 5.36 * scale, z - 0.08 * scale, 2.7 * scale, 3.55 * scale, 0.88 * scale, 'pineLight', 8);
+    this.cylinder(this.scene, x - 0.08 * scale, 5.92 * scale, z + 0.06 * scale, 1.35 * scale, 2.75 * scale, 0.78 * scale, 'pine', 8);
+    this.cylinder(this.scene, x + 0.04 * scale, 6.38 * scale, z, 0.28 * scale, 1.4 * scale, 0.56 * scale, 'pineLight', 7);
   }
 
   addPalm(x, z, scale = 1) {
@@ -499,10 +508,10 @@ export class World {
     }
     this.box(s, 0, 7.48, -7.55, 7.1, 0.46, 1.72, 'stone');
     this.box(s, 0, 7.79, -7.55, 7.5, 0.18, 1.95, 'limestone');
-    this.box(s, 0, 6.45, -7.16, 5.9, 2.0, 0.26, 'frame');
-    this.box(s, 0, 6.46, -7.34, 5.58, 1.7, 0.08, 'glassLight');
-    for (const x of [-1.86, -0.62, 0.62, 1.86]) this.box(s, x, 6.46, -7.42, 0.07, 1.68, 0.06, 'frame');
-    this.box(s, 0, 5.95, -7.43, 5.5, 0.06, 0.06, 'frame');
+    this.box(s, 0, 6.25, -7.16, 4.05, 2.35, 0.26, 'windowFrame');
+    this.box(s, 0, 6.25, -7.34, 3.78, 2.08, 0.08, 'glass');
+    for (const x of [-1.25, 0, 1.25]) this.box(s, x, 6.25, -7.42, 0.07, 2.04, 0.06, 'windowFrame');
+    this.box(s, 0, 6.25, -7.43, 3.78, 0.065, 0.06, 'windowFrame');
 
     // Vestibolo vero dietro il portone: pavimento e soffitto cuciono la soglia al corridoio interno.
     this.floor(0, 0.06, -7.45, 3.1, 2.25, 'floor');
@@ -511,6 +520,9 @@ export class World {
       this.box(s, x, 1.55, -7.95, 0.16, 3.1, 1.0, 'wall');
       this.colliders.push({ x, z: -7.95, w: 0.16, d: 1.0, level: 0 });
     }
+    // Fondo pieno della loggia: Street View mostra parete intonacata dietro la targa,
+    // non cielo visibile attraverso il vano monumentale.
+    this.box(s, 0, 4.2, -7.52, 3.68, 2.45, 0.18, 'entryShade');
     // Loggia d'ingresso profonda: l'anta è interattiva, il piano alto resta vetrato.
     this.door(0, 0, -7.64, 0, 'Ingresso principale', 'enter', 2.72, 2.84);
     this.box(s, 0, 3.22, -7.82, 3.6, 0.1, 0.1, 'limestone');
@@ -522,27 +534,34 @@ export class World {
     this.addFlag(0.38, 6.3, -7.56, [0x1c3e91, 0xf6d44e, 0x1c3e91]);
 
     // Ampia scalinata frontale e plinti laterali, visibili nelle viste Street View.
-    const stairWidth = 5.4;
+    const stairWidth = 7.4;
     const riser = 0.12;
     const tread = 0.46;
     for (let i = 0; i < 7; i++) {
       const h = (i + 1) * riser;
-      const z = -9.12 - (i + 0.5) * tread;
+      // Dal marciapiede verso l’ingresso: il gradino più basso è a sud (z negativo).
+      const z = -12.11 + i * tread;
       this.box(s, 0, h / 2, z, stairWidth, h, tread, i % 2 ? 'stone' : 'limestone');
       this.box(s, 0, h + 0.018, z - tread * 0.02, stairWidth + 0.06, 0.036, tread + 0.05, 'trim');
     }
+    // I due spessi fianchi in pietra che incorniciano la rampa, visibili nelle viste frontali.
     for (const side of [-1, 1]) {
-      this.box(s, side * 4.45, 0.15, -10.1, 0.92, 0.3, 1.15, 'stone');
-      this.box(s, side * 4.45, 0.33, -10.1, 1.02, 0.06, 1.24, 'limestone');
-      this.box(s, side * 5.15, 0.2, -10.48, 0.12, 0.4, 0.32, 'plinth');
+      this.box(s, side * 5.42, 0.4, -9.96, 1.78, 0.8, 1.62, 'limestone');
+      this.box(s, side * 5.42, 0.82, -9.96, 1.86, 0.08, 1.7, 'trim');
+      this.box(s, side * 5.48, 0.29, -11.38, 2.06, 0.58, 1.72, 'limestone');
+      this.box(s, side * 5.48, 0.61, -11.38, 2.14, 0.08, 1.8, 'trim');
     }
 
-    // Targa laterale di orientamento (testo generico, senza attribuzioni a spazi non verificati).
-    this.box(s, 4.45, 2.45, -8.48, 1.3, 1.45, 0.12, 'signBlue');
-    const infoPanel = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 1.25), this.materials.banner);
-    infoPanel.position.set(4.45, 2.45, -8.56);
-    infoPanel.rotation.y = Math.PI;
-    s.add(infoPanel);
+    // Avvisi piccoli fissati alle spalle del portale (mai sulle finestre delle ali).
+    for (const side of [-1, 1]) {
+      const x = side * 2.72;
+      this.box(s, x, 2.75, -9.37, 0.62, 0.94, 0.08, 'frame');
+      this.box(s, x, 2.75, -9.42, 0.52, 0.82, 0.035, 'limestone');
+      this.box(s, x, 3.02, -9.45, 0.44, 0.22, 0.025, 'signBlue');
+      this.box(s, x, 2.82, -9.45, 0.38, 0.045, 0.025, 'metal');
+      this.box(s, x, 2.67, -9.45, 0.42, 0.04, 0.025, 'red');
+      this.box(s, x, 2.48, -9.45, 0.34, 0.04, 0.025, 'frame');
+    }
 
     // Poche aperture di spigolo e davanzali riprendono il ritmo senza aggiungere finestre arbitrarie.
     for (const side of [-1, 1]) {
@@ -812,9 +831,6 @@ export class World {
     this.floor(0, -0.11, -15.3, 68, 8.5, 'road');
     this.floor(0, -0.03, -9.75, 55, 2.1, 'pavement');
     this.floor(0, -0.04, -20.25, 68, 1.25, 'pavement');
-    for (let x = -31; x <= 31; x += 3.6) {
-      this.box(s, x, -0.015, -15.2, 0.12, 0.03, 0.62, 'floorLight');
-    }
     for (let i = 0; i < 8; i++) this.box(s, -21.0 + i * 0.62, -0.005, -10.28, 0.35, 0.035, 2.0, 'white');
     // Cordoli e giunti del marciapiede.
     this.box(s, 0, 0.02, -10.82, 55, 0.16, 0.24, 'limestone');
@@ -826,8 +842,8 @@ export class World {
     this.buildCampusContext();
 
     // Giardino d'ingresso: pini mediterranei, siepi basse, seduta e illuminazione pubblica.
-    for (const x of [-12.5, 12.5]) {
-      this.addPine(x, -11.2, 1.12);
+    for (const x of [-11.5, 11.5]) {
+      this.addPine(x, -11.2, 1.0);
       this.box(s, x, 0.42, -11.2, 3.1, 0.84, 2.6, 'hedge');
       this.box(s, x, 0.9, -11.2, 3.2, 0.12, 2.7, 'limestone');
     }

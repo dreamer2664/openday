@@ -37,7 +37,9 @@ if (renderer) {
   const resize = () => {
     camera.aspect = innerWidth / Math.max(1, innerHeight);
     camera.updateProjectionMatrix();
-    const scale = innerWidth < 480 ? 0.55 : innerWidth < 900 ? 0.4 : 0.34;
+    // La matrice visiva ha mostrato che 435×244 su desktop cancellava dettagli di facciata.
+    // Mantieni i pixel netti, ma conserva abbastanza campioni per cornici, giunti e targa.
+    const scale = innerWidth < 480 ? 0.72 : innerWidth < 900 ? 0.65 : 0.55;
     const width = Math.min(720, Math.max(320, Math.floor(innerWidth * scale)));
     const height = Math.min(480, Math.max(220, Math.floor(innerHeight * scale)));
     renderer.setSize(width, height, false);
