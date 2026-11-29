@@ -1,7 +1,15 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import { mkdir } from 'node:fs/promises';
 import net from 'node:net';
+import { resolve } from 'node:path';
 import { chromium } from 'playwright';
+
+const screenshotDir = process.env.PIXEL_SCREENSHOT_DIR ? resolve(process.env.PIXEL_SCREENSHOT_DIR) : null;
+if (screenshotDir) await mkdir(screenshotDir, { recursive: true });
+const capture = async (page, name) => {
+  if (screenshotDir) await page.screenshot({ path: resolve(screenshotDir, name), animations: 'disabled' });
+};
 
 const freePort = () => new Promise((resolve, reject) => {
   const socket = net.createServer();
@@ -38,6 +46,7 @@ try {
   assert(await page.locator('#start').isVisible());
   await page.locator('#startBtn').click();
   assert(!(await page.locator('#start').isVisible()));
+  await capture(page, '01-esterno.png');
 
   const hold = async (code, ms) => {
     await page.keyboard.down(code);
@@ -46,21 +55,31 @@ try {
     await page.waitForTimeout(70);
   };
 
-  // Outside -> entrance -> lobby.
-  await hold('KeyW', 2800);
+  // Outside -> approach until the interaction prompt appears -> lobby.
+  await page.keyboard.down('KeyW');
+  await page.waitForFunction(() => /APRI.*Ingresso/i.test(document.querySelector('#prompt').textContent), null, { timeout: 10000 });
+  await page.keyboard.up('KeyW');
+  await page.waitForTimeout(70);
   assert.match(await page.locator('#prompt').innerText(), /APRI.*Ingresso/i);
   await page.locator('#world').click({ position: { x: 640, y: 360 } });
   await page.waitForFunction(() => document.querySelector('#prompt').textContent.includes('ENTRA'), null, { timeout: 2500 });
   assert.match(await page.locator('#prompt').innerText(), /ENTRA/i);
+  await page.waitForTimeout(500);
+  await capture(page, '02-ingresso-aperto.png');
   await page.keyboard.press('KeyE');
   await page.waitForTimeout(120);
   assert.match(await page.locator('#floor').innerText(), /PIANO TERRA/);
+  await capture(page, '03-atrio.png');
 
   // Walk up the staircase to the upper floor.
   await hold('KeyA', 540);
   await hold('KeyW', 450);
   await hold('KeyW', 1750);
   assert.equal(await page.evaluate(() => window.__pixelDebug.level), 2, 'scala salita a piedi');
+  await page.evaluate(() => window.__pixelDebug.lookAt(Math.PI / 2));
+  await page.waitForTimeout(80);
+  await capture(page, '04-pianerottolo.png');
+  await page.evaluate(() => window.__pixelDebug.lookAt(Math.PI));
 
   // A closed classroom door blocks movement; opening it permits entry.
   await hold('KeyS', 1100);
@@ -72,6 +91,10 @@ try {
   await page.waitForTimeout(80);
   await hold('KeyA', 650);
   assert((await page.evaluate(() => window.__pixelDebug.x)) > 5, 'ingresso stanza dopo apertura porta');
+  await page.evaluate(() => window.__pixelDebug.lookAt(Math.PI * 1.5));
+  await page.waitForTimeout(80);
+  await capture(page, '05-aula-generica.png');
+  await page.evaluate(() => window.__pixelDebug.lookAt(Math.PI));
   await hold('KeyA', 400);
   assert((await page.evaluate(() => window.__pixelDebug.x)) < 8.4, 'banco ostacola il passaggio diretto');
 
@@ -101,24 +124,42 @@ try {
   await mobile.waitForTimeout(200);
   assert(await mobile.locator('#touch').isVisible(), 'pad touch visibile');
   await mobile.locator('#startBtn').tap();
+  await mobile.waitForTimeout(250);
+  await capture(mobile, '06-touch-390x844.png');
   const cdp = await mobile.context().newCDPSession(mobile);
   const yawBefore = await mobile.evaluate(() => window.__pixelDebug.yaw);
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 180, y: 420, id: 7, radiusX: 3, radiusY: 3, force: 1 }] });
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 220, y: 420, id: 7, radiusX: 3, radiusY: 3, force: 1 }] });
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   await mobile.waitForTimeout(80);
-  assert.notEqual(await mobile.evaluate(() => window.__pixelDebug.yaw), yawBefore, 'drag touch ruota la camera');
+  const yawDragged = await mobile.evaluate(() => window.__pixelDebug.yaw);
+  assert.notEqual(yawDragged, yawBefore, 'drag touch ruota la camera');
+  // Riporta lo sguardo al portone: il secondo swipe inverso è ancora un input touch reale simulato.
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 220, y: 420, id: 9, radiusX: 3, radiusY: 3, force: 1 }] });
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 180, y: 420, id: 9, radiusX: 3, radiusY: 3, force: 1 }] });
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await mobile.waitForTimeout(80);
+  assert(Math.abs((await mobile.evaluate(() => window.__pixelDebug.yaw)) - yawBefore) < 0.03, 'swipe inverso ripristina la direzione');
 
   const pad = mobile.locator('[data-move="forward"]');
   const rect = await pad.boundingBox();
-  await mobile.mouse.move(rect.x + rect.width / 2, rect.y + rect.height / 2);
-  await mobile.mouse.down();
-  await mobile.waitForTimeout(2200);
-  await mobile.mouse.up();
+  const touchX = rect.x + rect.width / 2;
+  const touchY = rect.y + rect.height / 2;
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: touchX, y: touchY, id: 10, radiusX: 6, radiusY: 6, force: 1 }] });
+  await mobile.waitForFunction(() => /APRI.*Ingresso/i.test(document.querySelector('#prompt').textContent), null, { timeout: 10000 });
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   assert((await mobile.evaluate(() => window.__pixelDebug.z)) > -19.5, 'pad virtuale muove il giocatore');
   assert.match(await mobile.locator('#prompt').innerText(), /APRI.*Ingresso/i);
+
+  await mobile.setViewportSize({ width: 360, height: 720 });
+  assert(await mobile.locator('#touch').isVisible(), 'layout touch resta visibile dopo resize');
+  await mobile.keyboard.press('KeyR');
+  await mobile.waitForFunction(() => Math.abs(window.__pixelDebug.z + 19.5) < 0.05, null, { timeout: 2000 });
+  await mobile.reload();
+  await mobile.locator('#startBtn').tap();
+  assert.equal(await mobile.evaluate(() => window.__pixelDebug.started), true, 'sessione ripetuta dopo reload');
   assert.deepEqual(errors, [], 'nessun errore mobile');
-  console.log('PASS: WebGL, percorso completo desktop, collisione/porta, scala in entrambe le direzioni, touch camera e joystick.');
+  console.log('PASS: WebGL, percorso desktop completo, porte/collisioni, scala, drag + pad touch, resize, reset e reload.');
 } finally {
   if (browser) await browser.close();
   server.kill('SIGTERM');

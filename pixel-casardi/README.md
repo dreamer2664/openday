@@ -23,7 +23,7 @@ Aprire `http://localhost:8080/pixel-casardi/`. Richiede un browser moderno con W
 - `js/main.js`: camera, input, stati e navigazione
 - `js/world.js`: geometria, interazioni e materiali
 - `vendor/three.module.js` + `vendor/three.core.js`: build locale Three.js 0.180 (licenza MIT in `vendor/THREE-LICENSE.txt`)
-- `docs/`: fonti, note architetturali e report test
+- `docs/`: fonti, note architetturali, report QA e screenshot baseline/finali verificati in Chromium
 
 ## Stato e accuratezza
 
@@ -31,4 +31,4 @@ Implementati esterno riconoscibile nei tratti documentati, ingresso interattivo,
 
 ## Test
 
-`npm run qa:pixel` esegue uno smoke test browser desktop + touch (richiede `npm install` e `npx playwright install chromium`). `npm run qa` resta la suite del gioco preesistente. Dettagli ed esiti: `docs/TEST_REPORT.md`.
+`npm run qa:pixel` esegue uno smoke test browser desktop + touch (richiede `npm install` e `npx playwright install chromium`). Per salvare le schermate del percorso: `PIXEL_SCREENSHOT_DIR=pixel-casardi/docs/screenshots/final npm run qa:pixel`. `npm run qa` resta la suite del gioco preesistente. Dettagli ed esiti: `docs/TEST_REPORT.md`.

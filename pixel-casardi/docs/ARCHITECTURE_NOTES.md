@@ -1,21 +1,28 @@
-# Note architetturali
+# Note architetturali — Pixel Casardi Explorer
 
-## Percorso / scena
+## Percorso e scena
 
-Il livello è un blockout Three.js modulare (`js/world.js`, logica `js/main.js`): spazio esterno, facciata a due livelli, atrio, corridoio centrale, sei aule-tipo per piano e scala a gradini tra i due livelli. Il percorso scala/aula è continuo e raggiungibile a piedi. L'interazione col portone usa una breve transizione al vestibolo adiacente; uscita e ingresso sono contestuali. R riavvia la passeggiata.
+L’Explorer è una scena Three.js autonoma dal gioco 2D. La facciata e il contesto esterno sono un blockout 8-bit guidato da viste pubbliche: ingresso centrale, ali laterali, finestre, fascia rossa, marciapiede, alberature/recinzione e una corte con campi stilizzati. L’impronta generale è stata confrontata con schermate satellitari e un way OpenStreetMap, ma le dimensioni e il retro restano schematici.
 
-## Ipotesi dichiarate
+La scena giocabile collega esterno, ingresso, atrio/corridoio, due livelli, porte e stanze-tipo; l’interazione usa un portone apribile, ante animate e una scala a gradini percorribile senza teletrasporto. Il percorso di ingresso/uscita è continuo; la telecamera segue il giocatore in prima persona. Su schermi stretti sono disponibili pad virtuale e pulsante E.
 
-La fonte ufficiale conferma due piani e ingresso principale. Il dossier secondario riporta alcuni tratti del fronte e l'insufficienza di planimetrie affidabili. La distribuzione dei locali, la posizione della scala, la lunghezza dei corridoi, l'arredo e il collegamento verticale del prototipo sono **blockout ipotetici di gameplay**, non un rilievo dell'edificio. Le stanze non documentate sono presentate come aule generiche e non etichettate come laboratori/biblioteca/Aula Magna autentici.
+## Ipotesi dichiarate e accuratezza
 
-## Interazioni / movimento
+Le immagini consultate confermano soprattutto i tratti generali dei prospetti esterni e l’esistenza di una corte con aree sportive; OSM riporta un edificio scolastico con copertura piana ma non è un rilievo certificato. Non è disponibile una planimetria as-built attendibile. Posizione della scala, atrio, corridoi, partizioni, porte interne, arredi e distribuzione dei locali sono **ipotesi di gameplay**. Le stanze restano generiche e non sono attribuite a funzioni reali non verificate. Dettagli e limiti delle fonti sono in `docs/RESEARCH_SOURCES.md`.
 
-- WASD o frecce: camminare; mouse: visuale (pointer lock); E: interagire; Esc: rilasciare il puntatore; R: reset.
-- Porte delle aule hanno stato aperto/chiuso e battente animato; pareti e soglie impediscono di attraversare una porta chiusa. Arredi di base ostacolano il giocatore.
-- Scala a gradini e corrimani; l'altezza camera sale/scende lungo il tracciato e il piano cambia al pianerottolo, senza teletrasporto.
-- Controlli touch per movimento e interazione su schermi stretti.
-- Rendering WebGL a risoluzione interna ridotta, senza antialias, per ingrandimento pixelato.
+## Geometria e rendering
 
-## Limiti noti
+- Texture pixel-art e palette generate localmente via canvas; nessun asset, font o script da CDN.
+- Le forme statiche costruite da box vengono aggregate in geometrie per materiale al termine del build; gruppi e battenti che devono muoversi restano mesh dinamiche.
+- Renderer senza antialias e con risoluzione interna ridotta per mantenere l’aspetto pixelato e contenere il costo del rendering; la resa/performance varia tra hardware e browser.
+- Il soffitto del piano superiore è un elemento generico del blockout, non una caratteristica documentata dell’edificio.
+- Collisioni leggere basate su rettangoli AABB e confini di movimento; non è un motore fisico generale.
 
-La geometria non è un rilievo metrico né una ricostruzione completa; alcune pareti e connessioni sono semplificate. Le collisioni sono volumi AABB leggeri, non un motore fisico generale. Non sono inclusi dettagli autentici degli ambienti non documentati. Il percorso principale è stato verificato con la suite browser automatizzata (`npm run qa:pixel`); rimangono da provare dispositivi fisici e l'accuratezza tramite un'ispezione Street View completa.
+## Controlli e QA
+
+- WASD / frecce: movimento; mouse: sguardo con pointer lock; E o click: interazione; Esc: rilascia il puntatore; R: reset.
+- Touch: pad direzionale, pulsante E e trascinamento per ruotare la visuale.
+- `npm run qa:pixel`: Chromium headless/WebGL con SwiftShader, percorso desktop completo e verifiche touch/responsive.
+- `npm run qa`: suite di regressione del gioco 2D preesistente; i sorgenti 2D non sono stati modificati.
+
+Esito verificato e limiti hardware: `docs/TEST_REPORT.md`. Screenshot di confronto salvati sotto `docs/screenshots/baseline/` e `docs/screenshots/final/`.
