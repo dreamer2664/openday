@@ -1,0 +1,126 @@
+{
+  "date": "2026-11-29",
+  "browser": "156.0.8078.114",
+  "display": "Xvfb; Chromium headless:false; nessuna cattura cartografica",
+  "rows": [
+    {
+      "id": "Storia",
+      "url": "https://www.liceocasardi.edu.it/wp-old/la-scuola/",
+      "status": 200,
+      "title": "La scuola – Liceo Casardi"
+    },
+    {
+      "id": "De Nittis",
+      "url": "https://www.iissdenittis.edu.it/",
+      "status": 200,
+      "title": "HOME - Istituto di Istruzione Secondaria Superiore \"De Nittis\""
+    },
+    {
+      "id": "Sede",
+      "url": "https://www.liceocasardi.edu.it/luogo/sede-casardi/",
+      "status": 200,
+      "title": "Sede centrale Casardi – Liceo Classico – Scienze Umane – Musicale \"ALFREDO CASARDI\""
+    },
+    {
+      "id": "Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Liceo_Classico_Alfredo_Casardi_Barletta.jpg",
+      "status": 200,
+      "title": "File:Liceo Classico Alfredo Casardi Barletta.jpg - Wikimedia Commons"
+    },
+    {
+      "id": "BarlettaViva-1",
+      "url": "https://www.barlettaviva.it/notizie/al-liceo-casardi-una-targa-per-giulia-cecchettin-nel-rispetto-di-storia-e-attualita/",
+      "status": 200,
+      "title": "Barletta: Al liceo \"Casardi\" una targa per Giulia Cecchettin nel rispetto di storia e attualità"
+    },
+    {
+      "id": "BarlettaViva-2",
+      "url": "https://www.barlettaviva.it/notizie/liceo-classico-il-progetto-lex-go-per-l-educazione-alla-legalita/",
+      "status": 200,
+      "title": "Barletta: Liceo Classico: il progetto Lex-Go per l’educazione alla legalità"
+    },
+    {
+      "id": "FOTO-V",
+      "url": "https://barletta.gocity.it/library/media/source_img_0751.jpg",
+      "status": 200,
+      "title": "source_img_0751.jpg (768×512)",
+      "px": [
+        768,
+        512
+      ]
+    },
+    {
+      "id": "FOTO-I",
+      "url": "https://www.liceocasardi.edu.it/wp-content/uploads/2023/04/4c583e4f1d2f36202c610442d6e365cb-foto7.jpg",
+      "status": 200,
+      "title": "4c583e4f1d2f36202c610442d6e365cb-foto7.jpg (1195×640)",
+      "px": [
+        1195,
+        640
+      ]
+    },
+    {
+      "id": "FOTO-H",
+      "url": "https://archive.org/download/liceo-casardi-barletta/Liceo%20Casardi%20Barletta.jpg",
+      "status": 200,
+      "title": "Liceo Casardi Barletta.jpg (707×491)",
+      "px": [
+        707,
+        491
+      ]
+    },
+    {
+      "id": "Maps-1",
+      "url": "https://www.google.com/maps/search/?api=1&query=Liceo+Classico+A.+Casardi%2C+Via+Libert%C3%A0+20%2FA%2C+Barletta",
+      "status": 200,
+      "title": "Google Maps",
+      "ui": "Google Maps",
+      "pinValidato": false,
+      "streetView": false
+    },
+    {
+      "id": "Maps-2",
+      "url": "https://www.google.com/maps/search/?api=1&query=Liceo+Classico+Casardi+Scuola+Media+De+Nittis%2C+Via+Libert%C3%A0%2C+Barletta",
+      "status": 200,
+      "title": "Google Maps",
+      "ui": "Liceo Classico Casardi Scuola Media De Nittis, Via Libertà, Barletta - Google Maps",
+      "pinValidato": false,
+      "streetView": false
+    },
+    {
+      "id": "FOTO-L",
+      "url": "https://barletta.gocity.it/library/media/57479359_e084_41c6_8af7_65f82178fee1j.jpg",
+      "status": 200,
+      "title": "57479359_e084_41c6_8af7_65f82178fee1j.jpg (768×512)",
+      "px": [
+        768,
+        512
+      ]
+    },
+    {
+      "id": "Ricerca-web",
+      "url": "https://www.google.com/search?q=Liceo+Classico+Casardi+Barletta+foto+edificio",
+      "status": 200,
+      "title": "https://www.google.com/search?q=Liceo+Classico+Casardi+Barletta+foto+edificio&sei=PlwMa5zXE_yi0PEPhIyekQ8",
+      "ui": "https://www.google.com/search?q=Liceo+Classico+Casardi+Barletta+foto+edificio&sei=PlwMa5zXE_yi0PEPhIyekQ8",
+      "pinValidato": false,
+      "streetView": false
+    },
+    {
+      "id": "BarlettaViva-3",
+      "url": "https://www.barlettaviva.it/notizie/la-sapienza-del-dono-in-memoria-del-prof-giuseppe-barile/",
+      "status": 200,
+      "title": "Barletta: La sapienza del dono. In memoria del prof. Giuseppe Barile"
+    },
+    {
+      "id": "FOTO-B",
+      "url": "https://barletta.gocity.it/library/media/liceo_classico_barletta_1.jpg",
+      "status": 200,
+      "title": "liceo_classico_barletta_1.jpg (986×657)",
+      "px": [
+        986,
+        657
+      ]
+    }
+  ]
+}

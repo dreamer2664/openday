@@ -1,0 +1,44 @@
+[
+  {
+    "fonte": "commons",
+    "url": "https://commons.wikimedia.org/w/api.php?action=query&list=search&srnamespace=6&srsearch=%22Casardi%22+Barletta&srlimit=30&format=json",
+    "status": 200,
+    "risultati": [
+      {
+        "id": 147865169,
+        "titolo": "File:Don antonio casardi.jpg"
+      },
+      {
+        "id": 153324459,
+        "titolo": "File:Liceo Classico Alfredo Casardi Barletta.jpg"
+      }
+    ]
+  },
+  {
+    "fonte": "openverse",
+    "url": "https://api.openverse.org/v1/images/?q=Liceo+Casardi&page_size=20",
+    "status": 200,
+    "risultati": [
+      {
+        "pagina": "https://commons.wikimedia.org/w/index.php?curid=153324459",
+        "titolo": "Liceo Classico Alfredo Casardi Barletta",
+        "licenza": "cc0"
+      }
+    ]
+  },
+  {
+    "fonte": "mapillary-doc",
+    "url": "https://www.mapillary.com/developer/api-documentation/",
+    "status": 200
+  },
+  {
+    "fonte": "panoramax-doc",
+    "url": "https://docs.panoramax.fr/backend/api/api/",
+    "status": 200
+  },
+  {
+    "fonte": "kartaview-doc",
+    "url": "https://kartaview.org/doc/",
+    "status": 200
+  }
+]
