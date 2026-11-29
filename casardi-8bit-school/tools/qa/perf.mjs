@@ -71,7 +71,7 @@ try {
     await p.close();
   }
   await fs.writeFile(
-    'docs/qa/performance.json',
+    `${process.env.QA_REPORT_DIR || 'docs/qa'}/performance.json`,
     JSON.stringify(
       {
         browser: b.version(),

@@ -85,7 +85,10 @@ try {
     await ctx.close();
   }
   console.log(report);
-  await fs.writeFile('docs/qa/offline.json', JSON.stringify(report, null, 2) + '\n');
+  await fs.writeFile(
+    `${process.env.QA_REPORT_DIR || 'docs/qa'}/offline.json`,
+    JSON.stringify(report, null, 2) + '\n',
+  );
 } finally {
   await browser.close();
 }

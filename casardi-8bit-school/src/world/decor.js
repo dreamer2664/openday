@@ -1,4 +1,5 @@
-import {GRADE} from './envelope.js';
+import { galleryPines } from './exterior-finish.js';
+import { GRADE } from './envelope.js';
 import * as T from 'three';
 import { canvas, seed, drawSprite } from './art.js';
 import { texture } from './materials.js';
@@ -79,37 +80,40 @@ export function signPainter(scene) {
 export function sky(scene) {
   const r = seed(512);
   const a = canvas(1024, 256, (c) => {
-    // Banded sky sampled at fixed spacing, dithering only on each transition.
-    const top = [40, 123, 154],
-      bottom = [180, 214, 209];
     for (let y = 0; y < 256; y++) {
-      let t = Math.min(1, Math.max(0, (y - 23) / 125));
-      t = Math.round(t * 24) / 24;
-      const rgb = top.map((v, i) => Math.round(v + (bottom[i] - v) * t));
-      c.fillStyle = `rgb(${rgb})`;
+      const t = Math.min(1, Math.max(0, (y - 22) / 116)),
+        k = Math.round(t * 45) / 45;
+      c.fillStyle = `rgb(${Math.round(34 + 157 * k)},${Math.round(118 + 98 * k)},${Math.round(152 + 57 * k)})`;
       c.fillRect(0, y, 1024, 1);
     }
-    const cloud = (x, y, w) => {
-      for (const [dx, dy, cw, ch] of [
-        [0, 7, 31, 5],
-        [5, 4, 22, 6],
-        [10, 0, 10, 7],
-        [12, -2, 5, 5],
-        [22, 5, 9, 5],
-        [30, 9, 8, 3],
-      ]) {
-        c.fillStyle = '#d0e0d7';
-        c.fillRect(x + dx * w, y + dy * w + 2, cw * w, ch * w);
-        c.fillStyle = '#fff1d6';
-        c.fillRect(x + dx * w, y + dy * w, cw * w, ch * w - 1);
+    const pill = (x, y, w, h, fill) => {
+      c.fillStyle = fill;
+      for (let j = 0; j < h; j++) {
+        const v = ((j + 0.5) / h) * 2 - 1,
+          d = Math.round((w * Math.sqrt(Math.max(0, 1 - v * v))) / 2);
+        c.fillRect(Math.round(x - d), Math.round(y + j), d * 2, 1);
       }
     };
-    for (let j = 0; j < 21; j++)
-      cloud((j * 51 + r() * 14) | 0, (54 + r() * 60) | 0, 0.5 + r() * 1.5);
-    c.fillStyle = '#263b57';
-    for (let j = 0; j < 9; j++) {
+    for (let i = 0; i < 14; i++) {
+      const x = (i * 79 + r() * 22) | 0,
+        y = 68 + ((r() * 49) | 0),
+        s = 0.58 + r() * 0.85;
+      for (let j = 0; j < 5; j++) {
+        const dx = Math.round((j - 2) * 13 * s),
+          w = (27 + r() * 17) * s,
+          h = (5 + (2 - Math.abs(2 - j)) * 3 + r() * 3) * s;
+        const yy = y - h;
+        const layer = j === 4 ? '#f4f0dc' : '#fff4db';
+        pill(x + dx, yy + 2, w, h, '#c4dad9');
+        pill(x + dx - 1, yy, w, h * 0.88, layer);
+      }
+      c.fillStyle = '#e8eada';
+      c.fillRect((x - 16 * s) | 0, y, (35 * s) | 0, 2);
+    }
+    c.fillStyle = '#426470';
+    for (let i = 0; i < 10; i++) {
       const x = (r() * 1024) | 0,
-        y = (68 + r() * 28) | 0;
+        y = (82 + r() * 27) | 0;
       c.fillRect(x, y, 2, 1);
       c.fillRect(x + 2, y + 1, 2, 1);
       c.fillRect(x + 4, y, 2, 1);
@@ -122,89 +126,20 @@ export function sky(scene) {
   s.renderOrder = -100;
   scene.add(s);
 }
-function pineArt(variant) {
-  const r = seed(482 + variant * 501);
-  return canvas(64, 76, (c) => {
-    c.fillStyle = '#474144';
-    c.fillRect(29, 32, 6, 40);
-    c.fillStyle = '#826647';
-    c.fillRect(30, 32, 3, 39);
-    c.fillStyle = '#49444a';
-    for (let i = 0; i < 11; i++) {
-      c.fillRect(30 - i, 48 - i, 4, 3);
-      c.fillRect(33 + i, 48 - i, 4, 3);
-    }
-    c.fillRect(26, 71, 14, 2);
-    const cluster = (x, y, w, h, col) => {
-      c.fillStyle = col;
-      c.fillRect(x + 4, y, w - 8, h);
-      c.fillRect(x + 1, y + 3, w - 2, h - 6);
-      c.fillRect(x, y + 6, w, h - 12);
-    };
-    for (const [x, y, w, h] of [
-      [1, 19, 28, 19],
-      [11, 12, 33, 23],
-      [24, 15, 34, 23],
-      [36, 21, 27, 17],
-      [20, 6, 27, 19],
-    ]) {
-      cluster(x, y, w, h, '#244b50');
-      cluster(x + 1, y, w - 3, h - 5, '#396c61');
-      cluster(x + 3, y - 1, w - 7, Math.max(10, h - 10), '#5b926d');
-      for (let i = 0; i < 9; i++) {
-        c.fillStyle = i % 2 ? '#80a879' : '#3d7563';
-        c.fillRect(x + 5 + ((r() * (w - 13)) | 0), y + 3 + ((r() * 8) | 0), 2 + ((r() * 2) | 0), 1);
-      }
-    }
-  });
-}
 export function landscape(scene, batch, sim) {
   // Display ground, not a street network. Artwork is registered to exhibition grade.
-  const b={box:(k,x,y,z,w,h,d,tint,rot)=>batch.box(k,x,y+GRADE,z,w,h,d,tint,rot)};
+  const b = {
+    box: (k, x, y, z, w, h, d, tint, rot) => batch.box(k, x, y + GRADE, z, w, h, d, tint, rot),
+  };
   const r = seed(250);
   const green = '#4a7968',
     benchCol = '#774f43';
-  b.box('gravel', 0, -0.27, 0, 108, 0.34, 102);
-  b.box('pave', 0, -0.106, 0, 48, 0.18, 40);
-  // An invented print garden with planters; no modeled neighbourhood or real circulation data.
-  const treeM = [0, 1, 2].map(
-    (v) =>
-      new T.SpriteMaterial({
-        map: texture(pineArt(v)),
-        transparent: true,
-        alphaTest: 0.45,
-        depthWrite: true,
-      }),
-  );
-  const shadowMat = new T.MeshBasicMaterial({
-    map: texture(
-      canvas(32, 16, (c) => {
-        c.fillStyle = '#685e68';
-        c.beginPath();
-        c.ellipse(16, 8, 15, 6, 0.05, 0, 7);
-        c.fill();
-      }),
-    ),
-    transparent: true,
-    opacity: 0.32,
-    depthWrite: false,
-    polygonOffset: true,
-    polygonOffsetFactor: -1,
-  });
-  function tree(x, z, h, i) {
-    const s = new T.Sprite(treeM[i % 3]);
-    s.scale.set(h * 0.84, h, 1);
-    s.position.set(x, GRADE+h * 0.47, z);
-    scene.add(s);
-    const shade = new T.Mesh(new T.PlaneGeometry(h * 0.9, h * 0.42), shadowMat);
-    shade.position.set(x + 0.53, GRADE+.025, z - 0.48);
-    shade.rotation.x = -Math.PI / 2;
-    scene.add(shade);
-    sim.box(x, z, 0.57, 0.57, 0, h, 'albero');
-  }
-  [
-    [-18.15,8.7,7.6],[19.05,5.9,7.1],[-18.6,-13.2,6.7],[17.8,-15.7,6.6]
-  ].forEach(([x, z, h], i) => tree(x, z, h, i));
+  b.box('quiete', 0, -0.27, 0, 148, 0.34, 148);
+  b.box('piazza', 0, -0.106, 0, 48, 0.18, 40);
+  galleryPines(scene, sim);
+  // Quiet stone apron, not a fictitious reconstruction of neighbouring streets.
+  for (const side of [-1, 1]) b.box('ink', side * 22.8, -0.008, 0, 0.1, 0.012, 37.9, '#c2b495');
+  for (const z of [-18.9, 18.9]) b.box('ink', 0, -0.008, z, 45.65, 0.012, 0.1, '#c2b495');
   function planter(x, z, w, d) {
     b.box('stone', x, 0.16, z, w, 0.32, d);
     b.box('gravel', x, 0.34, z, w - 0.17, 0.07, d - 0.17);
@@ -224,7 +159,6 @@ export function landscape(scene, batch, sim) {
     }
   }
   for (const side of [-1, 1]) {
-
     planter(side * 9.4, -12.6, 4.1, 1.7);
   }
   planter(0, -15.9, 5.9, 1.5);
@@ -247,5 +181,6 @@ export function landscape(scene, batch, sim) {
     for (const x0 of [-0.83, 0.83]) local(x0, 0.65, -0.23, 0.08, 0.65, 0.08, '#39494a');
     sim.box(x, z, a ? 0.62 : 2.2, a ? 2.2 : 0.62, 0, 1, 'panca');
   }
-  bench(7,-10.55);bench(-8.7,-10.48);
+  bench(7, -10.55);
+  bench(-8.7, -10.48);
 }

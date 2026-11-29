@@ -1,9 +1,15 @@
-import { FORM,frontAt,frontBays,GRADE } from './envelope.js';
+import { FORM, frontAt, frontBays, GRADE } from './envelope.js';
 // Spazio espositivo di fantasia: u = unità di gioco, non metri della sede.
 export const H = 4.2,
   EYE = 1.52,
   R = 0.25;
-export const B = { left: FORM.left, right: FORM.right, back: FORM.back, front: FORM.front, core: 4.5 };
+export const B = {
+  left: FORM.left,
+  right: FORM.right,
+  back: FORM.back,
+  front: FORM.front,
+  core: 4.5,
+};
 export const ST = { x: 0, half: 1.27, start: 3.1, end: -4.9, steps: 24 };
 export const START = { x: 0, z: 14.3, y: GRADE, yaw: 0, pitch: 0.105 };
 export const rooms = [

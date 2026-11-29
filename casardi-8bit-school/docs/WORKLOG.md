@@ -18,3 +18,8 @@ Orari UTC della sandbox; nessuna simulazione dell’obiettivo 4–5 ore.
 - 16:37 UTC — Push riuscito, senza force, **solo** su `refs/heads/casardi-8bit-school-explorer`. Commit di consegna `1d4cc1f15044fc31d894dafc65b8638c2a776418`; tavole e prove in `8f2e92f`. Il file HTML riletto dal commit pubblico corrisponde byte per byte a quello collaudato. Nessuna PR aperta o fusa.
 - `main` prima/dopo il push: `ff266c52388f07866e8d7f5976b962d81bce760e`. Il vecchio branch **era già cambiato sul remoto** rispetto all’audit iniziale: prima e dopo il nostro push puntava a `35fbf616712e7174e9526512c1538eb6ee34c885`. Nessuno dei nostri comandi di scrittura ha avuto quel branch come destinazione. Nessuna modifica fuori da `casardi-8bit-school/` nel diff con la base.
 - Durata operativa approssimativa delle due finestre di sessione: **42 minuti**, esclusa la pausa fra 15:34 e 16:21, non 4–5 ore. Limiti di fonte e hardware in `KNOWN_ISSUES.md`. Questo ultimo aggiornamento del diario riguarda solo la verifica di pubblicazione.
+
+## Revisione esterni R2 · 29 novembre 2026
+- 17:06 UTC: fetch e verifica di `b0d68f1`, scheda istituzionale e immagini effettivamente aperte. Chromium di sistema + Xvfb installati; nessuna cattura cartografica o attribuzione di un corpo De Nittis.
+- `2eaafab`: conservati audit, fonti, matrice e 40 viste baseline con giro nel gioco. `a5833b5`: volumi e articolazione architettonica del portale, campate e podio.
+- Verificate le tavole dei tre cicli; finalizzati giunti, materiali, chiome, nuova tavola del titolo e confronto offline. Collaudo finale 10/10 Node e 24/24 Playwright, 64 sonde mesh, 9 viewport, due avvii della release offline e fallback. Nessun orario o misura del campus trasferito nella scena.

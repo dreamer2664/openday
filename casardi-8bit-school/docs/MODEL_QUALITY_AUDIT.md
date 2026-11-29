@@ -1,5 +1,7 @@
 # Audit della mostra 3D
 
+> Documento di **edizione R1**, conservato come storico. Per gli esterni, le quote e il collaudo R2: [matrice aggiornata](../EXTERIOR_ARCHITECTURE_MATRIX.md) e [report R2](exterior/COLLAUDO.md).
+
 Aprire **[l’atlante offline delle 120 viste](ATLANTE-VISIVO.html)**. Ogni fotografia di test deriva dal canvas nel browser; l’atlante contiene anteprime WebP e permette di filtrare per area. Le foto storiche e la cartolina del titolo non sono conteggiate. Nel [CSV](qa/CONTROLLI_VISIVI.csv) ogni riga conserva posizione, bersaglio, rotazione, stato dell’anta, riferimento, problema, correzione, valutazione ed esito. Gli hash nel log sono quelli dei PNG WebGL originali, non delle anteprime compresse.
 
 | Area | Viste | Media tecnica / 5 | Tavola del gruppo |

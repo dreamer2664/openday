@@ -10,7 +10,12 @@ export function texture(a, repeat = false) {
   return t;
 }
 const pal = {
-  facade:['#ead2b8','#e3cbb0','#efdbc3'], limestone:['#e4dfd0','#cec9bd','#ede8da'], baseStone:['#b0a998','#988f82','#bcb5a5'], roofMat:['#aeb2ae','#a7aaa6','#b5b8b1'],
+  facade: ['#ead2b8', '#e3cbb0', '#efdbc3'],
+  limestone: ['#e6e1d4', '#d9d4c9', '#ede8df'],
+  baseStone: ['#b3ac9d', '#a59c8b', '#bdb7a9'],
+  roofMat: ['#aeb2ae', '#a7aaa6', '#b5b8b1'],
+  piazza: ['#ded1bb', '#c5bba9', '#e3d7c0'],
+  quiete: ['#d6d4bd', '#cdd0b7', '#dddbc5'],
   plaster: ['#f4dfbb', '#edd5b0', '#f9e4c2'],
   stone: ['#dfb58d', '#c99e7c', '#ebc5a3'],
   trim: ['#ffe6b5', '#ebce9e', '#fcdfad'],
@@ -37,7 +42,7 @@ export function materials() {
           c.fillStyle = i % 3 ? hi : shadow;
           c.fillRect((r() * 32) | 0, (r() * 32) | 0, 1 + ((r() * 2) | 0), 1);
         }
-        if (['stone', 'pave', 'plank', 'wood','limestone','baseStone'].includes(k)) {
+        if (['stone', 'pave', 'plank', 'wood', 'limestone', 'baseStone', 'piazza'].includes(k)) {
           c.fillStyle = shadow;
           for (let j = 0; j < 2; j++) {
             c.fillRect(0, j * 16, 32, 1);
@@ -58,11 +63,17 @@ export function materials() {
     m[k] = new T.MeshLambertMaterial({ map: t, vertexColors: true });
   }
   m.ink = new T.MeshLambertMaterial({ color: 0xffffff, vertexColors: true });
-  m.glass = new T.MeshLambertMaterial({
-    color: 0xb6eff2,
+  m.glint = new T.MeshBasicMaterial({
     vertexColors: true,
     transparent: true,
-    opacity: 0.45,
+    opacity: 0.35,
+    depthWrite: false,
+  });
+  m.glass = new T.MeshLambertMaterial({
+    color: 0xa4ceda,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.61,
     depthWrite: false,
   });
   return m;
@@ -86,9 +97,22 @@ export class Batch {
       sn = Math.sin(rot);
     const col = new T.Color(tint);
     const unitSize =
-      { facade:2.45,limestone:2.65,baseStone:2.52,roofMat:3,plaster: 2.2, stone: 1.8, trim: 2, wood: 1.4, plank: 1.4, pave: 2, gravel: 1.8, road: 3 }[
-        k
-      ] || 1.05;
+      {
+        piazza: 3.05,
+        quiete: 3.8,
+        facade: 2.45,
+        limestone: 2.65,
+        baseStone: 2.52,
+        roofMat: 3,
+        plaster: 2.2,
+        stone: 1.8,
+        trim: 2,
+        wood: 1.4,
+        plank: 1.4,
+        pave: 2,
+        gravel: 1.8,
+        road: 3,
+      }[k] || 1.05;
     for (let i = 0; i < 24; i++) {
       const px = pos.getX(i) * w,
         py = pos.getY(i) * h,
@@ -104,13 +128,44 @@ export class Batch {
     for (const i of idx) a.i.push(o + i);
   }
   // Closed convex prism. Side UVs follow the perimeter; caps have distinct windings.
-  prism(k,ring,y0,y1,tint='#ffffff',tile=2.4){
-    const a=(this.data[k]??={p:[],n:[],c:[],u:[],i:[]}),col=new T.Color(tint);
-    const vert=(x,y,z,nx,ny,nz,u,v)=>{const i=a.p.length/3;a.p.push(x,y,z);a.n.push(nx,ny,nz);a.c.push(col.r,col.g,col.b);a.u.push(u,v);return i};
-    const mx=ring.reduce((s,p)=>s+p[0],0)/ring.length,mz=ring.reduce((s,p)=>s+p[1],0)/ring.length;let u=0;
-    for(let i=0;i<ring.length;i++){const [x,z]=ring[i],[xx,zz]=ring[(i+1)%ring.length];const dx=xx-x,dz=zz-z,len=Math.hypot(dx,dz),nx=dz/len,nz=-dx/len;
-      const o=vert(x,y0,z,nx,0,nz,u,y0/tile);vert(x,y1,z,nx,0,nz,u,y1/tile);vert(xx,y1,zz,nx,0,nz,u+len/tile,y1/tile);vert(xx,y0,zz,nx,0,nz,u+len/tile,y0/tile);a.i.push(o,o+1,o+2,o,o+2,o+3);u+=len/tile;
-      for(const [y,n] of [[y0,-1],[y1,1]]){const c=vert(mx,y,mz,0,n,0,mx/tile,mz/tile),p=vert(x,y,z,0,n,0,x/tile,z/tile),q=vert(xx,y,zz,0,n,0,xx/tile,zz/tile);if(n===1)a.i.push(c,q,p);else a.i.push(c,p,q)}
+  prism(k, ring, y0, y1, tint = '#ffffff', tile = 2.4) {
+    const a = (this.data[k] ??= { p: [], n: [], c: [], u: [], i: [] }),
+      col = new T.Color(tint);
+    const vert = (x, y, z, nx, ny, nz, u, v) => {
+      const i = a.p.length / 3;
+      a.p.push(x, y, z);
+      a.n.push(nx, ny, nz);
+      a.c.push(col.r, col.g, col.b);
+      a.u.push(u, v);
+      return i;
+    };
+    const mx = ring.reduce((s, p) => s + p[0], 0) / ring.length,
+      mz = ring.reduce((s, p) => s + p[1], 0) / ring.length;
+    let u = 0;
+    for (let i = 0; i < ring.length; i++) {
+      const [x, z] = ring[i],
+        [xx, zz] = ring[(i + 1) % ring.length];
+      const dx = xx - x,
+        dz = zz - z,
+        len = Math.hypot(dx, dz),
+        nx = dz / len,
+        nz = -dx / len;
+      const o = vert(x, y0, z, nx, 0, nz, u, y0 / tile);
+      vert(x, y1, z, nx, 0, nz, u, y1 / tile);
+      vert(xx, y1, zz, nx, 0, nz, u + len / tile, y1 / tile);
+      vert(xx, y0, zz, nx, 0, nz, u + len / tile, y0 / tile);
+      a.i.push(o, o + 1, o + 2, o, o + 2, o + 3);
+      u += len / tile;
+      for (const [y, n] of [
+        [y0, -1],
+        [y1, 1],
+      ]) {
+        const c = vert(mx, y, mz, 0, n, 0, mx / tile, mz / tile),
+          p = vert(x, y, z, 0, n, 0, x / tile, z / tile),
+          q = vert(xx, y, zz, 0, n, 0, xx / tile, zz / tile);
+        if (n === 1) a.i.push(c, q, p);
+        else a.i.push(c, p, q);
+      }
     }
   }
   finish() {
@@ -126,7 +181,7 @@ export class Batch {
       g.setIndex(a.i);
       g.computeBoundingSphere();
       const mesh = new T.Mesh(g, this.mats[k]);
-      mesh.castShadow = k !== 'glass';
+      mesh.castShadow = !['glass', 'glint'].includes(k);
       mesh.receiveShadow = k !== 'glass';
       this.scene.add(mesh);
     }

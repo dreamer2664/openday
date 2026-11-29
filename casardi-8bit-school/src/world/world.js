@@ -37,8 +37,8 @@ export function makeWorld(canvas, sim) {
     far: 110,
   });
   sun.shadow.camera.updateProjectionMatrix();
-  sun.shadow.mapSize.set(1024, 1024);
-  sun.shadow.normalBias = 0.036;
+  sun.shadow.mapSize.set(1536, 1536);
+  sun.shadow.normalBias = 0.029;
   sun.shadow.bias = -0.00015;
   scene.add(sun);
   const mats = materials(),
@@ -87,29 +87,50 @@ export function makeWorld(canvas, sim) {
       h = d.h,
       t = d.id === 'd-fronte',
       col = t ? '#385e58' : rooms.find((r) => r.id === d.room).accent;
-    if(t){
-       b.box('ink',w/2,h/2,0,w-.032,h,.112,'#54483f');
-       for(const side of [-1,1]){const z=side*.064;for(const xx of [.255,.745])for(const [yc,hc]of[[.29,.44],[.75,.35]]){b.box('ink',w*xx,h*yc,z,w*.408,h*hc,.034,'#69584b');b.box('ink',w*xx,h*yc,z+side*.019,w*.347,h*hc-.13,.016,'#5d5045')}b.box('ink',w*.5,h*.5,z+side*.023,.043,h*.92,.03,'#423d3b');b.box('brass',w*.83,1.01,z+side*.061,.175,.057,.073)}
-    }else{
-    b.box('ink', w / 2, h / 2, 0, w - 0.035, h, 0.105, col);
-    for (const s of [-1, 1]) {
-      const z = s * 0.066;
-      b.box('ink', w / 2, h * 0.73, z, w * 0.73, h * 0.3, 0.026, '#8cafac');
-      for (let j = 1; j <= 2; j++)
-        b.box(
-          'ink',
-          w * (0.13 + j * 0.24),
-          h * 0.73,
-          z + s * 0.026,
-          0.048,
-          h * 0.3,
-          0.025,
-          '#4b6965',
-        );
-      b.box('ink', w / 2, h * 0.41, z, w * 0.72, h * 0.21, 0.036, t ? '#527567' : '#b7a085');
-      b.box('brass', w * 0.84, 0.99, z + s * 0.035, 0.22, 0.062, 0.056);
-      b.box('ink', w / 2, 0.14, z, w * 0.81, 0.14, 0.024, '#c99e65');
-    }
+    if (t) {
+      b.box('ink', w / 2, h / 2, 0, w - 0.032, h, 0.112, '#54483f');
+      for (const side of [-1, 1]) {
+        const z = side * 0.064;
+        for (const xx of [0.255, 0.745])
+          for (const [yc, hc] of [
+            [0.29, 0.44],
+            [0.75, 0.35],
+          ]) {
+            b.box('ink', w * xx, h * yc, z, w * 0.408, h * hc, 0.034, '#69584b');
+            b.box(
+              'ink',
+              w * xx,
+              h * yc,
+              z + side * 0.019,
+              w * 0.347,
+              h * hc - 0.13,
+              0.016,
+              '#5d5045',
+            );
+          }
+        b.box('ink', w * 0.5, h * 0.5, z + side * 0.023, 0.043, h * 0.92, 0.03, '#423d3b');
+        b.box('brass', w * 0.83, 1.01, z + side * 0.061, 0.175, 0.057, 0.073);
+      }
+    } else {
+      b.box('ink', w / 2, h / 2, 0, w - 0.035, h, 0.105, col);
+      for (const s of [-1, 1]) {
+        const z = s * 0.066;
+        b.box('ink', w / 2, h * 0.73, z, w * 0.73, h * 0.3, 0.026, '#8cafac');
+        for (let j = 1; j <= 2; j++)
+          b.box(
+            'ink',
+            w * (0.13 + j * 0.24),
+            h * 0.73,
+            z + s * 0.026,
+            0.048,
+            h * 0.3,
+            0.025,
+            '#4b6965',
+          );
+        b.box('ink', w / 2, h * 0.41, z, w * 0.72, h * 0.21, 0.036, t ? '#527567' : '#b7a085');
+        b.box('brass', w * 0.84, 0.99, z + s * 0.035, 0.22, 0.062, 0.056);
+        b.box('ink', w / 2, 0.14, z, w * 0.81, 0.14, 0.024, '#c99e65');
+      }
     }
     b.finish();
     g.traverse((m) => {

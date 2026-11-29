@@ -1,5 +1,7 @@
 # Collaudo · 29 novembre 2026
 
+> Documento di **edizione R1**, conservato come storico. Per gli esterni, le quote e il collaudo R2: [matrice aggiornata](../EXTERIOR_ARCHITECTURE_MATRIX.md) e [report R2](exterior/COLLAUDO.md).
+
 ## Esito della build consegnata
 
 Linux Debian 13, Node 20.20.2, npm 10.8.2, Vite 6.4.6, Three.js 0.174.0, Playwright 1.56.1, Chromium headless 141.0.7390.37 con ANGLE/SwiftShader. **Nessun test su telefono fisico, GPU discreta, Safari o Firefox.**

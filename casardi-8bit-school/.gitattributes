@@ -2,3 +2,5 @@
 CASARDI-8-BIT-SCHOOL.html -diff -text linguist-generated=true
 docs/ATLANTE-VISIVO.html -diff -text linguist-generated=true
 *.webm binary
+
+docs/exterior/CONFRONTO-ESTERNI.html -diff -text linguist-generated=true

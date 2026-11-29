@@ -1,4 +1,4 @@
-import {GRADE} from '../src/world/envelope.js';
+import { GRADE } from '../src/world/envelope.js';
 import { test, expect } from '@playwright/test';
 const state = (p) => p.evaluate(() => window.__visit.state());
 const tick = (p, n) => p.evaluate((n) => window.__visit.step(n), n);
@@ -178,8 +178,8 @@ test('muro, mobile e angolo: camera e impedimenti di piano', async ({ page: p })
   await fixture({ x: 3.5, z: 10, y: 0, yaw: 0, pitch: 0 });
   await pressTicks(p, 'w', 100);
   const v = (await state(p)).p;
-  expect(v.z).toBeGreaterThan(8.38);
-  expect(v.z).toBeLessThan(8.57);
+  expect(v.z).toBeGreaterThan(8.6);
+  expect(v.z).toBeLessThan(8.75);
   await fixture({ x: -10.65, z: -2.16, y: 0, yaw: 0, pitch: 0 });
   await pressTicks(p, 'w', 48);
   expect((await state(p)).p.z).toBeGreaterThan(-2.96);

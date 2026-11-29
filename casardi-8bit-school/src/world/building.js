@@ -1,11 +1,12 @@
-import {FORM,strips,outerWalls,pierRing,PODIUM,GRADE} from './envelope.js';
+import { perimeterFinish } from './exterior-finish.js';
+import { FORM, strips, outerWalls, pierRing, PODIUM, GRADE } from './envelope.js';
 import * as T from 'three';
 import { B, H, ST, windows, rooms } from './layout.js';
 const iron = '#395458',
   panel = '#53817a';
 export function shell(scene, b, sim, sign) {
   const bx = (...args) => b.box(...args);
-  function wall(axis, plane, lo, hi, level, holes, exterior, normal = 1, face='inside') {
+  function wall(axis, plane, lo, hi, level, holes, exterior, normal = 1, face = 'inside') {
     const y = level * H,
       th = exterior ? 0.38 : 0.3;
     const piece = (k, a, b, u, v, depth = th, offset = 0, color = '#ffffff') => {
@@ -15,14 +16,27 @@ export function shell(scene, b, sim, sign) {
         ? bx(k, m, y + (u + v) / 2, plane + offset, b - a, v - u, depth, color)
         : bx(k, plane + offset, y + (u + v) / 2, m, depth, v - u, b - a, color);
     };
-    const fluted=exterior&&['center','wing','flank'].includes(face);
-    const mass = (a, b, u, v, bay=false) => {
-      if(exterior){
-        if(v<=u)return;
-        const extra=fluted&&!bay?.19:0;
-        if(!level&&u<.78){piece('baseStone',a,b,u,Math.min(.78,v),th+.095,normal*.047);if(u===0)piece('baseStone',a,b,GRADE-.04,0,th+.095,normal*.047)}
-        const start=level?u:Math.max(u,.78);
-        if(v>start)piece(face==='rear'?'facade':'facade',a,b,start,v,th+extra,normal*extra/2,face==='rear'?'#e8e5db':bay&&fluted?'#f3e9dc':'#ffffff');
+    const fluted = exterior && ['center', 'wing', 'flank'].includes(face);
+    const mass = (a, b, u, v, bay = false) => {
+      if (exterior) {
+        if (v <= u) return;
+        const extra = fluted && !bay ? 0.19 : 0;
+        if (!level && u < 0.78) {
+          piece('baseStone', a, b, u, Math.min(0.78, v), th + 0.095, normal * 0.047);
+          if (u === 0) piece('baseStone', a, b, GRADE - 0.04, 0, th + 0.095, normal * 0.047);
+        }
+        const start = level ? u : Math.max(u, 0.78);
+        if (v > start)
+          piece(
+            'facade',
+            a,
+            b,
+            start,
+            v,
+            th + extra,
+            (normal * extra) / 2,
+            face === 'rear' ? '#e8e5db' : bay && fluted ? '#f3e9dc' : '#ffffff',
+          );
         return;
       }
       piece('plaster', a, b, u, v);
@@ -36,11 +50,11 @@ export function shell(scene, b, sim, sign) {
       const { m, w, door } = hole,
         a = m - w / 2,
         q = m + w / 2,
-        under = door ? 0 : exterior?(level?.69:1.03):1.05,
-        top = door ? hole.h : exterior?(face==='rear'?3.22:3.63):3.25;
+        under = door ? 0 : exterior ? (level ? 0.69 : 1.03) : 1.05,
+        top = door ? hole.h : exterior ? (face === 'rear' ? 3.22 : 3.63) : 3.25;
       mass(last, a, 0, H);
-      mass(a, q, 0, under,true);
-      mass(a, q, top, H,true);
+      mass(a, q, 0, under, true);
+      mass(a, q, top, H, true);
       last = q;
       if (door) {
         for (const s of [a, q]) piece('wood', s - 0.055, s + 0.055, 0, top, th + 0.12);
@@ -48,15 +62,58 @@ export function shell(scene, b, sim, sign) {
         piece('brass', a, q, 0.006, 0.025, th + 0.18);
         continue;
       }
-      if(exterior){
+      if (exterior) {
         // The opening is cut through the solid, not added as a painted rectangle.
-        const off=-normal*.045;piece('glass',a+.035,q-.035,under+.045,top-.04,.022,off,'#95adb3');
-        const c=face==='rear'?'#68665e':'#4f5653';
-        for(const edge of [a+.03,q-.03])piece('ink',edge-.033,edge+.033,under,top,.11,off,c);
-        const bars=w>1.41?3:2;for(let i=1;i<bars;i++){const x=a+w*i/bars;piece('ink',x-.020,x+.020,under+.035,top-.035,.075,off,c)}
-        for(const v of [under+.035,top-.50,top-.035])piece('ink',a,q,v-.029,v+.029,.099,off,c);
-        piece('limestone',a-.075,q+.075,under-.065,under+.018,th+.15,normal*.027);
-        if(fluted){for(const v of [a-.033,q+.033])piece('limestone',v-.028,v+.028,under,top,.075,normal*(th/2+.018),'#e9e0d3')}
+        const off = -normal * 0.045;
+        piece('glass', a + 0.035, q - 0.035, under + 0.045, top - 0.04, 0.022, off, '#95adb3');
+        const c = face === 'rear' ? '#68665e' : '#4f5653';
+        for (const edge of [a + 0.03, q - 0.03])
+          piece('ink', edge - 0.033, edge + 0.033, under, top, 0.11, off, c);
+        const bars = w > 1.41 ? 3 : 2;
+        for (let i = 1; i < bars; i++) {
+          const x = a + (w * i) / bars;
+          piece('ink', x - 0.02, x + 0.02, under + 0.035, top - 0.035, 0.075, off, c);
+        }
+        for (const v of [under + 0.035, top - 0.5, top - 0.035])
+          piece('ink', a, q, v - 0.029, v + 0.029, 0.099, off, c);
+        piece(
+          'limestone',
+          a - 0.075,
+          q + 0.075,
+          under - 0.065,
+          under + 0.018,
+          th + 0.15,
+          normal * 0.027,
+        );
+        if (exterior) {
+          const gl = normal * 0.027;
+          for (let j = 0; j < 3; j++) {
+            const mid = a + w * 0.22 + j * 0.038;
+            piece(
+              'glint',
+              mid,
+              mid + 0.095,
+              top - 0.38 - j * 0.085,
+              top - 0.34 - j * 0.085,
+              0.009,
+              gl,
+              '#b1c4c9',
+            );
+          }
+        }
+        if (fluted) {
+          for (const v of [a - 0.033, q + 0.033])
+            piece(
+              'limestone',
+              v - 0.028,
+              v + 0.028,
+              under,
+              top,
+              0.075,
+              normal * (th / 2 + 0.018),
+              '#e9e0d3',
+            );
+        }
         continue;
       }
       piece(
@@ -81,50 +138,171 @@ export function shell(scene, b, sim, sign) {
     mass(last, hi, 0, H);
   }
   // The perimeter bends at the shoulders. Slabs and collision walls consume the same outline.
-  const fd=sim.doorStates[0];
-  for(const l of [0,1]){
-    for(const e of outerWalls()){
-      const values=['center','wing'].includes(e.face)?windows.front:e.face==='rear'?windows.back:e.face==='return'?[]:windows.side;
-      const holes=values.filter(m=>m>e.lo&&m<e.hi).map(m=>({m,w:e.face==='center'?1.16:e.face==='wing'?1.5:1.65}));
-      if(e.face==='center')holes.push(l?{m:0,w:2.27}:{m:0,w:fd.w,door:true,h:fd.h});
-      wall(e.axis,e.plane,e.lo,e.hi,l,holes,true,e.normal,e.face);
+  const fd = sim.doorStates[0];
+  for (const l of [0, 1]) {
+    for (const e of outerWalls()) {
+      const values = ['center', 'wing'].includes(e.face)
+        ? windows.front
+        : e.face === 'rear'
+          ? windows.back
+          : e.face === 'return'
+            ? []
+            : windows.side;
+      const holes = values
+        .filter((m) => m > e.lo && m < e.hi)
+        .map((m) => ({ m, w: e.face === 'center' ? 1.16 : e.face === 'wing' ? 1.5 : 1.65 }));
+      if (e.face === 'center')
+        holes.push(l ? { m: 0, w: 2.27 } : { m: 0, w: fd.w, door: true, h: fd.h });
+      wall(e.axis, e.plane, e.lo, e.hi, l, holes, true, e.normal, e.face);
     }
-    for(const sign of [-1,1]){const d=sim.doorStates.find(d=>d.floor===l&&d.x===sign*B.core);wall('z',d.x,B.back,B.front,l,[{m:d.z,w:d.w,door:true,h:d.h}],false,sign,'inside')}
+    for (const sign of [-1, 1]) {
+      const d = sim.doorStates.find((d) => d.floor === l && d.x === sign * B.core);
+      wall(
+        'z',
+        d.x,
+        B.back,
+        B.front,
+        l,
+        [{ m: d.z, w: d.w, door: true, h: d.h }],
+        false,
+        sign,
+        'inside',
+      );
+    }
   }
-  const plate=(mat,x0,x1,z0,z1,y,t,col)=>bx(mat,(x0+x1)/2,y,(z0+z1)/2,x1-x0,t,z1-z0,col);
-  const gap=ST.half+.12;
-  for(const s of strips){
-    plate('tile',s.a,s.b,B.back,s.front,-.105,.21);
-    if(s.kind==='wing')plate('plaster',s.a,s.b,B.back,s.front,H-.11,.22);
-    else{for(const [a,b]of [[s.a,-gap],[gap,s.b]])plate('plaster',a,b,B.back,s.front,H-.11,.22);for(const [a,b]of [[B.back,ST.end],[ST.start,s.front]])plate('plaster',-gap,gap,a,b,H-.11,.22)}
-    for(const r of rooms){const a=Math.max(s.a,r.xmin+.17),b=Math.min(s.b,r.xmax-.17);if(b>a)plate(['plank','tealTile','lavTile','tile'][r.number-1],a,b,B.back+.19,s.front-.19,H*r.floor+.004,.016)}
+  const plate = (mat, x0, x1, z0, z1, y, t, col) =>
+    bx(mat, (x0 + x1) / 2, y, (z0 + z1) / 2, x1 - x0, t, z1 - z0, col);
+  const gap = ST.half + 0.12;
+  for (const s of strips) {
+    plate('tile', s.a, s.b, B.back, s.front, -0.105, 0.21);
+    if (s.kind === 'wing') plate('plaster', s.a, s.b, B.back, s.front, H - 0.11, 0.22);
+    else {
+      for (const [a, b] of [
+        [s.a, -gap],
+        [gap, s.b],
+      ])
+        plate('plaster', a, b, B.back, s.front, H - 0.11, 0.22);
+      for (const [a, b] of [
+        [B.back, ST.end],
+        [ST.start, s.front],
+      ])
+        plate('plaster', -gap, gap, a, b, H - 0.11, 0.22);
+    }
+    for (const r of rooms) {
+      const a = Math.max(s.a, r.xmin + 0.17),
+        b = Math.min(s.b, r.xmax - 0.17);
+      if (b > a)
+        plate(
+          ['plank', 'tealTile', 'lavTile', 'tile'][r.number - 1],
+          a,
+          b,
+          B.back + 0.19,
+          s.front - 0.19,
+          H * r.floor + 0.004,
+          0.016,
+        );
+    }
     // Independent, contiguous roof pieces rather than one overhanging rectangular lid.
-    plate('plaster',s.a,s.b,B.back,s.front,2*H+.06,.18);
-    plate('roofMat',s.a,s.b,B.back,s.front,2*H+.20,.105);
+    plate('plaster', s.a, s.b, B.back, s.front, 2 * H + 0.06, 0.18);
+    plate('roofMat', s.a, s.b, B.back, s.front, 2 * H + 0.2, 0.105);
   }
-  for(const sign of [-1,1]){const a=sign*(B.core+gap)/2;bx('tile',a,H+.004,0,B.core-gap,.016,15.65);for(const l of [0,1])bx('ink',sign*3.05,H*l+.024,0,.105,.022,15.65,'#ad7961')}
-  for(const [lo,hi]of[[B.back+.18,ST.end],[ST.start,B.front-.18]])plate('tile',-gap,gap,lo,hi,H+.004,.016);
-  for(const e of outerWalls()){
-    const wid=e.hi-e.lo,mid=(e.hi+e.lo)/2;
-    function band(k,y,h,th,c){const at=e.plane+e.normal*.095;if(e.axis==='x')bx(k,mid,y,at,wid+.22,h,th,c);else bx(k,at,y,mid,th,h,wid+.22,c)}
-    band('facade',8.35,.35,.79);band('ink',8.59,.17,.82,e.face==='rear'?'#817773':'#895049');band('limestone',8.705,.06,.82);
+  for (const sign of [-1, 1]) {
+    const a = (sign * (B.core + gap)) / 2;
+    bx('tile', a, H + 0.004, 0, B.core - gap, 0.016, 15.65);
+    for (const l of [0, 1])
+      bx('ink', sign * 3.05, H * l + 0.024, 0, 0.105, 0.022, 15.65, '#ad7961');
   }
-  const frontLen=5.55,z0=3.0,z1=z0+frontLen;plate('facade',-FORM.centerHalf,FORM.centerHalf,z0,z1,8.91,.76);
-  plate('ink',-FORM.centerHalf-.07,FORM.centerHalf+.07,z0-.05,z1+.075,9.30,.075,'#aaa79d');
+  for (const [lo, hi] of [
+    [B.back + 0.18, ST.end],
+    [ST.start, B.front - 0.18],
+  ])
+    plate('tile', -gap, gap, lo, hi, H + 0.004, 0.016);
+  perimeterFinish(scene);
+  const frontLen = 5.55,
+    z0 = 3.0,
+    z1 = z0 + frontLen;
+  plate('facade', -FORM.centerHalf, FORM.centerHalf, z0, z1, 8.91, 0.76);
+  plate(
+    'ink',
+    -FORM.centerHalf - 0.07,
+    FORM.centerHalf + 0.07,
+    z0 - 0.05,
+    z1 + 0.075,
+    9.3,
+    0.075,
+    '#aaa79d',
+  );
   // Monumental central void: stone nose, solid inter-storey beam, upper recessed glass and lintel.
-  for(const side of [-1,1]){
-    b.prism('baseStone',pierRing(side,.04),GRADE-.04,.57);b.prism('limestone',pierRing(side),.57,FORM.finTop,'#ffffff',2.85);
-    bx('limestone',side*(FORM.finX+.09),9.13,8.87,1.47,.86,1.61);
+  for (const side of [-1, 1]) {
+    b.prism('baseStone', pierRing(side, 0.04), GRADE - 0.04, 0.57);
+    b.prism('limestone', pierRing(side), 0.57, FORM.finTop, '#ffffff', 2.85);
+    bx('limestone', side * (FORM.finX + 0.09), 9.13, 8.87, 1.47, 0.86, 1.61);
   }
-  plate('limestone',-1.53,1.53,7.97,9.32,4.45,.74);plate('limestone',-1.54,1.54,7.97,9.36,8.63,.54);
+  plate('limestone', -1.53, 1.53, 7.97, 9.32, 4.45, 0.74);
+  plate('limestone', -1.54, 1.54, 7.97, 9.36, 8.63, 0.54);
   // Upper solid parapet with a slim coping; the two woven pennants hang inside the void.
-  plate('limestone',-1.54,1.54,8.97,9.34,4.85,.075);
-  for(const [x,cs] of [[-.64,['#336e57','#eee4cf','#b64d46']],[.58,['#37476f','#404e7b','#37476f']]]){
-    bx('ink',x,5.46,9.08,.04,1.20,.04,'#8f897a');for(let i=0;i<3;i++)bx('ink',x+.075+i*.13,5.74-i*.028,9.075-i*.024,.135,.43,.029,cs[i]);
+  plate('limestone', -1.54, 1.54, 8.97, 9.34, 4.85, 0.075);
+  for (const [x, cs] of [
+    [-0.64, ['#336e57', '#eee4cf', '#b64d46']],
+    [0.58, ['#37476f', '#404e7b', '#37476f']],
+  ]) {
+    bx('ink', x, 5.46, 9.08, 0.04, 1.2, 0.04, '#8f897a');
+    for (let i = 0; i < 3; i++)
+      bx(
+        'ink',
+        x + 0.075 + i * 0.13,
+        5.74 - i * 0.028,
+        9.075 - i * 0.024,
+        0.135,
+        0.43,
+        0.029,
+        cs[i],
+      );
   }
-  bx('ink',0,3.29,8.224,2.48,.46,.096,'#574e4c');sign.plate('LICEO CLASSICO|ALFREDO CASARDI',0,3.29,8.281,2.26,.385,0,'#e6dfca','#40424c');
-  plate('baseStone',-PODIUM.half,PODIUM.half,7.99,PODIUM.topZ, (GRADE-.02)/2,-GRADE+.02);
-  for(let i=0;i<PODIUM.steps;i++){const top=GRADE+(i+1)*(-GRADE)/PODIUM.steps,near=PODIUM.topZ+(PODIUM.steps-i)*PODIUM.run;plate('baseStone',-PODIUM.half,PODIUM.half,near-PODIUM.run,near,(GRADE-.02+top)/2,top-GRADE+.02);plate('limestone',-PODIUM.half,PODIUM.half,near-.075,near+.004,top+.004,.009,'#c6c0ae')}
+  bx('ink', 0, 3.29, 8.224, 2.48, 0.46, 0.096, '#574e4c');
+  sign.plate(
+    'LICEO CLASSICO|ALFREDO CASARDI',
+    0,
+    3.29,
+    8.281,
+    2.26,
+    0.385,
+    0,
+    '#e6dfca',
+    '#40424c',
+  );
+  plate(
+    'baseStone',
+    -PODIUM.half,
+    PODIUM.half,
+    7.99,
+    PODIUM.topZ,
+    (GRADE - 0.02) / 2,
+    -GRADE + 0.02,
+  );
+  for (let i = 0; i < PODIUM.steps; i++) {
+    const top = GRADE + ((i + 1) * -GRADE) / PODIUM.steps,
+      near = PODIUM.topZ + (PODIUM.steps - i) * PODIUM.run;
+    plate(
+      'baseStone',
+      -PODIUM.half,
+      PODIUM.half,
+      near - PODIUM.run,
+      near,
+      (GRADE - 0.02 + top) / 2,
+      top - GRADE + 0.02,
+    );
+    plate(
+      'limestone',
+      -PODIUM.half,
+      PODIUM.half,
+      near - 0.075,
+      near + 0.004,
+      top + 0.004,
+      0.009,
+      '#c6c0ae',
+    );
+  }
   const mid = (ST.start + ST.end) / 2,
     run = (ST.start - ST.end) / ST.steps;
   for (let i = 0; i < ST.steps; i++) {

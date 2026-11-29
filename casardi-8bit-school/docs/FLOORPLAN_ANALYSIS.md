@@ -1,5 +1,7 @@
 # Analisi spaziale: che cosa rappresentano queste quote
 
+> Documento di **edizione R1**, conservato come storico. Per gli esterni, le quote e il collaudo R2: [matrice aggiornata](../EXTERIOR_ARCHITECTURE_MATRIX.md) e [report R2](exterior/COLLAUDO.md).
+
 **Non è un rilievo della scuola.** Nessuna pianta reale è stata misurata, rettificata o georeferenziata. Non esiste una trasformazione pianta/foto → coordinate di gioco. La struttura è stata progettata come mostra a due livelli con una singola scala in asse. Il collegamento con la sede storica riguarda solo motivi del **prospetto pubblico** (EVD-1936). Le classi, gli arredi e i percorsi reali non si deducono da questi dati.
 
 ## Riferimento dell’allestimento

@@ -1,10 +1,75 @@
 // Co-ordinates of the EXHIBITION only. No map, GIS transform or observed campus dimensions.
-const rows={
- F:[['Figura intera e peso del corpo mediano',[0,4.12,27.8],[0,4.4,7.8]],['Tre quarti: ritorno e due risalti',[17.2,3.68,23.6],[.8,4.52,6.3]],['Tre quarti opposto: salto tra corona centrale e ali',[-16.3,4.65,21.3],[-.55,4.7,7.3]],['Composizione verticale delle campate',[8.85,4.28,14.4],[8.75,4.42,7.95]],['Ombra delle lame sul fondo del portale',[-3.92,2.3,13.65],[.3,5.65,8.5]],['Fascia terminale in scorcio',[11.9,8.73,13.3],[3.2,8.12,8.0]],['Zoccolo unico visto in diagonale',[-11.65,1.17,12.05],[-8.75,.72,7.98]],['Targa e sottosquadro della porta',[.18,2.81,11.8],[0,3.36,8.05]]],
- L:[['Ritorno destro dal fronte',[16.7,4.33,8.21],[12.97,4.25,.2]],['Ritmo laterale alto',[18.8,6.11,-1.73],[12.93,6.1,-.17]],['Soglia inferiore di un vetro',[15.95,1.76,-4.12],[12.94,1.18,-5.42]],['Spigolo destro verso la chiusura del fondale',[16.18,3.05,-10.37],[12.46,3.52,-6.26]],['Fianco opposto: rapporto con il terreno',[-19.6,2.23,6.4],[-12.84,2.12,.7]],['Porzione centrale del fianco sinistro',[-17.07,3.62,-.81],[-12.86,4.17,-1.78]],['Taglio di luce sul serramento alto',[-15.84,6.52,4.77],[-12.95,6.43,5.66]],['Incontro laterale tra muro e parapetto',[-15.6,8.91,-4.42],[-12.67,8.17,-.7]]],
- R:[['Chiusura posteriore per intero',[.4,3.83,-22.54],[0,3.86,-7.8]],['Angolo posteriore sinistro',[-15.8,4.86,-15.4],[-6.75,4.25,-7.6]],['Angolo posteriore destro',[15.43,4.52,-14.56],[5.35,4.02,-7.7]],['Regione centrale: differenza rispetto al portale',[.6,4.80,-14.94],[.0,4.45,-8.02]],['Incontro a terra al retro',[4.52,.88,-10.94],[3.6,.53,-7.95]],['Vetri e corpo della mostra a sinistra',[-8.85,2.52,-11.74],[-8.72,2.33,-7.91]],['Coronamento posteriore di tre quarti',[9.82,8.81,-12.3],[1.86,8.13,-7.94]],['Giardino delle stampe e parete espositiva',[.74,2.1,-19.45],[1.85,2.48,-9.32]]],
- A:[['Sagoma dall’alto lato fronte destro',[16.54,16.18,23.32],[.4,4.05,1]],['Differenza di altezze dall’alto sinistro',[-10.7,13.25,18.8],[-.4,6.35,6.46]],['Ritorno del coronamento dal retro',[17.93,13.91,-14.7],[3.78,6.56,-3.61]],['Campitura del tetto e chiusura posteriore',[-8.9,16.52,-18.3],[-.45,6.83,-2.62]],['Connessione del blocco mediano con la copertura',[2.25,14.86,12.77],[.32,8.27,6.35]],['Profilo generale da quota obliqua laterale',[-23.0,11.26,4.11],[-1.42,4.61,.56]]],
- I:[['Portone chiuso e telaio in ombra',[.71,1.64,12.47],[0,1.8,8.05]],['Apertura a metà corsa tra i risalti',[1.28,1.77,10.84],[-.47,1.46,7.47],{'d-fronte':.48}],['Passaggio libero con anta a fine corsa',[-.44,1.58,9.24],[.15,1.55,4.43],{'d-fronte':1}],['Soglia continua verso la piazza',[.53,1.57,6.39],[.0,1.43,13.4],{'d-fronte':1}],['Vista bassa ortogonale al podio',[3.74,1.04,14.7],[1.3,.54,8.58]]],
- P:[['Partenza giocabile al centro della piazza',[0,1.52,14.30],[0,2.18,8.0]],['Passaggio laterale a quota visitatore',[-14.63,1.52,3.7],[-14.86,1.56,-6.2]],['Cambio di direzione al giardino',[14.58,1.52,-10.52],[5.15,1.42,-11.7]],['Sinistra del portale: profondità corporea',[-4.76,1.52,10.93],[-1.83,1.7,8.52]],['Ritorno dalla passeggiata verso il fronte',[10.49,1.52,17.52],[.3,2.65,8.0]]]
+const rows = {
+  F: [
+    ['Figura intera e peso del corpo mediano', [0, 4.12, 27.8], [0, 4.4, 7.8]],
+    ['Tre quarti: ritorno e due risalti', [17.2, 3.68, 23.6], [0.8, 4.52, 6.3]],
+    ['Tre quarti opposto: salto tra corona centrale e ali', [-16.3, 4.65, 21.3], [-0.55, 4.7, 7.3]],
+    ['Composizione verticale delle campate', [8.85, 4.28, 14.4], [8.75, 4.42, 7.95]],
+    ['Ombra delle lame sul fondo del portale', [-3.92, 2.3, 13.65], [0.3, 5.65, 8.5]],
+    ['Fascia terminale in scorcio', [11.9, 8.73, 13.3], [3.2, 8.12, 8.0]],
+    ['Zoccolo unico visto in diagonale', [-11.65, 1.17, 12.05], [-8.75, 0.72, 7.98]],
+    ['Targa e sottosquadro della porta', [0.18, 2.81, 11.8], [0, 3.36, 8.05]],
+  ],
+  L: [
+    ['Ritorno destro dal fronte', [16.7, 4.33, 8.21], [12.97, 4.25, 0.2]],
+    ['Ritmo laterale alto', [18.8, 6.11, -1.73], [12.93, 6.1, -0.17]],
+    ['Soglia inferiore di un vetro', [15.95, 1.76, -4.12], [12.94, 1.18, -5.42]],
+    ['Spigolo destro verso la chiusura del fondale', [16.18, 3.05, -10.37], [12.46, 3.52, -6.26]],
+    ['Fianco opposto: rapporto con il terreno', [-19.6, 2.23, 6.4], [-12.84, 2.12, 0.7]],
+    ['Porzione centrale del fianco sinistro', [-17.07, 3.62, -0.81], [-12.86, 4.17, -1.78]],
+    ['Taglio di luce sul serramento alto', [-15.84, 6.52, 4.77], [-12.95, 6.43, 5.66]],
+    ['Incontro laterale tra muro e parapetto', [-15.6, 8.91, -4.42], [-12.67, 8.17, -0.7]],
+  ],
+  R: [
+    ['Chiusura posteriore per intero', [0.4, 3.83, -22.54], [0, 3.86, -7.8]],
+    ['Angolo posteriore sinistro', [-15.8, 4.86, -15.4], [-6.75, 4.25, -7.6]],
+    ['Angolo posteriore destro', [15.43, 4.52, -14.56], [5.35, 4.02, -7.7]],
+    ['Regione centrale: differenza rispetto al portale', [0.6, 4.8, -14.94], [0.0, 4.45, -8.02]],
+    ['Incontro a terra al retro', [4.52, 0.88, -10.94], [3.6, 0.53, -7.95]],
+    ['Vetri e corpo della mostra a sinistra', [-8.85, 2.52, -11.74], [-8.72, 2.33, -7.91]],
+    ['Coronamento posteriore di tre quarti', [9.82, 8.81, -12.3], [1.86, 8.13, -7.94]],
+    ['Giardino delle stampe e parete espositiva', [0.74, 2.1, -19.45], [1.85, 2.48, -9.32]],
+  ],
+  A: [
+    ['Sagoma dall’alto lato fronte destro', [16.54, 16.18, 23.32], [0.4, 4.05, 1]],
+    ['Differenza di altezze dall’alto sinistro', [-10.7, 13.25, 18.8], [-0.4, 6.35, 6.46]],
+    ['Ritorno del coronamento dal retro', [17.93, 13.91, -14.7], [3.78, 6.56, -3.61]],
+    ['Campitura del tetto e chiusura posteriore', [-8.9, 16.52, -18.3], [-0.45, 6.83, -2.62]],
+    ['Connessione del blocco mediano con la copertura', [2.25, 14.86, 12.77], [0.32, 8.27, 6.35]],
+    ['Profilo generale da quota obliqua laterale', [-23.0, 11.26, 4.11], [-1.42, 4.61, 0.56]],
+  ],
+  I: [
+    ['Portone chiuso e telaio in ombra', [0.71, 1.64, 12.47], [0, 1.8, 8.05]],
+    [
+      'Apertura a metà corsa tra i risalti',
+      [1.28, 1.77, 10.84],
+      [-0.47, 1.46, 7.47],
+      { 'd-fronte': 0.48 },
+    ],
+    [
+      'Passaggio libero con anta a fine corsa',
+      [-0.44, 1.58, 9.24],
+      [0.15, 1.55, 4.43],
+      { 'd-fronte': 1 },
+    ],
+    ['Soglia continua verso la piazza', [0.53, 1.57, 6.39], [0.0, 1.43, 13.4], { 'd-fronte': 1 }],
+    ['Vista bassa ortogonale al podio', [3.74, 1.04, 14.7], [1.3, 0.54, 8.58]],
+  ],
+  P: [
+    ['Partenza giocabile al centro della piazza', [0, 1.52, 14.3], [0, 2.18, 8.0]],
+    ['Passaggio laterale a quota visitatore', [-14.63, 1.52, 3.7], [-14.86, 1.56, -6.2]],
+    ['Cambio di direzione al giardino', [14.58, 1.52, -10.52], [5.15, 1.42, -11.7]],
+    ['Sinistra del portale: profondità corporea', [-4.76, 1.52, 10.93], [-1.83, 1.7, 8.52]],
+    ['Ritorno dalla passeggiata verso il fronte', [10.49, 1.52, 17.52], [0.3, 2.65, 8.0]],
+  ],
 };
-export const exteriorViews=Object.entries(rows).flatMap(([group,v])=>v.map(([goal,pos,to,states={}],i)=>({id:group+String(i+1).padStart(2,'0'),group,goal,pos,to,states})));
+export const exteriorViews = Object.entries(rows).flatMap(([group, v]) =>
+  v.map(([goal, pos, to, states = {}], i) => ({
+    id: group + String(i + 1).padStart(2, '0'),
+    group,
+    goal,
+    pos,
+    to,
+    states,
+  })),
+);

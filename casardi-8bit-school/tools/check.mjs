@@ -24,6 +24,7 @@ for (const f of files) execFileSync(process.execPath, ['--check', f]);
 for (const f of [
   'src/assets/archivio.jpg',
   'src/assets/cartolina.png',
+  'src/assets/prospetto-r2.webp',
   'docs/licenze/Three-MIT.txt',
   'docs/licenze/Space-Mono-OFL.txt',
   'docs/licenze/Press-Start-2P-OFL.txt',

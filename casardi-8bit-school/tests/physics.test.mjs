@@ -15,7 +15,7 @@ test('swept axis movement cannot tunnel through facade, even with a very large d
   const s = createSimulation();
   s.p.x = 3;
   s.move(0, -42);
-  assert(s.p.z >= 8.4 && s.p.z < 8.55);
+  assert(s.p.z >= 8.61 && s.p.z < 8.76);
 });
 test('closed gate blocks, rotating leaf clears the middle, gate can be walked through', () => {
   const s = createSimulation();
@@ -76,6 +76,43 @@ test('closing leaf avoids a visitor in its sweep and does not force displacement
   assert(d.target === 1);
 });
 
-test('R2: stepped front is closed at shoulders, but the forecourt notch is outdoors',async()=>{const {FORM,frontAt}=await import('../src/world/envelope.js');const s=createSimulation();assert(frontAt(0)>frontAt(-8));assert.equal(where({x:8,z:7.59,y:0}).id,'esterno');assert.equal(where({x:8,z:6.20,y:0}).id,'umane');Object.assign(s.p,{x:7,z:10,y:-.30});s.move(0,-5);assert(s.p.z>FORM.wingFront+.38&&s.p.z<FORM.wingFront+.75);Object.assign(s.p,{x:6,z:7.5,y:-.30});s.move(-3,0);assert(s.p.x>FORM.centerHalf+.33);});
-test('R2: two solid rounded piers leave the central virtual door free on both levels',async()=>{const {FORM,pierRing}=await import('../src/world/envelope.js');let s=createSimulation();for(const side of [-1,1]){const ring=pierRing(side);assert(ring.length>10);assert(s.blocked(side*FORM.finX,FORM.finArcZ+.26,0));assert(s.blocked(side*FORM.finX,FORM.finArcZ+.26,4.2));assert(!s.blocked(side*(FORM.finX+.90),FORM.finArcZ+.68,0));}assert(!s.blocked(0,9.1,0));assert(s.blocked(0,8.02,0));});
-test('R2: walk up the virtual podium to zero and back to the display grade with no jump',async()=>{const {GRADE,PODIUM}=await import('../src/world/envelope.js');const s=createSimulation();Object.assign(s.p,{x:0,z:PODIUM.topZ+PODIUM.run*PODIUM.steps+.25,y:GRADE});let prev=s.p.y;for(let i=0;i<48;i++){s.move(0,-.043);assert(s.p.y>=prev-1e-8&&s.p.y-prev<.014);prev=s.p.y}assert.equal(s.p.y,0);for(let i=0;i<48;i++)s.move(0,.043);assert.equal(s.p.y,GRADE)});
+test('R2: stepped front is closed at shoulders, but the forecourt notch is outdoors', async () => {
+  const { FORM, frontAt } = await import('../src/world/envelope.js');
+  const s = createSimulation();
+  assert(frontAt(0) > frontAt(-8));
+  assert.equal(where({ x: 8, z: 7.59, y: 0 }).id, 'esterno');
+  assert.equal(where({ x: 8, z: 6.2, y: 0 }).id, 'umane');
+  Object.assign(s.p, { x: 7, z: 10, y: -0.3 });
+  s.move(0, -5);
+  assert(s.p.z > FORM.wingFront + 0.38 && s.p.z < FORM.wingFront + 0.75);
+  Object.assign(s.p, { x: 6, z: 7.5, y: -0.3 });
+  s.move(-3, 0);
+  assert(s.p.x > FORM.centerHalf + 0.33);
+});
+test('R2: two solid rounded piers leave the central virtual door free on both levels', async () => {
+  const { FORM, pierRing } = await import('../src/world/envelope.js');
+  let s = createSimulation();
+  for (const side of [-1, 1]) {
+    const ring = pierRing(side);
+    assert(ring.length > 10);
+    assert(s.blocked(side * FORM.finX, FORM.finArcZ + 0.26, 0));
+    assert(s.blocked(side * FORM.finX, FORM.finArcZ + 0.26, 4.2));
+    assert(!s.blocked(side * (FORM.finX + 0.9), FORM.finArcZ + 0.68, 0));
+  }
+  assert(!s.blocked(0, 9.1, 0));
+  assert(s.blocked(0, 8.02, 0));
+});
+test('R2: walk up the virtual podium to zero and back to the display grade with no jump', async () => {
+  const { GRADE, PODIUM } = await import('../src/world/envelope.js');
+  const s = createSimulation();
+  Object.assign(s.p, { x: 0, z: PODIUM.topZ + PODIUM.run * PODIUM.steps + 0.25, y: GRADE });
+  let prev = s.p.y;
+  for (let i = 0; i < 48; i++) {
+    s.move(0, -0.043);
+    assert(s.p.y >= prev - 1e-8 && s.p.y - prev < 0.014);
+    prev = s.p.y;
+  }
+  assert.equal(s.p.y, 0);
+  for (let i = 0; i < 48; i++) s.move(0, 0.043);
+  assert.equal(s.p.y, GRADE);
+});

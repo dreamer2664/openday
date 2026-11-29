@@ -1,0 +1,1171 @@
+{
+ "phase": "finitura",
+ "browser": "156.0.8078.114",
+ "headed": true,
+ "walk": [
+  {
+   "x": 6.153850165715451e-16,
+   "z": 19.32499999999996,
+   "y": -0.3
+  },
+  {
+   "x": 21.216651942322443,
+   "z": 19.349996055539464,
+   "y": -0.3
+  },
+  {
+   "x": 21.22000057812926,
+   "z": -19.286670466014574,
+   "y": -0.3
+  },
+  {
+   "x": -21.269165564459545,
+   "z": -19.279996989799464,
+   "y": -0.3
+  },
+  {
+   "x": -21.24999669332148,
+   "z": 19.35666492172537,
+   "y": -0.3
+  },
+  {
+   "x": 0.022502260367240998,
+   "z": 19.349992942313428,
+   "y": -0.3
+  },
+  {
+   "x": 0.00011158831862658782,
+   "z": 14.325042827356498,
+   "y": -0.3
+  }
+ ],
+ "errors": [],
+ "frames": [
+  {
+   "id": "F01",
+   "group": "F",
+   "goal": "Figura intera e peso del corpo mediano",
+   "pos": [
+    0,
+    4.12,
+    27.8
+   ],
+   "to": [
+    0,
+    4.4,
+    7.8
+   ],
+   "states": {},
+   "rotationYXZ": [
+    0.01399908544088309,
+    0,
+    0
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 29028,
+   "calls": 79,
+   "sha256": "ab8d82730ba5cf323bf693346e4caee4efb563286e53f0430da2528bc9995bdd"
+  },
+  {
+   "id": "F02",
+   "group": "F",
+   "goal": "Tre quarti: ritorno e due risalti",
+   "pos": [
+    17.2,
+    3.68,
+    23.6
+   ],
+   "to": [
+    0.8,
+    4.52,
+    6.3
+   ],
+   "states": {},
+   "rotationYXZ": [
+    0.03522328891303287,
+    0.7586982783921826,
+    0
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 29028,
+   "calls": 79,
+   "sha256": "c8ab2eb2e9db1b68756c086e5119c39b92631fb0058e597d18b7e23adb8ba262"
+  },
+  {
+   "id": "F03",
+   "group": "F",
+   "goal": "Tre quarti opposto: salto tra corona centrale e ali",
+   "pos": [
+    -16.3,
+    4.65,
+    21.3
+   ],
+   "to": [
+    -0.55,
+    4.7,
+    7.3
+   ],
+   "states": {},
+   "rotationYXZ": [
+    0.0023727235431446505,
+    -0.8441539861131709,
+    0
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 29028,
+   "calls": 79,
+   "sha256": "41a92953db5c4369d38cc5f7c52702e5e4f69831cdb2d3595bd628122342f567"
+  },
+  {
+   "id": "F04",
+   "group": "F",
+   "goal": "Composizione verticale delle campate",
+   "pos": [
+    8.85,
+    4.28,
+    14.4
+   ],
+   "to": [
+    8.75,
+    4.42,
+    7.95
+   ],
+   "states": {},
+   "rotationYXZ": [
+    0.021699411689360425,
+    0.01550263392501637,
+    -5.422287393570462e-20
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 28372,
+   "calls": 67,
+   "sha256": "4fc59377e5a299bf6e01aabbb755b1efdd6dbf0662c8c7545c0fbb5de0bcffe0"
+  },
+  {
+   "id": "F05",
+   "group": "F",
+   "goal": "Ombra delle lame sul fondo del portale",
+   "pos": [
+    -3.92,
+    2.3,
+    13.65
+   ],
+   "to": [
+    0.3,
+    5.65,
+    8.5
+   ],
+   "states": {},
+   "rotationYXZ": [
+    0.4661589371156199,
+    -0.6864692339035622,
+    0
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 28300,
+   "calls": 66,
+   "sha256": "adafc53e3dc691ccff12a71c0e7695a2bcc59ec7042d2797d84f8e88fefe3af3"
+  },
+  {
+   "id": "F06",
+   "group": "F",
+   "goal": "Fascia terminale in scorcio",
+   "pos": [
+    11.9,
+    8.73,
+    13.3
+   ],
+   "to": [
+    3.2,
+    8.12,
+    8
+   ],
+   "states": {},
+   "rotationYXZ": [
+    -0.059807377123958214,
+    1.0236429215761933,
+    3.475661184403812e-18
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 29028,
+   "calls": 79,
+   "sha256": "0ffc82a649761df8bc8939b6252fc3c5aa08e1a5721f57906a6a403413c72dad"
+  },
+  {
+   "id": "F07",
+   "group": "F",
+   "goal": "Zoccolo unico visto in diagonale",
+   "pos": [
+    -11.65,
+    1.17,
+    12.05
+   ],
+   "to": [
+    -8.75,
+    0.72,
+    7.98
+   ],
+   "states": {},
+   "rotationYXZ": [
+    -0.089803024766768,
+    -0.6190864253302317,
+    0
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 29028,
+   "calls": 79,
+   "sha256": "46af0f653b7e9ecd989801c74c074b54870b364d2bda3834020ffe4d4c6ad739"
+  },
+  {
+   "id": "F08",
+   "group": "F",
+   "goal": "Targa e sottosquadro della porta",
+   "pos": [
+    0.18,
+    2.81,
+    11.8
+   ],
+   "to": [
+    0,
+    3.36,
+    8.05
+   ],
+   "states": {},
+   "rotationYXZ": [
+    0.14546325982180627,
+    0.0479631868770767,
+    1.7532396819263162e-18
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 28688,
+   "calls": 75,
+   "sha256": "8f255f28d4176e85ca881ae012419bfe0634492d415a906f17df858dcd1b99dd"
+  },
+  {
+   "id": "L01",
+   "group": "L",
+   "goal": "Ritorno destro dal fronte",
+   "pos": [
+    16.7,
+    4.33,
+    8.21
+   ],
+   "to": [
+    12.97,
+    4.25,
+    0.2
+   ],
+   "states": {},
+   "rotationYXZ": [
+    -0.009053733078916631,
+    0.43580670327672966,
+    -2.1684932201481704e-19
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 28006,
+   "calls": 62,
+   "sha256": "f67a60860d0cc36e03c85b855f1b6a642dcc41d0edd8730f99bd0de0fe1f90fb"
+  },
+  {
+   "id": "L02",
+   "group": "L",
+   "goal": "Ritmo laterale alto",
+   "pos": [
+    18.8,
+    6.11,
+    -1.73
+   ],
+   "to": [
+    12.93,
+    6.1,
+    -0.17
+   ],
+   "states": {},
+   "rotationYXZ": [
+    -0.0016464264589469925,
+    1.830550272463081,
+    0
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 29024,
+   "calls": 77,
+   "sha256": "bb9bf82bbad47217e985baecdc63eb361a8ae579c42857ed8fe37f6f0048359b"
+  },
+  {
+   "id": "L03",
+   "group": "L",
+   "goal": "Soglia inferiore di un vetro",
+   "pos": [
+    15.95,
+    1.76,
+    -4.12
+   ],
+   "to": [
+    12.94,
+    1.18,
+    -5.42
+   ],
+   "states": {},
+   "rotationYXZ": [
+    -0.1750862054319901,
+    1.1631011838166734,
+    0
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 28518,
+   "calls": 62,
+   "sha256": "5e1faa90d8a66581e8ba71a3773f1387eeb22c965ffa02e8aeebc03534bac57a"
+  },
+  {
+   "id": "L04",
+   "group": "L",
+   "goal": "Spigolo destro verso la chiusura del fondale",
+   "pos": [
+    16.18,
+    3.05,
+    -10.37
+   ],
+   "to": [
+    12.46,
+    3.52,
+    -6.26
+   ],
+   "states": {},
+   "rotationYXZ": [
+    0.08458155381823357,
+    2.4059617909424116,
+    -3.481894332898651e-18
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 29020,
+   "calls": 75,
+   "sha256": "dd25ef0f2aaa5e3714744231c29ba553082cb5a179ce9366e782a78c38d60491"
+  },
+  {
+   "id": "L05",
+   "group": "L",
+   "goal": "Fianco opposto: rapporto con il terreno",
+   "pos": [
+    -19.6,
+    2.23,
+    6.4
+   ],
+   "to": [
+    -12.84,
+    2.12,
+    0.7
+   ],
+   "states": {},
+   "rotationYXZ": [
+    -0.012439454679753263,
+    -0.870266050496524,
+    -1.734857700214628e-18
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 29028,
+   "calls": 79,
+   "sha256": "b39d9ffe2fc103ca1958e1727ac4bcac271861db2fed5e8d9014d66cc4566142"
+  },
+  {
+   "id": "L06",
+   "group": "L",
+   "goal": "Porzione centrale del fianco sinistro",
+   "pos": [
+    -17.07,
+    3.62,
+    -0.81
+   ],
+   "to": [
+    -12.86,
+    4.17,
+    -1.78
+   ],
+   "states": {},
+   "rotationYXZ": [
+    0.12662481748847765,
+    -1.344344459990098,
+    -2.0984689671713378e-17
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 28728,
+   "calls": 76,
+   "sha256": "07edf6c13acf66d3deaf16999fd19cbfd24ece749519564fed04961a00bf84c6"
+  },
+  {
+   "id": "L07",
+   "group": "L",
+   "goal": "Taglio di luce sul serramento alto",
+   "pos": [
+    -15.84,
+    6.52,
+    4.77
+   ],
+   "to": [
+    -12.95,
+    6.43,
+    5.66
+   ],
+   "states": {},
+   "rotationYXZ": [
+    -0.02975373336015082,
+    -1.8695383899104454,
+    1.7354916213506657e-18
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 28612,
+   "calls": 64,
+   "sha256": "e6ba4afa6ff22c09779196ca817eda6295b5afd8435bdf9aaeeb1478e2a0f6db"
+  },
+  {
+   "id": "L08",
+   "group": "L",
+   "goal": "Incontro laterale tra muro e parapetto",
+   "pos": [
+    -15.6,
+    8.91,
+    -4.42
+   ],
+   "to": [
+    -12.67,
+    8.17,
+    -0.7
+   ],
+   "states": {},
+   "rotationYXZ": [
+    -0.1550184935127256,
+    -2.4744373178462467,
+    7.023110297962981e-18
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 29014,
+   "calls": 72,
+   "sha256": "31fbc51c6f8b3e3926a38beeeb5ed5c242221b3db16354d3df06aacc8515ca2d"
+  },
+  {
+   "id": "R01",
+   "group": "R",
+   "goal": "Chiusura posteriore per intero",
+   "pos": [
+    0.4,
+    3.83,
+    -22.54
+   ],
+   "to": [
+    0,
+    3.86,
+    -7.8
+   ],
+   "states": {},
+   "rotationYXZ": [
+    0.0020345263523573825,
+    3.114462269997167,
+    3.3881388012719805e-21
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 29028,
+   "calls": 79,
+   "sha256": "0653f0d4cddf3e6c9a2271991dbbe66a0895a56c5a399783ebbe55f34f7227fc"
+  },
+  {
+   "id": "R02",
+   "group": "R",
+   "goal": "Angolo posteriore sinistro",
+   "pos": [
+    -15.8,
+    4.86,
+    -15.4
+   ],
+   "to": [
+    -6.75,
+    4.25,
+    -7.6
+   ],
+   "states": {},
+   "rotationYXZ": [
+    -0.051012456736151644,
+    -2.2821461509718275,
+    3.473966071962607e-18
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 29028,
+   "calls": 79,
+   "sha256": "418010eb81cfff17a8a266bace733fcac377e8ea2abe47a45ffaab5fcc7fb9d2"
+  },
+  {
+   "id": "R03",
+   "group": "R",
+   "goal": "Angolo posteriore destro",
+   "pos": [
+    15.43,
+    4.52,
+    -14.56
+   ],
+   "to": [
+    5.35,
+    4.02,
+    -7.7
+   ],
+   "states": {},
+   "rotationYXZ": [
+    -0.04098462007964324,
+    2.168352779780061,
+    3.472362875569779e-18
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 29028,
+   "calls": 79,
+   "sha256": "53a82786abcac23a380bd6129feb6e1b0ca01e026c9bf7574af6c2c8070cb3c1"
+  },
+  {
+   "id": "R04",
+   "group": "R",
+   "goal": "Regione centrale: differenza rispetto al portale",
+   "pos": [
+    0.6,
+    4.8,
+    -14.94
+   ],
+   "to": [
+    0,
+    4.45,
+    -8.02
+   ],
+   "states": {},
+   "rotationYXZ": [
+    -0.05034640052776379,
+    3.0551037536714185,
+    4.342310885636219e-19
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 29020,
+   "calls": 75,
+   "sha256": "d5f6c7af25764dd5f1d1a2f0e7e6da6999f5c8decd8c8f989805f625a2040e3b"
+  },
+  {
+   "id": "R05",
+   "group": "R",
+   "goal": "Incontro a terra al retro",
+   "pos": [
+    4.52,
+    0.88,
+    -10.94
+   ],
+   "to": [
+    3.6,
+    0.53,
+    -7.95
+   ],
+   "states": {},
+   "rotationYXZ": [
+    -0.1114171490960093,
+    2.843093722003614,
+    0
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 29016,
+   "calls": 73,
+   "sha256": "be41ca857aa85f74020d362b8c0cb85b92225f36f7f789320cd69f3f58af827d"
+  },
+  {
+   "id": "R06",
+   "group": "R",
+   "goal": "Vetri e corpo della mostra a sinistra",
+   "pos": [
+    -8.85,
+    2.52,
+    -11.74
+   ],
+   "to": [
+    -8.72,
+    2.33,
+    -7.91
+   ],
+   "states": {},
+   "rotationYXZ": [
+    -0.04953923776931245,
+    -3.107663120883247,
+    0
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 28848,
+   "calls": 65,
+   "sha256": "012b08185c37b2b047a323f2313310ff2df15b7e1766579f9509f8490120b109"
+  },
+  {
+   "id": "R07",
+   "group": "R",
+   "goal": "Coronamento posteriore di tre quarti",
+   "pos": [
+    9.82,
+    8.81,
+    -12.3
+   ],
+   "to": [
+    1.86,
+    8.13,
+    -7.94
+   ],
+   "states": {},
+   "rotationYXZ": [
+    -0.07478431717729046,
+    2.0719017522544623,
+    0
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 29016,
+   "calls": 73,
+   "sha256": "fc28253d9ecab1cf61b6c5214ae0eb72ab13b7f22ed9c6cabaf501cf51358815"
+  },
+  {
+   "id": "R08",
+   "group": "R",
+   "goal": "Giardino delle stampe e parete espositiva",
+   "pos": [
+    0.74,
+    2.1,
+    -19.45
+   ],
+   "to": [
+    1.85,
+    2.48,
+    -9.32
+   ],
+   "states": {},
+   "rotationYXZ": [
+    0.03727187712452425,
+    -3.0324525530551414,
+    -4.339822766313041e-19
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 29028,
+   "calls": 79,
+   "sha256": "ba0ae5b2675756508f4aa0b795e1287b5fc2c4aa776d47326d9609696eb51ae1"
+  },
+  {
+   "id": "A01",
+   "group": "A",
+   "goal": "Sagoma dall’alto lato fronte destro",
+   "pos": [
+    16.54,
+    16.18,
+    23.32
+   ],
+   "to": [
+    0.4,
+    4.05,
+    1
+   ],
+   "states": {},
+   "rotationYXZ": [
+    -0.4148280173000083,
+    0.6260736794334808,
+    -4.549171360444765e-17
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 29028,
+   "calls": 79,
+   "sha256": "86358d3ea6ac5728e82e395dee9f539a110348dcb0215e640949214b32a281c6"
+  },
+  {
+   "id": "A02",
+   "group": "A",
+   "goal": "Differenza di altezze dall’alto sinistro",
+   "pos": [
+    -10.7,
+    13.25,
+    18.8
+   ],
+   "to": [
+    -0.4,
+    6.35,
+    6.46
+   ],
+   "states": {},
+   "rotationYXZ": [
+    -0.4054828174202392,
+    -0.6955348348939298,
+    0
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 29028,
+   "calls": 79,
+   "sha256": "c10475064bcee0fc27e0f77cc5ecb3f293c2013bb8b2b57a9044597211f7894c"
+  },
+  {
+   "id": "A03",
+   "group": "A",
+   "goal": "Ritorno del coronamento dal retro",
+   "pos": [
+    17.93,
+    13.91,
+    -14.7
+   ],
+   "to": [
+    3.78,
+    6.56,
+    -3.61
+   ],
+   "states": {},
+   "rotationYXZ": [
+    -0.388096632601378,
+    2.2355471574539805,
+    0
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 29028,
+   "calls": 79,
+   "sha256": "d8de6a6e141b141f3efcff2c2d2d4ac4c4c4187eeb17dea977cd7b07a7e6c61c"
+  },
+  {
+   "id": "A04",
+   "group": "A",
+   "goal": "Campitura del tetto e chiusura posteriore",
+   "pos": [
+    -8.9,
+    16.52,
+    -18.3
+   ],
+   "to": [
+    -0.45,
+    6.83,
+    -2.62
+   ],
+   "states": {},
+   "rotationYXZ": [
+    -0.4982384173896177,
+    -2.6473090663482735,
+    1.579847567914027e-17
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 29028,
+   "calls": 79,
+   "sha256": "26b039a776abe6207caf8a7fcae03093e103b176ed6424ae40b4a30a7ea135ec"
+  },
+  {
+   "id": "A05",
+   "group": "A",
+   "goal": "Connessione del blocco mediano con la copertura",
+   "pos": [
+    2.25,
+    14.86,
+    12.77
+   ],
+   "to": [
+    0.32,
+    8.27,
+    6.35
+   ],
+   "states": {},
+   "rotationYXZ": [
+    -0.7768359577072624,
+    0.2920283046313892,
+    -1.9460248443813575e-17
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 29028,
+   "calls": 79,
+   "sha256": "fbca93f589380485198b12f6fc4f82ef62418c2964c4289f30035b1d3ba3d66e"
+  },
+  {
+   "id": "A06",
+   "group": "A",
+   "goal": "Profilo generale da quota obliqua laterale",
+   "pos": [
+    -23,
+    11.26,
+    4.11
+   ],
+   "to": [
+    -1.42,
+    4.61,
+    0.56
+   ],
+   "states": {},
+   "rotationYXZ": [
+    -0.2951855059674116,
+    -1.4077524346657082,
+    -8.703097382725537e-17
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 29028,
+   "calls": 79,
+   "sha256": "e7b270e2ff8a42904f7cab993514bf548640c5b114f70ac0974fed59db012426"
+  },
+  {
+   "id": "I01",
+   "group": "I",
+   "goal": "Portone chiuso e telaio in ombra",
+   "pos": [
+    0.71,
+    1.64,
+    12.47
+   ],
+   "to": [
+    0,
+    1.8,
+    8.05
+   ],
+   "states": {},
+   "rotationYXZ": [
+    0.03572571127469653,
+    0.1592728728366543,
+    4.339577754330389e-19
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 28728,
+   "calls": 76,
+   "sha256": "357c064f957217a01c04cd22e818ac6bc31594d707187ed1904a68e98436130f"
+  },
+  {
+   "id": "I02",
+   "group": "I",
+   "goal": "Apertura a metà corsa tra i risalti",
+   "pos": [
+    1.28,
+    1.77,
+    10.84
+   ],
+   "to": [
+    -0.47,
+    1.46,
+    7.47
+   ],
+   "states": {
+    "d-fronte": 0.48
+   },
+   "rotationYXZ": [
+    -0.08145656081739072,
+    0.47895854438781815,
+    -3.480989047165231e-18
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 28992,
+   "calls": 72,
+   "sha256": "e6064e5a2876da42691b20e948587027a4bcc4ffe2d3039128d86848f30a6d78"
+  },
+  {
+   "id": "I03",
+   "group": "I",
+   "goal": "Passaggio libero con anta a fine corsa",
+   "pos": [
+    -0.44,
+    1.58,
+    9.24
+   ],
+   "to": [
+    0.15,
+    1.55,
+    4.43
+   ],
+   "states": {
+    "d-fronte": 1
+   },
+   "rotationYXZ": [
+    -0.006190529845389867,
+    -0.1220514409043462,
+    1.0842229475727233e-19
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 28424,
+   "calls": 71,
+   "sha256": "613c2d5e137745db77999c329e63c9665028174ef55d4e9ef7849a9a7e45485a"
+  },
+  {
+   "id": "I04",
+   "group": "I",
+   "goal": "Soglia continua verso la piazza",
+   "pos": [
+    0.53,
+    1.57,
+    6.39
+   ],
+   "to": [
+    0,
+    1.43,
+    13.4
+   ],
+   "states": {
+    "d-fronte": 1
+   },
+   "rotationYXZ": [
+    -0.0199119993071498,
+    3.0661299476946753,
+    0
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 27464,
+   "calls": 21,
+   "sha256": "82d5d5a31b6c289e58af58660fbb2fd5809aa0d361c99929165bf322d0df33a2"
+  },
+  {
+   "id": "I05",
+   "group": "I",
+   "goal": "Vista bassa ortogonale al podio",
+   "pos": [
+    3.74,
+    1.04,
+    14.7
+   ],
+   "to": [
+    1.3,
+    0.54,
+    8.58
+   ],
+   "states": {},
+   "rotationYXZ": [
+    -0.075744908360906,
+    0.3793789818741163,
+    1.7397117066641894e-18
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 29028,
+   "calls": 79,
+   "sha256": "0fae4dec58305e529565313a14acf553cb613f11bf50a547a48a518113aae44d"
+  },
+  {
+   "id": "P01",
+   "group": "P",
+   "goal": "Partenza giocabile al centro della piazza",
+   "pos": [
+    0,
+    1.52,
+    14.3
+   ],
+   "to": [
+    0,
+    2.18,
+    8
+   ],
+   "states": {},
+   "rotationYXZ": [
+    0.10438115295033036,
+    0,
+    0
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 28728,
+   "calls": 76,
+   "sha256": "f320a120b2f333ef32e1b977314c7b6b93308a5bd3cde9ce780329986a23ef9c"
+  },
+  {
+   "id": "P02",
+   "group": "P",
+   "goal": "Passaggio laterale a quota visitatore",
+   "pos": [
+    -14.63,
+    1.52,
+    3.7
+   ],
+   "to": [
+    -14.86,
+    1.56,
+    -6.2
+   ],
+   "states": {},
+   "rotationYXZ": [
+    0.0040392921277124065,
+    0.02322814477417005,
+    -1.3552637717529872e-20
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 27394,
+   "calls": 25,
+   "sha256": "3ad75f632faa618ae584694d5d4f2bb9a00b2519e92db45e5ba1e13497ed0055"
+  },
+  {
+   "id": "P03",
+   "group": "P",
+   "goal": "Cambio di direzione al giardino",
+   "pos": [
+    14.58,
+    1.52,
+    -10.52
+   ],
+   "to": [
+    5.15,
+    1.42,
+    -11.7
+   ],
+   "states": {},
+   "rotationYXZ": [
+    -0.010522004889456753,
+    1.4463108180228257,
+    -8.674097541342904e-19
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 28596,
+   "calls": 63,
+   "sha256": "3b9b0891a6cef18432c1a7fceaca05167ffc4ac1516f7fe4b212980355b20c75"
+  },
+  {
+   "id": "P04",
+   "group": "P",
+   "goal": "Sinistra del portale: profondità corporea",
+   "pos": [
+    -4.76,
+    1.52,
+    10.93
+   ],
+   "to": [
+    -1.83,
+    1.7,
+    8.52
+   ],
+   "states": {},
+   "rotationYXZ": [
+    0.04741014467318106,
+    -0.8824703825540758,
+    0
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 28324,
+   "calls": 67,
+   "sha256": "24d9e2cb8e519f1744a2d1266423f697faade4822f5e4e5ea575940d9ba854cc"
+  },
+  {
+   "id": "P05",
+   "group": "P",
+   "goal": "Ritorno dalla passeggiata verso il fronte",
+   "pos": [
+    10.49,
+    1.52,
+    17.52
+   ],
+   "to": [
+    0.3,
+    2.65,
+    8
+   ],
+   "states": {},
+   "rotationYXZ": [
+    0.08085524324170254,
+    0.8193779763501668,
+    -3.480818803489879e-18
+   ],
+   "px": [
+    640,
+    384
+   ],
+   "triangles": 29028,
+   "calls": 79,
+   "sha256": "8256c1ef2852bfc04e57c9f2137820bba649122c0aa03216c6319fc4c5aa5c1e"
+  }
+ ]
+}

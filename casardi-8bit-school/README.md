@@ -1,8 +1,10 @@
 # CASARDI — 8-BIT SCHOOL
 
+**Edizione R2 · esterni.** [Confronta prima e dopo su 40 viste](docs/exterior/CONFRONTO-ESTERNI.html) · [fonti](EXTERIOR_EVIDENCE.md) · [collaudo corrente](docs/exterior/COLLAUDO.md). La prima tavola del titolo mostra il modello 3D effettivo.
+
 **Un Open Day giocabile per il Liceo Alfredo Casardi di Barletta.** Attraversa il portone, visita due livelli della mostra e rispondi alle tre microattività di Classico, Scienze umane e Musicale. Il quarto ambiente espone una fotografia del 1936. La galleria iniziale permette di confrontarla con la cartolina pixel creata per il gioco.
 
-**Per giocare subito, [scarica e apri `CASARDI-8-BIT-SCHOOL.html`](CASARDI-8-BIT-SCHOOL.html) in un browser recente con WebGL2.** È un solo file da circa 811 KiB: non richiede installazione, server, credenziali o rete. Nella pagina file di GitHub usare il download del file, non la vista del sorgente. Senza WebGL2 restano accessibili cartoline, manuale e schede.
+**Per giocare subito, [scarica e apri `CASARDI-8-BIT-SCHOOL.html`](CASARDI-8-BIT-SCHOOL.html) in un browser recente con WebGL2.** È un solo file da circa 860 KiB: non richiede installazione, server, credenziali o rete. Nella pagina file di GitHub usare il download del file, non la vista del sorgente. Senza WebGL2 restano accessibili cartoline, manuale e schede.
 
 Il fronte prende spunto dalla foto storica. **Le sale, la scala e i percorsi sono scenografici: non riproducono la pianta reale.** La posizione del giocatore e i timbri appartengono solo alla mostra.
 
@@ -20,6 +22,9 @@ Il fronte prende spunto dalla foto storica. **Le sale, la scala e i percorsi son
 Avvicinati al portone fino al suggerimento «Apri», aspetta che il battente si scosti e attraversa il varco. Negli espositori colorati trovi le domande: i timbri si ottengono **nella visita**, non leggendo le anteprime del titolo. Puoi tornare alla sala giochi e riprendere. Per il visitatore successivo: Taccuino → Prepara una nuova visita → conferma. L’audio è facoltativo e spento all’avvio.
 
 ## Materiali per la valutazione
+
+- **R2:** [audit iniziale](EXTERIOR_AUDIT.md) · [matrice](EXTERIOR_ARCHITECTURE_MATRIX.md) · [tre cicli](EXTERIOR_REVISION_LOG.md) · [40 controlli](EXTERIOR_QA.md).
+- Le 120 viste e il walkthrough qui sotto documentano **l’edizione R1**; non sostituiscono i test R2.
 
 - [Atlante interattivo offline: 120 verifiche](docs/ATLANTE-VISIVO.html) · [CSV](docs/qa/CONTROLLI_VISIVI.csv) · [rapporto qualità](docs/MODEL_QUALITY_AUDIT.md)
 - [Walkthrough: dalla piazza al timbro Musicale](docs/qa/visita-musicale.webm) · [test e prestazioni](docs/TEST_REPORT.md)

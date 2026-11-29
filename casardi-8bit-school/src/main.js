@@ -1,6 +1,7 @@
 import './style.css';
 import { guide } from './ui/guide.js';
 import cover from './assets/cartolina.png';
+import playable from './assets/prospetto-r2.webp';
 import archive from './assets/archivio.jpg';
 import { makeWorld } from './world/world.js';
 import { createSimulation } from './game/physics.js';
@@ -40,18 +41,36 @@ const touch = matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints
 stage.classList.toggle('touchMode', touch);
 paintIcons();
 renderStamps(book);
+const plates = [
+  {
+    img: playable,
+    tag: 'MODELLO 3D · R2',
+    name: 'Il prospetto visitabile',
+    alt: 'Fotogramma del gioco: ali arretrate e portale chiaro a due ordini del Casardi',
+  },
+  {
+    img: archive,
+    tag: 'ARCHIVIO · 1936',
+    name: 'Il liceo nella foto storica',
+    alt: 'Fotografia in bianco e nero del prospetto del liceo, datata 1936',
+  },
+  {
+    img: cover,
+    tag: 'PIXEL ART',
+    name: 'La cartolina illustrata',
+    alt: 'Illustrazione del Casardi in pixel art; non è una fotografia né una cattura del gioco',
+  },
+];
 function slide(d = 0) {
-  photoIndex = (photoIndex + d + 2) % 2;
-  const hist = photoIndex === 1;
-  const img = $('#cover');
-  img.src = hist ? archive : cover;
-  img.classList.toggle('historic', hist);
-  img.alt = hist
-    ? 'Fotografia in bianco e nero del fronte storico del liceo, datata 1936'
-    : 'Cartolina artistica del Casardi: pietra color miele e pini sotto un cielo azzurro';
-  $('#slideNum').textContent = `TAV. 0${photoIndex + 1} / 02`;
-  $('#slideTag').textContent = hist ? 'ARCHIVIO · 1936' : 'PIXEL ART';
-  $('#slideName').textContent = hist ? 'Il liceo nella foto storica' : 'Il Casardi in pixel';
+  photoIndex = (photoIndex + d + plates.length) % plates.length;
+  const plate = plates[photoIndex],
+    img = $('#cover');
+  img.src = plate.img;
+  img.alt = plate.alt;
+  img.classList.toggle('historic', photoIndex === 1);
+  $('#slideNum').textContent = `TAV. 0${photoIndex + 1} / 03`;
+  $('#slideTag').textContent = plate.tag;
+  $('#slideName').textContent = plate.name;
 }
 slide();
 $('#prev').onclick = () => slide(-1);
@@ -119,7 +138,7 @@ function credits() {
   dialog(
     'DOSSIER / PROVENIENZA',
     'Note e fonti',
-    `<p>Un Open Day giocabile dedicato al Liceo Alfredo Casardi di Barletta. Il fronte cita una foto storica; sale, scale, giardino e arredi sono un allestimento originale. <b>Non è la pianta della scuola.</b></p><p><a href="https://commons.wikimedia.org/wiki/File:Liceo_Classico_Alfredo_Casardi_Barletta.jpg" target="_blank" rel="noopener noreferrer">Fotografia del 1936</a>: autore sconosciuto, CC0 1.0, Internet Archive / Wikimedia Commons. La prima tavola è un’illustrazione generata e ridotta a 64 colori, non una fotografia.</p><p>Indirizzi: <a href="https://www.liceocasardi.edu.it/wp-old/" target="_blank" rel="noopener noreferrer">archivio del sito del liceo</a>. Rendering: Three.js (MIT). Caratteri: Press Start 2P e Space Mono (OFL). Suoni originali, disattivati all’avvio.</p><button class="solidBtn" data-action="dismiss">Chiudi le note</button>`,
+    `<p>Un Open Day giocabile dedicato al Liceo Alfredo Casardi di Barletta. Il prospetto è stato rielaborato confrontando una foto storica con immagini pubbliche del liceo e della stampa locale. La loggia, le lame in pietra e le campate sono riferimenti architettonici; sale, scale e giardino appartengono alla mostra. <b>Non è la pianta della scuola.</b></p><p><a href="https://commons.wikimedia.org/wiki/File:Liceo_Classico_Alfredo_Casardi_Barletta.jpg" target="_blank" rel="noopener noreferrer">Fotografia del 1936</a>: autore sconosciuto, CC0 1.0, Internet Archive / Wikimedia Commons. La prima tavola è una cattura del modello R2; la seconda è la foto storica; la terza è la cartolina artistica generata in 64 colori. Le immagini contemporanee sono state solo consultate.</p><p>Indirizzi: <a href="https://www.liceocasardi.edu.it/wp-old/" target="_blank" rel="noopener noreferrer">archivio del sito del liceo</a>. Rendering: Three.js (MIT). Caratteri: Press Start 2P e Space Mono (OFL). Suoni originali, disattivati all’avvio.</p><button class="solidBtn" data-action="dismiss">Chiudi le note</button>`,
   );
 }
 function pause() {
@@ -429,6 +448,7 @@ view.addEventListener('webglcontextrestored', () => {
 if (QA)
   window.__visit = {
     ready: () => active(),
+    skinCheck: async () => (await import('./world/geometry-qa.js')).inspectSkin(world.scene),
     freeze(v = true) {
       manual = v;
       lastTime = 0;
