@@ -37,5 +37,14 @@
   {
     "archive": "liceo-casardi-barletta",
     "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "query": "https://archive.org/advancedsearch.php?q=date%3A%5B1900-01-01+TO+1960-12-31%5D+AND+title%3A%28Barletta%29+AND+%28title%3A%28liceo%29+OR+title%3A%28ginnasio%29+OR+title%3A%28Palazzo+degli+Studi%29%29&rows=30&page=1&fl%5B%5D=identifier%2Ctitle%2Cdate&output=json",
+    "date": "2026-11-29",
+    "status": 200
+  },
+  {
+    "indice_storico_1900_1960": 0,
+    "prima_pagina": []
   }
 ]

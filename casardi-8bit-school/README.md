@@ -1,0 +1,63 @@
+# CASARDI — 8-BIT SCHOOL
+
+**Un Open Day giocabile per il Liceo Alfredo Casardi di Barletta.** Attraversa il portone, visita due livelli della mostra e rispondi alle tre microattività di Classico, Scienze umane e Musicale. Il quarto ambiente espone una fotografia del 1936. La galleria iniziale permette di confrontarla con la cartolina pixel creata per il gioco.
+
+**Per giocare subito, [scarica e apri `CASARDI-8-BIT-SCHOOL.html`](CASARDI-8-BIT-SCHOOL.html) in un browser recente con WebGL2.** È un solo file da circa 811 KiB: non richiede installazione, server, credenziali o rete. Nella pagina file di GitHub usare il download del file, non la vista del sorgente. Senza WebGL2 restano accessibili cartoline, manuale e schede.
+
+Il fronte prende spunto dalla foto storica. **Le sale, la scala e i percorsi sono scenografici: non riproducono la pianta reale.** La posizione del giocatore e i timbri appartengono solo alla mostra.
+
+## Comandi
+
+| Azione | Desktop | Touch |
+|---|---|---|
+| Camminare | WASD o frecce, Shift accelera | joystick sinistro |
+| Guardarsi attorno | trascina il mouse; J/L ruotano, I/K alzano e abbassano la vista | trascina un dito nella scena |
+| Porta / leggio / scala | click sull’oggetto vicino o E al mirino | tocco sull’oggetto o tasto A |
+| Schema della mostra | G o bottone mappa | bottone mappa |
+| Taccuino / pausa | T / Esc | pulsanti nell’HUD |
+| Effetti sonori | pulsante Audio o M durante la visita | pulsante Audio |
+
+Avvicinati al portone fino al suggerimento «Apri», aspetta che il battente si scosti e attraversa il varco. Negli espositori colorati trovi le domande: i timbri si ottengono **nella visita**, non leggendo le anteprime del titolo. Puoi tornare alla sala giochi e riprendere. Per il visitatore successivo: Taccuino → Prepara una nuova visita → conferma. L’audio è facoltativo e spento all’avvio.
+
+## Materiali per la valutazione
+
+- [Atlante interattivo offline: 120 verifiche](docs/ATLANTE-VISIVO.html) · [CSV](docs/qa/CONTROLLI_VISIVI.csv) · [rapporto qualità](docs/MODEL_QUALITY_AUDIT.md)
+- [Walkthrough: dalla piazza al timbro Musicale](docs/qa/visita-musicale.webm) · [test e prestazioni](docs/TEST_REPORT.md)
+- [Fonti](docs/RESEARCH_SOURCES.md) · [catalogo](docs/EVIDENCE_CATALOG.csv) · [copertura](docs/EVIDENCE_COVERAGE.md) · [diritti](docs/IMAGE_RIGHTS_AND_ATTRIBUTION.md)
+- [Matrice architettonica](docs/ARCHITECTURAL_FEATURE_MATRIX.md) · [unità e schema del gioco](docs/FLOORPLAN_ANALYSIS.md) · [lacune storiche](docs/REFERENCE_GAPS.md)
+- [Note software](docs/ARCHITECTURE_NOTES.md) · [limiti residui](docs/KNOWN_ISSUES.md) · [diario](docs/WORKLOG.md)
+
+## Avvio e sviluppo dai sorgenti
+
+Branch `casardi-8bit-school-explorer`, cartella autonoma `casardi-8bit-school/`. Non occorre installare le dipendenze del gioco nella root di `openday`. Node 20+ e npm.
+
+```sh
+cd casardi-8bit-school
+npm ci --ignore-scripts
+npm run dev -- --port 4173
+```
+
+Apri la porta esposta dal server. `npm run build` genera `dist/` per un server web statico; `npm run preview -- --port 4173` serve la build invece dei moduli di sviluppo (fermare prima il dev server). `npm run standalone` eseguito **dopo** la build ricrea il singolo HTML. Il dev server non è destinato all’hosting in produzione.
+
+## Riprodurre i controlli
+
+```sh
+npm run check && npm run format:check && npm test
+npx playwright install --with-deps chromium
+npm run test:browser      # avvia da sé il server QA se non è in esecuzione
+npm run build && npm run standalone
+node tools/qa/offline.mjs # file locale, iframe a origine opaca, fallback
+```
+
+Con un **dev server** già attivo sulla 4173 (non `vite preview`):
+
+```sh
+npm run qa:visual                         # 120 PNG temporanei in .cache/matrix, SHA, pose
+python3 tools/qa/matrix_sheets.py         # richiede Pillow; controlli raster e tavole per area
+python3 tools/qa/audit.py                 # unisce osservazioni editoriali e fotogrammi, crea atlante/CSV
+node tools/qa/perf.mjs                    # 3 risoluzioni + sala musicale + viewport verticale
+node tools/qa/interface.mjs               # integrazione titolo, HUD e schema
+node tools/qa/walkthrough.mjs             # video opzionale, input continui
+```
+
+`python3 tools/research/catalog.py` aggiorna gli indici culturali con le API pubbliche (senza segreti; richiede rete). I giudizi editoriali in `tools/qa/review.json` non sono dedotti dagli hash: dopo una modifica visiva, rileggere le tavole e aggiornarli prima di rigenerare l’atlante. Le catture di massa non sono versionate come 120 PNG separati.
