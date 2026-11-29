@@ -12,10 +12,10 @@ test('R2: circuito esterno chiuso percorso con W, nessuna porta aperta, ritorno 
   await start(p);
   for (const [x, z] of [
     [0, 19.35],
-    [21.22, 19.35],
-    [21.22, -19.28],
-    [-21.25, -19.28],
-    [-21.25, 19.35],
+    [32.3, 19.35],
+    [32.3, -51.8],
+    [-32.4, -51.8],
+    [-32.4, 19.35],
     [0, 19.35],
     [0, 14.3],
   ]) {
@@ -41,15 +41,15 @@ test('R2: fasce opache vere al raycast, posizioni e normali finite', async ({ pa
   expect(q.nonFinite).toBe(0);
   expect(q.vertices).toBeGreaterThan(4000);
 });
-test('R2: la galleria distingue cattura del modello, documento e illustrazione', async ({
-  page: p,
-}) => {
+test('R3: galleria di corte, documento, prospetto e illustrazione', async ({ page: p }) => {
   await p.goto('/');
-  await expect(p.locator('#slideTag')).toHaveText('MODELLO 3D · R2');
+  await expect(p.locator('#slideTag')).toHaveText('CORTE 3D · R3');
   await p.locator('#next').click();
   await expect(p.locator('#slideTag')).toHaveText('ARCHIVIO · 1936');
   await p.locator('#next').click();
+  await expect(p.locator('#slideName')).toHaveText('Il prospetto visitabile');
+  await p.locator('#next').click();
   await expect(p.locator('#slideName')).toHaveText('La cartolina illustrata');
   await p.locator('#next').click();
-  await expect(p.locator('#slideNum')).toHaveText('TAV. 01 / 03');
+  await expect(p.locator('#slideNum')).toHaveText('TAV. 01 / 04');
 });

@@ -25,6 +25,7 @@ for (const f of [
   'src/assets/archivio.jpg',
   'src/assets/cartolina.png',
   'src/assets/prospetto-r2.webp',
+  'src/assets/corte-r3.webp',
   'docs/licenze/Three-MIT.txt',
   'docs/licenze/Space-Mono-OFL.txt',
   'docs/licenze/Press-Start-2P-OFL.txt',

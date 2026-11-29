@@ -1,3 +1,4 @@
+import { GROUNDPASS, courtPlace, layers } from './corte-data.js';
 import { FORM, frontAt, frontBays, GRADE } from './envelope.js';
 // Spazio espositivo di fantasia: u = unità di gioco, non metri della sede.
 export const H = 4.2,
@@ -84,6 +85,18 @@ export const doors = [
     w: 2.34,
     h: 2.95,
   },
+  {
+    id: 'd-corte',
+    label: 'Corte delle Muse',
+    room: 'corte',
+    floor: 0,
+    x: GROUNDPASS.x,
+    z: B.back,
+    base: 0,
+    swing: 1,
+    w: GROUNDPASS.w,
+    h: GROUNDPASS.h,
+  },
   ...rooms.map((r) => ({
     id: r.doorId,
     room: r.id,
@@ -109,10 +122,12 @@ export const windows = {
   side: [-5.65, -1.9, 2.0, 5.75],
 };
 export function where(p) {
+  const id = courtPlace(p.x, p.y, p.z, H);
+  if (id) return { id, name: layers[id], floor: id === 'terrazza' ? 'LIVELLO 01' : 'CORTE / 00' };
   if (p.x < B.left || p.x > B.right || p.z < B.back || p.z > frontAt(p.x))
     return {
       id: 'esterno',
-      name: p.z < B.back ? 'Giardino delle stampe' : 'Piazza dei pixel',
+      name: p.z < B.back ? 'Passeggiata della mostra' : 'Piazza dei pixel',
       floor: 'ESTERNO',
     };
   if (Math.abs(p.x) < ST.half + 0.03 && p.z < ST.start && p.z > ST.end)

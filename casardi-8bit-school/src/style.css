@@ -1360,3 +1360,72 @@ dialog::backdrop {
     height: 100dvh;
   }
 }
+
+.launch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.courtStart {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #2b4849;
+  border: 2px solid var(--ink);
+  background: #e6e5d4;
+  padding: 10px 12px;
+  font: 700 12px var(--mono);
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: pointer;
+}
+.courtStart i {
+  width: 16px;
+  height: 16px;
+}
+.courtStart[hidden] {
+  display: none;
+}
+.courtStart:hover {
+  background: #d7dcbf;
+}
+.corteKeys {
+  display: flex;
+  gap: 7px;
+}
+.corteKeys button {
+  min-width: 57px;
+  margin-top: 5px;
+}
+.courtGuide {
+  border: 1px solid #a89c8a;
+  border-top: 0;
+  background: #e1e5d7;
+  padding: 9px 10px;
+  font-size: 13px;
+}
+.courtGuide > span:not(.here) {
+  display: block;
+  font-size: 10px;
+}
+.courtNodes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+}
+.courtNodes > span {
+  font-size: 10px;
+  border: 1px solid #839b90;
+  background: #f2f0df;
+  padding: 3px 6px;
+}
+@media (max-width: 540px) {
+  .courtStart {
+    font-size: 10px;
+    min-height: 39px;
+  }
+  .launch {
+    gap: 8px;
+  }
+}

@@ -163,8 +163,8 @@ export function collection(scene, b, sim, sign) {
   }
   // Print garden cartels: freestanding supports with corresponding solid bases.
   for (const [x, z, k, title, col] of [
-    [-3.7, -12.4, 'frame', 'STAMPA', '#b5a3b7'],
-    [4.4, -12.4, 'book', 'CARTA', '#8fae97'],
+    [-9.65, -12.25, 'frame', 'STAMPA', '#b5a3b7'],
+    [9.65, -12.25, 'book', 'CARTA', '#8fae97'],
   ]) {
     bx('wood', x, GRADE + 0.8, z, 0.14, 1.6, 0.14);
     bx('stone', x, GRADE + 0.09, z, 0.68, 0.18, 0.5);

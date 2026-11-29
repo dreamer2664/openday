@@ -1,3 +1,4 @@
+import { GROUNDPASS, UPPERPASS } from './corte-data.js';
 import { perimeterFinish } from './exterior-finish.js';
 import { FORM, strips, outerWalls, pierRing, PODIUM, GRADE } from './envelope.js';
 import * as T from 'three';
@@ -149,8 +150,17 @@ export function shell(scene, b, sim, sign) {
             ? []
             : windows.side;
       const holes = values
-        .filter((m) => m > e.lo && m < e.hi)
+        .filter(
+          (m) =>
+            m > e.lo &&
+            m < e.hi &&
+            !(e.face === 'rear' && l === 0 && Math.abs(m - GROUNDPASS.x) < 1.9),
+        )
         .map((m) => ({ m, w: e.face === 'center' ? 1.16 : e.face === 'wing' ? 1.5 : 1.65 }));
+      if (e.face === 'rear') {
+        const pass = l ? UPPERPASS : GROUNDPASS;
+        holes.push({ m: pass.x, w: pass.w, door: true, h: pass.h });
+      }
       if (e.face === 'center')
         holes.push(l ? { m: 0, w: 2.27 } : { m: 0, w: fd.w, door: true, h: fd.h });
       wall(e.axis, e.plane, e.lo, e.hi, l, holes, true, e.normal, e.face);
@@ -346,7 +356,9 @@ export function shell(scene, b, sim, sign) {
   bx('ink', 0, H + 0.92, ST.start + 0.06, ST.half * 2 + 0.18, 0.12, 0.1, iron);
   for (const x of [-1.25, -0.6, 0, 0.6, 1.25])
     bx('ink', x, H + 0.46, ST.start + 0.06, 0.07, 0.92, 0.07, iron);
-  sign.plate('GALLERIA 01', 0, H + 1.85, -7.79, 3.1, 0.5);
+  sign.plate('BELVEDERE', 0, H + 3.27, -7.76, 2.65, 0.41);
+  sign.plate('CORTE DELLE MUSE', GROUNDPASS.x, 3.25, -7.76, 2.58, 0.41, 0, '#316e70', '#fff0c3');
+  sign.plate('MOSTRA / 00', GROUNDPASS.x, 3.25, -8.26, 2.45, 0.41, Math.PI, '#316e70', '#fff0c3');
   sign.plate('ARRIVEDERCI', 0, 3.34, 7.78, 2.5, 0.39, Math.PI);
   for (const z of [-5.94, 5.15]) {
     bx('trim', 0, 2 * H - 0.16, z, 8.74, 0.28, 0.3);
