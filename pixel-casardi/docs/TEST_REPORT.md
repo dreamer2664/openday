@@ -1,20 +1,27 @@
-# Report di test — 29 novembre 2026
+# Report QA — 29 novembre 2026
 
-## Verifiche eseguite
+## Stato del repository durante le prove
 
-- `node --check pixel-casardi/js/main.js` e `node --check pixel-casardi/js/world.js` — superati.
-- `npm run qa:pixel` — superato. Avvio/render WebGL in Chromium headless con SwiftShader; nessun errore JavaScript o asset mancante.
-- Percorso desktop automatizzato end-to-end: esterno → apertura portone → ingresso → scala percorsa a piedi → primo piano → porta aula chiusa (collisione impedisce il passaggio) → apertura e attraversamento → ritorno in corridoio → discesa → uscita — superato.
-- Test viewport mobile 390×844 con touch: menu e pad visibili, trascinamento camera simulato via CDP, movimento virtuale e prompt portone — superato.
-- HTTP 200 per pagina, moduli e libreria locale Three.js.
-- `npm run qa` del gioco 2D preesistente — superato dopo l'aggiornamento del blockout esterno (673 playtest + 341 controlli testo + 195 regressioni + 42 controlli touch); non è un test specifico dell'Explorer.
-- `node --check pixel-casardi/js/world.js` — superato dopo le modifiche esterne.
-- Ricerca visiva aggiornata: ispezionati panorami Street View a punti stradali distinti intorno alla sede; supportano materiali chiari e lapidei, finestre, alberature e siepi. Non è stata ottenuta una vista diretta del portone principale né immagini interne.
+- Branch: `pixel-casardi-explorer`.
+- Commit di base della revisione: `4cfa7c3c710fe1bf1005b842d620107458c5d2ed`.
+- Le modifiche di Explorer sono circoscritte a `pixel-casardi/`; il gioco 2D non è stato modificato.
 
-## Limiti ancora da verificare
+## Verifiche eseguite sull’ultima revisione
 
-- Prestazioni su un vero computer scolastico e su diversi telefoni/tablet; il test WebGL è stato headless/SwiftShader, non un test su hardware fisico.
-- Rotazione camera con mouse fisico e trascinamento touch reale su dispositivo.
-- Confronto metrico e vista frontale diretta del portone principale: le viste multi-punto hanno documentato elementi esterni circostanti, ma non sono un rilievo completo. La distribuzione degli interni resta un blockout ipotetico in assenza di planimetria verificata.
+- `node --check pixel-casardi/js/main.js`, `js/world.js` e `tests/smoke.mjs` — superati.
+- `npm run qa:pixel` — **PASS** dopo gli ultimi cambi a porta, blockout e cattura schermate.
+  - Chromium headless con WebGL/SwiftShader: avvio della scena senza errori JS, errori console o richieste asset fallite.
+  - Desktop: esterno → prompt ingresso → apertura del portone → atrio → salita a piedi → aula con porta chiusa (collisione) → apertura/attraversamento → aggiramento arredi → ritorno lungo la scala → uscita.
+  - Touch viewport 390×844: visibilità controlli, rotazione tramite gesture CDP, movimento sul pad e prompt ingresso; resize a 360×720, reset R e reload verificati.
+- `npm run qa` — **PASS** sulla suite del gioco 2D preesistente: 673 playtest, 341 controlli di testo, 195 controlli di regressione e 42 controlli touch/multi-touch; zero fallimenti.
+- Il test Explorer può produrre screenshot con `PIXEL_SCREENSHOT_DIR=pixel-casardi/docs/screenshots/final npm run qa:pixel`. Sei immagini finali (cinque viste desktop e una viewport touch 390×844) sono state aperte e ispezionate; il confronto pre-modifiche è in `docs/screenshots/baseline/`.
+- Una misurazione diagnostica in Chromium headless ha riportato 47 FPS dopo il warm-up alla viewport 1280×720 con canvas interno 435×244. Il valore varia sensibilmente tra sessioni e **non** è una garanzia di prestazioni su dispositivi reali.
 
-**Esito aggiornato:** il percorso desktop completo e l'input touch di base sono stati provati in browser automatizzato. Restano test su dispositivi fisici e l'audit di accuratezza architettonica; non sono stati dichiarati completati.
+## Limiti non verificati
+
+- Nessuna prova su computer scolastico, telefono o tablet fisico; touch/gesture sono simulati dal browser.
+- L’esplorazione interattiva completa di un panorama Google Maps non è riuscita (pagina nera); sono state viste in Chromium le 17 thumbnail Street View raccolte nell’indice secondario, raggruppate sulle quattro strade, e tre viste satellitari dall’alto. Queste sono evidenze dell’esterno, non una pianta.
+- La distribuzione degli interni resta un blockout ipotetico in assenza di planimetria as-built verificata.
+- Non è stato eseguito `npm run build`; la consegna resta sul branch `pixel-casardi-explorer`.
+
+**Esito:** smoke test Explorer e regressioni del gioco preesistente superati sull’ultima revisione locale. Accuratezza metrica, interni e prestazioni su hardware reale restano da verificare.
