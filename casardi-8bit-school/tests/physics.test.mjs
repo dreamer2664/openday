@@ -126,3 +126,14 @@ test('palestra: each physical leaf turns around its own jamb; clear middle when 
   for (const k of [-1, 1]) assert(s.blocked(d.x + (k * d.w) / 2, d.z - 0.63, 0));
   assert(!s.blocked(d.x, d.z, H));
 });
+
+test('physical open entrance: perpendicular crossing of the moving leaf is blocked, the old opening is clear to both feet and sight', () => {
+  const s = createSimulation(),
+    d = s.doorStates[0];
+  d.target = d.amount = 1;
+  const hx = d.x - d.w / 2;
+  assert(s.blocked(hx, d.z - 0.82, 0));
+  assert(!s.blocked(0, d.z, 0));
+  assert(s.sight(0, 9, 0, 6.8, 0, 'exhibit'));
+  assert(!s.sight(hx - 0.62, d.z - 0.8, hx + 0.62, d.z - 0.8, 0, 'exhibit'));
+});

@@ -64,6 +64,15 @@ test('all six name permutations selectable; remapping persists across reloads', 
 }) => {
   await quick(p);
   const orig = (await state(p)).names;
+  const seen = new Set();
+  for (let i = 0; i < 3; i++) {
+    seen.add(Object.values((await state(p)).names).join());
+    await p.locator('[data-h="swap"]').click();
+    seen.add(Object.values((await state(p)).names).join());
+    await p.locator('[data-h="swap"]').click();
+    await p.locator('[data-h="rotate"]').click();
+  }
+  expect(seen.size).toBe(6);
   await p.locator('[data-h="rotate"]').click();
   await p.locator('[data-h="swap"]').click();
   const changed = (await state(p)).names;
@@ -71,6 +80,8 @@ test('all six name permutations selectable; remapping persists across reloads', 
   await p.reload();
   await p.locator('#hoopsQuick').click();
   await expect(p.locator('[data-baller="a"]')).toContainText(changed.a);
+  await p.locator('[data-h="palette"]').click();
+  await expect(p.locator('[data-h="palette"]')).toHaveText('Palette: Divise');
   await start(p, '1v1', 'a');
   await expect(p.locator('#hgName')).toHaveText(changed.a);
   expect((await state(p)).players.length).toBe(2);

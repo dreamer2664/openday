@@ -231,3 +231,14 @@ test('possession clock, first to 11, regulation tie & sudden death', () => {
   ticks(s, 420);
   assert(s.ended);
 });
+
+test('2C03 RGB palette uses the documented three-bit channels and palette bank sizes', async () => {
+  const { PPU, ramps, nearestPPU } = await import('../src/hoops/palette.js');
+  assert.equal(PPU.length, 64);
+  assert.equal(PPU[0x20], '#ffffff');
+  assert.equal(PPU[0x0f], '#000000');
+  assert.equal(PPU[0x01], '#002492');
+  for (const p of Object.values(ramps))
+    for (const k of [...p.hair, ...p.kit, p.trim]) assert(PPU[k]);
+  assert(PPU.includes(nearestPPU('#aa623f')));
+});

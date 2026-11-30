@@ -1,3 +1,4 @@
+import { PPU, ramps, nearestPPU } from './palette.js';
 import { BALLERS } from './roster.js';
 import { NESPixelMotionEngine, SW, SH, FOOT, TAU, clamp } from './motion.js';
 // Direct integer scan conversion: no vector antialiasing or smoothed character meshes.
@@ -9,8 +10,7 @@ function rgba(hex) {
   cache.set(hex, val);
   return val;
 }
-const ink = rgba('#282838'),
-  cream = rgba('#ffebc5');
+const ink = rgba('#282838');
 const glyph = {
   0: ['111', '101', '101', '101', '111'],
   1: ['010', '110', '010', '010', '111'],
@@ -21,7 +21,9 @@ const glyph = {
   7: ['111', '001', '010', '010', '010'],
 };
 export class BallerRaster {
-  constructor(key) {
+  constructor(key, nes = true) {
+    this.color = (hex) => rgba(nes ? nearestPPU(hex) : hex);
+    this.cream = nes ? rgba(PPU[0x36]) : rgba('#ffebc5');
     this.key = key;
     this.cfg = BALLERS[key];
     this.engine = new NESPixelMotionEngine();
@@ -33,10 +35,12 @@ export class BallerRaster {
     this.img = this.ctx.createImageData(SW, SH);
     this.pixels = new Uint32Array(this.img.data.buffer);
     this.layer = new Uint32Array(SW * SH);
-    this.skin = this.cfg.skin.map(rgba);
-    this.kit = this.cfg.kit.map(rgba);
-    this.hair = this.cfg.hair.map(rgba);
-    this.trim = rgba(this.cfg.trim);
+    const p = ramps[key],
+      group = (art, indices) => (nes ? indices.map((v) => rgba(PPU[v])) : art.map(rgba));
+    this.skin = group(this.cfg.skin, key === 'jolly' ? [12, 0, 16] : [24, 54, 53]);
+    this.kit = group(this.cfg.kit, p.kit);
+    this.hair = group(this.cfg.hair, p.hair);
+    this.trim = nes ? rgba(PPU[p.trim]) : rgba(this.cfg.trim);
   }
   px(x, y, c) {
     x = Math.round(x);
@@ -174,7 +178,7 @@ export class BallerRaster {
     }
     if (k === 'jolly') {
       this.rect(x, cy - 3, 2 * rx, 6, h[0]);
-      this.rect(x + 2, cy - 2, 2 * rx - 4, 2, rgba('#7dd5c9'));
+      this.rect(x + 2, cy - 2, 2 * rx - 4, 2, this.color('#7dd5c9'));
       this.rect(x + 2, cy + 4, 7, 1, h[0]);
     } else if (!back) {
       const ey = cy - 1;
@@ -183,39 +187,39 @@ export class BallerRaster {
           for (const ex of [cx - 6 + face, cx + 1 + face]) {
             this.rect(ex, ey, 5, 4, ink);
             this.rect(ex + 1, ey + 1, 3, 1, k === 'b' ? h[1] : skin[2]);
-            this.px(ex + 1, ey + 1, cream);
+            this.px(ex + 1, ey + 1, this.cream);
             this.px(ex + 3, ey + 2, skin[0]);
           }
           this.rect(cx - 1 + face, ey + 1, 3, 1, ink);
         } else {
           this.rect(cx - 3, ey, 10, 2, ink);
           this.rect(cx + dir * 3 - 1, ey, 4, 4, ink);
-          this.px(cx + dir * 3, ey + 1, cream);
+          this.px(cx + dir * 3, ey + 1, this.cream);
         }
       } else {
         for (const a of prof ? [dir * 3] : [-3 + face, 3 + face]) {
           this.rect(cx + a - 1, ey - 1, 3, 1, h[0]);
-          this.rect(cx + a, ey + 1, 2, 1, k === 'coach' ? rgba('#4d676e') : ink);
+          this.rect(cx + a, ey + 1, 2, 1, k === 'coach' ? this.color('#4d676e') : ink);
         }
       }
       if (k === 'a') {
         this.rect(cx - 3 + face, cy + 3, 6, 1, h[0]);
         this.rect(cx - 1 + face, cy + 5, 3, 1, skin[0]);
-      } else this.rect(cx - 2 + face, cy + 4, 4, 1, rgba('#995c50'));
+      } else this.rect(cx - 2 + face, cy + 4, 4, 1, this.color('#995c50'));
       if (k === 'coach') {
         for (let j = 0; j < 4; j++)
           for (let i = -5 + j; i <= 5 - j * 0.6; i++) {
             if ((i + j) % 2 === 0) this.px(cx + i, cy + 4 + j, h[1]);
           }
       } else if (k === 'rug') {
-        this.rect(cx + face, cy + 5, 2, 2, rgba('#df7771'));
-      } else if (k === 'b' || k === 'c') this.rect(cx + face - 1, cy + 4, 3, 1, cream);
+        this.rect(cx + face, cy + 5, 2, 2, this.color('#df7771'));
+      } else if (k === 'b' || k === 'c') this.rect(cx + face - 1, cy + 4, 3, 1, this.cream);
     } else {
       this.oval(cx, cy - 1, rx, 7, h[0]);
       this.rect(cx - 4, cy + 5, 8, 2, skin[0]);
     }
   }
-  draw(id, t, angle, options = {}) {
+  draw(id, t, angle, options = {}, paintCanvas = true) {
     const raw = this.engine.sample(id, t, options),
       k = this.key,
       pal = this.skin,
@@ -233,7 +237,7 @@ export class BallerRaster {
         d = -x * si + z * co;
       pp.push([Math.round(SW / 2 + x * co + z * si), Math.round(FOOT - y - d * 0.3), d]);
     }
-    const shorts = [kit[0], k === 'rug' ? rgba('#383749') : kit[1], kit[2]],
+    const shorts = [kit[0], k === 'rug' ? this.color('#383749') : kit[1], kit[2]],
       leg = (s) => {
         const hip = pp[5 + s],
           kn = pp[7 + s],
@@ -242,9 +246,9 @@ export class BallerRaster {
         this.limb(kn, an, 2.8, 2, pal);
         this.limb(hip, kn, 4, 3, shorts);
         const sock = [(kn[0] + an[0] * 2) / 3, (kn[1] + an[1] * 2) / 3];
-        this.limb(sock, an, 2.4, 2.3, [this.trim, cream, cream]);
-        this.limb(an, toe, 2.7, 2.7, [kit[0], this.trim, cream]);
-        this.rect(toe[0] - 2, toe[1] + 2, 5, 1, cream);
+        this.limb(sock, an, 2.4, 2.3, [this.trim, this.cream, this.cream]);
+        this.limb(an, toe, 2.7, 2.7, [kit[0], this.trim, this.cream]);
+        this.rect(toe[0] - 2, toe[1] + 2, 5, 1, this.cream);
       },
       arm = (s) => {
         const [sh, el, wr, ha] = [pp[13 + s], pp[15 + s], pp[17 + s], pp[19 + s]];
@@ -283,19 +287,21 @@ export class BallerRaster {
       kit[1],
     );
     this.rect(hx - w, hy, 2 * w, 2, this.trim);
+    if (k === 'a' || k === 'rug')
+      this.rect(hx - w + 1, hy - 7, 2, 7, this.color(k === 'a' ? '#d74043' : '#304972'));
     for (let j = 0; j < 7; j++)
       for (let i = 0; i < 2; i++)
         if ((i + j) % 2 === 0) this.px(cx + w - 4 + i, cy + 4 + j, i ? kit[0] : kit[2]);
     this.rect(cx - w + 1, cy - 3, 3, 3, this.trim);
     this.rect(cx + w - 3, cy - 3, 3, 3, this.trim);
     this.rect(cx - 2, cy - 3, 5, 2, this.trim);
-    if (co > 0.35 && k === 'c') this.rect(cx - 3, cy + 2, 5, 5, cream);
+    if (co > 0.35 && k === 'c') this.rect(cx - 3, cy + 2, 5, 5, this.cream);
     else if (co > 0.35 && k === 'coach') {
       for (let j = 0; j < 4; j++) {
         this.px(cx - 3 + j, cy - 1 + j, this.trim);
         this.px(cx + 3 - j, cy - 1 + j, this.trim);
       }
-      this.rect(cx, cy + 4, 3, 2, cream);
+      this.rect(cx, cy + 4, 3, 2, this.cream);
     } else {
       const g = glyph[this.cfg.num[1]] || glyph[0];
       for (let j = 0; j < 5; j++)
@@ -316,7 +322,7 @@ export class BallerRaster {
         const i = y * SW + x;
         if (!m[i] && (m[i - 1] || m[i + 1] || m[i - SW] || m[i + SW])) a[i] = ink;
       }
-    this.ctx.putImageData(this.img, 0, 0);
+    if (paintCanvas) this.ctx.putImageData(this.img, 0, 0);
     return this.canvas;
   }
 }

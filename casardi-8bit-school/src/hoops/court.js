@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { PixelBench } from './billboards.js';
 import { canvas, seed } from '../world/art.js';
 import { texture, Batch } from '../world/materials.js';
 import { BALLERS } from './roster.js';
@@ -191,14 +192,6 @@ function ballArt() {
     c.fillStyle = '#ffe39b';
     c.fillRect(6, 7, 3, 2);
   });
-}
-function shadowPlane(tex, w, h, opacity) {
-  const mesh = new T.Mesh(
-    new T.PlaneGeometry(w, h),
-    new T.MeshBasicMaterial({ map: tex, transparent: true, opacity, depthWrite: false }),
-  );
-  mesh.rotation.x = -Math.PI / 2;
-  return mesh;
 }
 function rim(scene, d, batch) {
   const x = d * COURT.rim,
@@ -492,59 +485,50 @@ export class CourtView {
     Object.assign(this, courtScene());
     this.camera = new T.OrthographicCamera(-12, 12, 7, -7, 0.1, 90);
     this.shoe = shoeShadow();
-    this.marks = [shellMarker('#b5f1c3'), shellMarker('#f6946d')];
+    const marks = [shellMarker('#b5f1c3'), shellMarker('#f6946d')];
+    this.footMap = inkCanvas(144, 24, (c) => {
+      c.globalAlpha = 0.37;
+      c.drawImage(this.shoe.image, 0, 0, 48, 24);
+      c.globalAlpha = 0.94;
+      marks.forEach((m, i) => c.drawImage(m.image, (i + 1) * 48, 0, 48, 24));
+    });
+    this.shoe.dispose();
+    marks.forEach((m) => m.dispose());
     this.actors = [];
     this.ball = new T.Sprite(new T.SpriteMaterial({ map: ballArt(), depthWrite: false }));
     this.ball.scale.set(0.46, 0.46, 1);
     this.ball.renderOrder = 3;
-    this.shadow = shadowPlane(this.shoe, 0.42, 0.42, 0.45);
-    this.scene.add(this.ball, this.shadow);
+    this.tick = new T.Sprite(
+      new T.SpriteMaterial({
+        map: inkCanvas(14, 10, (c) => {
+          c.fillStyle = navy;
+          c.fillRect(1, 1, 12, 4);
+          c.fillRect(3, 4, 8, 3);
+          c.fillRect(5, 7, 4, 2);
+          c.fillStyle = '#e6ff96';
+          c.fillRect(2, 2, 10, 2);
+          c.fillRect(4, 4, 6, 2);
+          c.fillRect(6, 6, 2, 2);
+        }),
+        depthWrite: false,
+      }),
+    );
+    this.tick.scale.set(0.46, 0.32, 1);
+    this.scene.add(this.ball, this.tick);
     this.cx = 0;
     this.cz = 0;
     this.lastScore = '';
     this.zoom = 1;
     this.t = 0;
   }
-  roster(s) {
-    for (const o of this.actors) {
-      this.scene.remove(o.sprite, o.shadow, o.ring, o.tick);
-      o.map.dispose();
-      o.sprite.material.dispose();
-      for (const m of [o.shadow, o.ring]) {
-        m.geometry.dispose();
-        m.material.dispose();
-      }
-      o.tick.material.map.dispose();
-      o.tick.material.dispose();
-    }
-    this.actors = s.players.map((a) => {
-      const raster = new BallerRaster(a.key),
-        map = texture(raster.canvas),
-        sprite = new T.Sprite(new T.SpriteMaterial({ map, alphaTest: 0.45, transparent: false }));
-      sprite.center.set(0.5, (SH - FOOT) / SH);
-      const size = (BALLERS[a.key].height * SH) / 63;
-      sprite.scale.set((SW / SH) * size, size, 1);
-      const shadow = shadowPlane(this.shoe, 1.25, 0.78, 0.37),
-        ring = shadowPlane(this.marks[a.team], 1.41, 1.12, 0.94),
-        tick = new T.Sprite(
-          new T.SpriteMaterial({
-            map: inkCanvas(14, 10, (c) => {
-              c.fillStyle = navy;
-              c.fillRect(1, 1, 12, 4);
-              c.fillRect(3, 4, 8, 3);
-              c.fillRect(5, 7, 4, 2);
-              c.fillStyle = '#e6ff96';
-              c.fillRect(2, 2, 10, 2);
-              c.fillRect(4, 4, 6, 2);
-              c.fillRect(6, 6, 2, 2);
-            }),
-            depthWrite: false,
-          }),
-        );
-      tick.scale.set(0.46, 0.32, 1);
-      this.scene.add(sprite, shadow, ring, tick);
-      return { raster, map, sprite, shadow, ring, tick, last: '' };
-    });
+  roster(s, nes = true) {
+    this.bench?.dispose();
+    this.bench = new PixelBench(this.scene, s.players, this.footMap);
+    this.actors = s.players.map((a) => ({
+      raster: new BallerRaster(a.key, nes),
+      height: (BALLERS[a.key].height * SH) / 63,
+      last: '',
+    }));
     this.cx = (s.you.x + s.target() * COURT.rim) * 0.5;
     this.cz = 0;
     this.t = 0;
@@ -642,23 +626,24 @@ export class CourtView {
       const sign = `${id}/${Math.floor(t * 120)}/${Math.round((world * 4) / Math.PI)}/${options.target?.map(Math.round)}`;
       if (sign !== o.last) {
         o.last = sign;
-        o.raster.draw(id, t, world + 0.285, options);
-        o.map.needsUpdate = true;
+        o.raster.draw(id, t, world + 0.285, options, false);
+        this.bench.put(i, o.raster.pixels);
       }
-      o.sprite.position.set(p.x, p.y + 0.035, p.z);
-      o.shadow.position.set(p.x + 0.14, 0.026, p.z + 0.1);
-      o.shadow.scale.setScalar(1 - 0.18 * clamp(p.y, 0, 1.3));
-      o.ring.position.set(p.x, 0.035, p.z);
-      o.ring.scale.setScalar(i === s.control ? 1 : 0.76);
-      o.tick.visible = i === s.control;
-      o.tick.position.set(p.x, p.y + BALLERS[p.key].height * 1.15 + 0.26, p.z);
+      this.bench.face(i, p, o.height, camera);
+      const scale = 1 - 0.18 * clamp(p.y, 0, 1.3),
+        ring = i === s.control ? 1 : 0.76;
+      this.bench.mark(i, p.x + 0.14, 0.026, p.z + 0.1, 1.25 * scale, 0.78 * scale);
+      this.bench.mark(i + this.actors.length, p.x, 0.035, p.z, 1.41 * ring, 1.12 * ring);
+      if (i === s.control)
+        this.tick.position.set(p.x, p.y + BALLERS[p.key].height * 1.15 + 0.26, p.z);
     });
     // A billboard has one depth for its entire silhouette. Bias the HELD ball toward
     // the orthographic camera along the view ray, keeping its projected hand location.
     const bias = b.owner >= 0 ? 0.062 : 0;
     this.ball.position.set(b.x - 5.35 * bias, b.y + 7.65 * bias, b.z + 18.3 * bias + 0.04);
     this.ball.material.rotation = -s.elapsed * (b.state === 'held' ? 3 : 7);
-    this.shadow.position.set(b.x + 0.09, 0.027, b.z + 0.07);
+    this.bench.mark(this.actors.length * 2, b.x + 0.09, 0.027, b.z + 0.07, 0.42, 0.42);
+    this.bench.flush();
     this.hoops.forEach(({ group, net, clockBoard }, i) => {
       const num = s.solo ? '--' : String(Math.ceil(s.shotClock)).padStart(2, '0');
       if (clockBoard.userData.num !== num) {
