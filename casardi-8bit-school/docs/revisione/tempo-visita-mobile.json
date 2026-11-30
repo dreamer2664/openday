@@ -1,0 +1,40 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "deviceScaleFactor": 2,
+  "canvas": [
+    119,
+    180
+  ],
+  "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "windowMs": 60014,
+  "rafFPS": 60,
+  "drawnFPSper3s": [
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60
+  ],
+  "medianMs": 16.69999999999709,
+  "p95Ms": 16.700000000004366,
+  "tasksOver50ms": [],
+  "actualDrawCalls": 104704
+}

@@ -1,0 +1,18 @@
+{
+  "CASARDI-8-BIT-SCHOOL.html": {
+    "bytes": 1192420,
+    "sha256": "0fbe59bd0efb2a079193da4524484878ff0351de21fa41cacadf418376dab655",
+    "gzip": 505169,
+    "brotli": 454547
+  },
+  "web/index.html": {
+    "bytes": 21615,
+    "sha256": "93572ca4da6374cc749b72b7ea24476da5d91726cbb60d8987874fe56a706415",
+    "gzip": 6432,
+    "brotli": 5575
+  },
+  "CASARDI-WEB.zip": {
+    "bytes": 622441,
+    "sha256": "54498084b94fd34a95ba8013f0f5144172b727fc6c63983038d5486b123bbb37"
+  }
+}

@@ -1,0 +1,141 @@
+[
+  {
+    "mode": "desktop-file",
+    "chromium": "141.0.7390.37",
+    "actualPracticePoints": "02",
+    "returned": "sala giochi (accesso rapido)",
+    "portraitsDecoded": 5,
+    "httpRequests": 0,
+    "uncaughtErrors": 0,
+    "devHooks": false,
+    "perf": {
+      "scene": "3v3, 6 atleti e IA, D tenuto, partita attiva",
+      "rafIntervals": 150,
+      "warmup": 28,
+      "elapsedMs": 2683.3,
+      "fps": 55.9,
+      "medianMs": 16.7,
+      "p95Ms": 33.3,
+      "actualFrames": 150,
+      "windows": [
+        {
+          "elapsedMs": 2683.3,
+          "fps": 55.9,
+          "medianMs": 16.7,
+          "p95Ms": 33.3,
+          "actualFrames": 150
+        },
+        {
+          "elapsedMs": 2633.2,
+          "fps": 57,
+          "medianMs": 16.7,
+          "p95Ms": 33.3,
+          "actualFrames": 151
+        },
+        {
+          "elapsedMs": 2583.3,
+          "fps": 58.1,
+          "medianMs": 16.7,
+          "p95Ms": 16.8,
+          "actualFrames": 150
+        }
+      ],
+      "combined": {
+        "elapsedMs": 7899.8,
+        "fps": 57,
+        "medianMs": 16.7,
+        "p95Ms": 16.8,
+        "actualFrames": 451
+      },
+      "clock": [
+        "3:00",
+        "2:52"
+      ],
+      "presenter": "camera ortografica 3D in cache + atlante giocatori condiviso",
+      "buffer": [
+        427,
+        179
+      ],
+      "viewport": [
+        1280,
+        720
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    }
+  },
+  {
+    "mode": "opaque-srcdoc",
+    "chromium": "141.0.7390.37",
+    "actualPracticePoints": "02",
+    "returned": "sala giochi (accesso rapido)",
+    "portraitsDecoded": 5,
+    "httpRequests": 0,
+    "uncaughtErrors": 0,
+    "devHooks": false,
+    "perf": null
+  },
+  {
+    "mode": "touch-file",
+    "chromium": "141.0.7390.37",
+    "actualPracticePoints": "02",
+    "returned": "sala giochi (accesso rapido)",
+    "portraitsDecoded": 5,
+    "httpRequests": 0,
+    "uncaughtErrors": 0,
+    "devHooks": false,
+    "perf": {
+      "scene": "3v3, 6 atleti e IA, D tenuto, partita attiva",
+      "rafIntervals": 150,
+      "warmup": 28,
+      "elapsedMs": 2499.9,
+      "fps": 60,
+      "medianMs": 16.7,
+      "p95Ms": 16.8,
+      "actualFrames": 150,
+      "windows": [
+        {
+          "elapsedMs": 2499.9,
+          "fps": 60,
+          "medianMs": 16.7,
+          "p95Ms": 16.8,
+          "actualFrames": 150
+        },
+        {
+          "elapsedMs": 2499.9,
+          "fps": 60,
+          "medianMs": 16.7,
+          "p95Ms": 16.8,
+          "actualFrames": 150
+        },
+        {
+          "elapsedMs": 2499.9,
+          "fps": 60,
+          "medianMs": 16.7,
+          "p95Ms": 16.8,
+          "actualFrames": 150
+        }
+      ],
+      "combined": {
+        "elapsedMs": 7499.7,
+        "fps": 60,
+        "medianMs": 16.7,
+        "p95Ms": 16.8,
+        "actualFrames": 450
+      },
+      "clock": [
+        "3:00",
+        "2:52"
+      ],
+      "presenter": "camera ortografica 3D in cache + atlante giocatori condiviso",
+      "buffer": [
+        390,
+        447
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    }
+  }
+]

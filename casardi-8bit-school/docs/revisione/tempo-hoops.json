@@ -1,0 +1,18 @@
+{
+  "viewport": [
+    1440,
+    900
+  ],
+  "canvas": [
+    384,
+    168
+  ],
+  "mode": "3V3",
+  "clock": "2:04",
+  "presenter": "bitmap",
+  "ms": 60014,
+  "renderedFrames": 3601,
+  "rafFPS": 60,
+  "shownFPS": 60,
+  "tasksOver50ms": []
+}

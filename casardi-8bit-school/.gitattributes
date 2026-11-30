@@ -4,3 +4,8 @@ docs/ATLANTE-VISIVO.html -diff -text linguist-generated=true
 *.webm binary
 
 docs/exterior/CONFRONTO-ESTERNI.html -diff -text linguist-generated=true
+# Exact, reproducible hosting edition; review src/ instead of generated bundles.
+web/** -text linguist-generated=true
+web/assets/*.js -diff
+web/assets/*.css -diff
+CASARDI-WEB.zip binary linguist-generated=true

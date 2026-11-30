@@ -1,0 +1,279 @@
+{
+  "engine": "141.0.7390.37",
+  "production": true,
+  "pages": [
+    {
+      "name": "sala giochi",
+      "shortText": [],
+      "violations": [],
+      "overflow": false,
+      "smallButtons": [],
+      "buttonsWithoutType": 0
+    },
+    {
+      "name": "manuale",
+      "shortText": [],
+      "violations": [],
+      "overflow": false,
+      "smallButtons": [],
+      "buttonsWithoutType": 0
+    },
+    {
+      "name": "fonti",
+      "shortText": [],
+      "violations": [],
+      "overflow": false,
+      "smallButtons": [],
+      "buttonsWithoutType": 0
+    },
+    {
+      "name": "taccuino vuoto",
+      "shortText": [],
+      "violations": [],
+      "overflow": false,
+      "smallButtons": [],
+      "buttonsWithoutType": 0
+    },
+    {
+      "name": "scheda indizio",
+      "shortText": [],
+      "violations": [],
+      "overflow": false,
+      "smallButtons": [],
+      "buttonsWithoutType": 0
+    },
+    {
+      "name": "invito alla guida",
+      "shortText": [],
+      "violations": [],
+      "overflow": false,
+      "smallButtons": [],
+      "buttonsWithoutType": 0
+    },
+    {
+      "name": "sfida e top 5",
+      "shortText": [],
+      "violations": [],
+      "overflow": false,
+      "smallButtons": [],
+      "buttonsWithoutType": 0
+    },
+    {
+      "name": "biglietto QR",
+      "shortText": [],
+      "violations": [],
+      "overflow": false,
+      "smallButtons": [],
+      "buttonsWithoutType": 0
+    },
+    {
+      "name": "visita + primi passi",
+      "shortText": [],
+      "violations": [],
+      "overflow": false,
+      "smallButtons": [],
+      "buttonsWithoutType": 0
+    },
+    {
+      "name": "mappa",
+      "shortText": [],
+      "violations": [],
+      "overflow": false,
+      "smallButtons": [],
+      "buttonsWithoutType": 0
+    },
+    {
+      "name": "pausa visita",
+      "shortText": [],
+      "violations": [],
+      "overflow": false,
+      "smallButtons": [],
+      "buttonsWithoutType": 0
+    },
+    {
+      "name": "quiz + riprova",
+      "shortText": [],
+      "violations": [],
+      "overflow": false,
+      "smallButtons": [],
+      "buttonsWithoutType": 0
+    },
+    {
+      "name": "timbro classico con diario",
+      "shortText": [],
+      "violations": [],
+      "overflow": false,
+      "smallButtons": [],
+      "buttonsWithoutType": 0
+    },
+    {
+      "name": "timbro umane con diario",
+      "shortText": [],
+      "violations": [],
+      "overflow": false,
+      "smallButtons": [],
+      "buttonsWithoutType": 0
+    },
+    {
+      "name": "attestato",
+      "shortText": [],
+      "violations": [],
+      "overflow": false,
+      "smallButtons": [],
+      "buttonsWithoutType": 0
+    },
+    {
+      "name": "archivio 1936",
+      "shortText": [],
+      "violations": [],
+      "overflow": false,
+      "smallButtons": [],
+      "buttonsWithoutType": 0
+    },
+    {
+      "name": "palestra 3D",
+      "shortText": [],
+      "violations": [],
+      "overflow": false,
+      "smallButtons": [],
+      "buttonsWithoutType": 0
+    },
+    {
+      "name": "roster Hoops",
+      "shortText": [],
+      "violations": [],
+      "overflow": false,
+      "smallButtons": [],
+      "buttonsWithoutType": 0
+    },
+    {
+      "name": "partita 3v3",
+      "shortText": [],
+      "violations": [],
+      "overflow": false,
+      "smallButtons": [],
+      "buttonsWithoutType": 0
+    },
+    {
+      "name": "timeout / playbook",
+      "shortText": [],
+      "violations": [],
+      "overflow": false,
+      "smallButtons": [],
+      "buttonsWithoutType": 0
+    },
+    {
+      "name": "sblocco Konami",
+      "shortText": [],
+      "violations": [],
+      "overflow": false,
+      "smallButtons": [],
+      "buttonsWithoutType": 0
+    },
+    {
+      "name": "timbro fuori serie",
+      "shortText": [],
+      "violations": [],
+      "overflow": false,
+      "smallButtons": [],
+      "buttonsWithoutType": 0
+    },
+    {
+      "name": "taccuino completo",
+      "shortText": [],
+      "violations": [],
+      "overflow": false,
+      "smallButtons": [],
+      "buttonsWithoutType": 0
+    },
+    {
+      "name": "conferma nuovo visitatore",
+      "shortText": [],
+      "violations": [],
+      "overflow": false,
+      "smallButtons": [],
+      "buttonsWithoutType": 0
+    },
+    {
+      "name": "390×844 visita, controlli HUD",
+      "shortText": [],
+      "violations": [],
+      "overflow": false,
+      "smallButtons": [],
+      "buttonsWithoutType": 0
+    },
+    {
+      "name": "390×844 tutorial touch, joystick e A",
+      "shortText": [],
+      "violations": [],
+      "overflow": false,
+      "smallButtons": [],
+      "buttonsWithoutType": 0
+    },
+    {
+      "name": "390×844 home senza GPU",
+      "shortText": [],
+      "violations": [],
+      "overflow": false,
+      "smallButtons": [],
+      "buttonsWithoutType": 0
+    },
+    {
+      "name": "390×844 edizione illustrata",
+      "shortText": [],
+      "violations": [],
+      "overflow": false,
+      "smallButtons": [],
+      "buttonsWithoutType": 0
+    },
+    {
+      "name": "390×844 diario illustrato",
+      "shortText": [],
+      "violations": [],
+      "overflow": false,
+      "smallButtons": [],
+      "buttonsWithoutType": 0
+    },
+    {
+      "name": "390×844 roster senza WebGL",
+      "shortText": [],
+      "violations": [],
+      "overflow": false,
+      "smallButtons": [],
+      "buttonsWithoutType": 0
+    },
+    {
+      "name": "390×844 partita senza WebGL",
+      "shortText": [],
+      "violations": [],
+      "overflow": false,
+      "smallButtons": [],
+      "buttonsWithoutType": 0
+    },
+    {
+      "name": "390×844 playbook senza WebGL",
+      "shortText": [],
+      "violations": [],
+      "overflow": false,
+      "smallButtons": [],
+      "buttonsWithoutType": 0
+    }
+  ],
+  "checks": [
+    "QR decodificato offline: https://raw.githack.com/dreamer2664/openday/casardi-8bit-school-explorer/casardi-8bit-school/CASARDI-8-BIT-SCHOOL.html#/visita",
+    "Espansione/Esc, G/G, T/T, filtri e Indietro/Avanti",
+    "Ricarica dopo 1/3: posizione, nota, timestamp e avviso",
+    "PNG attestato 1500×1000 con nome Ada, tre date e note",
+    "Condividi: download completo in assenza di Web Share; contratto File PNG con API simulata, non pannello OS",
+    "Cartolina P dalla Sala delle armonie",
+    "Palestra 3D → canestro → 3v3 → atrio 3D, timbri conservati",
+    "Konami → atelier 3D → timbro extra, conteggio invariato",
+    "Perdita reale del contesto: mostra illustrata senza ricarica",
+    "Tutorial e coach touch una sola volta",
+    "Chromium --disable-gpu --disable-webgl: vero canestro da 02, rientro illustrato",
+    "Deep-link diretto #/hoops/1v1 e reload senza WebGL"
+  ],
+  "errors": [],
+  "network": [],
+  "homeCLS": 0
+}

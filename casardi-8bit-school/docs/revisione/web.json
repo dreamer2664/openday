@@ -1,0 +1,217 @@
+{
+  "external": [],
+  "errors": [],
+  "assets": [
+    {
+      "file": "index-Cd3NQQtH.js",
+      "bytes": 60208
+    },
+    {
+      "file": "index-oWkTO1qn.css",
+      "bytes": 27635
+    },
+    {
+      "file": "cartolina-DwQDnkft.png",
+      "bytes": 54044
+    },
+    {
+      "file": "space-mono-latin-400-normal-Rg4St2Dn.woff2",
+      "bytes": 16520
+    },
+    {
+      "file": "press-start-2p-latin-400-normal-_wFEWmAB.woff2",
+      "bytes": 12512
+    },
+    {
+      "file": "space-mono-latin-700-normal-mWgeinG7.woff2",
+      "bytes": 16724
+    }
+  ],
+  "filters": {
+    "nessuno": {
+      "colors": 264,
+      "dominant": [
+        [
+          9496,
+          [
+            93,
+            58,
+            39
+          ]
+        ],
+        [
+          5796,
+          [
+            81,
+            52,
+            38
+          ]
+        ],
+        [
+          3472,
+          [
+            230,
+            223,
+            202
+          ]
+        ],
+        [
+          2988,
+          [
+            88,
+            54,
+            36
+          ]
+        ],
+        [
+          2348,
+          [
+            108,
+            71,
+            52
+          ]
+        ]
+      ]
+    },
+    "crt": {
+      "colors": 4025,
+      "dominant": [
+        [
+          5859,
+          [
+            91,
+            53,
+            33
+          ]
+        ],
+        [
+          3501,
+          [
+            78,
+            47,
+            32
+          ]
+        ],
+        [
+          2226,
+          [
+            237,
+            230,
+            207
+          ]
+        ],
+        [
+          1586,
+          [
+            85,
+            49,
+            30
+          ]
+        ],
+        [
+          1250,
+          [
+            107,
+            67,
+            47
+          ]
+        ]
+      ]
+    },
+    "gameboy": {
+      "colors": 6,
+      "dominant": [
+        [
+          35759,
+          [
+            135,
+            168,
+            87
+          ]
+        ],
+        [
+          31040,
+          [
+            218,
+            235,
+            154
+          ]
+        ],
+        [
+          20000,
+          [
+            55,
+            98,
+            74
+          ]
+        ],
+        [
+          10616,
+          [
+            21,
+            46,
+            42
+          ]
+        ],
+        [
+          20,
+          [
+            41,
+            39,
+            53
+          ]
+        ]
+      ]
+    },
+    "c64": {
+      "colors": 8,
+      "dominant": [
+        [
+          32851,
+          [
+            142,
+            157,
+            137
+          ]
+        ],
+        [
+          31040,
+          [
+            185,
+            177,
+            198
+          ]
+        ],
+        [
+          17704,
+          [
+            97,
+            69,
+            129
+          ]
+        ],
+        [
+          10616,
+          [
+            65,
+            52,
+            92
+          ]
+        ],
+        [
+          2908,
+          [
+            162,
+            123,
+            72
+          ]
+        ]
+      ]
+    }
+  },
+  "homeRAF": 0,
+  "cls": 0,
+  "canonical": "https://raw.githack.com/dreamer2664/openday/casardi-8bit-school-explorer/casardi-8bit-school/CASARDI-8-BIT-SCHOOL.html",
+  "og": "https://raw.githubusercontent.com/dreamer2664/openday/casardi-8bit-school-explorer/casardi-8bit-school/docs/revisione/cartolina-og.png",
+  "organization": "EducationalOrganization"
+}

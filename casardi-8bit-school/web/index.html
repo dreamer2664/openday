@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'"/><meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#252737" />
+    <meta
+      name="description"
+      content="Un Open Day giocabile del Liceo Casardi di Barletta: tre indirizzi da scoprire in una mostra originale in pixel art."
+    />
+    <meta property="og:title" content="Casardi — 8-Bit School · Open Day" />
+    <meta
+      property="og:description"
+      content="Tre indirizzi, tre timbri, una scuola da esplorare. Visita il Casardi di Barletta e scendi in campo in 8-Bit Hoops."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:url" content="https://raw.githack.com/dreamer2664/openday/casardi-8bit-school-explorer/casardi-8bit-school/CASARDI-8-BIT-SCHOOL.html" />
+    <link rel="canonical" href="https://raw.githack.com/dreamer2664/openday/casardi-8bit-school-explorer/casardi-8bit-school/CASARDI-8-BIT-SCHOOL.html" />
+    <meta property="og:image" content="https://raw.githubusercontent.com/dreamer2664/openday/casardi-8bit-school-explorer/casardi-8bit-school/docs/revisione/cartolina-og.png" />
+    <meta property="og:image:alt" content="Cartolina del Liceo Casardi in pixel art" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "EducationalOrganization",
+        "name": "Liceo Alfredo Casardi",
+        "url": "https://www.liceocasardi.edu.it/",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Barletta",
+          "addressCountry": "IT"
+        }
+      }
+    </script>
+    <title>CASARDI — 8-BIT SCHOOL · Open Day</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%232d2c3c' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23f4b958' d='M3 5h10v7H3z'/%3E%3Cpath fill='%232d2c3c' d='M4 8h4v1H4zm1-1h1v3H5zm5 0h2v2h-2z'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-Cd3NQQtH.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-oWkTO1qn.css">
+  </head>
+  <body>
+    <a href="#main" class="skip">Vai al contenuto</a>
+    <header class="top">
+      <div class="bar wrap">
+        <button
+          type="button"
+          class="brand"
+          id="brand"
+          aria-label="CASARDI ARCADE · vai alla sala giochi"
+        >
+          <span class="brandIcon" data-icon="cab"
+            ><svg viewBox="0 0 32 34" aria-hidden="true" shape-rendering="crispEdges">
+              <path fill="#f4bc61" d="M5 1h22v4h-2v11l4 5v11H3V20l4-4V5H5z" />
+              <path fill="#ef7b59" d="M6 2h19v3H6zM4 24h24v6H4z" />
+              <path fill="#343549" d="M9 7h14v10H9zM6 20h20v3H6zM12 26h8v2h-8z" />
+              <path fill="#8fc5ad" d="M11 9h9v5h-9z" />
+              <path fill="#f8e9bd" d="M12 10h5v1h-5zM10 17h2v4h-2zM20 19h3v2h-3z" /></svg></span
+          ><span>CASARDI <span class="brandSub">ARCADE</span></span>
+        </button>
+        <nav aria-label="Navigazione principale">
+          <button type="button" id="navHome" class="active">Sala giochi</button
+          ><button type="button" data-action="notebook">Taccuino</button
+          ><button type="button" data-action="help">Manuale</button>
+        </nav>
+        <button
+          type="button"
+          class="sound"
+          data-action="audio"
+          aria-label="AUDIO OFF — attiva gli effetti sonori"
+          aria-pressed="false"
+        >
+          <i data-icon="sound"
+            ><svg aria-hidden="true" viewBox="0 0 16 16">
+              <path
+                fill="currentColor"
+                d="M1 6h3V4h2V2h2v12H6v-2H4v-2H1zm9-1h2v2h1V5h2v2h-2v2h2v2h-2V9h-1v2h-2V9h2V7h-2z"
+              /></svg></i
+          ><span>AUDIO OFF</span>
+        </button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1" class="wrap">
+      <div class="channel">
+        <span role="status" aria-live="polite"
+          ><b class="liveLed" aria-hidden="true"></b>
+          <span id="systemStatus">VERIFICA SISTEMA</span></span
+        ><span>OPEN DAY <b>/</b> BARLETTA, IT</span>
+      </div>
+      <section id="home" aria-labelledby="title">
+        <div id="welcome" class="welcome" hidden>
+          <span id="welcomeText"></span
+          ><button type="button" data-action="fresh">Ricomincia la visita</button>
+        </div>
+        <div id="fallbackBanner" class="welcome" hidden>
+          La visita 3D richiede l’accelerazione grafica del browser. Puoi comunque esplorare la
+          mostra illustrata e giocare a Hoops.
+        </div>
+        <div class="hero">
+          <div class="heroText">
+            <div class="eyebrow">
+              <span class="cartId">CARTUCCIA 01</span><span class="dashline"></span
+              ><span>EXPLORER SERIES · HOOPS</span>
+            </div>
+            <h1 id="title" aria-label="CASARDI — 8-BIT SCHOOL">
+              <span>CASARDI</span><span>8-BIT SCHOOL</span>
+            </h1>
+            <div class="platform"><span></span><span></span><span></span></div>
+            <p class="intro">
+              Il Liceo Casardi di Barletta, in pixel.<br />Esplora la mostra in 3D, apri le porte e
+              raccogli i tre timbri. In palestra ti aspetta il parquet di 8-Bit Hoops.
+            </p>
+            <div class="launch">
+              <button type="button" id="start" class="primary">
+                <i data-icon="play"
+                  ><svg aria-hidden="true" viewBox="0 0 16 16">
+                    <path fill="currentColor" d="M5 2h3v2h3v2h3v3h-3v2H8v2H5z" /></svg></i
+                ><span>INIZIA LA VISITA</span>
+              </button>
+              <button
+                type="button"
+                id="hoopsQuick"
+                class="hoopsQuick"
+                aria-label="Gioca a Hoops: accesso rapido alla palestra"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="m4.9 4.9 14.2 14.2M5 19 19 5M3 8c7 2 8 7 7 14M14 2c-1 7 1 12 8 14" />
+                </svg>
+                <span>GIOCA A HOOPS</span>
+              </button>
+            </div>
+            <div id="alternates">
+              <button type="button" data-action="illustrated">Preferisco le illustrazioni ›</button>
+            </div>
+            <div class="metadata">
+              <span
+                ><i data-icon="player"
+                  ><svg aria-hidden="true" viewBox="0 0 16 16">
+                    <path
+                      fill="currentColor"
+                      d="M6 1h4v1h1v4h-1v1H6V6H5V2h1zM4 8h8v1h2v5H2V9h2z"
+                    /></svg></i
+                >1 giocatore</span
+              ><span
+                ><i data-icon="cube"
+                  ><svg aria-hidden="true" viewBox="0 0 16 16">
+                    <path
+                      fill="currentColor"
+                      d="M6 1h4v1h3v1h2v9h-2v1h-2v1H9v1H7v-1H5v-1H3v-1H1V3h2V2h3zm-2 4v1h3v6h2V6h3V5H9v1H7V5z"
+                    /></svg></i
+                ><span id="homeHint">WASD · TRASCINA · E</span></span
+              >
+            </div>
+          </div>
+          <div id="paperIntro" hidden>
+            <span class="cartId">EDIZIONE ILLUSTRATA</span>
+            <h1 id="paperTitle" tabindex="-1">La mostra in tre tavole</h1>
+            <p>
+              Sfoglia il prospetto, la fotografia del 1936 e la cartolina. Apri le schede qui sotto:
+              le domande e i timbri sono gli stessi della visita a piedi.
+            </p>
+            <div class="dialogActions">
+              <button type="button" class="solidBtn" data-action="home">‹ Sala giochi</button
+              ><button type="button" class="lightBtn" data-action="hoops">Gioca a Hoops</button>
+            </div>
+          </div>
+          <figure class="cartridge" aria-label="Galleria di tre tavole" tabindex="0">
+            <div class="imageFrame">
+              <img
+                id="cover"
+                src="./assets/cartolina-DwQDnkft.png"
+                width="624"
+                height="390"
+                alt="Cartolina illustrata del Casardi in pixel art"
+                fetchpriority="high"
+              /><span class="plateTag"
+                ><i data-icon="frame"
+                  ><svg aria-hidden="true" viewBox="0 0 16 16">
+                    <path
+                      fill="currentColor"
+                      d="M1 2h14v12H1zm2 2v7h10V4zM4 9h2V7h2v2h1V8h2v2H4z"
+                    /></svg></i
+                ><span id="slideTag">CARTOLINA · 64 COLORI</span></span
+              ><b class="corner lt"></b><b class="corner rb"></b>
+            </div>
+            <figcaption>
+              <div>
+                <small id="slideNum">TAV. 01 / 03</small
+                ><strong id="slideName">La cartolina illustrata</strong>
+              </div>
+              <div class="galleryBtns">
+                <button type="button" id="prev" aria-label="Tavola precedente">
+                  <i data-icon="left"
+                    ><svg aria-hidden="true" viewBox="0 0 16 16">
+                      <path
+                        fill="currentColor"
+                        d="M10 2v3H7v2H5v2h2v2h3v3H7v-2H5v-2H3V6h2V4h2V2z"
+                      /></svg
+                  ></i></button
+                ><button type="button" id="next" aria-label="Tavola successiva">
+                  <i data-icon="right"
+                    ><svg aria-hidden="true" viewBox="0 0 16 16">
+                      <path
+                        fill="currentColor"
+                        d="M5 2h3v2h2v2h2v4h-2v2H8v2H5v-3h3V9h2V7H8V5H5z"
+                      /></svg
+                  ></i>
+                </button>
+              </div>
+            </figcaption>
+            <div id="dots" role="group" aria-label="Scegli una tavola">
+              <button
+                type="button"
+                data-slide="0"
+                aria-label="Tavola 1: cartolina"
+                aria-pressed="true"
+              >
+                ●</button
+              ><button
+                type="button"
+                data-slide="1"
+                aria-label="Tavola 2: archivio 1936"
+                aria-pressed="false"
+              >
+                ●</button
+              ><button
+                type="button"
+                data-slide="2"
+                aria-label="Tavola 3: modello 3D"
+                aria-pressed="false"
+              >
+                ●
+              </button>
+            </div>
+          </figure>
+        </div>
+        <section class="stamps" aria-labelledby="stampTitle">
+          <div class="stampHead">
+            <div>
+              <div class="sectionKicker">
+                <span class="tinySquare"></span> DIARIO DI ESPLORAZIONE
+              </div>
+              <h2 id="stampTitle">I tre timbri</h2>
+            </div>
+            <button
+              type="button"
+              class="progress"
+              data-action="notebook"
+              aria-label="Apri il taccuino"
+            >
+              <span id="meter" aria-hidden="true"><i></i><i></i><i></i></span
+              ><strong id="count">0/3</strong><span class="pc"> raccolti</span>
+            </button>
+          </div>
+          <div id="cards" class="cards">
+            <button type="button" class="card" data-page="classico">
+              <span class="stampArt" style="--block: #f0b49a"
+                ><img
+                  width="18"
+                  height="18"
+                  alt=""
+                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAABG0lEQVR4AdSSLXICQRSEm1REUpUTJDFR5AYxiYiIiEwOwA0iYjkAFoHGcACQCAQCDDcAD2cAQRW8D5jZnzeAwUDtV7PT3dvzdosbXeh3BUXV6semTHj7vB60sMZXC6HppKkyKS9orgiBAt0/awdCjrK32+f8OFHUlnPJ6Pz+CaLODfr3j9cl+aLDRLVuS2CZ7DIPDTJxf+eL7NSTE6UmtS5fZKfyjTgVLJNd5tX6PT+pJXzRYSLz/HXCKxTxcV/f/hXwTYoemfrTWvwNyBWKvl4eNHy/EwEgDARZAR3IoQdi0Ww2qnyOVwIKgTAPEWZljw7kGotb8Rx+LGKDCIQChPFY0R7bgwqQAzwoFCEAgWPgp0gWpYLntIsVbQEAAP//LqzVOAAAAAZJREFUAwDTcKsl0IWkLAAAAABJRU5ErkJggg==" /></span
+              ><span><span class="cMeta">TIMBRO / 01</span><span class="cName">Classico</span></span
+              ><i
+                ><svg aria-hidden="true" viewBox="0 0 16 16">
+                  <path
+                    fill="currentColor"
+                    d="M5 3h8v8h-2V7H9v2H7v2H5v2H3v-2h2V9h2V7h2V5H5z"
+                  ></path></svg
+              ></i></button
+            ><button type="button" class="card" data-page="umane">
+              <span class="stampArt" style="--block: #add4b4"
+                ><img
+                  width="18"
+                  height="18"
+                  alt=""
+                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAA9UlEQVR4AbSPPQ4BURSFL5096AmFUsUiJmrRaSgUVqFQ0OhEK5lFUClJJPT2oCRfcZL7zJv4yZjky5135twv88pW0PN/Ua3WecTIu0Dmj7Q8Wg8thr6/CgMRJS1TTHdn85DpO13OIhAp1Ey6TfMoj81yLCTzf6J38jxyRf5P9L4crEwg9NcLRNfrvuSLlEHZ5TA3TzptmWSBiCVkTAgEp61ZpUocJSNSC4mX2v1msEnGBuppRkUIQCU/++nCgKzRG5iuFxVREgjr7YmBMk2yZHY0Om9FLFEEFoGMSQacPxJRBJYACWfPVyItIgOdmT+JWHylMNETAAD//2QSOSMAAAAGSURBVAMAJB+XJftMf9AAAAAASUVORK5CYII=" /></span
+              ><span
+                ><span class="cMeta">TIMBRO / 02</span
+                ><span class="cName">Scienze umane</span></span
+              ><i
+                ><svg aria-hidden="true" viewBox="0 0 16 16">
+                  <path
+                    fill="currentColor"
+                    d="M5 3h8v8h-2V7H9v2H7v2H5v2H3v-2h2V9h2V7h2V5H5z"
+                  ></path></svg
+              ></i></button
+            ><button type="button" class="card" data-page="musica">
+              <span class="stampArt" style="--block: #f2cd81"
+                ><img
+                  width="18"
+                  height="18"
+                  alt=""
+                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAA00lEQVR4AcyRsQ3CMBBFDaKgoqCkoM0AtDAFDUOwAAvAAqzBDBTUDJAWCdaAvOKfzo4NiYQQkb7uzvf/UxIPw5ee34OqavVM5T+m+EZp6HqcBS8PoW+BBPAhesynwy1IzF4tEMs0uNg+AtrfRwGtd3NskbIgHD5Y15eBxC6nIgjzpzAe6S1Ipi61M0iXUIJGIMw5I+fn5diuP+cxkDfnjJPN1I65CP6fHTSNgZo+eDOzRIiwxKydqoFYykhllonKLDGnMhALGanMfRSB+gRT7/+BXgAAAP//9nnCjwAAAAZJREFUAwCjznUla8E/OwAAAABJRU5ErkJggg==" /></span
+              ><span><span class="cMeta">TIMBRO / 03</span><span class="cName">Musicale</span></span
+              ><i
+                ><svg aria-hidden="true" viewBox="0 0 16 16">
+                  <path
+                    fill="currentColor"
+                    d="M5 3h8v8h-2V7H9v2H7v2H5v2H3v-2h2V9h2V7h2V5H5z"
+                  ></path></svg
+              ></i>
+            </button>
+          </div>
+          <div class="departures">
+            <div><small>SPORTELLO / OPEN DAY</small><b>Altri modi di visitare</b></div>
+            <div class="tripLinks">
+              <button type="button" data-action="ticket">Porta con te · QR</button
+              ><button type="button" data-action="guideTour">Visita guidata · 4 min</button
+              ><button type="button" data-action="race">Sfida a tempo</button
+              ><button type="button" data-action="secretRoom" hidden>Atelier segreto ★</button>
+            </div>
+          </div>
+        </section>
+      </section>
+      <section id="game" hidden aria-label="Visita tridimensionale">
+        <div class="gameBar">
+          <button type="button" class="backLink" data-action="home">
+            <i data-icon="left"
+              ><svg aria-hidden="true" viewBox="0 0 16 16">
+                <path fill="currentColor" d="M10 2v3H7v2H5v2h2v2h3v3H7v-2H5v-2H3V6h2V4h2V2z" /></svg
+            ></i>
+            Sala giochi
+          </button>
+          <h1 class="gameTitle">CASARDI — 8-BIT SCHOOL</h1>
+          <button type="button" data-action="notebook" class="smallBtn" id="gameBook">
+            Taccuino 0/3
+          </button>
+        </div>
+        <div class="stage" id="stage">
+          <canvas
+            id="view"
+            tabindex="0"
+            aria-label="Scena 3D. WASD per muoversi, J e L per ruotare, E per interagire."
+          ></canvas>
+          <div class="hud">
+            <div class="where">
+              <small id="level">ESTERNO</small><strong id="room">Piazza dei pixel</strong
+              ><small id="roomsDone">0/3 sale visitate</small>
+            </div>
+            <div class="hudTools">
+              <button
+                type="button"
+                data-action="map"
+                aria-label="Mappa · Schema della mostra"
+                title="Schema della mostra (G)"
+              >
+                <i data-icon="map"
+                  ><svg aria-hidden="true" viewBox="0 0 16 16">
+                    <path
+                      fill="currentColor"
+                      d="M1 3h3V2h3v1h3v1h3V3h2v10h-2v1h-3v-1H7v-1H4v1H1zm2 2v6h2V4H4v1zm4 0v5h2v1h1V6H9V5zm5 1v6h1V5h-1z"
+                    /></svg></i
+                ><span>Mappa</span></button
+              ><button type="button" data-action="pause" aria-label="Pausa" title="Pausa (Esc)">
+                <i data-icon="pause"
+                  ><svg aria-hidden="true" viewBox="0 0 16 16">
+                    <path fill="currentColor" d="M3 2h4v12H3zm6 0h4v12H9z" /></svg
+                ></i></button
+              ><button
+                type="button"
+                data-action="expand"
+                aria-label="Espandi o riduci la scena"
+                title="Espandi la scena"
+              >
+                <i data-icon="expand"
+                  ><svg aria-hidden="true" viewBox="0 0 16 16">
+                    <path
+                      fill="currentColor"
+                      d="M1 1h5v2H3v3H1zm9 0h5v5h-2V3h-3zM1 10h2v3h3v2H1zm12 0h2v5h-5v-2h3z"
+                    /></svg
+                ></i>
+              </button>
+            </div>
+          </div>
+          <div id="cross" aria-hidden="true"></div>
+          <div id="tip" class="tip">Avvicinati al portone per iniziare.</div>
+          <button type="button" class="prompt" id="use" hidden><kbd>E</kbd><span></span></button>
+          <div class="touch">
+            <div id="stick" role="group" aria-label="Joystick di movimento"><span></span></div>
+            <button
+              type="button"
+              id="touchUse"
+              aria-label="A · Interagisci con l’oggetto inquadrato"
+            >
+              A
+            </button>
+          </div>
+          <div role="group" id="tutorial" class="tutorial" aria-label="Primi passi" hidden>
+            <b>PRIMI PASSI / 01</b>
+            <p id="firstSteps"></p>
+            <button type="button" data-action="understood">Ho capito</button>
+          </div>
+          <div id="coach" class="coach" role="status" hidden></div>
+          <div id="tourBar" class="tourBar" hidden>
+            <div><b id="tourTitle"></b><span id="tourCaption"></span></div>
+            <button type="button" data-action="stopTour">Termina guida</button>
+          </div>
+          <div id="resumeNotice" role="status" class="resumeNotice" hidden></div>
+          <div id="raceClock" class="raceClock" hidden></div>
+          <div id="load" role="status">CARICAMENTO DEL MONDO…</div>
+        </div>
+        <div class="controlsStrip">
+          <div id="stripKeys"></div>
+          <button type="button" data-action="help">Tutti i comandi ›</button
+          ><button type="button" data-action="photo">Foto · P</button
+          ><button type="button" data-action="credits">Note e fonti</button>
+        </div>
+        <p class="scenic">
+          Mostra scenografica: le sale e i percorsi sono inventati, non riproducono la pianta
+          dell’edificio.
+        </p>
+      </section>
+    </main>
+    <footer class="wrap foot">
+      <span
+        ><b class="pixelCross">✦</b> LICEO ALFREDO CASARDI
+        <span class="footDot">/</span> BARLETTA</span
+      ><button type="button" data-action="credits">
+        Note e fonti
+        <i data-icon="right"
+          ><svg aria-hidden="true" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M5 2h3v2h2v2h2v4h-2v2H8v2H5v-3h3V9h2V7H8V5H5z" /></svg
+        ></i>
+      </button>
+    </footer>
+    <dialog id="modal" aria-modal="true" aria-labelledby="dialogTitle">
+      <div class="dialogBar">
+        <span id="dialogKicker">CASARDI ARCADE</span
+        ><button type="button" id="close" aria-label="Chiudi pannello">
+          <i data-icon="close"
+            ><svg aria-hidden="true" viewBox="0 0 16 16">
+              <path
+                fill="currentColor"
+                d="M2 2h2v2h2v2h4V4h2V2h2v2h-2v2h-2v4h2v2h2v2h-2v-2h-2v-2H6v2H4v2H2v-2h2v-2h2V6H4V4H2z"
+              /></svg
+          ></i>
+        </button>
+      </div>
+      <div id="dialogBody"></div>
+    </dialog>
+    <div id="announce" class="sr" aria-live="polite"></div>
+    <noscript>Questa visita richiede JavaScript. Attivalo per usare il gioco.</noscript>
+  </body>
+</html>
