@@ -106,7 +106,6 @@ export class Match {
         think: 0.8 + j * 0.09,
         stealCD: 1,
         jump: 0,
-        dunkStyle: 0,
         has: false,
         cut: 0,
       });
@@ -283,7 +282,7 @@ export class Match {
     if (
       this.input.sprint &&
       (Math.hypot(a.vx, a.vz) > 1.1 || Math.hypot(this.input.x, this.input.z) > 0.5) &&
-      distance < 3.35 &&
+      distance < 2.45 + BALLERS[a.key].stats[3] * 0.104 &&
       Math.abs(a.z) < 2.5
     ) {
       this.startDunk(a, d, this.style);
@@ -416,6 +415,12 @@ export class Match {
     a.y =
       1.28 * Math.sin((Math.PI * Math.min(k.t, 1.12)) / 1.12) +
       (k.style === 2 ? 0.12 * Math.sin(t * Math.PI) : 0);
+    if (k.style === 2 && k.committed) {
+      const swing = clamp((k.t - 0.67) / 0.45, 0, 1);
+      a.x -= k.d * 0.13 * Math.sin(Math.PI * 2 * swing);
+      a.z += 0.22 * Math.sin(Math.PI * swing);
+      a.y = 1.22 * (1 - clamp((swing - 0.48) / 0.52, 0, 1) ** 1.5);
+    }
     a.facing = (k.d * Math.PI) / 2;
     if (!k.committed) {
       const h = Math.sin(t * Math.PI * 0.83);
@@ -800,7 +805,11 @@ export class Match {
       }
       if (!b.scored && b.age > 0.095 && b.age < 0.53 && f.quality !== 'green') {
         const blocker = this.players.find(
-          (a) => a.team !== this.teamOn && a.jump > 0.12 && dist(a, b) < 0.79 && b.y < 2.32 + a.y,
+          (a) =>
+            a.team !== this.teamOn &&
+            a.jump > 0.12 &&
+            dist(a, b) < 0.79 &&
+            b.y < BALLERS[a.key].height + 0.35 + a.y,
         );
         if (blocker) {
           this.stats.blocks++;
@@ -824,7 +833,12 @@ export class Match {
     if (this.dead || b.state === 'scored') return;
     if ((b.state === 'loose' || (b.state === 'shot' && b.contact)) && b.age > 0.23) {
       const reach = this.players
-        .filter((a) => a.stun <= 0 && dist(a, b) < 0.92 && b.y < 1.65 + a.y)
+        .filter(
+          (a) =>
+            a.stun <= 0 &&
+            dist(a, b) < (a.key === 'c' ? 1.06 : 0.92) &&
+            b.y < BALLERS[a.key].height - 0.23 + a.y,
+        )
         .sort((p, q) => dist(p, b) - dist(q, b));
       if (reach.length) {
         this.stats.rebounds++;
@@ -854,7 +868,7 @@ export class Match {
       a.phase += dt * (0.92 + 0.055 * Math.hypot(a.vx, a.vz));
       if (a.jump > 0) {
         a.jump = Math.max(0, a.jump - dt);
-        a.y = 0.81 * Math.sin((Math.PI * a.jump) / 0.84);
+        a.y = (0.61 + 0.023 * BALLERS[a.key].stats[3]) * Math.sin((Math.PI * a.jump) / 0.84);
       } else if (!this.dunk || a.id !== this.dunk.id) a.y = 0;
     }
     if (this.dead) {

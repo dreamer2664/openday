@@ -23,10 +23,10 @@ export function makeWorld(canvas, sim) {
   scene.fog = new T.Fog('#b9c9bf', 34, 81);
   const cam = new T.PerspectiveCamera(66, 1, 0.055, 155);
   cam.rotation.order = 'YXZ';
-  const hemi = new T.HemisphereLight(0xdceaff, 0xe6ccbe, 2.32);
+  const hemi = new T.HemisphereLight(0xdceaff, 0xe6ccbe, 2.25);
   scene.add(hemi);
-  const sun = new T.DirectionalLight(0xffe5bc, 2.22);
-  sun.position.set(-28, 43, 25);
+  const sun = new T.DirectionalLight(0xffe8c4, 2.36);
+  sun.position.set(-30, 40, 26);
   sun.castShadow = true;
   Object.assign(sun.shadow.camera, {
     left: -25,
@@ -90,7 +90,7 @@ export function makeWorld(canvas, sim) {
         t = d.id === 'd-fronte',
         col = t ? '#385e58' : d.double ? '#235f66' : rooms.find((r) => r.id === d.room).accent;
       if (t) {
-        b.box('ink', w / 2, h / 2, 0, w - 0.032, h, 0.112, '#54483f');
+        b.box('gateWood', w / 2, h / 2, 0, w - 0.032, h, 0.112, '#b6aba5');
         for (const side of [-1, 1]) {
           const z = side * 0.064;
           for (const xx of [0.255, 0.745])
@@ -98,16 +98,16 @@ export function makeWorld(canvas, sim) {
               [0.29, 0.44],
               [0.75, 0.35],
             ]) {
-              b.box('ink', w * xx, h * yc, z, w * 0.408, h * hc, 0.034, '#69584b');
+              b.box('gateWood', w * xx, h * yc, z, w * 0.408, h * hc, 0.034, '#ede1d4');
               b.box(
-                'ink',
+                'gateWood',
                 w * xx,
                 h * yc,
                 z + side * 0.019,
                 w * 0.347,
                 h * hc - 0.13,
                 0.016,
-                '#5d5045',
+                '#cfbda7',
               );
             }
           b.box('ink', w * 0.5, h * 0.5, z + side * 0.023, 0.043, h * 0.92, 0.03, '#423d3b');

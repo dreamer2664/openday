@@ -141,8 +141,16 @@ export function galleryPines(scene, sim) {
           z + Math.sin(t) * r * 0.83 * a * rr,
         ];
       });
-      if (old) join(old, ring, col);
-      else for (let i = 0; i < N; i++) tri([x, y, z], ring[i], ring[(i + 1) % N], '#2c514d');
+      if (old) {
+        const cols = [
+          col,
+          col,
+          new T.Color(col).offsetHSL(0.012, -0.025, 0.017).getStyle(),
+          col,
+          new T.Color(col).offsetHSL(0, 0.01, -0.014).getStyle(),
+        ];
+        join(old, ring, cols);
+      } else for (let i = 0; i < N; i++) tri([x, y, z], ring[i], ring[(i + 1) % N], '#2c514d');
       old = ring;
     });
     for (let i = 0; i < N; i++) tri([x, y + h * 1.01, z], old[(i + 1) % N], old[i], '#64916c');

@@ -88,7 +88,7 @@ export const BALLERS = {
 export const MODES = {
   '1v1': { label: '1v1', note: 'Duello a tutto campo', n: 1 },
   '2v2': { label: '2v2', note: 'Dai e vai con un compagno', n: 2 },
-  '3v3': { label: '3v3', note: 'Due quintetti ridotti · sesto slot: Jolly CPU', n: 3 },
+  '3v3': { label: '3v3', note: 'Due terzetti · sesto slot: Jolly CPU', n: 3 },
   practice: {
     label: 'Freestyle Practice',
     note: 'Un pallone, due canestri e nessun cronometro',

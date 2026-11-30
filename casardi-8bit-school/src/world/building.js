@@ -1,6 +1,8 @@
 import { perimeterFinish } from './exterior-finish.js';
 import { FORM, strips, outerWalls, pierRing, PODIUM, GRADE } from './envelope.js';
 import * as T from 'three';
+import { canvas } from './art.js';
+import { texture } from './materials.js';
 import { B, H, ST, GYM, windows, rooms } from './layout.js';
 const iron = '#395458',
   panel = '#53817a';
@@ -65,7 +67,7 @@ export function shell(scene, b, sim, sign) {
       if (exterior) {
         // The opening is cut through the solid, not added as a painted rectangle.
         const off = -normal * 0.045;
-        piece('glass', a + 0.035, q - 0.035, under + 0.045, top - 0.04, 0.022, off, '#95adb3');
+        piece('glazing', a + 0.035, q - 0.035, under + 0.045, top - 0.04, 0.022, off, '#97a5a8');
         const c = face === 'rear' ? '#68665e' : '#4f5653';
         for (const edge of [a + 0.03, q - 0.03])
           piece('ink', edge - 0.033, edge + 0.033, under, top, 0.11, off, c);
@@ -261,7 +263,7 @@ export function shell(scene, b, sim, sign) {
   }
   bx('ink', 0, 3.29, 8.224, 2.48, 0.46, 0.096, '#574e4c');
   sign.plate(
-    'LICEO CLASSICO STATALE|· ALFREDO CASARDI ·',
+    'LICEO CLASSICO STATALE|· ALFREDO CASARDI',
     0,
     3.29,
     8.281,
@@ -360,17 +362,33 @@ export function shell(scene, b, sim, sign) {
     bx('ink', gx + side * 1.25, 2.92, gz + 0.13, 0.12, 0.32, 0.09, '#ffc052');
   }
   bx('ink', gx, 2.99, gz + 0.14, 2.68, 0.65, 0.15, '#123842');
-  sign.plate(
-    'PALESTRA|· CAMPO DA BASKET ·',
-    gx,
-    2.99,
-    gz + 0.222,
-    2.61,
-    0.57,
-    0,
-    '#254652',
-    '#ffe096',
-  );
+  const gymBadge = canvas(256, 64, (c) => {
+    c.fillStyle = '#f8da91';
+    c.fillRect(0, 0, 256, 64);
+    c.fillStyle = '#243f49';
+    c.fillRect(3, 3, 250, 58);
+    c.fillStyle = '#f7a760';
+    for (let y = -14; y <= 14; y++) {
+      const w = Math.floor(Math.sqrt(14.6 ** 2 - y * y));
+      c.fillRect(27 - w, 31 + y, 2 * w + 1, 1);
+    }
+    c.fillStyle = '#744439';
+    c.fillRect(13, 30, 29, 2);
+    c.fillRect(26, 17, 2, 29);
+    for (let y = -12; y <= 12; y++) {
+      const dx = Math.round(4 * Math.cos(((y / 12) * Math.PI) / 2));
+      c.fillRect(18 + dx, 31 + y, 1, 1);
+      c.fillRect(36 - dx, 31 + y, 1, 1);
+    }
+    c.fillStyle = '#ffe1a3';
+    c.textAlign = 'left';
+    c.textBaseline = 'middle';
+    c.font = '25px "Press Start 2P",monospace';
+    c.fillText('PALESTRA', 49, 24);
+    c.font = '10px "Press Start 2P",monospace';
+    c.fillText('· CAMPO DA BASKET', 53, 47);
+  });
+  sign.panel(new T.MeshBasicMaterial({ map: texture(gymBadge) }), gx, 2.99, gz + 0.222, 2.63, 0.63);
   for (let j = 0; j < 3; j++)
     bx('brass', gx, 0.017, gz + 0.46 + j * 0.25, 0.52 - j * 0.1, 0.02, 0.063);
   sign.plate('GALLERIA 01', 0, H + 1.85, -7.79, 3.1, 0.5);

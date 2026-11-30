@@ -103,6 +103,46 @@ export function materials(loaded = () => {}) {
     opacity: 0.61,
     depthWrite: false,
   });
+  // Painted sky/foliage reflection read in pane-local UVs, not contemporary photographs.
+  const glassMap = texture(
+    canvas(48, 64, (c) => {
+      const r = seed(1936);
+      for (let y = 0; y < 64; y++) {
+        const p = y / 63;
+        c.fillStyle = `rgb(${Math.round(142 + 44 * p)},${Math.round(182 + 17 * p)},${Math.round(194 - 15 * p)})`;
+        c.fillRect(0, y, 48, 1);
+      }
+      c.fillStyle = '#899f9b';
+      for (let x = 0; x < 48; x += 2) {
+        const h = 3 + Math.max(0, Math.sin(x / 9 - 0.8)) * 9 + r() * 3;
+        c.fillRect(x, 64 - h, 2, h);
+      }
+      for (let j = 0; j < 30; j++) {
+        c.fillStyle = j % 2 ? '#bed3d1' : '#cedbd2';
+        c.fillRect(34 - j, 12 + (j >> 1), 4, 1);
+      }
+    }),
+  );
+  m.glazing = new T.MeshLambertMaterial({
+    map: glassMap,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.66,
+    depthWrite: false,
+  });
+  const grain = texture(
+    canvas(32, 64, (c) => {
+      const r = seed(33);
+      c.fillStyle = '#786051';
+      c.fillRect(0, 0, 32, 64);
+      for (let k = 0; k < 60; k++) {
+        c.fillStyle = k % 4 ? '#725a4c' : '#846858';
+        c.fillRect((r() * 32) | 0, (r() * 64) | 0, 1, 5 + ((r() * 24) | 0));
+      }
+    }),
+    true,
+  );
+  m.gateWood = new T.MeshLambertMaterial({ map: grain, vertexColors: true });
   return m;
 }
 // Batch all static cuboids in one draw call per material. UVs retain a common texel density.
@@ -150,7 +190,9 @@ export class Batch {
       a.p.push(x + cs * px + sn * pz, y + py, z - sn * px + cs * pz);
       a.n.push(cs * nx + sn * nz, ny, -sn * nx + cs * nz);
       a.c.push(col.r, col.g, col.b);
-      a.u.push((nx ? pz : px) / unitSize, (ny ? pz : py) / unitSize);
+      if (k === 'glazing')
+        a.u.push((nx ? pos.getZ(i) : pos.getX(i)) + 0.5, (ny ? pos.getZ(i) : pos.getY(i)) + 0.5);
+      else a.u.push((nx ? pz : px) / unitSize, (ny ? pz : py) / unitSize);
     }
     for (const i of idx) a.i.push(o + i);
   }
@@ -208,7 +250,7 @@ export class Batch {
       g.setIndex(a.i);
       g.computeBoundingSphere();
       const mesh = new T.Mesh(g, this.mats[k]);
-      mesh.castShadow = !['glass', 'glint'].includes(k);
+      mesh.castShadow = !['glass', 'glazing', 'glint'].includes(k);
       mesh.receiveShadow = k !== 'glass';
       this.scene.add(mesh);
     }

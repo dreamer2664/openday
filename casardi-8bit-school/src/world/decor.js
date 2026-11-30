@@ -94,6 +94,24 @@ export function sky(scene) {
         c.fillRect(Math.round(x - d), Math.round(y + j), d * 2, 1);
       }
     };
+    // Morning disk registered to the exhibition's directional light, not a geolocated sky.
+    const sx = Math.round((Math.atan2(26, 30) / (Math.PI * 2)) * 1024),
+      sy = Math.round((Math.acos(40 / Math.hypot(30, 40, 26)) / Math.PI) * 256);
+    for (let iy = -13; iy <= 13; iy++)
+      for (let ix = -25; ix <= 25; ix++) {
+        const q = (ix / 25) ** 2 + (iy / 13) ** 2;
+        if (q > 1) continue;
+        if (q > 0.32 && (ix + iy) % 2) continue;
+        c.fillStyle = `rgba(255,229,169,${0.27 * (1 - q)})`;
+        c.fillRect(sx + ix, sy + iy, 1, 1);
+      }
+    pill(sx, sy - 2, 12, 5, '#fff3c6');
+    for (let i = 0; i < 25; i++) {
+      const x = (r() * 1024) | 0,
+        y = 92 + ((r() * 25) | 0);
+      c.fillStyle = '#e6e4ce55';
+      c.fillRect(x, y, 4 + ((r() * 30) | 0), 1);
+    }
     for (let i = 0; i < 14; i++) {
       const x = (i * 79 + r() * 22) | 0,
         y = 68 + ((r() * 49) | 0),

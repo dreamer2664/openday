@@ -41,11 +41,11 @@ test('R2: fasce opache vere al raycast, posizioni e normali finite', async ({ pa
   expect(q.nonFinite).toBe(0);
   expect(q.vertices).toBeGreaterThan(4000);
 });
-test('R2: la galleria distingue cattura del modello, documento e illustrazione', async ({
+test('Hoops: la galleria distingue cattura del modello, documento e illustrazione', async ({
   page: p,
 }) => {
   await p.goto('/');
-  await expect(p.locator('#slideTag')).toHaveText('MODELLO 3D · R2');
+  await expect(p.locator('#slideTag')).toHaveText('MODELLO 3D · HOOPS');
   await p.locator('#next').click();
   await expect(p.locator('#slideTag')).toHaveText('ARCHIVIO · 1936');
   await p.locator('#next').click();

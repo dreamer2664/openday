@@ -1,12 +1,13 @@
 import './style.css';
+import { hoopsUI, ballIcon } from './hoops/ui.js';
 import { guide } from './ui/guide.js';
 import cover from './assets/cartolina.png';
-import playable from './assets/prospetto-r2.webp';
+import playable from './assets/hoops/prospetto.webp';
 import archive from './assets/archivio.jpg';
 import { makeWorld } from './world/world.js';
 import { createSimulation } from './game/physics.js';
 import { controls } from './game/input.js';
-import { where, exhibits, H, START } from './world/layout.js';
+import { where, exhibits, H, START, GYM } from './world/layout.js';
 import { paintIcons, icon } from './ui/icons.js';
 import { bookState, pages, stamp, renderStamps } from './ui/notebook.js';
 import { audioChip } from './ui/sound.js';
@@ -20,6 +21,8 @@ const $ = (s) => document.querySelector(s),
 const sim = createSimulation(),
   book = bookState(),
   sound = audioChip();
+let gym = null,
+  pendingGym = false;
 let world,
   input,
   inGame = false,
@@ -44,7 +47,7 @@ renderStamps(book);
 const plates = [
   {
     img: playable,
-    tag: 'MODELLO 3D · R2',
+    tag: 'MODELLO 3D · HOOPS',
     name: 'Il prospetto visitabile',
     alt: 'Fotogramma del gioco: ali arretrate e portale chiaro a due ordini del Casardi',
   },
@@ -75,7 +78,7 @@ function slide(d = 0) {
 slide();
 $('#prev').onclick = () => slide(-1);
 $('#next').onclick = () => slide(1);
-const active = () => !!world && inGame && !modal.open && !busy && !failed;
+const active = () => !gym?.active && !!world && inGame && !modal.open && !busy && !failed;
 const announce = (s) => {
   $('#announce').textContent = s;
 };
@@ -108,7 +111,7 @@ function help() {
   dialog(
     'MANUALE / INPUT',
     'Come si gioca',
-    `<p>Attraversa il portone e cerca i tre leggii colorati. Rispondi alla loro domanda per timbrare il taccuino.</p><div class="legend"><div>Cammina <kbd>W A S D / FRECCE</kbd></div><div>Guarda intorno <kbd>TRASCINA IL MOUSE</kbd></div><div>Ruota / alza lo sguardo <kbd>J L / I K</kbd></div><div>Apri, chiudi o osserva <kbd>E / CLICK</kbd></div><div>Passo veloce <kbd>SHIFT</kbd></div><div>Schema della mostra <kbd>G</kbd></div><div>Taccuino / pausa <kbd>T / ESC</kbd></div></div><p><b>Su touch:</b> muovi il joystick a sinistra, trascina la scena per guardarti intorno e premi A. Puoi anche toccare direttamente porte e leggii vicini.</p><button class="solidBtn" data-action="dismiss">Ho capito</button>`,
+    `<p>Attraversa il portone e cerca i tre leggii colorati. Rispondi alla loro domanda per timbrare il taccuino. La doppia porta a destra della scala apre la palestra: scegli un giocatore, tieni premuto spazio e rilascia nel verde. In partita premi Esc per il playbook.</p><div class="legend"><div>Cammina <kbd>W A S D / FRECCE</kbd></div><div>Guarda intorno <kbd>TRASCINA IL MOUSE</kbd></div><div>Ruota / alza lo sguardo <kbd>J L / I K</kbd></div><div>Apri, chiudi o osserva <kbd>E / CLICK</kbd></div><div>Passo veloce <kbd>SHIFT</kbd></div><div>Schema della mostra <kbd>G</kbd></div><div>Taccuino / pausa <kbd>T / ESC</kbd></div></div><p><b>Su touch:</b> muovi il joystick a sinistra, trascina la scena per guardarti intorno e premi A. Puoi anche toccare direttamente porte e leggii vicini.</p><button class="solidBtn" data-action="dismiss">Ho capito</button>`,
   );
 }
 function notebook() {
@@ -138,7 +141,7 @@ function credits() {
   dialog(
     'DOSSIER / PROVENIENZA',
     'Note e fonti',
-    `<p>Un Open Day giocabile dedicato al Liceo Alfredo Casardi di Barletta. Il prospetto è stato rielaborato confrontando una foto storica con immagini pubbliche del liceo e della stampa locale. La loggia, le lame in pietra e le campate sono riferimenti architettonici; sale, scale e giardino appartengono alla mostra. <b>Non è la pianta della scuola.</b></p><p><a href="https://commons.wikimedia.org/wiki/File:Liceo_Classico_Alfredo_Casardi_Barletta.jpg" target="_blank" rel="noopener noreferrer">Fotografia del 1936</a>: autore sconosciuto, CC0 1.0, Internet Archive / Wikimedia Commons. La prima tavola è una cattura del modello R2; la seconda è la foto storica; la terza è la cartolina artistica generata in 64 colori. Le immagini contemporanee sono state solo consultate.</p><p>Indirizzi: <a href="https://www.liceocasardi.edu.it/wp-old/" target="_blank" rel="noopener noreferrer">archivio del sito del liceo</a>. Rendering: Three.js (MIT). Caratteri: Press Start 2P e Space Mono (OFL). Suoni originali, disattivati all’avvio.</p><button class="solidBtn" data-action="dismiss">Chiudi le note</button>`,
+    `<p>Un Open Day giocabile dedicato al Liceo Alfredo Casardi di Barletta. Il prospetto è stato rielaborato confrontando una foto storica con immagini pubbliche del liceo e della stampa locale. La loggia, le lame in pietra e le campate sono riferimenti architettonici; sale, scale e giardino appartengono alla mostra. <b>Non è la pianta della scuola.</b></p><p><a href="https://commons.wikimedia.org/wiki/File:Liceo_Classico_Alfredo_Casardi_Barletta.jpg" target="_blank" rel="noopener noreferrer">Fotografia del 1936</a>: autore sconosciuto, CC0 1.0, Internet Archive / Wikimedia Commons. La prima tavola è una cattura del modello R2 con le finiture Hoops; la seconda è la foto storica; la terza è la cartolina artistica generata in 64 colori. Le immagini contemporanee sono state solo consultate.</p><p>Indirizzi: <a href="https://www.liceocasardi.edu.it/wp-old/" target="_blank" rel="noopener noreferrer">archivio del sito del liceo</a>. Rendering: Three.js (MIT). Caratteri: Press Start 2P e Space Mono (OFL). Suoni originali, disattivati all’avvio. Hoops: quattro materiali ricolorati dalla foto CC0, cinque ritratti illustrati su riferimenti forniti e sprite generati da pose articolate. Nomi A/B/C modificabili; valori sportivi di fantasia.</p><button class="solidBtn" data-action="dismiss">Chiudi le note</button>`,
   );
 }
 function pause() {
@@ -182,6 +185,10 @@ function screenHome() {
 function resize() {
   lastPaint = '';
   if (world && inGame && !lost) {
+    if (gym?.active) {
+      gym.resize();
+      return;
+    }
     world.resize(view.clientWidth, view.clientHeight, quality);
     world.playerCamera();
     world.render();
@@ -203,6 +210,13 @@ async function begin() {
     if (lost) throw Error('Contesto non ancora ripristinato');
     if (!world) {
       world = makeWorld(view, sim);
+      gym = hoopsUI({
+        view,
+        renderer: world.renderer,
+        sound,
+        toggleAudio: audio,
+        onExit: returnToAtrium,
+      });
       input = controls(view, sim, {
         active,
         use: interact,
@@ -235,6 +249,30 @@ async function begin() {
     }
   }
 }
+function enterGym() {
+  if (!world || gym?.active || lost) return;
+  pendingGym = false;
+  input?.reset();
+  cancelAnimationFrame(raf);
+  raf = 0;
+  gym.open();
+}
+function returnToAtrium() {
+  pendingGym = false;
+  input?.reset();
+  const d = sim.doorStates.find((d) => d.id === GYM.id);
+  d.amount = d.target = 0;
+  Object.assign(sim.p, { x: GYM.x, y: 0, z: GYM.z + 1.96, yaw: 0, pitch: 0.045 });
+  lastPaint = '';
+  lastTime = 0;
+  if (!lost) {
+    resize();
+    draw();
+    view.focus({ preventScroll: true });
+    startLoop();
+  }
+  announce('Ritorno in atrio. Timbri conservati.');
+}
 function interact(q = null) {
   if (!active()) return;
   world.sync();
@@ -243,6 +281,7 @@ function interact(q = null) {
   if (!id) return;
   if (id.startsWith('d-')) {
     sim.toggle(id);
+    if (id === GYM.id) pendingGym = sim.doorStates.find((d) => d.id === GYM.id).target === 1;
     sound.play([220, 277]);
     draw();
     return;
@@ -315,14 +354,25 @@ function draw() {
     Math.abs(sim.p.x) < 7
   )
     hint = 'Avvicinati al portone per iniziare.';
-  if (loc.id === 'atrio' && book.ids.size === 0) hint = 'Scegli una porta e cerca il primo timbro.';
+  if (loc.id === 'atrio')
+    hint = 'A destra della scala: palestra e basket. Le aule custodiscono i timbri.';
   tip.textContent = hint;
   tip.hidden = !!center || !hint;
   return true;
 }
 function step(dt) {
+  if (gym?.active) return;
   input.step(dt);
   sim.tickDoors(dt);
+  const d = sim.doorStates.find((v) => v.id === GYM.id);
+  if (
+    d.amount > 0.77 &&
+    (pendingGym ||
+      (sim.p.y < 0.24 &&
+        Math.abs(sim.p.x - GYM.x) < GYM.w * 0.48 &&
+        Math.abs(sim.p.z - GYM.z) < 0.34))
+  )
+    enterGym();
 }
 function frame(t) {
   raf = 0;
@@ -330,6 +380,7 @@ function frame(t) {
   const delta = lastTime ? t - lastTime : 0;
   lastTime = t;
   step(Math.min(delta / 1000, 0.1));
+  if (gym?.active) return;
   const painted = draw();
   if (automatic && quality === 570 && painted && delta > 0 && delta < 450) {
     windowFrames++;
@@ -412,6 +463,11 @@ document.addEventListener('click', (e) => {
   }
 });
 $('#start').onclick = begin;
+$('#hoopsQuick').innerHTML = ballIcon + ' <span>GIOCA A HOOPS</span>';
+$('#hoopsQuick').onclick = async () => {
+  await begin();
+  if (active()) enterGym();
+};
 $('#navHome').onclick = $('#brand').onclick = screenHome; // Touch browsers sometimes defer/suppress the synthetic click after moving a joystick.
 for (const el of [$('#touchUse'), $('#use')]) {
   let touchAt = -Infinity;
@@ -429,6 +485,7 @@ for (const el of [$('#touchUse'), $('#use')]) {
 view.addEventListener('webglcontextlost', (e) => {
   e.preventDefault();
   failed = lost = true;
+  if (gym?.active) gym.exit();
   input?.reset();
   $('#load').hidden = false;
   $('#load').innerHTML =
@@ -448,6 +505,7 @@ view.addEventListener('webglcontextrestored', () => {
 if (QA)
   window.__visit = {
     ready: () => active(),
+    hoops: () => gym?.qa,
     skinCheck: async () => (await import('./world/geometry-qa.js')).inspectSkin(world.scene),
     freeze(v = true) {
       manual = v;
@@ -468,7 +526,7 @@ if (QA)
     step(n = 1) {
       if (!active()) return;
       for (let i = 0; i < n; i++) step(1 / 60);
-      draw();
+      if (!gym?.active) draw();
     },
     fixture(p) {
       Object.assign(sim.p, p);

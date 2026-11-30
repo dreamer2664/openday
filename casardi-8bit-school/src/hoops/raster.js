@@ -134,44 +134,6 @@ export class BallerRaster {
     this.rect(x + 2, y + 4, 3, 4, skin[2]);
     this.rect(cx + face, cy + 1, 2, 3, skin[2]);
     if (prof) this.rect(cx + dir * (rx - 1), cy, 2, 3, skin[1]);
-    if (k === 'jolly') {
-      this.rect(x, cy - 3, 2 * rx, 6, h[0]);
-      this.rect(x + 2, cy - 2, 2 * rx - 4, 2, rgba('#7dd5c9'));
-      this.rect(x + 2, cy + 4, 7, 1, h[0]);
-    } else if (!back) {
-      const ey = cy - 2;
-      if (['rug', 'a', 'b'].includes(k)) {
-        if (!prof) {
-          for (const ex of [cx - 6 + face, cx + 1 + face]) {
-            this.rect(ex, ey, 5, 4, ink);
-            this.rect(ex + 1, ey + 1, 3, 1, k === 'b' ? h[1] : skin[1]);
-            this.px(ex + 1, ey + 1, cream);
-          }
-          this.rect(cx - 1 + face, ey + 1, 3, 1, ink);
-        } else {
-          this.rect(cx - 3, ey, 10, 2, ink);
-          this.rect(cx + dir * 3 - 1, ey, 4, 4, ink);
-          this.px(cx + dir * 3, ey + 1, cream);
-        }
-      } else {
-        for (const a of prof ? [dir * 3] : [-3 + face, 3 + face]) {
-          this.rect(cx + a - 1, ey - 1, 3, 1, h[0]);
-          this.rect(cx + a, ey + 1, 2, 1, k === 'coach' ? rgba('#4d676e') : ink);
-        }
-      }
-      this.rect(cx - 2 + face, cy + 4, 4, 1, k === 'a' ? h[0] : rgba('#995c50'));
-      if (k === 'coach') {
-        for (let j = 0; j < 4; j++)
-          for (let i = -5 + j; i <= 5 - j * 0.6; i++) {
-            if ((i + j) % 2 === 0) this.px(cx + i, cy + 4 + j, h[1]);
-          }
-      } else if (k === 'rug') {
-        this.rect(cx + face, cy + 5, 2, 2, rgba('#df7771'));
-      } else if (k === 'b' || k === 'c') this.rect(cx + face - 1, cy + 4, 3, 1, cream);
-    } else {
-      this.oval(cx, cy - 1, rx, 7, h[0]);
-      this.rect(cx - 4, cy + 5, 8, 2, skin[0]);
-    }
     const top = cy - 9 - (k === 'rug' ? 2 : 0);
     this.oval(cx, top + 3, rx + 0.6, 4.6, h[0]);
     this.rect(x, top + 2, rx * 2, 3, h[1]);
@@ -209,6 +171,48 @@ export class BallerRaster {
       );
       this.rect(x + 3, top + 3, 4, 1, h[1]);
       this.rect(cx + 3, top + 3, 4, 4, h[1]);
+    }
+    if (k === 'jolly') {
+      this.rect(x, cy - 3, 2 * rx, 6, h[0]);
+      this.rect(x + 2, cy - 2, 2 * rx - 4, 2, rgba('#7dd5c9'));
+      this.rect(x + 2, cy + 4, 7, 1, h[0]);
+    } else if (!back) {
+      const ey = cy - 1;
+      if (['rug', 'a', 'b'].includes(k)) {
+        if (!prof) {
+          for (const ex of [cx - 6 + face, cx + 1 + face]) {
+            this.rect(ex, ey, 5, 4, ink);
+            this.rect(ex + 1, ey + 1, 3, 1, k === 'b' ? h[1] : skin[2]);
+            this.px(ex + 1, ey + 1, cream);
+            this.px(ex + 3, ey + 2, skin[0]);
+          }
+          this.rect(cx - 1 + face, ey + 1, 3, 1, ink);
+        } else {
+          this.rect(cx - 3, ey, 10, 2, ink);
+          this.rect(cx + dir * 3 - 1, ey, 4, 4, ink);
+          this.px(cx + dir * 3, ey + 1, cream);
+        }
+      } else {
+        for (const a of prof ? [dir * 3] : [-3 + face, 3 + face]) {
+          this.rect(cx + a - 1, ey - 1, 3, 1, h[0]);
+          this.rect(cx + a, ey + 1, 2, 1, k === 'coach' ? rgba('#4d676e') : ink);
+        }
+      }
+      if (k === 'a') {
+        this.rect(cx - 3 + face, cy + 3, 6, 1, h[0]);
+        this.rect(cx - 1 + face, cy + 5, 3, 1, skin[0]);
+      } else this.rect(cx - 2 + face, cy + 4, 4, 1, rgba('#995c50'));
+      if (k === 'coach') {
+        for (let j = 0; j < 4; j++)
+          for (let i = -5 + j; i <= 5 - j * 0.6; i++) {
+            if ((i + j) % 2 === 0) this.px(cx + i, cy + 4 + j, h[1]);
+          }
+      } else if (k === 'rug') {
+        this.rect(cx + face, cy + 5, 2, 2, rgba('#df7771'));
+      } else if (k === 'b' || k === 'c') this.rect(cx + face - 1, cy + 4, 3, 1, cream);
+    } else {
+      this.oval(cx, cy - 1, rx, 7, h[0]);
+      this.rect(cx - 4, cy + 5, 8, 2, skin[0]);
     }
   }
   draw(id, t, angle, options = {}) {
@@ -279,7 +283,9 @@ export class BallerRaster {
       kit[1],
     );
     this.rect(hx - w, hy, 2 * w, 2, this.trim);
-    for (let j = 0; j < 6; j++) if (j % 2 === 0) this.px(cx + w - 3, cy + 4 + j, kit[2]);
+    for (let j = 0; j < 7; j++)
+      for (let i = 0; i < 2; i++)
+        if ((i + j) % 2 === 0) this.px(cx + w - 4 + i, cy + 4 + j, i ? kit[0] : kit[2]);
     this.rect(cx - w + 1, cy - 3, 3, 3, this.trim);
     this.rect(cx + w - 3, cy - 3, 3, 3, this.trim);
     this.rect(cx - 2, cy - 3, 5, 2, this.trim);
