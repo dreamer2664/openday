@@ -1,10 +1,13 @@
 {
   "file": "CASARDI-8-BIT-SCHOOL.html",
-  "bytes": 1020033,
-  "sha256": "63e20672aadb29a9ff2355babdd2e7d7a61901b9c8263ea76df7fbfe0a98bd45",
+  "bytes": 1063228,
+  "sha256": "078ca3fe745a4f161fdcfc5f9fd4696e6130582b8bd39724c696c52f8e261796",
   "sourceOfBuild": "Vite 6.4.6 / Three.js 0.174.0",
-  "unit": 25,
+  "unit": 28,
   "playwright": 32,
   "cloudflareMarkers": 0,
-  "externallyLoadedScriptOrStylesheet": false
+  "externallyLoadedScriptOrStylesheet": false,
+  "edition": "Hoops · sprite articolati",
+  "artCels": 106,
+  "checkedBankDraws": 217248
 }

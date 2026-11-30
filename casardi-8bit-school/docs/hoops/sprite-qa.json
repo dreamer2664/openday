@@ -1,0 +1,83 @@
+{
+  "tile": [
+    72,
+    96
+  ],
+  "sampleRate": 120,
+  "bankSamples": 4526,
+  "keys": [
+    "coach",
+    "rug",
+    "a",
+    "b",
+    "c",
+    "jolly"
+  ],
+  "freePoseDraws": 217248,
+  "touchingTileEdge": 0,
+  "colorsAndViews": {
+    "coach": {
+      "nesDirections": 8,
+      "clubDirections": 8,
+      "differentOnPaletteSwitch": 8,
+      "nonPpuColorsInActions": 0
+    },
+    "rug": {
+      "nesDirections": 8,
+      "clubDirections": 8,
+      "differentOnPaletteSwitch": 8,
+      "nonPpuColorsInActions": 0
+    },
+    "a": {
+      "nesDirections": 8,
+      "clubDirections": 8,
+      "differentOnPaletteSwitch": 8,
+      "nonPpuColorsInActions": 0
+    },
+    "b": {
+      "nesDirections": 8,
+      "clubDirections": 8,
+      "differentOnPaletteSwitch": 8,
+      "nonPpuColorsInActions": 0
+    },
+    "c": {
+      "nesDirections": 8,
+      "clubDirections": 8,
+      "differentOnPaletteSwitch": 8,
+      "nonPpuColorsInActions": 0
+    },
+    "jolly": {
+      "nesDirections": 8,
+      "clubDirections": 8,
+      "differentOnPaletteSwitch": 8,
+      "nonPpuColorsInActions": 0
+    }
+  },
+  "rim": [
+    {
+      "style": 0,
+      "scored": 2,
+      "gatherMaxPrimaryWristToBallCentrePx": 5.73,
+      "wristsToNearRimPinAtFinishPx": [
+        1.5
+      ]
+    },
+    {
+      "style": 1,
+      "scored": 2,
+      "gatherMaxPrimaryWristToBallCentrePx": 5.74,
+      "wristsToNearRimPinAtFinishPx": [
+        1.5
+      ]
+    },
+    {
+      "style": 2,
+      "scored": 2,
+      "gatherMaxPrimaryWristToBallCentrePx": 5.8,
+      "wristsToNearRimPinAtFinishPx": [
+        1.94,
+        2.93
+      ]
+    }
+  ]
+}

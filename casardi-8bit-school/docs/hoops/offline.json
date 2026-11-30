@@ -1,7 +1,7 @@
 [
   {
     "mode": "file-offline",
-    "clickReadyMs": 994,
+    "clickReadyMs": 970,
     "walkedIntoAtrium": true,
     "networkRequests": 0,
     "uncaughtErrors": 0,
@@ -9,7 +9,7 @@
   },
   {
     "mode": "iframe-opaque",
-    "clickReadyMs": 779,
+    "clickReadyMs": 810,
     "walkedIntoAtrium": true,
     "networkRequests": 0,
     "uncaughtErrors": 0,

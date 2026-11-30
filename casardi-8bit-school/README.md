@@ -1,12 +1,14 @@
 # CASARDI — 8-BIT SCHOOL
 
-**Edizione Hoops · scuola e palestra.** [Collaudo di questa release](docs/hoops/COLLAUDO.md) · [provenienza e ritratti](docs/hoops/PROVENIENZA.md) · [selezione](docs/hoops/roster.webp) · [campo](docs/hoops/partita.webp). La palestra si apre dalla doppia porta in atrio, **a destra della scala**, o subito dal pulsante **Gioca a Hoops** del titolo. Da roster, partita, pausa e risultato si può sempre tornare in atrio con i timbri intatti.
+**Edizione Hoops · nuovi sprite in campo.** [Prima/dopo in movimento (5,3 s)](docs/hoops/sprite-in-movimento.webm) · [confronto a scala di gioco](docs/hoops/sprite-prima-dopo.png).
+
+**Scuola e palestra.** [Collaudo di questa release](docs/hoops/COLLAUDO.md) · [provenienza e ritratti](docs/hoops/PROVENIENZA.md) · [selezione](docs/hoops/roster.webp) · [campo](docs/hoops/partita.webp). La palestra si apre dalla doppia porta in atrio, **a destra della scala**, o subito dal pulsante **Gioca a Hoops** del titolo. Da roster, partita, pausa e risultato si può sempre tornare in atrio con i timbri intatti.
 
 **Edizione storica R2 · esterni.** [Confronta prima e dopo su 40 viste](docs/exterior/CONFRONTO-ESTERNI.html) · [fonti](EXTERIOR_EVIDENCE.md) · [collaudo R2](docs/exterior/COLLAUDO.md). La prima tavola del titolo mostra il modello 3D effettivo.
 
 **Un Open Day giocabile per il Liceo Alfredo Casardi di Barletta.** Attraversa il portone, visita due livelli della mostra e rispondi alle tre microattività di Classico, Scienze umane e Musicale. Il quarto ambiente espone una fotografia del 1936. La galleria iniziale permette di confrontarla con la cartolina pixel creata per il gioco.
 
-**Per giocare subito, [scarica e apri `CASARDI-8-BIT-SCHOOL.html`](CASARDI-8-BIT-SCHOOL.html) in un browser recente con WebGL2.** È un solo file da 1.020.033 byte: non richiede installazione, server, credenziali o rete. Nella pagina file di GitHub usare il download del file, non la vista del sorgente. Senza WebGL2 restano accessibili cartoline, manuale e schede.
+**Per giocare subito, [scarica e apri `CASARDI-8-BIT-SCHOOL.html`](CASARDI-8-BIT-SCHOOL.html) in un browser recente con WebGL2.** È un solo file da 1.063.228 byte: non richiede installazione, server, credenziali o rete. Nella pagina file di GitHub usare il download del file, non la vista del sorgente. Senza WebGL2 restano accessibili cartoline, manuale e schede.
 
 Il fronte prende spunto dalla foto storica. **Le sale, la scala e i percorsi sono scenografici: non riproducono la pianta reale.** La posizione del giocatore e i timbri appartengono solo alla mostra.
 
@@ -82,6 +84,9 @@ Con un **dev server** già attivo sulla 4173 (non `vite preview`):
 
 ```sh
 node tools/qa/hoops-capture.mjs            # campo, roster, touch, direzioni e controllo palette
+node tools/qa/hoops-redraw.mjs             # integrità dei 217.248 raster di prova e prese sul ferro
+# Opzionali: hoops-replay.mjs + python3 tools/qa/hoops-film.py ricreano il confronto
+# (il primo script è in tools/qa/ e richiede anche il commit storico 17d3cfc).
 npm run qa:visual                         # 120 PNG temporanei in .cache/matrix, SHA, pose
 python3 tools/qa/matrix_sheets.py         # richiede Pillow; controlli raster e tavole per area
 python3 tools/qa/audit.py                 # unisce osservazioni editoriali e fotogrammi, crea atlante/CSV
