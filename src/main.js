@@ -45,6 +45,13 @@ export class CasardiGameApp {
     this.creditsFrom = "none";
     this.creditsScroll = 0;
     this.pauseIndex = 0;
+    // §6 N3: schermata "Mappa dei Progressi" (voce del menu pausa)
+    this.showMappa = false;
+    this.mappaScroll = 0;
+    // §6 N4: modalità "Solo Quiz" a tempo (10 domande, 20 s ciascuna)
+    this.soloQuiz = null;
+    // §4.2.4/5: conferma a due passi per le azioni distruttive (restart/reset)
+    this.pendingConfirm = null;
 
     this.levels = [];
     this.world = null;
@@ -53,14 +60,179 @@ export class CasardiGameApp {
 
     this.lastFrameTime = 0;
     this.accumulator = 0;
+
+    // §3.1 P3 — Accessibilità: rispetta prefers-reduced-motion (disattiva CRT
+    // e screen shake di default) e punti al ponte DOM dei menu + live region.
+    this.reducedMotion =
+      typeof window !== "undefined" && window.matchMedia
+        ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        : false;
+    if (typeof document !== "undefined" && this.reducedMotion) {
+      document.body.classList.add("reduced-motion");
+    }
+    this._announceEl = null;
+    this._srMenuEl = null;
+    this._srMenuKey = "";
+  }
+
+  /** Annuncio via aria-live (§3.1 P3): ogni evento rilevante viene comunicato. */
+  announce(text) {
+    if (typeof document === "undefined") return;
+    if (!this._announceEl) this._announceEl = document.getElementById("live");
+    if (this._announceEl) this._announceEl.textContent = text;
+  }
+
+  /** Modello del menu corrente: voci + indice + tipo (titolo o pausa). */
+  getMenuModel() {
+    if (this.scene === "title") {
+      if (this.showControlsModal) {
+        return { kind: "controls", items: [], index: 0 };
+      }
+      return { kind: "title", items: this.getTitleOptions(), index: this.titleIndex };
+    }
+    if (this.scene === "paused") {
+      return { kind: "pause", items: this.getPauseItems(), index: this.pauseIndex };
+    }
+    return { kind: "none", items: [], index: 0 };
+  }
+
+  /** Esegue l'azione di una voce di menu (usata dal ponte DOM e dal canvas). */
+  activateMenuItem(item) {
+    if (!item) return;
+    const id = item.id;
+    this.audio.playSfx("confirm");
+    if (id === "openday") this.startMode("openday", false);
+    else if (id === "campaign_new") this.startMode("campaign", false);
+    else if (id === "campaign_continue") this.startMode("campaign", true);
+    else if (id === "team_follow") this.toggleTeamFollow();
+    else if (id === "controls") this.showControlsModal = true;
+    else if (id === "credits") this.openCredits(this.scene === "title" ? "title" : "paused");
+    else if (id === "resume") this.scene = "playing";
+    else if (id === "free_challenges") this.openFreeChallengeMenu();
+    else if (id === "ripasso") {
+      // §6 N1: apre la pagina accessibile con le 12 sfide in testo
+      if (typeof window !== "undefined") {
+        window.open("ripasso.html", "_blank");
+        this.announce("Aperto il ripasso EIPASS in una nuova pagina");
+      }
+    }
+    else if (id === "mappa") {
+      this.showMappa = true;
+      this.mappaScroll = 0;
+      this.announce("Aperta la mappa dei progressi");
+    }
+    else if (id === "soloquiz") this.startSoloQuiz();
+    else if (id === "music_vol" || id === "sfx_vol") {
+      // regola il volume della voce selezionata (default +10%)
+      const delta = 0.1;
+      if (id === "music_vol") {
+        this.audio.setMusicVolume(this.audio.musicVol + delta);
+        this.state.audioPrefs.musicVol = this.audio.musicVol;
+      } else {
+        this.audio.setSfxVolume(this.audio.sfxVol + delta);
+        this.state.audioPrefs.sfxVol = this.audio.sfxVol;
+      }
+      this.state.saveAudioPrefs();
+      this.announce(
+        `${id === "music_vol" ? "Volume musica" : "Volume effetti"} al ${Math.round(
+          (id === "music_vol" ? this.audio.musicVol : this.audio.sfxVol) * 100
+        )} per cento`
+      );
+    } else if (id === "restart_room") {
+      this.scene = "playing";
+      this.loadRoom(this.state.data.roomIndex);
+    } else if (id === "openday_reset") {
+      this.startMode("openday", false);
+    } else if (id === "quit_title") {
+      this.instantOpenDayVisitorReset();
+    }
+  }
+
+  /** Ponte DOM (§3.1 P3): riempie #sr-menu con bottoni navigabili da SR/Tastiera. */
+  syncSrMenu() {
+    if (typeof document === "undefined") return;
+    if (!this._srMenuEl) this._srMenuEl = document.getElementById("sr-menu");
+    if (!this._srMenuEl) return;
+    const model = this.getMenuModel();
+    if (model.kind === "none" || model.kind === "controls") {
+      if (this._srMenuKey !== "") {
+        this._srMenuEl.innerHTML = "";
+        this._srMenuKey = "";
+      }
+      return;
+    }
+    // rebuilda solo quando cambia il set di voci; aggiorna aria-current ogni volta
+    const sig =
+      model.kind + "|" + model.items.map((i) => i.id + ":" + i.label).join(";");
+    if (sig !== this._srMenuKey) {
+      this._srMenuEl.innerHTML = "";
+      this._srMenuKey = sig;
+      model.items.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = item.label;
+        btn.dataset.menuId = item.id;
+        btn.addEventListener("click", () => this.activateMenuItem(item));
+        this._srMenuEl.appendChild(btn);
+      });
+    }
+    // aria-current sulla voce selezionata
+    const btns = this._srMenuEl.querySelectorAll("button");
+    btns.forEach((btn, idx) => {
+      if (idx === model.index) btn.setAttribute("aria-current", "true");
+      else btn.removeAttribute("aria-current");
+    });
   }
 
   async init() {
     window.__CASARDI_GAME__ = this;
     await this.loadSpriteSheets();
     this.bindCanvasClick();
+    // §3.1 P3: reduced-motion disattiva lo shake e il CRT di default.
+    this.renderer.reducedMotion = this.reducedMotion;
+    if (this.reducedMotion && this.state.audioPrefs.crt) {
+      this.state.audioPrefs.crt = false;
+    }
     this.audio.playTrack("main");
+    this.fitCanvasInteger();
+    window.addEventListener("resize", () => this.fitCanvasInteger());
     requestAnimationFrame((ts) => this.loop(ts));
+  }
+
+  /** CRT abilitato solo se non in riduzione movimento e attiva nelle preferenze. */
+  crtEnabled() {
+    return !this.reducedMotion && this.state.audioPrefs.crt;
+  }
+
+  /**
+   * §3.1 P6: dimensiona il canvas a un fattore di scala INTERO (×1,×2,×3,×4)
+   * rispetto a 480×270, centrandolo. Con scaling intero `image-rendering:
+   * pixelated` è nitido e senza ricampionamento (il fattore 1,52 del CSS
+   * produceva pixel irregolari e un costo di ricampionamento).
+   * Applicata solo su schermi grandi (non touch-enabled).
+   */
+  fitCanvasInteger() {
+    if (typeof window === "undefined" || typeof document === "undefined") return;
+    if (document.body.classList.contains("touch-enabled")) return;
+    const cv = this.canvas;
+    if (!cv) return;
+    const frame = cv.parentElement;
+    if (!frame) return;
+    const availW = frame.clientWidth;
+    const availH = frame.clientHeight;
+    let k = 1;
+    while (k * 480 <= availW && k * 270 <= availH && k < 6) k++;
+    k = Math.max(1, k - 1 < 1 ? 1 : k - 1);
+    // riprende il k massimo che entra
+    for (let cand = 6; cand >= 1; cand--) {
+      if (cand * 480 <= availW && cand * 270 <= availH) {
+        k = cand;
+        break;
+      }
+    }
+    cv.style.width = `${k * 480}px`;
+    cv.style.height = `${k * 270}px`;
+    cv.style.maxWidth = "100%";
   }
 
   bindCanvasClick() {
@@ -69,6 +241,18 @@ export class CasardiGameApp {
       const rect = this.canvas.getBoundingClientRect();
       const mx = ((ev.clientX - rect.left) / rect.width) * SCREEN_W;
       const my = ((ev.clientY - rect.top) / rect.height) * SCREEN_H;
+
+      // §6 N4: click/touch sulle opzioni del Solo Quiz
+      if (this.soloQuiz && !this.soloQuiz.finished && !this.soloQuiz.answered) {
+        const q = this.soloQuiz.qs[this.soloQuiz.idx];
+        q.options.forEach((o, i) => {
+          const oy = 78 + i * 26;
+          if (mx >= 18 && mx <= SCREEN_W - 18 && my >= oy && my <= oy + 22) {
+            this.input.justPressed.add("Digit" + (i + 1));
+          }
+        });
+        return;
+      }
 
       if (this.scene === "title") {
         if (this.showControlsModal) {
@@ -101,8 +285,8 @@ export class CasardiGameApp {
         // Tocco/Click sulle 7 voci del Menu Pausa & Dossier
         const items = this.getPauseItems();
         items.forEach((it, idx) => {
-          const py = 34 + idx * 27;
-          if (mx >= 20 && mx <= 232 && my >= py && my <= py + 23) {
+          const py = 30 + idx * 15;
+          if (mx >= 20 && mx <= 232 && my >= py && my <= py + 17) {
             this.pauseIndex = idx;
             if (it.id === "music_vol") {
               const delta = mx > 126 ? 0.1 : -0.1;
@@ -484,8 +668,8 @@ export class CasardiGameApp {
     }
     opts.push({
       id: "team_follow",
-      label: `SQUADRA AL SEGUITO: ${this.state.audioPrefs.followTeam ? "SI" : "NO"}`,
-      sub: "I compagni ti restano accanto [G]",
+      label: `SQUADRA AL SEGUITO: ${this.state.audioPrefs.followTeam ? "SI" : "NO"} [G]`,
+      sub: "I compagni ti restano accanto (premi G)",
     });
     opts.push({
       id: "controls",
@@ -592,6 +776,15 @@ export class CasardiGameApp {
     const d = this.activeDialogue;
     if (!d || !d.currentNode) return;
     const node = d.currentNode;
+
+    // §3.1 P5: Backspace salta tutta la conversazione in corso (onboarding
+    // veloce: si arriva al controllo del personaggio con 1 pressione).
+    if (this.input.skipPressed) {
+      this.activeDialogue = null;
+      this.audio.setDucking(false);
+      this.announce("Introduzione saltata");
+      return;
+    }
 
     if (d.charCount < node.text.length) {
       d.charCount = Math.min(node.text.length, d.charCount + 2.6); // v3.1: testo un po' più rapido (dialoghi meno "pesanti")
@@ -831,7 +1024,10 @@ export class CasardiGameApp {
       this.showControlsModal = true;
       this._helpReturnScene = fromScene;
       this._helpWasRunning = !this.paused;
-      if (fromScene !== "title") this.scene = "paused";
+      if (fromScene !== "title") {
+        this.scene = "paused";
+        this.pauseIndex = 0; // §3.1 P7: determinismo — selezione parte sempre da 0
+      }
       this.audio.playSfx("confirm");
       return;
     }
@@ -851,6 +1047,13 @@ export class CasardiGameApp {
       }
     } else if (this.scene === "credits") {
       this.updateCreditsScene();
+    }
+    if (this.showMappa) {
+      this.updateMappa();
+    }
+    if (this.soloQuiz) {
+      this.updateSoloQuiz();
+      this.handleSoloQuizInput();
     }
   }
 
@@ -910,6 +1113,7 @@ export class CasardiGameApp {
       else if (pick.id === "controls") this.showControlsModal = true;
       else if (pick.id === "credits") this.openCredits("title");
     }
+    this.syncSrMenu();
   }
 
   updatePlayingScene() {
@@ -1056,6 +1260,9 @@ export class CasardiGameApp {
       { id: "sfx_vol", label: `Volume Effetti: ${sPct}% (SX/DX)` },
       { id: "team_follow", label: `Squadra al Seguito: ${this.state.audioPrefs.followTeam ? "SI" : "NO"}` },
       { id: "free_challenges", label: "Sfide Libere (Greco, Latino, Storia...)" },
+      { id: "ripasso", label: "Ripasso EIPASS (12 sfide in testo)" },
+      { id: "mappa", label: "Mappa dei Progressi (Zone e Capitoli)" },
+      { id: "soloquiz", label: "Solo Quiz EIPASS (a tempo, 10 domande)" },
       { id: "controls", label: "Guida Comandi Completa" },
       { id: "credits", label: "Crediti & Riconoscimenti" },
       { id: "restart_room", label: "Ricomincia Zona Corrente" },
@@ -1209,16 +1416,151 @@ export class CasardiGameApp {
       if (cur.id === "resume") this.scene = "playing";
       else if (cur.id === "team_follow") this.toggleTeamFollow();
       else if (cur.id === "free_challenges") this.openFreeChallengeMenu();
+      else if (cur.id === "ripasso") {
+        if (typeof window !== "undefined") window.open("ripasso.html", "_blank");
+      }
+      else if (cur.id === "mappa") {
+        this.showMappa = true;
+        this.mappaScroll = 0;
+      }
+      else if (cur.id === "soloquiz") this.startSoloQuiz();
       else if (cur.id === "controls") this.showControlsModal = true;
       else if (cur.id === "credits") this.openCredits("paused");
+      // §4.2.4/5: azioni distruttive richiedono conferma a due passi
       else if (cur.id === "restart_room") {
-        this.scene = "playing";
-        this.loadRoom(this.state.data.roomIndex);
+        this.pendingConfirm = { action: "restart_room" };
       } else if (cur.id === "openday_reset") {
-        this.startMode("openday", false);
+        this.pendingConfirm = { action: "openday_reset" };
       } else if (cur.id === "quit_title") {
-        this.instantOpenDayVisitorReset();
+        this.pendingConfirm = { action: "quit_title" };
       }
+    }
+
+    // §4.2.4/5: gestione della conferma a due passi
+    if (this.pendingConfirm) {
+      const pc = this.pendingConfirm;
+      if (this.input.confirmPressed) {
+        this.pendingConfirm = null;
+        this.audio.playSfx("confirm");
+        if (pc.action === "restart_room") {
+          this.scene = "playing";
+          this.loadRoom(this.state.data.roomIndex);
+        } else if (pc.action === "openday_reset") {
+          this.startMode("openday", false);
+        } else if (pc.action === "quit_title") {
+          this.instantOpenDayVisitorReset();
+        }
+      } else if (this.input.pausePressed || this.input.upPressed || this.input.downPressed) {
+        this.pendingConfirm = null;
+        this.audio.playSfx("blip", 300);
+      }
+    }
+    this.syncSrMenu();
+  }
+
+  /** §6 N3: schermata Mappa dei Progressi — scroll con SU/GIU, chiudi con INVIO/ESC. */
+  updateMappa() {
+    const max = this.ui.getMappaMaxScroll();
+    if (this.mappaScroll > max) this.mappaScroll = max;
+    if (this.input.upPressed) {
+      this.mappaScroll = Math.max(0, this.mappaScroll - 20);
+      this.audio.playSfx("blip", 360);
+    }
+    if (this.input.downPressed) {
+      this.mappaScroll = Math.min(max, this.mappaScroll + 20);
+      this.audio.playSfx("blip", 360);
+    }
+    if (this.input.confirmPressed || this.input.pausePressed) {
+      this.showMappa = false;
+      this.audio.playSfx("confirm");
+      if (this._mappaFromPause) this.scene = "paused";
+    }
+  }
+
+  /** §6 N4: avvia la modalità "Solo Quiz" — 10 domande casuali, 20 s ciascuna. */
+  startSoloQuiz() {
+    const all = Object.values(EIPASS_CHALLENGES);
+    // mescola deterministico-leggero (non muta l'origine)
+    const pool = all.slice();
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    const qs = pool.slice(0, Math.min(10, pool.length));
+    this.soloQuiz = {
+      qs,
+      idx: 0,
+      score: 0,
+      correct: 0,
+      timer: 20,
+      answered: false,
+      lastCorrect: null,
+      finished: false,
+    };
+    this.audio.playSfx("confirm");
+    this.announce("Inizia la modalità solo quiz. 10 domande a tempo.");
+  }
+
+  /** Aggiorna la modalità Solo Quiz: timer, risposta, passaggio e fine partita. */
+  updateSoloQuiz() {
+    const sq = this.soloQuiz;
+    if (!sq) return;
+    if (sq.finished) {
+      if (this.input.confirmPressed || this.input.pausePressed) {
+        this.soloQuiz = null;
+        this.audio.playSfx("confirm");
+      }
+      return;
+    }
+    if (!sq.answered) {
+      sq.timer -= 1 / 60;
+      if (sq.timer <= 0) {
+        sq.timer = 0;
+        sq.answered = true;
+        sq.lastCorrect = false;
+        this.announce("Tempo scaduto, risposta errata");
+      }
+    } else {
+      // attesa fine breve per mostrare il feedback
+      if (this.input.confirmPressed || this.input.jumpPressed) {
+        if (sq.idx + 1 >= sq.qs.length) {
+          sq.finished = true;
+          this.announce(
+            `Quiz finito. Punteggio ${sq.score} su ${sq.qs.length}.`
+          );
+        } else {
+          sq.idx++;
+          sq.answered = false;
+          sq.timer = 20;
+          sq.lastCorrect = null;
+        }
+      }
+    }
+  }
+
+  /** Schermata Solo Quiz: chiamata dal loop quando attivo. */
+  handleSoloQuizInput() {
+    const sq = this.soloQuiz;
+    if (!sq || sq.finished) return;
+    if (sq.answered) return;
+    // scelta tra le opzioni
+    if (this.input.numberPressed >= 1 && this.input.numberPressed <= sq.qs[sq.idx].options.length) {
+      const opt = sq.qs[sq.idx].options[this.input.numberPressed - 1];
+      sq.answered = true;
+      sq.lastCorrect = !!opt.correct;
+      if (opt.correct) {
+        sq.score += 10;
+        sq.correct += 1;
+        this.announce("Risposta corretta. Punteggio 10");
+      } else {
+        this.announce("Risposta errata.");
+      }
+    }
+    // click opzioni touch
+    if (typeof this.canvas !== "undefined" && this.canvas._soloQuizRects) {
+      const r = this.canvas._soloQuizRects;
+      const rect = this.canvas.getBoundingClientRect();
+      // gestito nel click canvas separatamente
     }
   }
 
@@ -1230,6 +1572,15 @@ export class CasardiGameApp {
       const deck = document.getElementById("touch-deck");
       const visible = deck && getComputedStyle(deck).display !== "none";
       this.ui.touchSafe = !!visible && document.body.classList.contains("touch-enabled") && window.innerWidth > window.innerHeight;
+    }
+
+    if (this.showMappa) {
+      this.ui.renderMappa(ctx, this.state, this.levels, this.mappaScroll);
+      return;
+    }
+    if (this.soloQuiz) {
+      this.ui.renderSoloQuiz(ctx, this.soloQuiz);
+      return;
     }
 
     if (this.scene === "title") {
@@ -1245,19 +1596,19 @@ export class CasardiGameApp {
           this.state.hasSavedCampaign()
         );
       }
-      if (this.state.audioPrefs.crt) this.ui.renderCRTFilter(ctx);
+      if (this.crtEnabled()) this.ui.renderCRTFilter(ctx);
       return;
     }
 
     if (this.scene === "credits") {
       this.ui.renderCreditsScreen(ctx, this.creditsScroll);
-      if (this.state.audioPrefs.crt) this.ui.renderCRTFilter(ctx);
+      if (this.crtEnabled()) this.ui.renderCRTFilter(ctx);
       return;
     }
 
     if (this.scene === "ending") {
       this.ui.renderEndingScreen(ctx, this.state);
-      if (this.state.audioPrefs.crt) this.ui.renderCRTFilter(ctx);
+      if (this.crtEnabled()) this.ui.renderCRTFilter(ctx);
       return;
     }
 
@@ -1282,11 +1633,12 @@ export class CasardiGameApp {
         this.pauseIndex,
         this.getPauseItems(),
         this.showControlsModal,
-        this.freeChallengeMenu
+        this.freeChallengeMenu,
+        this.pendingConfirm
       );
     }
 
-    if (this.state.audioPrefs.crt) {
+    if (this.crtEnabled()) {
       this.ui.renderCRTFilter(ctx);
     }
   }

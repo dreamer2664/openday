@@ -80,6 +80,20 @@ def main():
     # 1. build NUOVA
     build_mod.build_bundle()
 
+    # 1b. §6 N1: pagina accessibile "Ripasso EIPASS" generata dai dati del gioco
+    import subprocess
+    subprocess.run(
+        ["node", os.path.join(ROOT, "tools", "genera_ripasso.mjs")],
+        check=True,
+    )
+
+    # 1c. §6 P10: CHANGELOG pubblico coerente con la versione del gioco
+    CHANGELOG = os.path.join(ROOT, "CHANGELOG.md")
+    if os.path.exists(CHANGELOG):
+        shutil.copy2(CHANGELOG, os.path.join(ROOT, "docs", "CHANGELOG.md"))
+    else:
+        print("AVVERTENZA: CHANGELOG.md non trovato")
+
     # 2. monta la build NUOVA (release/ + root) in docs/nuova/
     #    build_bundle crea: release/index.html, AVVIA_GIOCO.html (root),
     #    AVVIA_GIOCO_PC_V3.html, AVVIA_GIOCO_MOBILE_V3.html (root).
@@ -95,6 +109,11 @@ def main():
         os.path.join(ROOT, "old_build", "LEGGIMI.md"),
         os.path.join(ROOT, "docs/nuova", "LEGGIMI.md"),
     )
+    # §6 N1/P10: ripasso.html e CHANGELOG.md serviti anche nella NUOVA
+    for fname in ("ripasso.html", "CHANGELOG.md"):
+        spath = os.path.join(ROOT, "docs", fname)
+        if os.path.exists(spath):
+            shutil.copy2(spath, os.path.join(ROOT, "docs/nuova", fname))
 
     # 3. monta la build VECCHIA (old_build/) in docs/ (root principale)
     mount("old_build", "docs", VECCHIA_FILES)

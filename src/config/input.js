@@ -4,6 +4,10 @@ export class InputController {
   constructor(onAnyInteraction) {
     this.keys = new Set();
     this.justPressed = new Set();
+    // Coda di eventi "one-shot" in ordine di arrivo: i keydown che arrivano
+    // tra due frame vengono accumulati qui e consumati dal prossimo poll(),
+    // quindi non vengono persi (resilienza al frame-rate, §3.1 P1).
+    this._pressQueue = [];
     this.onAnyInteraction = onAnyInteraction;
 
     this.left = false;
@@ -33,6 +37,7 @@ export class InputController {
     this.helpPressed = false;
     this.creditsPressed = false;
     this.teamTogglePressed = false;
+    this.skipPressed = false; // §3.1 P5: Backspace salta l'introduzione/dialogo
 
     this._prevGpButtons = [];
     this.bindEvents();
@@ -43,16 +48,18 @@ export class InputController {
     if (typeof window === "undefined" || !window.addEventListener) return;
     window.addEventListener("keydown", (e) => {
       if (this.onAnyInteraction) this.onAnyInteraction();
-      const code = e.code;
-      if (
-        ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space", "Tab", "F9"].includes(code)
-      ) {
-        e.preventDefault();
-      }
-      if (!this.keys.has(code)) {
-        this.justPressed.add(code);
-      }
-      this.keys.add(code);
+    const code = e.code;
+    if (
+      ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space", "Tab", "F9"].includes(code)
+    ) {
+      e.preventDefault();
+    }
+    if (!this.keys.has(code)) {
+      // Accumulato nella coda (non direttamente in justPressed): consumato dal
+      // poll() successivo. Così nessuna pressione tra due frame va persa (§3.1 P1).
+      this._pressQueue.push(code);
+    }
+    this.keys.add(code);
     });
 
     window.addEventListener("keyup", (e) => {
@@ -62,6 +69,7 @@ export class InputController {
     window.addEventListener("blur", () => {
       this.keys.clear();
       this.justPressed.clear();
+      this._pressQueue.length = 0;
     });
 
     window.addEventListener("pointerdown", () => {
@@ -110,7 +118,7 @@ export class InputController {
     if (!code) return;
     if (isDown) {
       if (!this.keys.has(code)) {
-        this.justPressed.add(code);
+        this._pressQueue.push(code);
       }
       this.keys.add(code);
     } else {
@@ -137,7 +145,7 @@ export class InputController {
       hero5: "Digit5",
     };
     const code = map[action];
-    if (code) this.justPressed.add(code);
+    if (code) this._pressQueue.push(code);
   }
 
   clearVirtualDirections() {
@@ -149,6 +157,14 @@ export class InputController {
 
   poll() {
     const k = this.keys;
+    // Consuma la coda delle pressioni accumulate tra i frame (§3.1 P1): i
+    // keydown che arrivano dopo l'ultimo poll sono qui, non vengono persi.
+    // justPressed viene riemplia solo da questa coda, quindi il clear() finale
+    // non elimina pressioni ancora da leggere.
+    if (this._pressQueue.length) {
+      this.justPressed = new Set(this._pressQueue);
+      this._pressQueue.length = 0;
+    }
     const jp = this.justPressed;
 
     let gpLeft = false,
@@ -223,6 +239,7 @@ export class InputController {
     // (in partita [C] resta l'Assist di squadra: qui vale solo fuori dal gioco)
     this.creditsPressed = jp.has("KeyC");
     this.teamTogglePressed = jp.has("KeyG");                                 // G -> squadra al seguito
+    this.skipPressed = jp.has("Backspace");                                  // §3.1 P5: salta dialogo/intro
 
     this.numberPressed = 0;
     for (let n = 1; n <= 8; n++) {

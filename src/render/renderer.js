@@ -21,7 +21,7 @@ export class PixelRenderer {
     let camX = Math.round(world.camera.x);
     let camY = Math.round(world.camera.y);
 
-    if (world.shakeTimer > 0) {
+    if (world.shakeTimer > 0 && !this.reducedMotion) {
       camX += Math.round((Math.random() - 0.5) * 2 * world.shakeMag);
       camY += Math.round((Math.random() - 0.5) * 2 * world.shakeMag);
     }

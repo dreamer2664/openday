@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ripasso EIPASS — Operazione EIPASS · Il Casardi in 8 Bit</title>
+<meta name="description" content="Le 12 sfide EIPASS del gioco, consultabili come testo accessibile, copiabili e stampabili.">
+<style>
+  :root{
+    --bg:#0b1020; --panel:#131d36; --panel2:#162038; --line:#263554;
+    --gold:#ffd147; --cyan:#38bdf8; --green:#4ade80; --red:#ef4444;
+    --text:#e2e8f0; --muted:#94a3b8;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    line-height:1.5;
+  }
+  header{
+    padding:22px 20px 14px; border-bottom:2px solid var(--line);
+    background:linear-gradient(180deg,#0e1626,#0b1020);
+  }
+  header h1{margin:0 0 4px; color:var(--gold); font-size:20px; letter-spacing:.5px}
+  header p{margin:0; color:var(--muted); font-size:14px; max-width:760px}
+  .toolbar{margin-top:12px; display:flex; gap:10px; flex-wrap:wrap}
+  .btn{
+    background:var(--panel2); color:var(--gold); border:1px solid var(--line);
+    border-radius:8px; padding:9px 16px; font-size:14px; cursor:pointer;
+  }
+  .btn:hover{border-color:var(--gold)}
+  main{max-width:860px; margin:0 auto; padding:18px 16px 60px}
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    padding:16px 18px; margin:16px 0;
+  }
+  .card-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:8px}
+  .badge{background:var(--panel2); color:var(--cyan); border:1px solid var(--line);
+    border-radius:6px; padding:3px 8px; font-size:12px; font-weight:600}
+  .num{color:var(--muted); font-size:13px}
+  .card h2{margin:6px 0 10px; font-size:17px; color:#fff}
+  .sim{background:var(--panel2); border:1px solid var(--line); border-radius:8px;
+    padding:8px 10px; font-size:13px; margin-bottom:10px}
+  .sim b{color:var(--gold)}
+  .prompt{font-size:14px; margin:0 0 12px}
+  .options{display:flex; flex-direction:column; gap:8px}
+  .opt-correct,.opt-wrong{
+    text-align:left; border-radius:8px; padding:10px 12px; cursor:pointer;
+    border:1px solid var(--line); background:var(--panel2); color:var(--text);
+    font-size:14px;
+  }
+  .opt-correct:hover,.opt-wrong:hover{border-color:var(--cyan)}
+  .preview{display:block; margin-top:5px; font-size:12px; color:var(--muted)}
+  .feedback{margin-top:10px; border-radius:8px; padding:10px 12px; font-size:14px; display:none}
+  .feedback.right{background:rgba(74,222,128,.12); border:1px solid var(--green); color:#bbf7d0}
+  .feedback.wrong{background:rgba(239,68,68,.12); border:1px solid var(--red); color:#fecaca}
+  .feedback b{color:var(--gold)}
+  footer{color:var(--muted); font-size:13px; padding:10px 20px 30px; text-align:center}
+  @media print{
+    header .toolbar{display:none}
+    .opt-correct,.opt-wrong{cursor:default}
+    .feedback{display:block !important}
+    body{background:#fff; color:#000}
+    .card,.badge,.sim{border-color:#999; background:#fff; color:#000}
+    .card h2{color:#000}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Ripasso EIPASS — Il Casardi in 8 Bit</h1>
+  <p>Le 12 postazioni EIPASS del gioco in formato testo: seleziona una risposta
+     per vedere il feedback corretto. Contenuti identici a quelli del gioco,
+     consultabili senza giocare. Adatti per un ripasso in classe.</p>
+  <div class="toolbar">
+    <button type="button" class="btn" id="btn-print">🖨 Stampa / Salva PDF</button>
+    <button type="button" class="btn" id="btn-reset">↺ Ripristina tutte le risposte</button>
+  </div>
+</header>
+<main id="cards">
+<article class="card" id="card-qz_phishing_gate">
+      <div class="card-head">
+        <span class="badge">EIPASS MOD. 4 - SICUREZZA IT</span>
+        <span class="num">#1</span>
+      </div>
+      <h2>Posta Portineria: Verifica Messaggio e Allegato</h2>
+      <div class="sim">Mittente: <b>segreteria-avvisi@istruzione-verifica.xyz</b> · Oggetto: <b>URGENTE: Apri subito Circolare_Ingressi.pdf.exe</b> · Allegato: <b>Circolare_Ingressi.pdf.exe (2.4 MB)</b></div>
+      <p class="prompt">Valuta insieme dominio del mittente, tono urgente e nome completo del file:</p>
+      <div class="options"><button type="button" class="opt-wrong" data-card="qz_phishing_gate" data-opt="0">
+          <span class="opt-label">Apro il file: compare '.pdf' nel nome quindi è sicuramente un documento.</span><div class="preview">ERRORE: l'estensione reale è .exe + mittente esterno</div>
+        </button><button type="button" class="opt-correct" data-card="qz_phishing_gate" data-opt="1">
+          <span class="opt-label">Metto in quarantena: dominio non istituzionale e doppia estensione finale .exe.</span><div class="preview">CORRETTO: verificati mittente, contesto ed estensione reale</div>
+        </button><button type="button" class="opt-wrong" data-card="qz_phishing_gate" data-opt="2">
+          <span class="opt-label">Inoltro il messaggio a tutta la rubrica per chiedere se è autentico.</span><div class="preview">ERRORE: espone altri utenti allo stesso allegato malevolo</div>
+        </button></div>
+      <div class="feedback" id="fb-qz_phishing_gate" hidden></div>
+    </article>
+<article class="card" id="card-qz_ict_ram_ssd">
+      <div class="card-head">
+        <span class="badge">EIPASS MOD. 1 - FONDAMENTI ICT</span>
+        <span class="num">#2</span>
+      </div>
+      <h2>Quadro Atrio: Continuità Elettrica</h2>
+      <div class="sim">Componenti: <b>CPU 3.4GHz</b> · <b>RAM 16GB (Volatile)</b> · <b>SSD 512GB (Non volatile)</b></div>
+      <p class="prompt">Quale componente perde subito i dati di lavoro non ancora salvati se manca corrente?</p>
+      <div class="options"><button type="button" class="opt-wrong" data-card="qz_ict_ram_ssd" data-opt="0">
+          <span class="opt-label">L'unità SSD: ogni spegnimento azzera tutti i file archiviati sul disco.</span><div class="preview">SSD = memoria di massa permanente</div>
+        </button><button type="button" class="opt-correct" data-card="qz_ict_ram_ssd" data-opt="1">
+          <span class="opt-label">La memoria RAM: è una memoria di lavoro volatile legata all'alimentazione.</span><div class="preview">CORRETTO: il gruppo UPS protegge i dati ancora in RAM</div>
+        </button><button type="button" class="opt-wrong" data-card="qz_ict_ram_ssd" data-opt="2">
+          <span class="opt-label">Le cartelle compresse .ZIP salvate nella partizione documenti.</span><div class="preview">ZIP = archivio già registrato su memoria permanente</div>
+        </button></div>
+      <div class="feedback" id="fb-qz_ict_ram_ssd" hidden></div>
+    </article>
+<article class="card" id="card-qz_casardi_1937">
+      <div class="card-head">
+        <span class="badge">STORIA ISTITUTO &amp; MOD. 2 WEB</span>
+        <span class="num">#3</span>
+      </div>
+      <h2>Scheda Storica di Via Ferdinando I d'Aragona 100</h2>
+      <div class="sim">url: <b>https://www.liceocasardi.edu.it/luogo/sede-casardi/</b> · https: <b>true</b> · cardTitle: <b>CRONOLOGIA VERIFICATA SEDE CENTRALE</b></div>
+      <p class="prompt">Quale scheda ricostruisce correttamente la storia documentata dell'edificio?</p>
+      <div class="options"><button type="button" class="opt-correct" data-card="qz_casardi_1937" data-opt="0">
+          <span class="opt-label">Progetto razionalista dell'ing. Boccassini (delibera 1932), inaugurato nel 1937 dopo la sede di Palazzo Della Marra.</span><div class="preview">FONTE ISTITUZIONALE COERENTE ✓</div>
+        </button><button type="button" class="opt-wrong" data-card="qz_casardi_1937" data-opt="1">
+          <span class="opt-label">Edificio moderno di sette piani costruito alla fine degli anni Novanta.</span><div class="preview">DATO SMENTITO: fabbricato storico a 2 piani</div>
+        </button><button type="button" class="opt-wrong" data-card="qz_casardi_1937" data-opt="2">
+          <span class="opt-label">Sede originaria situata in Via Botticelli 1 fin dagli anni Venti.</span><div class="preview">ERRORE SEDI: Via Botticelli è la succursale</div>
+        </button></div>
+      <div class="feedback" id="fb-qz_casardi_1937" hidden></div>
+    </article>
+<article class="card" id="card-qz_web_sources">
+      <div class="card-head">
+        <span class="badge">EIPASS MOD. 2 - FONTI &amp; HTTPS</span>
+        <span class="num">#4</span>
+      </div>
+      <h2>Schermo Corridoio: Verifica Avviso Sospetto</h2>
+      <div class="sim">url: <b>AVVISO: 'Open Day rinviato: registrati sul link esterno'</b> · https: <b>false</b> · cardTitle: <b>CONTROLLO ATTENDIBILITÀ FONTE</b></div>
+      <p class="prompt">Qual è il modo corretto per verificare subito se una comunicazione scolastica è autentica?</p>
+      <div class="options"><button type="button" class="opt-correct" data-card="qz_web_sources" data-opt="0">
+          <span class="opt-label">Controllo direttamente sul dominio ufficiale https://www.liceocasardi.edu.it verificando connessione HTTPS e comunicati.</span><div class="preview">DOMINIO UFFICIALE .EDU.IT + HTTPS ✓</div>
+        </button><button type="button" class="opt-wrong" data-card="qz_web_sources" data-opt="1">
+          <span class="opt-label">Mi fido perché lo screenshot è stato inoltrato molte volte nelle chat.</span><div class="preview">NESSUNA VERIFICA DELLA FONTE ORIGINARIA</div>
+        </button><button type="button" class="opt-wrong" data-card="qz_web_sources" data-opt="2">
+          <span class="opt-label">Apro il link accorciato nel messaggio e inserisco le credenziali per controllare.</span><div class="preview">RISCHIO FURTO CREDENZIALI SU SITO CLONATO</div>
+        </button></div>
+      <div class="feedback" id="fb-qz_web_sources" hidden></div>
+    </article>
+<article class="card" id="card-qz_pec_ccn">
+      <div class="card-head">
+        <span class="badge">EIPASS MOD. 3 - COMUNICARE IN RETE</span>
+        <span class="num">#5</span>
+      </div>
+      <h2>Posta Segreteria: Invio Multiplo alle Famiglie</h2>
+      <div class="sim">Oggetto: <b>Orari accoglienza Open Day - Via d'Aragona 100</b></div>
+      <p class="prompt">Quale campo usi per inviare la comunicazione senza esporre gli indirizzi privati tra destinatari?</p>
+      <div class="options"><button type="button" class="opt-wrong" data-card="qz_pec_ccn" data-opt="0">
+          <span class="opt-label">Campo [CC] — Copia Conoscenza visibile a tutti i destinatari.</span><div class="preview">ERRORE PRIVACY: tutti vedono i 150 indirizzi</div>
+        </button><button type="button" class="opt-correct" data-card="qz_pec_ccn" data-opt="1">
+          <span class="opt-label">Campo [CCN / BCC] — Copia Conoscenza Nascosta per proteggere la riservatezza.</span><div class="preview">CORRETTO: indirizzi riservati nel rispetto della privacy ✓</div>
+        </button><button type="button" class="opt-wrong" data-card="qz_pec_ccn" data-opt="2">
+          <span class="opt-label">Inserisco l'elenco degli indirizzi nel testo dell'oggetto.</span><div class="preview">FORMATO ERRATO E DATI PERSONALI ESPOSTI</div>
+        </button></div>
+      <div class="feedback" id="fb-qz_pec_ccn" hidden></div>
+    </article>
+<article class="card" id="card-qz_excel_formula">
+      <div class="card-head">
+        <span class="badge">EIPASS MOD. 6 - FOGLIO DI CALCOLO</span>
+        <span class="num">#6</span>
+      </div>
+      <h2>Cronometraggio Sportivo: Media Prove</h2>
+      <div class="sim">headers: <b>PROVA,PUNTEGGIO (B)</b> · rows: <b>B2 Carlo P1,24,B3 Ruggero,22,B4 Staffetta,20,B5 Finale,26</b> · resultLabel: <b>B6 MEDIA =</b></div>
+      <p class="prompt">Quale sintassi calcola correttamente la media aritmetica dell'intervallo da B2 a B5?</p>
+      <div class="options"><button type="button" class="opt-wrong" data-card="qz_excel_formula" data-opt="0">
+          <span class="opt-label">MEDIA(B2-B5)</span><div class="preview">Manca '=' iniziale e '-' esegue una sottrazione</div>
+        </button><button type="button" class="opt-correct" data-card="qz_excel_formula" data-opt="1">
+          <span class="opt-label">=MEDIA(B2:B5)</span><div class="preview">CORRETTO: '=' iniziale e due punti ':' per l'intervallo</div>
+        </button><button type="button" class="opt-wrong" data-card="qz_excel_formula" data-opt="2">
+          <span class="opt-label">=SOMMA(B2;B5)/100</span><div class="preview">Considera solo due celle estreme e divide per 100</div>
+        </button></div>
+      <div class="feedback" id="fb-qz_excel_formula" hidden></div>
+    </article>
+<article class="card" id="card-qz_excel_abs_ref">
+      <div class="card-head">
+        <span class="badge">EIPASS MOD. 6 - RIFERIMENTI $C$1</span>
+        <span class="num">#7</span>
+      </div>
+      <h2>Palestra: Coefficiente Fisso in Cella C1</h2>
+      <div class="sim">headers: <b>CELLA,VALORE</b> · rows: <b>C1 Coeff.,1.25,B2 Prova 1,20,B3 Prova 2,24,Copia giù,B2..B10</b> · resultLabel: <b>FORMULA =</b></div>
+      <p class="prompt">Trascinando la formula verso il basso, come mantieni fisso il riferimento alla cella C1?</p>
+      <div class="options"><button type="button" class="opt-correct" data-card="qz_excel_abs_ref" data-opt="0">
+          <span class="opt-label">=B2*$C$1  (Riferimento assoluto con simbolo $ su colonna e riga)</span><div class="preview">C1 RESTA FISSO DURANTE IL TRASCINAMENTO ✓</div>
+        </button><button type="button" class="opt-wrong" data-card="qz_excel_abs_ref" data-opt="1">
+          <span class="opt-label">=B2*C1#   (Simbolo cancelletto in coda)</span><div class="preview">ERRORE SINTASSI: '#' non blocca i riferimenti</div>
+        </button><button type="button" class="opt-wrong" data-card="qz_excel_abs_ref" data-opt="2">
+          <span class="opt-label">=B2*C1    (Riferimento relativo che scorre su C2, C3...)</span><div class="preview">IL RIFERIMENTO SCIVOLA SULLE CELLE VUOTE</div>
+        </button></div>
+      <div class="feedback" id="fb-qz_excel_abs_ref" hidden></div>
+    </article>
+<article class="card" id="card-qz_lab_23pc">
+      <div class="card-head">
+        <span class="badge">LAB MULTIMEDIALE &amp; MOD. 1 RETE</span>
+        <span class="num">#8</span>
+      </div>
+      <h2>Configurazione Laboratorio Sede Centrale</h2>
+      <div class="sim">Componenti: <b>SWITCH LOCALE</b> · <b>23 PC + MASTER KEYBOARD</b> · <b>LIM + STAMPANTE</b></div>
+      <p class="prompt">Quale profilo corrisponde alla dotazione documentata del laboratorio multimediale-musicale?</p>
+      <div class="options"><button type="button" class="opt-correct" data-card="qz_lab_23pc" data-opt="0">
+          <span class="opt-label">Rete locale di 23 postazioni PC con master keyboard, software di notazione e LIM.</span><div class="preview">PROFILO RETE VERIFICATO ✓</div>
+        </button><button type="button" class="opt-wrong" data-card="qz_lab_23pc" data-opt="1">
+          <span class="opt-label">Postazioni isolate prive di collegamento di rete e senza periferiche musicali.</span><div class="preview">PROFILO INCOMPLETO: mancano rete e MIDI</div>
+        </button><button type="button" class="opt-wrong" data-card="qz_lab_23pc" data-opt="2">
+          <span class="opt-label">Server esterno pubblico senza firewall né controllo accessi locale.</span><div class="preview">CONFIGURAZIONE ERRATA E INSICURA</div>
+        </button></div>
+      <div class="feedback" id="fb-qz_lab_23pc" hidden></div>
+    </article>
+<article class="card" id="card-qz_2fa_backup">
+      <div class="card-head">
+        <span class="badge">EIPASS MOD. 4 - ACCESSI &amp; BACKUP</span>
+        <span class="num">#9</span>
+      </div>
+      <h2>Console Laboratorio: Protezione Account e Copie</h2>
+      <div class="sim">Componenti: <b>CREDENZIALI UNICHE</b> · <b>VERIFICA 2FA</b> · <b>COPIA ESTERNA ISOLATA</b></div>
+      <p class="prompt">Quale configurazione mette realmente al sicuro gli account e i materiali dell'Open Day?</p>
+      <div class="options"><button type="button" class="opt-wrong" data-card="qz_2fa_backup" data-opt="0">
+          <span class="opt-label">Stessa password semplice su tutte le macchine e unica copia salvata sul Desktop.</span><div class="preview">ALTO RISCHIO: nessun isolamento né secondo fattore</div>
+        </button><button type="button" class="opt-correct" data-card="qz_2fa_backup" data-opt="1">
+          <span class="opt-label">Password robusta dedicata, autenticazione a due fattori (2FA) e backup su supporto separato.</span><div class="preview">PROTEZIONE ACCESSI E COPIA DI RIPRISTINO ATTIVE ✓</div>
+        </button><button type="button" class="opt-wrong" data-card="qz_2fa_backup" data-opt="2">
+          <span class="opt-label">Rimozione temporanea delle password per velocizzare l'avvio delle postazioni.</span><div class="preview">ACCESSO NON AUTORIZZATO IMMEDIATO</div>
+        </button></div>
+      <div class="feedback" id="fb-qz_2fa_backup" hidden></div>
+    </article>
+<article class="card" id="card-qz_word_styles">
+      <div class="card-head">
+        <span class="badge">EIPASS MOD. 5 - ELABORAZIONE TESTI</span>
+        <span class="num">#10</span>
+      </div>
+      <h2>Catalogo della Biblioteca Scolastica</h2>
+      <div class="sim">docKind: <b>catalog</b> · docTitle: <b>INDICE FONDO LIBRARIO CASARDI</b></div>
+      <p class="prompt">Come imposti un documento lungo affinché il sommario si aggiorni da solo se cambiano le pagine?</p>
+      <div class="options"><button type="button" class="opt-wrong" data-card="qz_word_styles" data-opt="0">
+          <span class="opt-label">Scrivo a mano numeri di pagina e file di puntini riga per riga.</span><div class="preview">INDICE STATICO: si disallinea a ogni modifica</div>
+        </button><button type="button" class="opt-correct" data-card="qz_word_styles" data-opt="1">
+          <span class="opt-label">Applico gli Stili di titolo ('Titolo 1', 'Titolo 2') e inserisco il Sommario automatico.</span><div class="preview">STRUTTURA GERARCHICA E SOMMARIO DINAMICO ✓</div>
+        </button><button type="button" class="opt-wrong" data-card="qz_word_styles" data-opt="2">
+          <span class="opt-label">Uso decine di 'Invio' consecutivi per spingere i capitoli alla pagina successiva.</span><div class="preview">IMPAGINAZIONE INSTABILE: testo traslato</div>
+        </button></div>
+      <div class="feedback" id="fb-qz_word_styles" hidden></div>
+    </article>
+<article class="card" id="card-qz_library_casardi">
+      <div class="card-head">
+        <span class="badge">REDAZIONE PEGASO &amp; MOD. 5 PDF</span>
+        <span class="num">#11</span>
+      </div>
+      <h2>Impaginato del Giornale Studentesco 'Pegaso'</h2>
+      <div class="sim">docKind: <b>pegaso</b> · docTitle: <b>PEGASO - NUMERO OPEN DAY</b></div>
+      <p class="prompt">In quale formato esporti il giornale per mantenere identici margini, font e colonne su ogni dispositivo?</p>
+      <div class="options"><button type="button" class="opt-correct" data-card="qz_library_casardi" data-opt="0">
+          <span class="opt-label">Esporto in PDF (o PDF/A per la conservazione d'archivio).</span><div class="preview">LAYOUT FISSO E LEGGIBILE OVUNQUE ✓</div>
+        </button><button type="button" class="opt-wrong" data-card="qz_library_casardi" data-opt="1">
+          <span class="opt-label">Salvo come file di solo testo .TXT non formattato.</span><div class="preview">PERDITA DI COLONNE, IMMAGINI E STILI</div>
+        </button><button type="button" class="opt-wrong" data-card="qz_library_casardi" data-opt="2">
+          <span class="opt-label">Copio solo il collegamento locale al file temporaneo di lavoro.</span><div class="preview">COLLEGAMENTO NON LEGGIBILE SU ALTRI PC</div>
+        </button></div>
+      <div class="feedback" id="fb-qz_library_casardi" hidden></div>
+    </article>
+<article class="card" id="card-qz_ppt_openday">
+      <div class="card-head">
+        <span class="badge">EIPASS MOD. 7 - PRESENTAZIONI</span>
+        <span class="num">#12</span>
+      </div>
+      <h2>Proiezione Aula Magna: Presentazione Open Day</h2>
+      <div class="sim">docKind: <b>slide</b> · docTitle: <b>ACCOGLIENZA LICEO A. CASARDI</b></div>
+      <p class="prompt">Le diapositive sono state rese illeggibili con testo chiaro su fondo bianco. Come le correggi tutte in modo uniforme?</p>
+      <div class="options"><button type="button" class="opt-wrong" data-card="qz_ppt_openday" data-opt="0">
+          <span class="opt-label">Aggiungo transizioni sonore diverse e testo lunghissimo su ogni singola slide.</span><div class="preview">DIAPOSITIVE SOVRACCARICHE E CONFUSE</div>
+        </button><button type="button" class="opt-correct" data-card="qz_ppt_openday" data-opt="1">
+          <span class="opt-label">Imposto lo Schema Diapositiva (Slide Master) con contrasto netto, font leggibile e sintesi.</span><div class="preview">COERENZA GRAFICA E ALTA LEGGIBILITÀ IN SALA ✓</div>
+        </button><button type="button" class="opt-wrong" data-card="qz_ppt_openday" data-opt="2">
+          <span class="opt-label">Riduco ancora il corpo del testo per far entrare intere pagine copiate.</span><div class="preview">TESTO ILLEGGIBILE DALLA PLATEA</div>
+        </button></div>
+      <div class="feedback" id="fb-qz_ppt_openday" hidden></div>
+    </article>
+</main>
+<footer>Operazione EIPASS · Il Casardi in 8 Bit — contenuti didattici del Liceo Casardi.</footer>
+<script>
+  const CHALLENGES = {"qz_phishing_gate":{"id":"qz_phishing_gate","uiMode":"phishing_inspector","moduleIndex":4,"badge":"EIPASS MOD. 4 - SICUREZZA IT","title":"Posta Portineria: Verifica Messaggio e Allegato","simData":{"from":"segreteria-avvisi@istruzione-verifica.xyz","subject":"URGENTE: Apri subito Circolare_Ingressi.pdf.exe","attachment":"Circolare_Ingressi.pdf.exe (2.4 MB)"},"prompt":"Valuta insieme dominio del mittente, tono urgente e nome completo del file:","options":[{"label":"Apro il file: compare '.pdf' nel nome quindi è sicuramente un documento.","previewTag":"ERRORE: l'estensione reale è .exe + mittente esterno","correct":false},{"label":"Metto in quarantena: dominio non istituzionale e doppia estensione finale .exe.","previewTag":"CORRETTO: verificati mittente, contesto ed estensione reale","correct":true},{"label":"Inoltro il messaggio a tutta la rubrica per chiedere se è autentico.","previewTag":"ERRORE: espone altri utenti allo stesso allegato malevolo","correct":false}],"speakerRight":"daniele","feedbackRight":"Ben visto: non basta leggere '.pdf' a metà del nome. Il dominio '.xyz' non appartiene alla scuola e l'estensione finale '.exe' indica un eseguibile.","speakerWrong":"ranaldo","feedbackWrong":"Attenzione alle scorciatoie: bisogna controllare sempre sia la provenienza del messaggio sia l'ultima estensione reale del file.","rewardDesc":"Accesso sbloccato +1 Scudo","penaltyDesc":"-1 Energia + Unità di guardia attivata"},"qz_ict_ram_ssd":{"id":"qz_ict_ram_ssd","moduleIndex":1,"uiMode":"hardware_switch","badge":"EIPASS MOD. 1 - FONDAMENTI ICT","title":"Quadro Atrio: Continuità Elettrica","simData":{"nodes":["CPU 3.4GHz","RAM 16GB (Volatile)","SSD 512GB (Non volatile)"],"alert":"SBALZO DI TENSIONE SULLA LINEA"},"prompt":"Quale componente perde subito i dati di lavoro non ancora salvati se manca corrente?","options":[{"label":"L'unità SSD: ogni spegnimento azzera tutti i file archiviati sul disco.","previewTag":"SSD = memoria di massa permanente","correct":false},{"label":"La memoria RAM: è una memoria di lavoro volatile legata all'alimentazione.","previewTag":"CORRETTO: il gruppo UPS protegge i dati ancora in RAM","correct":true},{"label":"Le cartelle compresse .ZIP salvate nella partizione documenti.","previewTag":"ZIP = archivio già registrato su memoria permanente","correct":false}],"speakerRight":"carlo","feedbackRight":"Esatto: i file già salvati su SSD restano lì, mentre ciò che è aperto solo in RAM va perso se salta l'alimentazione senza gruppo di continuità.","speakerWrong":"ranaldo","feedbackWrong":"Confusione classica: l'SSD conserva i dati anche a computer spento; è la RAM ad essere volatile.","rewardDesc":"Gruppo UPS agganciato +1 Scudo","penaltyDesc":"-1 Energia + Allarme secondario"},"qz_casardi_1937":{"id":"qz_casardi_1937","uiMode":"browser_verifier","moduleIndex":2,"badge":"STORIA ISTITUTO & MOD. 2 WEB","title":"Scheda Storica di Via Ferdinando I d'Aragona 100","simData":{"url":"https://www.liceocasardi.edu.it/luogo/sede-casardi/","https":true,"cardTitle":"CRONOLOGIA VERIFICATA SEDE CENTRALE"},"prompt":"Quale scheda ricostruisce correttamente la storia documentata dell'edificio?","options":[{"label":"Progetto razionalista dell'ing. Boccassini (delibera 1932), inaugurato nel 1937 dopo la sede di Palazzo Della Marra.","previewTag":"FONTE ISTITUZIONALE COERENTE ✓","correct":true},{"label":"Edificio moderno di sette piani costruito alla fine degli anni Novanta.","previewTag":"DATO SMENTITO: fabbricato storico a 2 piani","correct":false},{"label":"Sede originaria situata in Via Botticelli 1 fin dagli anni Venti.","previewTag":"ERRORE SEDI: Via Botticelli è la succursale","correct":false}],"speakerRight":"ranaldo","feedbackRight":"Cronologia precisa: dagli anni a Palazzo Della Marra al progetto dell'ing. Boccassini deliberato nel 1932 e inaugurato nel 1937.","speakerWrong":"carlo","feedbackWrong":"Conviene distinguere bene date e plessi: qui siamo nella Sede Centrale di Via d'Aragona 100, inaugurata nel 1937.","rewardDesc":"Passaggio storico aperto +1 Scudo","penaltyDesc":"-1 Energia + Controllo fallito"},"qz_web_sources":{"id":"qz_web_sources","uiMode":"browser_verifier","moduleIndex":2,"badge":"EIPASS MOD. 2 - FONTI & HTTPS","title":"Schermo Corridoio: Verifica Avviso Sospetto","simData":{"url":"AVVISO: 'Open Day rinviato: registrati sul link esterno'","https":false,"cardTitle":"CONTROLLO ATTENDIBILITÀ FONTE"},"prompt":"Qual è il modo corretto per verificare subito se una comunicazione scolastica è autentica?","options":[{"label":"Controllo direttamente sul dominio ufficiale https://www.liceocasardi.edu.it verificando connessione HTTPS e comunicati.","previewTag":"DOMINIO UFFICIALE .EDU.IT + HTTPS ✓","correct":true},{"label":"Mi fido perché lo screenshot è stato inoltrato molte volte nelle chat.","previewTag":"NESSUNA VERIFICA DELLA FONTE ORIGINARIA","correct":false},{"label":"Apro il link accorciato nel messaggio e inserisco le credenziali per controllare.","previewTag":"RISCHIO FURTO CREDENZIALI SU SITO CLONATO","correct":false}],"speakerRight":"sofia","feedbackRight":"Regola base anche in redazione: si risale sempre al portale istituzionale '.edu.it' digitandolo direttamente, mai dagli screenshot inoltrati.","speakerWrong":"daniele","feedbackWrong":"Il numero di inoltri non dimostra che un avviso sia vero, e i link accorciati nascondono l'indirizzo reale di destinazione.","rewardDesc":"Nodo corridoio riallineato +1 Scudo","penaltyDesc":"-1 Energia + Segnale di disturbo"},"qz_pec_ccn":{"id":"qz_pec_ccn","uiMode":"mail_composer","moduleIndex":3,"badge":"EIPASS MOD. 3 - COMUNICARE IN RETE","title":"Posta Segreteria: Invio Multiplo alle Famiglie","simData":{"recipients":"150 indirizzi email di genitori esterni","subject":"Orari accoglienza Open Day - Via d'Aragona 100"},"prompt":"Quale campo usi per inviare la comunicazione senza esporre gli indirizzi privati tra destinatari?","options":[{"label":"Campo [CC] — Copia Conoscenza visibile a tutti i destinatari.","previewTag":"ERRORE PRIVACY: tutti vedono i 150 indirizzi","correct":false},{"label":"Campo [CCN / BCC] — Copia Conoscenza Nascosta per proteggere la riservatezza.","previewTag":"CORRETTO: indirizzi riservati nel rispetto della privacy ✓","correct":true},{"label":"Inserisco l'elenco degli indirizzi nel testo dell'oggetto.","previewTag":"FORMATO ERRATO E DATI PERSONALI ESPOSTI","correct":false}],"speakerRight":"daniele","feedbackRight":"Perfetto: nelle comunicazioni verso gruppi esterni si usa sempre il campo CCN (BCC), così nessun destinatario legge gli indirizzi altrui.","speakerWrong":"ranaldo","feedbackWrong":"Inserire decine di contatti esterni in CC rende visibili a tutti dati personali che vanno invece protetti con il campo CCN.","rewardDesc":"Varco segreteria aperto +1 Scudo","penaltyDesc":"-1 Energia + Blocco sicurezza"},"qz_excel_formula":{"id":"qz_excel_formula","uiMode":"spreadsheet_live","moduleIndex":6,"badge":"EIPASS MOD. 6 - FOGLIO DI CALCOLO","title":"Cronometraggio Sportivo: Media Prove","simData":{"headers":["PROVA","PUNTEGGIO (B)"],"rows":[["B2 Carlo P1","24"],["B3 Ruggero","22"],["B4 Staffetta","20"],["B5 Finale","26"]],"resultLabel":"B6 MEDIA ="},"prompt":"Quale sintassi calcola correttamente la media aritmetica dell'intervallo da B2 a B5?","options":[{"label":"MEDIA(B2-B5)","previewTag":"Manca '=' iniziale e '-' esegue una sottrazione","calcPreview":"MEDIA(B2-B5)","correct":false},{"label":"=MEDIA(B2:B5)","previewTag":"CORRETTO: '=' iniziale e due punti ':' per l'intervallo","calcPreview":"23.0 ✓","correct":true},{"label":"=SOMMA(B2;B5)/100","previewTag":"Considera solo due celle estreme e divide per 100","calcPreview":"0.50 (ERR)","correct":false}],"speakerRight":"ranaldo","feedbackRight":"Sintassi pulita: ogni formula si apre con '=' e l'operatore ':' include tutte le celle comprese tra B2 e B5.","speakerWrong":"ranaldo","feedbackWrong":"Senza il segno '=' iniziale il foglio interpreta la scritta come semplice testo, e per indicare un intervallo continuo servono i due punti ':'.","rewardDesc":"Tabellone riattivato +1 Scudo","penaltyDesc":"-1 Energia + Errore calcolo"},"qz_excel_abs_ref":{"id":"qz_excel_abs_ref","uiMode":"spreadsheet_live","moduleIndex":6,"badge":"EIPASS MOD. 6 - RIFERIMENTI $C$1","title":"Palestra: Coefficiente Fisso in Cella C1","simData":{"headers":["CELLA","VALORE"],"rows":[["C1 Coeff.","1.25"],["B2 Prova 1","20"],["B3 Prova 2","24"],["Copia giù","B2..B10"]],"resultLabel":"FORMULA ="},"prompt":"Trascinando la formula verso il basso, come mantieni fisso il riferimento alla cella C1?","options":[{"label":"=B2*$C$1  (Riferimento assoluto con simbolo $ su colonna e riga)","previewTag":"C1 RESTA FISSO DURANTE IL TRASCINAMENTO ✓","calcPreview":"25.0 -> 30.0 ✓","correct":true},{"label":"=B2*C1#   (Simbolo cancelletto in coda)","previewTag":"ERRORE SINTASSI: '#' non blocca i riferimenti","calcPreview":"#NOME?","correct":false},{"label":"=B2*C1    (Riferimento relativo che scorre su C2, C3...)","previewTag":"IL RIFERIMENTO SCIVOLA SULLE CELLE VUOTE","calcPreview":"0.0 (ERR)","correct":false}],"speakerRight":"carlo","feedbackRight":"Perfetto: con '$C$1' blocchi sia colonna sia riga, così puoi copiare la formula su tutta la colonna senza perdere il coefficiente.","speakerWrong":"ranaldo","feedbackWrong":"Un riferimento relativo come 'C1' cambia automaticamente in 'C2', 'C3' quando trascini la cella: per fissarlo serve '$C$1'.","rewardDesc":"Pedana palestra attiva +1 Scudo","penaltyDesc":"-1 Energia + Scarica sul quadro"},"qz_lab_23pc":{"id":"qz_lab_23pc","uiMode":"hardware_switch","moduleIndex":1,"badge":"LAB MULTIMEDIALE & MOD. 1 RETE","title":"Configurazione Laboratorio Sede Centrale","simData":{"nodes":["SWITCH LOCALE","23 PC + MASTER KEYBOARD","LIM + STAMPANTE"],"alert":"VERIFICA INVENTARIO RETE LOCALE"},"prompt":"Quale profilo corrisponde alla dotazione documentata del laboratorio multimediale-musicale?","options":[{"label":"Rete locale di 23 postazioni PC con master keyboard, software di notazione e LIM.","previewTag":"PROFILO RETE VERIFICATO ✓","correct":true},{"label":"Postazioni isolate prive di collegamento di rete e senza periferiche musicali.","previewTag":"PROFILO INCOMPLETO: mancano rete e MIDI","correct":false},{"label":"Server esterno pubblico senza firewall né controllo accessi locale.","previewTag":"CONFIGURAZIONE ERRATA E INSICURA","correct":false}],"speakerRight":"francesco","feedbackRight":"Profilo riconosciuto: le ventitré postazioni in rete con le tastiere MIDI e la LIM tornano a comunicare regolarmente.","speakerWrong":"daniele","feedbackWrong":"Il profilo non coincide con la rete reale del laboratorio: qui lavorano 23 postazioni collegate alle master keyboard e alla LIM.","rewardDesc":"Linea laboratorio attiva +1 Scudo","penaltyDesc":"-1 Energia + Nodo bloccato"},"qz_2fa_backup":{"id":"qz_2fa_backup","uiMode":"hardware_switch","moduleIndex":4,"badge":"EIPASS MOD. 4 - ACCESSI & BACKUP","title":"Console Laboratorio: Protezione Account e Copie","simData":{"nodes":["CREDENZIALI UNICHE","VERIFICA 2FA","COPIA ESTERNA ISOLATA"],"alert":"TENTATIVI RIPETUTI DI ACCESSO REMOTO"},"prompt":"Quale configurazione mette realmente al sicuro gli account e i materiali dell'Open Day?","options":[{"label":"Stessa password semplice su tutte le macchine e unica copia salvata sul Desktop.","previewTag":"ALTO RISCHIO: nessun isolamento né secondo fattore","correct":false},{"label":"Password robusta dedicata, autenticazione a due fattori (2FA) e backup su supporto separato.","previewTag":"PROTEZIONE ACCESSI E COPIA DI RIPRISTINO ATTIVE ✓","correct":true},{"label":"Rimozione temporanea delle password per velocizzare l'avvio delle postazioni.","previewTag":"ACCESSO NON AUTORIZZATO IMMEDIATO","correct":false}],"speakerRight":"daniele","feedbackRight":"Così siamo coperti su entrambi i fronti: la 2FA blocca gli accessi con credenziali rubate e il backup separato protegge dai blocchi.","speakerWrong":"carlo","feedbackWrong":"Usare password deboli o toglierle per fare prima è esattamente ciò che ha permesso l'intrusione iniziale.","rewardDesc":"Console protetta +1 Scudo","penaltyDesc":"-1 Energia + Allarme su switch"},"qz_word_styles":{"id":"qz_word_styles","uiMode":"layout_studio","moduleIndex":5,"badge":"EIPASS MOD. 5 - ELABORAZIONE TESTI","title":"Catalogo della Biblioteca Scolastica","simData":{"docKind":"catalog","docTitle":"INDICE FONDO LIBRARIO CASARDI"},"prompt":"Come imposti un documento lungo affinché il sommario si aggiorni da solo se cambiano le pagine?","options":[{"label":"Scrivo a mano numeri di pagina e file di puntini riga per riga.","previewTag":"INDICE STATICO: si disallinea a ogni modifica","layoutState":"messy","correct":false},{"label":"Applico gli Stili di titolo ('Titolo 1', 'Titolo 2') e inserisco il Sommario automatico.","previewTag":"STRUTTURA GERARCHICA E SOMMARIO DINAMICO ✓","layoutState":"clean","correct":true},{"label":"Uso decine di 'Invio' consecutivi per spingere i capitoli alla pagina successiva.","previewTag":"IMPAGINAZIONE INSTABILE: testo traslato","layoutState":"shifted","correct":false}],"speakerRight":"francesco","feedbackRight":"Ordine pulito: usando gli Stili per i titoli e le interruzioni di pagina, il sommario si ricalcola in un istante senza errori.","speakerWrong":"ranaldo","feedbackWrong":"Andare a capo quaranta volte o scrivere i numeri a mano costringe a rifare tutto appena aggiungi un paragrafo. Servono gli Stili.","rewardDesc":"Catalogo riordinato +1 Scudo","penaltyDesc":"-1 Energia + Indice fuori posto"},"qz_library_casardi":{"id":"qz_library_casardi","uiMode":"layout_studio","moduleIndex":5,"badge":"REDAZIONE PEGASO & MOD. 5 PDF","title":"Impaginato del Giornale Studentesco 'Pegaso'","simData":{"docKind":"pegaso","docTitle":"PEGASO - NUMERO OPEN DAY"},"prompt":"In quale formato esporti il giornale per mantenere identici margini, font e colonne su ogni dispositivo?","options":[{"label":"Esporto in PDF (o PDF/A per la conservazione d'archivio).","previewTag":"LAYOUT FISSO E LEGGIBILE OVUNQUE ✓","layoutState":"clean","correct":true},{"label":"Salvo come file di solo testo .TXT non formattato.","previewTag":"PERDITA DI COLONNE, IMMAGINI E STILI","layoutState":"messy","correct":false},{"label":"Copio solo il collegamento locale al file temporaneo di lavoro.","previewTag":"COLLEGAMENTO NON LEGGIBILE SU ALTRI PC","layoutState":"shifted","correct":false}],"speakerRight":"sofia","feedbackRight":"Perfetto: in PDF/A il numero di Pegaso mantiene esattamente la nostra impaginazione sia in stampa sia online.","speakerWrong":"sofia","feedbackWrong":"In formato '.txt' o con un collegamento locale perdiamo tutta la messa in pagina della redazione.","rewardDesc":"Archivio Pegaso pronto +1 Scudo","penaltyDesc":"-1 Energia + Errore esportazione"},"qz_ppt_openday":{"id":"qz_ppt_openday","uiMode":"layout_studio","moduleIndex":7,"badge":"EIPASS MOD. 7 - PRESENTAZIONI","title":"Proiezione Aula Magna: Presentazione Open Day","simData":{"docKind":"slide","docTitle":"ACCOGLIENZA LICEO A. CASARDI"},"prompt":"Le diapositive sono state rese illeggibili con testo chiaro su fondo bianco. Come le correggi tutte in modo uniforme?","options":[{"label":"Aggiungo transizioni sonore diverse e testo lunghissimo su ogni singola slide.","previewTag":"DIAPOSITIVE SOVRACCARICHE E CONFUSE","layoutState":"shifted","correct":false},{"label":"Imposto lo Schema Diapositiva (Slide Master) con contrasto netto, font leggibile e sintesi.","previewTag":"COERENZA GRAFICA E ALTA LEGGIBILITÀ IN SALA ✓","layoutState":"clean","correct":true},{"label":"Riduco ancora il corpo del testo per far entrare intere pagine copiate.","previewTag":"TESTO ILLEGGIBILE DALLA PLATEA","layoutState":"messy","correct":false}],"speakerRight":"ranaldo","feedbackRight":"Ottimo lavoro: lo Schema Diapositiva uniforma subito tutte le slide e toglie al Sofista il controllo dello schermo principale (-25% difesa Boss).","speakerWrong":"carlo","feedbackWrong":"Una presentazione proiettata in sala deve essere chiara e sintetica, non un muro di testo illeggibile.","rewardDesc":"Schermo Aula Magna ripristinato (-25% HP Boss)","penaltyDesc":"-1 Energia + Difesa Boss intatta"}};
+  function fbFor(id){ return document.getElementById("fb-"+id); }
+  document.querySelectorAll(".opt-correct, .opt-wrong").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const id = btn.dataset.card, idx = Number(btn.dataset.opt);
+      const q = CHALLENGES[id];
+      const fb = fbFor(id);
+      if (fb.dataset.done) return;
+      const opt = q.options[idx];
+      fb.dataset.done = "1";
+      fb.className = "feedback " + (opt.correct ? "right" : "wrong");
+      fb.innerHTML = (opt.correct ? "<b>Corretto.</b> " : "<b>Sbagliato.</b> ") +
+        esc(opt.correct ? (q.feedbackRight||"") : (q.feedbackWrong||""));
+      fb.hidden = false;
+      fb.scrollIntoView({behavior:"smooth", block:"nearest"});
+      document.getElementById("announce").textContent =
+        (opt.correct ? "Risposta corretta" : "Risposta errata") + " per " + q.title;
+    });
+  });
+  function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  document.getElementById("btn-print").addEventListener("click", ()=>window.print());
+  document.getElementById("btn-reset").addEventListener("click", ()=>{
+    document.querySelectorAll(".feedback").forEach(f=>{f.hidden=true; f.dataset.done="";});
+  });
+  // announce per screen reader
+  document.getElementById("announce").textContent = "Ripasso EIPASS caricato";
+</script>
+<div id="announce" role="status" aria-live="polite" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)"></div>
+</body>
+</html>

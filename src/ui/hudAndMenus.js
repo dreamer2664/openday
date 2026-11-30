@@ -257,11 +257,13 @@ export class UIManager {
         ctx.fillRect(hx + 1, 8, 2, 2);
       }
     }
-    // §4.1: il contatore scudo finiva SOTTO il riquadro dell'eroe attivo (con 5 cuori
-    // il testo partiva da x=73 e le pillole da x=94). Ora sta su una micro-riga dedicata
-    // sotto i cuori (y=18), dove c'è spazio reale e non si sovrappone a niente.
+    // §3.1 P2: lo scudo era disegnato a y=18 su una "micro-riga" che usciva dalla
+    // fascia HUD. Ora viene posto IN LINEA con i cuori, subito dopo l'ultimo
+    // cuore, con icona compatta ◈xN: resta entro i 27 px della fascia e non
+    // invade le pillole degli eroi (che iniziano a x=94).
     if (d.shield > 0) {
-      drawPixelText(ctx, `SCUDO x${d.shield}`, 7, 18, "#38bdf8", 1);
+      const shieldX = 7 + d.maxHp * 13 + 4; // subito dopo l'ultimo cuore
+      drawPixelText(ctx, `◈x${d.shield}`, shieldX, 8, "#38bdf8", 1);
     }
 
     // Selettore rapido dei Protagonisti: 1=Carlo, 2=Ranaldo, poi gli altri acquisiti.
@@ -448,8 +450,8 @@ export class UIManager {
     } else {
       drawPixelText(
         ctx,
-        "[SPAZIO / INVIO / E] Continua ▶",
-        this.touchSafe ? 24 : SCREEN_W - 204,
+        "[SPAZIO/INVIO/E] Continua · [BS] SALTA",
+        this.touchSafe ? 24 : SCREEN_W - 250,
         SCREEN_H - 18,
         "#fde047",
         1
@@ -702,12 +704,27 @@ export class UIManager {
   // ===========================================================================
   // MENU PAUSA, DOSSIER VARIABILI NARRATIVE, PEGASO E MIXER AUDIO
   // ===========================================================================
-  renderPauseAndDossier(ctx, state, audio, pauseIndex, pauseItems, showControlsModal, freeChallengeMenu = null) {
+  renderPauseAndDossier(ctx, state, audio, pauseIndex, pauseItems, showControlsModal, freeChallengeMenu = null, pendingConfirm = null) {
     ctx.fillStyle = "rgba(6, 10, 22, 0.95)";
     ctx.fillRect(0, 0, SCREEN_W, SCREEN_H);
 
     if (showControlsModal) {
       this.renderControlsScreen(ctx, audio);
+      return;
+    }
+
+    // §4.2.4/5: schermo di conferma a due passi per azioni distruttive
+    if (pendingConfirm) {
+      drawPixelPanel(ctx, 110, 90, SCREEN_W - 220, 90, "#0d1528", "#ef4444", "#1e293b");
+      drawPixelTextCentered(ctx, "ATTENZIONE — AZIONE IRREVERSIBLE", SCREEN_W / 2, 112, "#ef4444", 1);
+      const msg =
+        pendingConfirm.action === "restart_room"
+          ? "Restart della zona corrente?"
+          : pendingConfirm.action === "openday_reset"
+          ? "Cancellare la partita Open Day?"
+          : "Tornare al menu principale?";
+      drawPixelTextCentered(ctx, msg, SCREEN_W / 2, 138, "#f8fafc", 1);
+      drawPixelTextCentered(ctx, "INVIO: conferma · ESC: indietro", SCREEN_W / 2, 160, "#ffd147", 1);
       return;
     }
 
@@ -719,20 +736,29 @@ export class UIManager {
     drawPixelPanel(ctx, 10, 10, SCREEN_W - 20, SCREEN_H - 20, "#0d1528", "#ffd147", "#1e293b");
     drawPixelText(ctx, "PAUSA & DOSSIER SQUADRA LICEO CASARDI", 22, 19, "#ffd147", 1);
 
+    // §3.1 P2/4.1.4: layout ridisegnato. Voci in 15 px di passo (30..210),
+    // tutti entro SCREEN_H anche con 13 voci; label adatta con ellissi (nessuna troncatura a 31).
     pauseItems.forEach((it, idx) => {
-      const y = 34 + idx * 27;
+      const y = 30 + idx * 15;
       const sel = idx === pauseIndex;
       drawPixelPanel(
         ctx,
         20,
         y,
         212,
-        23,
+        17,
         sel ? "#0369a1" : "#162038",
         sel ? "#ffd147" : "#475569",
         "#0f172a"
       );
-      drawPixelText(ctx, `${sel ? "▶ " : "  "}${it.label.slice(0, 31)}`, 26, y + 8, "#f8fafc", 1);
+      drawPixelText(
+        ctx,
+        fitPixelText(`${sel ? "▶ " : "  "}${it.label}`, 200, 1, 1)[0],
+        26,
+        y + 4,
+        sel ? "#ffffff" : "#e2e8f0",
+        1
+      );
     });
 
     const d = state.data;
@@ -780,7 +806,7 @@ export class UIManager {
       ctx,
       "SU/GIU: Voce | SX/DX: Volume | INVIO: Conferma | [V] CRT | ESC: Gioca",
       SCREEN_W / 2,
-      248,
+      250,
       "#94a3b8",
       1
     );
@@ -810,6 +836,145 @@ export class UIManager {
   // CREDITI — SCHERMATA STILE NES: schermata che scorre da sola come i titoli
   // di coda, con la squadra in posa di vittoria e i ringraziamenti.
   // ===========================================================================
+  // §6 N3: MAPPA DEI PROGRESSI — zone Open Day e capitoli della campagna.
+  /** Conteggio righe totali della mappa (per calcolare lo scroll massimo). */
+  getMappaMaxScroll() {
+    const visibile = SCREEN_H - 34;
+    return Math.max(0, (this._mappaContentH || 0) - visibile);
+  }
+
+  /** Calcola l'altezza totale del contenuto della mappa (statico, aggiornato ogni render). */
+  _calcolaMappa(state, levels) {
+    const d = state.data;
+    let h = 46; // titolo
+    h += 22; // intestazione open day
+    h += 4 * 18; // 4 zone
+    h += 24; // intestazione campagna
+    const chapters = {};
+    (levels || []).forEach((lv) => {
+      if (!chapters[lv.chapter]) chapters[lv.chapter] = [];
+      chapters[lv.chapter].push(lv);
+    });
+    Object.keys(chapters).forEach((ch) => {
+      h += 20; // header capitolo
+      h += chapters[ch].length * 16; // livelli
+    });
+    h += 40; // footer EIPASS/Pegaso
+    this._mappaContentH = h;
+    return { h, chapters, d };
+  }
+
+  renderMappa(ctx, state, levels, scrollY = 0) {
+    const { h, chapters, d } = this._calcolaMappa(state, levels);
+    if (scrollY > this.getMappaMaxScroll()) scrollY = this.getMappaMaxScroll();
+
+    ctx.fillStyle = "#060a16";
+    ctx.fillRect(0, 0, SCREEN_W, SCREEN_H);
+    drawPixelPanel(ctx, 8, 8, SCREEN_W - 16, SCREEN_H - 16, "#0d1528", "#38e2d8", "#1e293b");
+
+    ctx.save();
+    ctx.translate(0, -scrollY);
+    let y = 16;
+    drawPixelText(ctx, "MAPPA DEI PROGRESSI", 20, y, "#38e2d8", 1);
+    y += 16;
+
+    // OPEN DAY — 4 zone
+    drawPixelText(ctx, "OPEN DAY — 4 ZONE", 20, y, "#ffd147", 1);
+    y += 14;
+    const odZones = (levels || []).filter((lv) => lv.id && lv.id.startsWith("od"));
+    odZones.forEach((lv) => {
+      const reached = lv.chapter <= (d.roomIndex || 0) + 1;
+      const col = reached ? "#4ade80" : "#64748b";
+      const mark = reached ? "▶" : "✕";
+      drawPixelText(ctx, `${mark} ${lv.chapter}. ${fitPixelText(lv.name, 400, 1, 1)[0]}`, 24, y, col, 1);
+      y += 18;
+    });
+    y += 6;
+
+    // CAMPAGNA — capitoli
+    drawPixelText(ctx, "CAMPAGNA COMPLETA — 6 CAPITOLI", 20, y, "#ffd147", 1);
+    y += 14;
+    const capIndex = (d.chapterIndex || 0) + 1;
+    Object.keys(chapters)
+      .sort((a, b) => Number(a) - Number(b))
+      .forEach((ch) => {
+        const chNum = Number(ch);
+        const chReached = chNum <= capIndex;
+        drawPixelText(ctx, `CAP. ${chNum} ${chReached ? "(raggiunto)" : ""}`, 22, y, chReached ? "#38bdf8" : "#475569", 1);
+        y += 18;
+        chapters[ch].forEach((lv) => {
+          const reached = chNum < capIndex || (chNum === capIndex && lv.chapter <= capIndex);
+          const done = reached && (d.roomIndex || 0) > 0;
+          const col = done ? "#4ade80" : reached ? "#fde047" : "#64748b";
+          const mark = done ? "✓" : reached ? "▶" : "✕";
+          drawPixelText(ctx, `${mark} ${fitPixelText(lv.name, 410, 1, 1)[0]}`, 30, y, col, 1);
+          y += 16;
+        });
+      });
+
+    // Footer: EIPASS + Pegaso
+    y += 6;
+    const cleared = (EIPASS_MODULES || []).filter((m, i) => d.modulesCleared[i]).length;
+    drawPixelText(ctx, `TIMBRI EIPASS: ${cleared}/${(EIPASS_MODULES || []).length}`, 24, y, "#38bdf8", 1);
+    y += 14;
+    drawPixelText(ctx, `PAGINE DI PEGASO: ${(d.pegasoCollected || []).length}`, 24, y, "#fde047", 1);
+    ctx.restore();
+
+    // Istruzioni fisse in fondo
+    drawPixelTextCentered(ctx, "SU/GIU: scorri | INVIO/ESC: chiudi", SCREEN_W / 2, SCREEN_H - 12, "#94a3b8", 1);
+  }
+
+  // §6 N4: schermata della modalità "Solo Quiz" a tempo.
+  renderSoloQuiz(ctx, sq) {
+    ctx.fillStyle = "#060a16";
+    ctx.fillRect(0, 0, SCREEN_W, SCREEN_H);
+    drawPixelPanel(ctx, 8, 8, SCREEN_W - 16, SCREEN_H - 16, "#0d1528", "#38e2d8", "#1e293b");
+
+    const q = sq.qs[sq.idx];
+    // intestazione:  domanda n / totale, timer, punteggio
+    drawPixelText(ctx, `SOLO QUIZ EIPASS — Domanda ${sq.idx + 1}/${sq.qs.length}`, 16, 16, "#38e2d8", 1);
+    const tcol = sq.answered ? "#94a3b8" : (sq.timer < 6 ? "#ef4444" : "#fde047");
+    drawPixelText(ctx, `TEMPO ${Math.ceil(sq.timer)}s`, SCREEN_W - 120, 16, tcol, 1);
+    drawPixelText(ctx, `PUNT ${sq.score}`, SCREEN_W - 70, 16, "#fde047", 1);
+
+    if (sq.finished) {
+      drawPixelTextCentered(ctx, "QUIZ FINITO", SCREEN_W / 2, 60, "#ffd147", 1);
+      const badge = sq.correct >= 8 ? "BADGE EIPASS: GOLD" : sq.correct >= 5 ? "BADGE EIPASS: SILVER" : "BADGE EIPASS: BRONZE";
+      const bcol = sq.correct >= 8 ? "#fde047" : sq.correct >= 5 ? "#cbd5e1" : "#f97316";
+      drawPixelTextCentered(ctx, badge, SCREEN_W / 2, 96, bcol, 1);
+      drawPixelTextCentered(ctx, `Punteggio: ${sq.score} su ${sq.qs.length * 10}`, SCREEN_W / 2, 128, "#f8fafc", 1);
+      drawPixelTextCentered(ctx, `Domande corrette: ${sq.correct}/${sq.qs.length}`, SCREEN_W / 2, 150, "#94a3b8", 1);
+      drawPixelTextCentered(ctx, "INVIO/ESC: torna al menu", SCREEN_W / 2, 210, "#ffd147", 1);
+      return;
+    }
+
+    // domanda
+    const ln = fitPixelText(q.prompt, SCREEN_W - 40, 3, 1);
+    ln.forEach((l, i) => drawPixelText(ctx, l, 18, 34 + i * 12, "#f8fafc", 1));
+
+    // opzioni numerate
+    q.options.forEach((o, i) => {
+      const y = 78 + i * 26;
+      const sel = !sq.answered;
+      ctx.fillStyle = sq.answered && sq.lastCorrect === o.correct ? "#0c4a6e" : "#162038";
+      ctx.fillRect(18, y, SCREEN_W - 36, 22);
+      ctx.strokeStyle = sq.answered ? (o.correct ? "#4ade80" : "#ef4444") : "#263554";
+      ctx.strokeRect(18, y, SCREEN_W - 36, 22);
+      drawPixelText(ctx, `${i + 1}.`, 22, y + 5, "#ffd147", 1);
+      drawPixelText(ctx, fitPixelText(o.label, SCREEN_W - 70, 1, 1)[0], 36, y + 5, "#e2e8f0", 1);
+    });
+
+    // feedback
+    if (sq.answered) {
+      const fb = sq.lastCorrect ? q.feedbackRight : q.feedbackWrong;
+      const fbLn = fitPixelText(fb, SCREEN_W - 40, 3, 1);
+      fbLn.forEach((l, i) => drawPixelText(ctx, l, 18, 168 + i * 12, sq.lastCorrect ? "#86efac" : "#fca5a5", 1));
+      drawPixelTextCentered(ctx, "INVIO: prossima domanda", SCREEN_W / 2, SCREEN_H - 20, "#ffd147", 1);
+    } else {
+      drawPixelTextCentered(ctx, "1-4: scegli · INVIO: conferma", SCREEN_W / 2, SCREEN_H - 20, "#94a3b8", 1);
+    }
+  }
+
   /** Scorrimento massimo utile: oltre, la fine dei crediti resterebbe nascosta. */
   getCreditsMaxScroll() {
     const visibile = SCREEN_H - 34; // cornice + barra comandi
