@@ -132,5 +132,38 @@ def build_bundle():
     print(f"  Mobile v3.0 : {out_mobile_v3} ({len(mobile_v3_html) // 1024} KB)")
 
 
+def build_small_variant(out_path):
+    """Build autonoma con i PERSONAGGI PICCOLI (foglio 32x36) ma con la
+    revisione v3.3.0: il renderer si rifà al foglio piccolo quando
+    characters46 è null (forzando characters46 = null dopo il caricamento).
+    Produci un singolo file HTML self-contained."""
+    # riusa la pipeline di build_bundle ma con patch su main.js
+    parts = ["(function() {\n'use strict';\n"]
+    for rel in MODULE_ORDER:
+        full = os.path.join(ROOT, rel)
+        with open(full, "r", encoding="utf-8") as f:
+            raw = f.read()
+        cleaned = strip_esm_syntax(raw)
+        if rel == "src/main.js":
+            # forza il foglio piccolo: characters46 = null
+            cleaned = cleaned.replace(
+                "this.sprites.characters = cOld;",
+                "this.sprites.characters46 = null; this.sprites.characters = cOld;",
+            )
+        parts.append(f"\n// === MODULE: {rel} ===\n{cleaned}\n")
+    parts.append("\n})();\n")
+    bundle_js = "".join(parts)
+
+    with open(os.path.join(ROOT, "index.html"), "r", encoding="utf-8") as f:
+        html = f.read()
+    standalone_html = html.replace(
+        '<script type="module" src="./src/main.js"></script>',
+        f"<script>\n{bundle_js}\n</script>"
+    )
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(standalone_html)
+    print(f"Build PICCOLI v3.3.0: {out_path} ({len(standalone_html) // 1024} KB)")
+
+
 if __name__ == "__main__":
     build_bundle()
