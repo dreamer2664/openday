@@ -9,12 +9,6 @@ try {
     [1366, 768, 760, 'piazza'],
     [1366, 768, 570, 'musica'],
     [390, 844, 570, 'piazza'],
-    ...(process.env.QA_COURT
-      ? [
-          [1366, 768, 570, 'corte'],
-          [390, 844, 570, 'corte'],
-        ]
-      : []),
   ]) {
     const p = await b.newPage({
       viewport: { width, height },
@@ -36,8 +30,6 @@ try {
     await p.evaluate(
       ([q, s]) => {
         window.__visit.quality(q);
-        if (s === 'corte')
-          window.__visit.fixture({ x: 6.0, y: -0.3, z: -18.2, yaw: 0.12, pitch: 0.02 });
         if (s === 'musica')
           window.__visit.fixture({ x: -7.6, y: 4.2, z: 1.3, yaw: 0.43, pitch: 0 });
       },

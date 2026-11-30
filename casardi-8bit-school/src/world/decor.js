@@ -120,10 +120,9 @@ export function sky(scene) {
     }
   });
   const s = new T.Mesh(
-    new T.SphereGeometry(145, 32, 16),
+    new T.SphereGeometry(105, 32, 16),
     new T.MeshBasicMaterial({ map: texture(a), side: T.BackSide, depthWrite: false, fog: false }),
   );
-  s.position.z = -14;
   s.renderOrder = -100;
   scene.add(s);
 }
@@ -136,11 +135,11 @@ export function landscape(scene, batch, sim) {
   const green = '#4a7968',
     benchCol = '#774f43';
   b.box('quiete', 0, -0.27, 0, 148, 0.34, 148);
-  b.box('piazza', 0, -0.106, -15.25, 68, 0.18, 75.5);
+  b.box('piazza', 0, -0.106, 0, 48, 0.18, 40);
   galleryPines(scene, sim);
   // Quiet stone apron, not a fictitious reconstruction of neighbouring streets.
-  for (const side of [-1, 1]) b.box('ink', side * 32.8, -0.008, -14.7, 0.1, 0.012, 70.3, '#c2b495');
-  for (const z of [-49.85, 20.45]) b.box('ink', 0, -0.008, z, 65.65, 0.012, 0.1, '#c2b495');
+  for (const side of [-1, 1]) b.box('ink', side * 22.8, -0.008, 0, 0.1, 0.012, 37.9, '#c2b495');
+  for (const z of [-18.9, 18.9]) b.box('ink', 0, -0.008, z, 45.65, 0.012, 0.1, '#c2b495');
   function planter(x, z, w, d) {
     b.box('stone', x, 0.16, z, w, 0.32, d);
     b.box('gravel', x, 0.34, z, w - 0.17, 0.07, d - 0.17);
@@ -160,9 +159,9 @@ export function landscape(scene, batch, sim) {
     }
   }
   for (const side of [-1, 1]) {
-    planter(side * 11.9, -10.2, 3.0, 1.03);
+    planter(side * 9.4, -12.6, 4.1, 1.7);
   }
-
+  planter(0, -15.9, 5.9, 1.5);
   function bench(x, z, a = 0) {
     const local = (dx, y, dz, w, h, d, col) =>
       b.box(
@@ -182,6 +181,6 @@ export function landscape(scene, batch, sim) {
     for (const x0 of [-0.83, 0.83]) local(x0, 0.65, -0.23, 0.08, 0.65, 0.08, '#39494a');
     sim.box(x, z, a ? 0.62 : 2.2, a ? 2.2 : 0.62, 0, 1, 'panca');
   }
-  bench(8.45, -10.3);
-  bench(-8.45, -10.3);
+  bench(7, -10.55);
+  bench(-8.7, -10.48);
 }

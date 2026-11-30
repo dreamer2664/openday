@@ -1,4 +1,3 @@
-import { BOUNDS, annexHeight, annexSolids, GROUNDPASS, UPPERPASS } from '../world/corte-data.js';
 import {
   outerWalls,
   pierRing,
@@ -56,8 +55,8 @@ export function createSimulation() {
         w.plane,
         w.lo,
         w.hi,
-        w.face === 'rear' ? (l ? UPPERPASS.x : GROUNDPASS.x) : w.face === 'center' && !l ? 0 : null,
-        w.face === 'rear' ? (l ? UPPERPASS.w : GROUNDPASS.w) : doorStates[0].w,
+        w.face === 'center' && !l ? 0 : null,
+        doorStates[0].w,
         w.face === 'center' ? 'facciata' : w.face,
         w.normal,
         projection(w.face),
@@ -98,15 +97,8 @@ export function createSimulation() {
       poly,
     });
   }
-  for (const v of annexSolids(H)) box(v.x, v.z, v.w, v.d, v.lo, v.hi, v.id);
   function blocked(x, z, y, ignore = '', margin = R) {
-    if (
-      x < BOUNDS.x0 + margin ||
-      x > BOUNDS.x1 - margin ||
-      z < BOUNDS.z0 + margin ||
-      z > BOUNDS.z1 - margin
-    )
-      return true;
+    if (Math.abs(x) > 26 - margin || Math.abs(z) > 24 - margin) return true;
     for (const o of walls) {
       if (o.id === ignore || y + 0.08 >= o.y1 || y + EYE <= o.y0) continue;
       const dx = Math.max(Math.abs(x - o.x) - o.w / 2, 0),
@@ -131,15 +123,7 @@ export function createSimulation() {
   function advance(x, z) {
     const on = Math.abs(x) <= ST.half && z >= ST.end && z <= ST.start;
     const outside = x < B.left || x > B.right || z < B.back || z > frontAt(x);
-    const ny = on
-      ? stairHeight(z)
-      : outside
-        ? z < FORM.back
-          ? annexHeight(x, z, p.y, H)
-          : streetHeight(x, z)
-        : p.y >= H - 0.28
-          ? H
-          : 0;
+    const ny = on ? stairHeight(z) : outside ? streetHeight(x, z) : p.y >= H - 0.28 ? H : 0;
     if (Math.abs(ny - p.y) > 0.34 || blocked(x, z, ny)) return false;
     p.x = x;
     p.z = z;

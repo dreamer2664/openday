@@ -1,10 +1,7 @@
-import { stations } from './world/corte-data.js';
-import { courtDesk } from './ui/corte.js';
 import './style.css';
 import { guide } from './ui/guide.js';
 import cover from './assets/cartolina.png';
 import playable from './assets/prospetto-r2.webp';
-import cortePlate from './assets/corte-r3.webp';
 import archive from './assets/archivio.jpg';
 import { makeWorld } from './world/world.js';
 import { createSimulation } from './game/physics.js';
@@ -38,9 +35,7 @@ let world,
   windowFrames = 0,
   elapsedFrames = 0,
   lastPaint = '',
-  lost = false,
-  chooseSpawn = true;
-let courtnotes = [];
+  lost = false;
 const QA = import.meta.env.DEV && new URLSearchParams(location.search).has('qa');
 const touch = matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0;
 stage.classList.toggle('touchMode', touch);
@@ -48,28 +43,22 @@ paintIcons();
 renderStamps(book);
 const plates = [
   {
-    img: cortePlate,
-    tag: 'CORTE 3D · R3',
-    name: 'La Corte delle Muse',
-    alt: 'Veduta del gioco: grande corte a cielo aperto con mosaico, teatro e atelier',
+    img: playable,
+    tag: 'MODELLO 3D · R2',
+    name: 'Il prospetto visitabile',
+    alt: 'Fotogramma del gioco: ali arretrate e portale chiaro a due ordini del Casardi',
   },
   {
     img: archive,
     tag: 'ARCHIVIO · 1936',
     name: 'Il liceo nella foto storica',
-    alt: 'Fotografia storica del prospetto del liceo, catalogata nel 1936',
-  },
-  {
-    img: playable,
-    tag: 'PROSPETTO · R2',
-    name: 'Il prospetto visitabile',
-    alt: 'Il prospetto in una cattura della precedente edizione del gioco',
+    alt: 'Fotografia in bianco e nero del prospetto del liceo, datata 1936',
   },
   {
     img: cover,
     tag: 'PIXEL ART',
     name: 'La cartolina illustrata',
-    alt: 'Illustrazione del Casardi in pixel art, non fotografia o schermata del gioco',
+    alt: 'Illustrazione del Casardi in pixel art; non è una fotografia né una cattura del gioco',
   },
 ];
 function slide(d = 0) {
@@ -79,7 +68,7 @@ function slide(d = 0) {
   img.src = plate.img;
   img.alt = plate.alt;
   img.classList.toggle('historic', photoIndex === 1);
-  $('#slideNum').textContent = `TAV. 0${photoIndex + 1} / 0${plates.length}`;
+  $('#slideNum').textContent = `TAV. 0${photoIndex + 1} / 03`;
   $('#slideTag').textContent = plate.tag;
   $('#slideName').textContent = plate.name;
 }
@@ -119,7 +108,7 @@ function help() {
   dialog(
     'MANUALE / INPUT',
     'Come si gioca',
-    `<p>Entra dal portone per i tre timbri oppure comincia nella corte. Dall’atrio, costeggia la scala fino alla porta color petrolio; dal ballatoio puoi affacciarti al belvedere.</p><div class="legend"><div>Cammina <kbd>W A S D / FRECCE</kbd></div><div>Guarda intorno <kbd>TRASCINA IL MOUSE</kbd></div><div>Ruota / alza lo sguardo <kbd>J L / I K</kbd></div><div>Apri, chiudi o osserva <kbd>E / CLICK</kbd></div><div>Passo veloce <kbd>SHIFT</kbd></div><div>Schema della mostra <kbd>G</kbd></div><div>Taccuino / pausa <kbd>T / ESC</kbd></div></div><p><b>Su touch:</b> muovi il joystick a sinistra, trascina la scena per guardarti intorno e premi A. Puoi anche toccare direttamente porte e leggii vicini.</p><button class="solidBtn" data-action="dismiss">Ho capito</button>`,
+    `<p>Attraversa il portone e cerca i tre leggii colorati. Rispondi alla loro domanda per timbrare il taccuino.</p><div class="legend"><div>Cammina <kbd>W A S D / FRECCE</kbd></div><div>Guarda intorno <kbd>TRASCINA IL MOUSE</kbd></div><div>Ruota / alza lo sguardo <kbd>J L / I K</kbd></div><div>Apri, chiudi o osserva <kbd>E / CLICK</kbd></div><div>Passo veloce <kbd>SHIFT</kbd></div><div>Schema della mostra <kbd>G</kbd></div><div>Taccuino / pausa <kbd>T / ESC</kbd></div></div><p><b>Su touch:</b> muovi il joystick a sinistra, trascina la scena per guardarti intorno e premi A. Puoi anche toccare direttamente porte e leggii vicini.</p><button class="solidBtn" data-action="dismiss">Ho capito</button>`,
   );
 }
 function notebook() {
@@ -149,7 +138,7 @@ function credits() {
   dialog(
     'DOSSIER / PROVENIENZA',
     'Note e fonti',
-    `<p>Un Open Day giocabile dedicato al Liceo Alfredo Casardi di Barletta. Il prospetto è stato rielaborato confrontando una foto storica con immagini pubbliche del liceo e della stampa locale. Le lame in pietra e le campate sono riferimenti architettonici. La dicitura «Atrio interno» ha ispirato la grande corte R3; la disposizione di teatro, atelier, loggia e belvedere è un progetto per il gioco. <b>Non è la pianta della scuola.</b></p><p><a href="https://commons.wikimedia.org/wiki/File:Liceo_Classico_Alfredo_Casardi_Barletta.jpg" target="_blank" rel="noopener noreferrer">Fotografia del 1936</a>: autore sconosciuto, CC0 1.0, Internet Archive / Wikimedia Commons. La prima tavola mostra la corte giocabile R3; la seconda è la foto storica; seguono il prospetto R2 e la cartolina artistica in 64 colori. Le immagini contemporanee sono state solo consultate.</p><p>Indirizzi: <a href="https://www.liceocasardi.edu.it/wp-old/" target="_blank" rel="noopener noreferrer">archivio del sito del liceo</a>. Rendering: Three.js (MIT). Caratteri: Press Start 2P e Space Mono (OFL). Suoni originali, disattivati all’avvio.</p><button class="solidBtn" data-action="dismiss">Chiudi le note</button>`,
+    `<p>Un Open Day giocabile dedicato al Liceo Alfredo Casardi di Barletta. Il prospetto è stato rielaborato confrontando una foto storica con immagini pubbliche del liceo e della stampa locale. La loggia, le lame in pietra e le campate sono riferimenti architettonici; sale, scale e giardino appartengono alla mostra. <b>Non è la pianta della scuola.</b></p><p><a href="https://commons.wikimedia.org/wiki/File:Liceo_Classico_Alfredo_Casardi_Barletta.jpg" target="_blank" rel="noopener noreferrer">Fotografia del 1936</a>: autore sconosciuto, CC0 1.0, Internet Archive / Wikimedia Commons. La prima tavola è una cattura del modello R2; la seconda è la foto storica; la terza è la cartolina artistica generata in 64 colori. Le immagini contemporanee sono state solo consultate.</p><p>Indirizzi: <a href="https://www.liceocasardi.edu.it/wp-old/" target="_blank" rel="noopener noreferrer">archivio del sito del liceo</a>. Rendering: Three.js (MIT). Caratteri: Press Start 2P e Space Mono (OFL). Suoni originali, disattivati all’avvio.</p><button class="solidBtn" data-action="dismiss">Chiudi le note</button>`,
   );
 }
 function pause() {
@@ -200,8 +189,6 @@ function resize() {
 }
 async function begin() {
   if (busy) return;
-  chooseSpawn = false;
-  $('#startCourt').hidden = true;
   close();
   home.hidden = true;
   game.hidden = false;
@@ -248,9 +235,6 @@ async function begin() {
     }
   }
 }
-function showCourtDesk(id, i = 0, msg = '') {
-  dialog(...courtDesk(id, i, msg));
-}
 function interact(q = null) {
   if (!active()) return;
   world.sync();
@@ -261,19 +245,6 @@ function interact(q = null) {
     sim.toggle(id);
     sound.play([220, 277]);
     draw();
-    return;
-  }
-  if (id === 'palcocorte') {
-    world.curtain.toggle();
-    sound.play([392, 523, 659]);
-    announce(world.curtain.target ? 'Si apre il sipario' : 'Si chiude il sipario');
-    lastPaint = '';
-    draw();
-    return;
-  }
-  if (id === 'leggicorte' || id === 'suonacorte') {
-    courtnotes = [];
-    showCourtDesk(id);
     return;
   }
   if (id === 'scala') {
@@ -307,8 +278,6 @@ function draw() {
     h?.y,
     book.ids.size,
     world.assetVersion,
-    world.curtain.amount,
-    world.curtain.target,
     ...sim.doorStates.map((d) => d.amount + 2 * d.target),
   ].join('/');
   if (signature === lastPaint) return false;
@@ -330,12 +299,7 @@ function draw() {
     ? `${d.target ? 'Chiudi' : 'Apri'} · ${d.label}`
     : center === 'scala'
       ? 'Osserva la scala'
-      : center === 'palcocorte'
-        ? world.curtain.target
-          ? 'Chiudi il sipario'
-          : 'Apri il sipario'
-        : stations.find((s) => s.id === center)?.name ||
-          exhibits.find((e) => e.id === center)?.name;
+      : exhibits.find((e) => e.id === center)?.name;
   $('#use').hidden = !center;
   if (center) {
     $('#use span').textContent = label;
@@ -351,13 +315,7 @@ function draw() {
     Math.abs(sim.p.x) < 7
   )
     hint = 'Avvicinati al portone per iniziare.';
-  if (loc.id === 'atrio') hint = 'Per la corte, costeggia la scala sulla destra.';
-  if (loc.id === 'ballatoio') hint = 'Affacciati al belvedere sulla Corte delle Muse.';
-  if (loc.id === 'corte' && p.z > -15.2)
-    hint = 'Corte delle Muse · Mosaico al centro, teatro sul fondo.';
-  if (loc.id === 'lettura') hint = 'Sotto la loggia trovi il quaderno di lettura.';
-  if (loc.id === 'ritmo') hint = 'Cerca il carillon sul leggio.';
-  if (loc.id === 'palco') hint = 'Il leggio comanda il sipario.';
+  if (loc.id === 'atrio' && book.ids.size === 0) hint = 'Scegli una porta e cerca il primo timbro.';
   tip.textContent = hint;
   tip.hidden = !!center || !hint;
   return true;
@@ -365,7 +323,6 @@ function draw() {
 function step(dt) {
   input.step(dt);
   sim.tickDoors(dt);
-  world.curtain.step(dt);
 }
 function frame(t) {
   raf = 0;
@@ -402,9 +359,6 @@ function fresh() {
 }
 function confirmFresh() {
   book.clear();
-  chooseSpawn = true;
-  $('#startCourt').hidden = false;
-  courtnotes = [];
   renderStamps(book);
   Object.assign(sim.p, START);
   for (const d of sim.doorStates) d.amount = d.target = 0;
@@ -415,12 +369,6 @@ function confirmFresh() {
 }
 const actions = {
   map: () => map(),
-  startCourt: () => {
-    if (!chooseSpawn || busy || inGame) return;
-    Object.assign(sim.p, { x: 3.95, z: -13.72, y: -0.3, yaw: 0.115, pitch: 0.043 });
-    lastPaint = '';
-    begin();
-  },
   fresh,
   confirmFresh,
   audio,
@@ -440,21 +388,6 @@ const actions = {
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
-  if (b.dataset.readnext !== undefined) {
-    showCourtDesk('leggicorte', Number(b.dataset.readnext));
-    return;
-  }
-  if (b.dataset.courtnote !== undefined) {
-    const n = Number(b.dataset.courtnote),
-      label = ['Do', 'Mi', 'Sol'][n];
-    if (!label) return;
-    courtnotes.push(label);
-    courtnotes = courtnotes.slice(-6);
-    sound.play([[262, 330, 392][n]]);
-    const reply = body.querySelector('.reply');
-    if (reply) reply.textContent = courtnotes.join(' · ') + (sound.on ? '' : ' — audio spento');
-    return;
-  }
   if (b.dataset.maplevel !== undefined) {
     map(Number(b.dataset.maplevel));
     return;
@@ -530,7 +463,6 @@ if (QA)
       where: where(sim.p),
       selected,
       book: [...book.ids],
-      curtain: { amount: world?.curtain.amount, target: world?.curtain.target },
       pose: world?.pose(),
     }),
     step(n = 1) {

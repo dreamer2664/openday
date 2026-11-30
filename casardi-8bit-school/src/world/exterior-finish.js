@@ -1,4 +1,3 @@
-import { GROUNDPASS } from './corte-data.js';
 import * as T from 'three';
 import { FORM, GRADE } from './envelope.js';
 import { seed, canvas } from './art.js';
@@ -46,14 +45,6 @@ export function perimeterFinish(scene) {
         cuts = [
           [0, (a - 1.27) / (a - b)],
           [(a + 1.27) / (a - b), 1],
-        ];
-      }
-      if (skipDoor && i === 0) {
-        const d = out[n][0] - out[i][0],
-          r = GROUNDPASS.w / 2 + 0.035;
-        cuts = [
-          [0, (GROUNDPASS.x - r - out[i][0]) / d],
-          [(GROUNDPASS.x + r - out[i][0]) / d, 1],
         ];
       }
       const pt = (arr, t, y) => [
@@ -159,8 +150,8 @@ export function galleryPines(scene, sim) {
   for (const [x, z, h] of [
     [-19.2, 11.5, 7.6],
     [19.65, 12.05, 7.45],
-    [-13.0, -18.9, 7.05],
-    [12.0, -28.8, 7.25],
+    [-19.6, -14.0, 6.45],
+    [19.25, -14.9, 6.65],
   ]) {
     const gy = GRADE;
     stem(x, z, gy, x + 0.16, z - 0.08, gy + h * 0.66, 0.21, 0.12);

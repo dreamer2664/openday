@@ -1,4 +1,3 @@
-import { makeCourt } from './corte.js';
 import * as T from 'three';
 import { Batch, materials } from './materials.js';
 import { landscape, signPainter, sky } from './decor.js';
@@ -21,26 +20,24 @@ export function makeWorld(canvas, sim) {
   renderer.shadowMap.needsUpdate = true;
   const scene = new T.Scene();
   scene.background = new T.Color('#a3cdd1');
-  scene.fog = new T.Fog('#bdcfc9', 50, 111);
-  const cam = new T.PerspectiveCamera(66, 1, 0.055, 213);
+  scene.fog = new T.Fog('#b9c9bf', 34, 81);
+  const cam = new T.PerspectiveCamera(66, 1, 0.055, 155);
   cam.rotation.order = 'YXZ';
   const hemi = new T.HemisphereLight(0xdceaff, 0xe6ccbe, 2.32);
   scene.add(hemi);
   const sun = new T.DirectionalLight(0xffe5bc, 2.22);
-  sun.position.set(-29, 52, 18);
-  sun.target.position.set(0, 0, -16);
-  scene.add(sun.target);
+  sun.position.set(-28, 43, 25);
   sun.castShadow = true;
   Object.assign(sun.shadow.camera, {
-    left: -45,
-    right: 45,
-    top: 40,
-    bottom: -40,
+    left: -25,
+    right: 25,
+    top: 24,
+    bottom: -24,
     near: 1,
-    far: 148,
+    far: 110,
   });
   sun.shadow.camera.updateProjectionMatrix();
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.mapSize.set(1536, 1536);
   sun.shadow.normalBias = 0.029;
   sun.shadow.bias = -0.00015;
   scene.add(sun);
@@ -63,7 +60,6 @@ export function makeWorld(canvas, sim) {
   furniture(batch, sim, sign, hit);
   collection(scene, batch, sim, sign);
   batch.finish();
-  const curtain = makeCourt(scene, mats, sign, hit);
   let assetVersion = 0;
   const photo = new T.TextureLoader().load(archiveURL, () => {
     assetVersion++;
@@ -90,7 +86,7 @@ export function makeWorld(canvas, sim) {
       w = d.w,
       h = d.h,
       t = d.id === 'd-fronte',
-      col = t ? '#385e58' : rooms.find((r) => r.id === d.room)?.accent || '#367d79';
+      col = t ? '#385e58' : rooms.find((r) => r.id === d.room).accent;
     if (t) {
       b.box('ink', w / 2, h / 2, 0, w - 0.032, h, 0.112, '#54483f');
       for (const side of [-1, 1]) {
@@ -231,7 +227,6 @@ export function makeWorld(canvas, sim) {
   render();
   return {
     renderer,
-    curtain,
     scene,
     cam,
     resize,
