@@ -1,0 +1,10 @@
+{
+  "file": "CASARDI-8-BIT-SCHOOL.html",
+  "bytes": 1020033,
+  "sha256": "63e20672aadb29a9ff2355babdd2e7d7a61901b9c8263ea76df7fbfe0a98bd45",
+  "sourceOfBuild": "Vite 6.4.6 / Three.js 0.174.0",
+  "unit": 25,
+  "playwright": 32,
+  "cloudflareMarkers": 0,
+  "externallyLoadedScriptOrStylesheet": false
+}

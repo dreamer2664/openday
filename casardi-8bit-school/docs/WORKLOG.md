@@ -23,3 +23,10 @@ Orari UTC della sandbox; nessuna simulazione dell’obiettivo 4–5 ore.
 - 17:06 UTC: fetch e verifica di `b0d68f1`, scheda istituzionale e immagini effettivamente aperte. Chromium di sistema + Xvfb installati; nessuna cattura cartografica o attribuzione di un corpo De Nittis.
 - `2eaafab`: conservati audit, fonti, matrice e 40 viste baseline con giro nel gioco. `a5833b5`: volumi e articolazione architettonica del portale, campate e podio.
 - Verificate le tavole dei tre cicli; finalizzati giunti, materiali, chiome, nuova tavola del titolo e confronto offline. Collaudo finale 10/10 Node e 24/24 Playwright, 64 sonde mesh, 9 viewport, due avvii della release offline e fallback. Nessun orario o misura del campus trasferito nella scena.
+
+## Hoops · sul ripristino R2
+- Verificato il punto di partenza `43d026b`, con albero di `50c8e9d`. Nessun elemento del successivo ampliamento rifiutato è stato reintrodotto. Esaminati brief e dieci riferimenti privati; non sono asset pubblicati.
+- `6889ac9`: rimosso il pick fisso nel vano senza alterare la solidità delle ante. Due battenti per l'accesso sportivo, tessere dalla foto CC0 e cinque ritratti illustrati. Tour dei tre timbri rieseguito usando l'anta vera per richiudere il portone.
+- `4c4f543`: banca temporale articolata, IK, disegno intero e regole/IA; prove di fisica isolate. Il test del tiro lungo ha mostrato una carambola sulla linea laterale: verificata la rimessa invece di esigere un rimbalzo impossibile.
+- `a6073e8`: dal portone al roster e al campo; controlli desktop e touch, cinque modi, punteggio, highlight, ritorno in atrio; ritocchi fotografici/illustrati dell'esterno. Riletti fotogrammi reali, corretti ritaglio del campo, tabellone visto di taglio, pallone nascosto dalla profondità del billboard, insegna poco leggibile e vuoto nel layout verticale.
+- `c40b0aa`: un unico atlante live per gli atleti, ombre/ring in batch, palette RGB 2C03 e alternativa divise. Collaudo finale: 25 Node, 32 Playwright, sei casi di distribuzione con rete disabilitata. [Risultati, limiti e riproducibilità](hoops/COLLAUDO.md). Le pose non sono disegni a mano; gli FPS sono misurati, non promessi.
