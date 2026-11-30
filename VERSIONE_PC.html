@@ -12106,20 +12106,23 @@ class CasardiGameApp {
   loadSpriteSheets() {
     const loadOne = (src) =>
       new Promise((resolve) => {
+        if (!src) return resolve(null);
         const img = new Image();
         img.onload = () => resolve(img);
         img.onerror = () => resolve(null);
         img.src = src;
       });
 
-    // Fase 46 px (GRADUALE): il foglio nuovo a 46 px (assets/sprites/
-    // characters_sheet_46.png, 30 pose per eroe) si prova prima da URL; se non
-    // si carica si usa il fallback embedded (EMBEDDED_SPRITES.characters46).
-    // characters resta il foglio 32x36 vecchio, usato solo se nemmeno il
-    // fallback embedded è disponibile (comportamento legacy identico).
+    // Fase 46 px (GRADUALE): il foglio nuovo a 46 px (1440x250, 5 eroi x 30
+    // pose) si usa da embedded (EMBEDDED_SPRITES.characters46) quando è
+    // disponibile; altrimenti si prova il caricamento da URL
+    // (assets/sprites/characters_sheet_46.png, utile per lo sviluppo locale).
+    // characters resta il foglio 32x36 vecchio (fallback legacy).
+    const embedded46 = EMBEDDED_SPRITES.characters46;
+    const urlSource = embedded46 ? null : "assets/sprites/characters_sheet_46.png";
     return Promise.all([
-      loadOne("assets/sprites/characters_sheet_46.png"),
-      loadOne(EMBEDDED_SPRITES.characters46 || EMBEDDED_SPRITES.characters),
+      loadOne(urlSource),
+      loadOne(embedded46 || EMBEDDED_SPRITES.characters),
       loadOne(EMBEDDED_SPRITES.characters),
       loadOne(EMBEDDED_SPRITES.portraits),
       loadOne(EMBEDDED_SPRITES.tileset),
