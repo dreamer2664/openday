@@ -1,0 +1,278 @@
+{
+  "result": "PUBLISHED",
+  "target": "dreamer2664/cartolina-casardi-ricezione",
+  "branch": "main",
+  "before": "e1e62492fe7f8106770a9c4dacf4835047a70c3a",
+  "changed_files": 52,
+  "new_files": 52,
+  "total_upload_bytes": 3591699,
+  "protected_v1_files_before": {
+    "v1/composition.js": "605eaa5f7cea51b1c4bc9bc2186f0e9aaa59a9f6",
+    "v1/data.js": "04b0cc69989d226a4e1864a935f1196870a65147",
+    "v1/fonts.css": "00e8a23e3f19f991996d3254443bb5a2adc65904",
+    "v1/fonts/casardi-pixel.woff": "0806b6ddc61141761937fbd5f72c68e9dda757bd",
+    "v1/fonts/cinzel.woff": "15c5e664762c1966548221c5f87f26ed16f040de",
+    "v1/fonts/garamond.woff": "4a7f3f8b8daf91fa7a2aa013d1f354cb1610b092",
+    "v1/images/acropoli-nes.png": "86cb0e59ce10fb8bde34a6be2916b20af9a616ca",
+    "v1/images/acropoli-photo.jpg": "d702a856fe4387eee24fdebd6d9971e44249f090",
+    "v1/images/biblioteca-nes.png": "272388d18d5e5c0609a031ed821aab8ccd5d2f1e",
+    "v1/images/biblioteca-photo.jpg": "3463c12a0a4ab38c42b80b5b3b13191715434d73",
+    "v1/images/casardi-nes.png": "2b1e6e3e965d5ce07a4761b4974f63835cdc9aeb",
+    "v1/images/casardi-photo.jpg": "40c692ad47951a61b38b3bb2fc9fd09cbc8521c4",
+    "v1/images/casteldelmonte-nes.png": "b287c0e57c68f614f23b6033a95d16a7f90012e4",
+    "v1/images/casteldelmonte-photo.jpg": "9df22814b60445acb4bfbc1f406114480f6189c4",
+    "v1/images/castellobarletta-nes.png": "1ec8cc8137a9c7e4ad42d2e2a607db1ca99d6ff9",
+    "v1/images/castellobarletta-photo.jpg": "f57eab7dbc3830e1c0c060a5e75117a65ee7b657",
+    "v1/images/colosseo-nes.png": "d0930661e9357f1ad193e1e395a007f35cdfca7b",
+    "v1/images/colosseo-photo.jpg": "d05447fffefd81a74a35e12cf09f48990902e4ca",
+    "v1/images/epidauro-nes.png": "9231acf6ad31c0dc1b220a791711c3b4212e27c1",
+    "v1/images/epidauro-photo.jpg": "bb7c182a0790e6bea4782f4ccd49555e2bbd40d1",
+    "v1/images/foro-nes.png": "5d1ecad637e5ef093683afd122b1403de0415dbb",
+    "v1/images/foro-photo.jpg": "b4913c3e55f1c787f007f21ec6b1d85c03f1b8a5",
+    "v1/images/paestum-nes.png": "540b0b29a1c74daed1ce36a80a6e647e767e4d1a",
+    "v1/images/paestum-photo.jpg": "70f750615a4b2bc46aa516616afbd7c05de2d0dc",
+    "v1/images/pantheon-nes.png": "93f08a7523172120d08e8e510be243510e29ae88",
+    "v1/images/pantheon-photo.jpg": "9ba65c3441f6b0cc22c35a56098342f75570ff4a",
+    "v1/images/pompei-nes.png": "2fe01a705c6333b69614e22622a58b5b62de6c2c",
+    "v1/images/pompei-photo.jpg": "3d211d2b673e3f12f28c4d2802e78ded6e93fa3e",
+    "v1/images/taormina-nes.png": "9e7aa2cd32d825015c6ac2a10ceff77730d323c0",
+    "v1/images/taormina-photo.jpg": "124e4855a37f0771e5288c18ebcde21bf2a79227",
+    "v1/index.html": "42c402628490581aa3f4fb446ca85c87ee2237d3",
+    "v1/receiver.css": "97c82ca44b92c06e005e0baca9504fe91e9045d4",
+    "v1/receiver.js": "c27c540736b786dc4d1965d4da8086c85ef49c41",
+    "v1/render.js": "aac6cb5e34bf482f631c7073f70809f28b00c436",
+    "v1/sprites.js": "31fa01cf8c2727d76e1183f78099d032b1c3b490",
+    "v1/stickers/alloro-nes.png": "ed08bab38a760c08efb04f69f25bd5184102e680",
+    "v1/stickers/alloro-photo.png": "ed08bab38a760c08efb04f69f25bd5184102e680",
+    "v1/stickers/astrolabio-nes.png": "401bb32e82bbf2c19bd6a80f0097951c26586d40",
+    "v1/stickers/astrolabio-photo.png": "401bb32e82bbf2c19bd6a80f0097951c26586d40",
+    "v1/stickers/capitello-nes.png": "09a65934d9d57d528baf72024b7e1c7fd3375b71",
+    "v1/stickers/capitello-photo.png": "09a65934d9d57d528baf72024b7e1c7fd3375b71",
+    "v1/stickers/libro-nes.png": "82b6c86eb1a1c3b79feb7a28b03b4bac2769ff42",
+    "v1/stickers/libro-photo.png": "82b6c86eb1a1c3b79feb7a28b03b4bac2769ff42",
+    "v1/stickers/lira-nes.png": "ab861485b416ef12de32a76c2546e83b210b9555",
+    "v1/stickers/lira-photo.png": "ab861485b416ef12de32a76c2546e83b210b9555",
+    "v1/stickers/logo_casardi-nes.png": "d57673f58a934ea903ce788d718cfe5090dba108",
+    "v1/stickers/logo_casardi-photo.png": "4bfd931bb46bc744ec3b5f8fde49a247f24d0dd2",
+    "v1/stickers/pegaso-nes.png": "b353cd83f50a2e10f4e3b383667ebe6d137921a6",
+    "v1/stickers/pegaso-photo.png": "b353cd83f50a2e10f4e3b383667ebe6d137921a6",
+    "v1/stickers/teatro-nes.png": "002f8b56c671c87c18df3c4683c9bfba3986a2a8",
+    "v1/stickers/teatro-photo.png": "002f8b56c671c87c18df3c4683c9bfba3986a2a8",
+    "v1/wire.js": "59c8aa439a95804e157b36ac9570365aeada479e"
+  },
+  "paths": [
+    {
+      "path": "routing-v2.json",
+      "bytes": 90
+    },
+    {
+      "path": "v2/app.js",
+      "bytes": 100083
+    },
+    {
+      "path": "v2/assets/asset-manifest.json",
+      "bytes": 16258
+    },
+    {
+      "path": "v2/assets/fonts/casardi-pixel.woff2",
+      "bytes": 25660
+    },
+    {
+      "path": "v2/assets/fonts/cinzel.woff2",
+      "bytes": 42752
+    },
+    {
+      "path": "v2/assets/fonts/garamond.woff2",
+      "bytes": 110704
+    },
+    {
+      "path": "v2/assets/groups/avatar.json",
+      "bytes": 206514
+    },
+    {
+      "path": "v2/assets/groups/core.json",
+      "bytes": 43928
+    },
+    {
+      "path": "v2/assets/groups/legal.json",
+      "bytes": 158224
+    },
+    {
+      "path": "v2/assets/images/acropoli-nes.webp",
+      "bytes": 60166
+    },
+    {
+      "path": "v2/assets/images/acropoli-photo.avif",
+      "bytes": 176233
+    },
+    {
+      "path": "v2/assets/images/biblioteca-nes.webp",
+      "bytes": 66234
+    },
+    {
+      "path": "v2/assets/images/biblioteca-photo.avif",
+      "bytes": 104942
+    },
+    {
+      "path": "v2/assets/images/casardi-nes.webp",
+      "bytes": 97942
+    },
+    {
+      "path": "v2/assets/images/casardi-photo.avif",
+      "bytes": 8489
+    },
+    {
+      "path": "v2/assets/images/casteldelmonte-nes.webp",
+      "bytes": 64036
+    },
+    {
+      "path": "v2/assets/images/casteldelmonte-photo.avif",
+      "bytes": 136350
+    },
+    {
+      "path": "v2/assets/images/castellobarletta-nes.webp",
+      "bytes": 59764
+    },
+    {
+      "path": "v2/assets/images/castellobarletta-photo.avif",
+      "bytes": 117388
+    },
+    {
+      "path": "v2/assets/images/colosseo-nes.webp",
+      "bytes": 60806
+    },
+    {
+      "path": "v2/assets/images/colosseo-photo.avif",
+      "bytes": 129368
+    },
+    {
+      "path": "v2/assets/images/epidauro-nes.webp",
+      "bytes": 68938
+    },
+    {
+      "path": "v2/assets/images/epidauro-photo.avif",
+      "bytes": 281030
+    },
+    {
+      "path": "v2/assets/images/foro-nes.webp",
+      "bytes": 85984
+    },
+    {
+      "path": "v2/assets/images/foro-photo.avif",
+      "bytes": 274041
+    },
+    {
+      "path": "v2/assets/images/paestum-nes.webp",
+      "bytes": 72374
+    },
+    {
+      "path": "v2/assets/images/paestum-photo.avif",
+      "bytes": 154041
+    },
+    {
+      "path": "v2/assets/images/pantheon-nes.webp",
+      "bytes": 62768
+    },
+    {
+      "path": "v2/assets/images/pantheon-photo.avif",
+      "bytes": 169507
+    },
+    {
+      "path": "v2/assets/images/pompei-nes.webp",
+      "bytes": 59782
+    },
+    {
+      "path": "v2/assets/images/pompei-photo.avif",
+      "bytes": 103749
+    },
+    {
+      "path": "v2/assets/images/taormina-nes.webp",
+      "bytes": 73290
+    },
+    {
+      "path": "v2/assets/images/taormina-photo.avif",
+      "bytes": 167182
+    },
+    {
+      "path": "v2/assets/stickers/alloro-nes.webp",
+      "bytes": 1484
+    },
+    {
+      "path": "v2/assets/stickers/alloro-photo.webp",
+      "bytes": 1484
+    },
+    {
+      "path": "v2/assets/stickers/astrolabio-nes.webp",
+      "bytes": 2660
+    },
+    {
+      "path": "v2/assets/stickers/astrolabio-photo.webp",
+      "bytes": 2660
+    },
+    {
+      "path": "v2/assets/stickers/capitello-nes.webp",
+      "bytes": 1750
+    },
+    {
+      "path": "v2/assets/stickers/capitello-photo.webp",
+      "bytes": 1750
+    },
+    {
+      "path": "v2/assets/stickers/libro-nes.webp",
+      "bytes": 1542
+    },
+    {
+      "path": "v2/assets/stickers/libro-photo.webp",
+      "bytes": 1542
+    },
+    {
+      "path": "v2/assets/stickers/lira-nes.webp",
+      "bytes": 2476
+    },
+    {
+      "path": "v2/assets/stickers/lira-photo.webp",
+      "bytes": 2476
+    },
+    {
+      "path": "v2/assets/stickers/logo_casardi-nes.webp",
+      "bytes": 3166
+    },
+    {
+      "path": "v2/assets/stickers/logo_casardi-photo.webp",
+      "bytes": 190896
+    },
+    {
+      "path": "v2/assets/stickers/pegaso-nes.webp",
+      "bytes": 1958
+    },
+    {
+      "path": "v2/assets/stickers/pegaso-photo.webp",
+      "bytes": 1958
+    },
+    {
+      "path": "v2/assets/stickers/teatro-nes.webp",
+      "bytes": 1690
+    },
+    {
+      "path": "v2/assets/stickers/teatro-photo.webp",
+      "bytes": 1690
+    },
+    {
+      "path": "v2/fonts.css",
+      "bytes": 434
+    },
+    {
+      "path": "v2/index.html",
+      "bytes": 7339
+    },
+    {
+      "path": "v2/receiver.css",
+      "bytes": 4127
+    }
+  ],
+  "force": false,
+  "owner": "dreamer2664",
+  "after": "c59158c82255e2957eb3f42b8bf08c05dea7f948",
+  "tree": "332d0fbc9e2b5cbd53836687b26cd5dd89bd253e",
+  "protected_v1_files_unchanged": true
+}

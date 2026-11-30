@@ -1,0 +1,23 @@
+{
+  "packages": [
+    {
+      "file": "Cartolina_Casardi_Revisione_4_Completa.zip",
+      "bytes": 7155652,
+      "sha256": "75dc0fce5470fb621af1fbfda566168dbe6d9dfae882f1a39698685c55079909",
+      "members": 132,
+      "CRC": "PASS"
+    },
+    {
+      "file": "Netlify_Ricevitore_v1_e_v2_PRESERVATI.zip",
+      "bytes": 19694568,
+      "sha256": "62e613c7eddc8e9736b873db37f64b48a21a5133e10c6942a25b8a3f54fe5e6c",
+      "members": 114,
+      "CRC": "PASS"
+    }
+  ],
+  "v1_files_in_Netlify_ZIP_exact": 52,
+  "new_receiver_directory": "v2/",
+  "Netlify_activated": false,
+  "owner_only_upload_pending": true,
+  "no_credentials_included": true
+}
