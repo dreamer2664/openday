@@ -1440,23 +1440,28 @@ body.hg-open {
   color: #34352f;
 }
 
-/* On a wide LIM driven by a software GPU, limit the *composited display*
-   as well as the backing buffer. A tiny buffer stretched across two million
-   output pixels still stalled the compositor. Keep touch and native GL full-size. */
+/* The native dialog covers the whole viewport. Don't paint the inert hub
+   behind it; keep its layout intact for restoring the visitor's focus. */
+body.hg-open > :is(header, main, footer, .skip) {
+  visibility: hidden;
+}
+#hoops::backdrop {
+  background: #183039;
+}
+/* A flat, integer-sized TV aperture for large software-driven displays.
+   1152 × 504 divides exactly by 2, 3 and 4. A fullscreen gradient/shadow
+   behind a resampled bitmap measurably bottlenecks these compositors. */
 @media (min-width: 1281px) and (min-height: 720px) {
   .hg-open #hoops.hg-projection {
-    background-color: #203c44;
-    background-image:
-      linear-gradient(90deg, #b4c5a00d 1px, transparent 1px),
-      linear-gradient(#b4c5a00d 1px, transparent 1px);
-    background-size: 32px 32px;
+    background: #183039;
   }
   .hg-projection #hgPlay {
-    width: min(100%, 1184px);
-    max-height: 655px;
+    width: 1152px;
+    flex: 0 0 auto;
     align-self: center;
     margin: auto;
-    outline: 2px solid #152b32;
-    box-shadow: 5px 5px #102a31;
+  }
+  .hg-projection #hgCourt {
+    flex: 0 0 504px;
   }
 }
