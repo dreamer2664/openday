@@ -1,4 +1,7 @@
 import * as T from 'three';
+import { Broadcast } from './broadcast.js';
+import { CourtFX } from './effects.js';
+import { heldDepth, landingSpot } from './rules.js';
 import { PixelBench } from './billboards.js';
 import { canvas, seed } from '../world/art.js';
 import { texture, Batch } from '../world/materials.js';
@@ -15,7 +18,14 @@ const floorW = 32,
   teal = '#286e70',
   red = '#be5947';
 function inkCanvas(w, h, fn) {
-  return texture(canvas(w, h, fn));
+  if (w > 256) return texture(canvas(w, h, fn));
+  const dst = document.createElement('canvas');
+  dst.width = w;
+  dst.height = h;
+  const c = dst.getContext('2d', { willReadFrequently: true });
+  c.imageSmoothingEnabled = false;
+  fn(c, w, h);
+  return texture(dst);
 }
 function parquet() {
   return inkCanvas(floorW * px, floorD * px, (c, W, H) => {
@@ -194,7 +204,10 @@ function ballArt() {
     c.fillRect(6, 7, 3, 2);
   });
 }
-function rim(scene, d, batch) {
+function rim(scene, d, material) {
+  const support = new T.Group(),
+    batch = new Batch(support, material);
+  scene.add(support);
   const x = d * COURT.rim,
     by = COURT.y,
     pole = d * 14.56;
@@ -227,7 +240,7 @@ function rim(scene, d, batch) {
     }),
   );
   board.position.set(br, 3.49, 0);
-  scene.add(board);
+  support.add(board);
   batch.box('ink', d * (COURT.board - 0.16), by, 0, 0.23, 0.07, 0.24, '#c15936');
   const group = new T.Group();
   group.position.set(x, by, 0);
@@ -259,7 +272,8 @@ function rim(scene, d, batch) {
   clockBoard.rotation.y = -d * Math.PI * 0.34;
   clockBoard.position.set(br, 4.43, 0);
   scene.add(clockBoard);
-  return { group, net, clockBoard };
+  batch.finish();
+  return { support, group, net, clockBoard, rest: new Float32Array(arr) };
 }
 // A single alpha-tested batch of little seated spectators — no photo or external sheet.
 function stands(scene, seats) {
@@ -276,8 +290,8 @@ function stands(scene, seats) {
     ],
     faces = ['#b88063', '#cf9872', '#986749', '#dda781'],
     hair = ['#40383c', '#74503c', '#4a4045', '#a99b83'];
-  const tex = inkCanvas(16 * 22, 32, (c) => {
-    for (let i = 0; i < 16; i++) {
+  const tex = inkCanvas(32 * 22, 32, (c) => {
+    for (let i = 0; i < 32; i++) {
       const x = i * 22,
         sh = shirts[i % 8],
         sk = faces[(i * 3) % 4],
@@ -301,7 +315,7 @@ function stands(scene, seats) {
       f(9, 6, 1, 1, '#413a3c');
       f(13, 6, 1, 1, '#413a3c');
       f(10, 9, 3, 1, '#946b59');
-      if (i % 3 === 0) {
+      if ((i % 16) % 3 === 0) {
         f(5, 1, 10, 2, sh);
         f(9, 3, 8, 1, sh);
       }
@@ -310,11 +324,11 @@ function stands(scene, seats) {
         f(9, 7, 2, 1, hr);
         f(13, 7, 2, 1, hr);
       }
-      if (i % 5 === 2) {
+      if ((i % 16) % 5 === 2) {
         f(6, 11, 9, 2, '#edc78d');
         f(8, 13, 2, 6, '#d9af76');
       }
-      if (i % 3 === 0) {
+      if (i >= 16 || (i % 16) % 3 === 0) {
         f(2, 11, 3, 6, sh);
         f(2, 8, 2, 5, sk);
         f(2, 6, 3, 3, sk);
@@ -334,8 +348,8 @@ function stands(scene, seats) {
     idx = [];
   for (const [x, y, z, w, h] of seats) {
     const j = Math.floor(rng() * 16),
-      u0 = (j * 22 + 0.2) / (16 * 22),
-      u1 = (j * 22 + 21.8) / (16 * 22),
+      u0 = (j * 22 + 0.2) / (32 * 22),
+      u1 = (j * 22 + 21.8) / (32 * 22),
       i = pos.length / 3;
     pos.push(x - w / 2, y, z, x + w / 2, y, z, x + w / 2, y + h, z, x - w / 2, y + h, z);
     uv.push(u0, 0, u1, 0, u1, 1, u0, 1);
@@ -345,9 +359,33 @@ function stands(scene, seats) {
   g.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
   g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
   g.setIndex(idx);
-  scene.add(
-    new T.Mesh(g, new T.MeshBasicMaterial({ map: tex, alphaTest: 0.5, side: T.DoubleSide })),
+  const mesh = new T.Mesh(
+    g,
+    new T.MeshBasicMaterial({ map: tex, alphaTest: 0.5, side: T.DoubleSide }),
   );
+  scene.add(mesh);
+  const base = g.attributes.position.array.slice(),
+    baseUV = g.attributes.uv.array.slice();
+  let step = -100;
+  return {
+    mesh,
+    update(now, until) {
+      const tick = now < until ? Math.floor(now * 13) : -1;
+      if (tick === step) return;
+      step = tick;
+      const p = g.attributes.position,
+        u = g.attributes.uv;
+      for (let j = 0; j < seats.length; j++) {
+        const wave = tick < 0 ? 0 : Math.max(0, Math.sin(tick * 0.68 + seats[j][0] * 0.72)),
+          off = wave > 0.1 ? 0.5 : 0;
+        for (let k = j * 4; k < j * 4 + 4; k++) {
+          p.setY(k, base[k * 3 + 1] + wave * 0.17);
+          u.setX(k, baseUV[k * 2] + off);
+        }
+      }
+      p.needsUpdate = u.needsUpdate = true;
+    },
+  };
 }
 function courtScene() {
   const scene = new T.Scene();
@@ -404,7 +442,7 @@ function courtScene() {
       ]);
     }
   }
-  stands(scene, seats);
+  const crowd = stands(scene, seats);
   function placard(tex, x, y, z, w, h) {
     const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: tex }));
     m.position.set(x, y, z);
@@ -450,10 +488,10 @@ function courtScene() {
     box(d * 17.81, 3, -0.3, 0.18, 2, 15.3, '#8faaa0');
   }
   const scoreTex = inkCanvas(256, 70, () => {});
-  placard(scoreTex, 0, 3.55, -10.9, 6.5, 1.77);
-  const hoops = [rim(scene, -1, batch), rim(scene, 1, batch)];
+  const boardFace = placard(scoreTex, 0, 3.55, -10.9, 6.5, 1.77);
+  const hoops = [rim(scene, -1, mat), rim(scene, 1, mat)];
   batch.finish();
-  return { scene, hoops, scoreTex };
+  return { scene, hoops, scoreTex, crowd, boardFace };
 }
 function shellMarker(tone) {
   return inkCanvas(48, 24, (c) => {
@@ -483,11 +521,39 @@ function shellMarker(tone) {
 export class CourtView {
   constructor(renderer) {
     this.renderer = renderer;
+    const gl = renderer.getContext(),
+      info = gl.getExtension('WEBGL_debug_renderer_info');
+    this.software =
+      info &&
+      /swiftshader|llvmpipe|software rasterizer|softpipe/i.test(
+        gl.getParameter(info.UNMASKED_RENDERER_WEBGL),
+      );
     Object.assign(this, courtScene());
     this.camera = new T.OrthographicCamera(-12, 12, 7, -7, 0.1, 90);
     this.shoe = shoeShadow();
-    const marks = [shellMarker('#b5f1c3'), shellMarker('#f6946d')];
-    this.footMap = inkCanvas(144, 24, (c) => {
+    const marks = [
+      shellMarker('#b5f1c3'),
+      shellMarker('#f6946d'),
+      inkCanvas(48, 24, (c) => {
+        c.fillStyle = '#ffcb67';
+        for (const [x, y, w, h] of [
+          [4, 11, 11, 2],
+          [33, 11, 11, 2],
+          [22, 3, 3, 5],
+          [22, 16, 3, 5],
+          [20, 10, 6, 4],
+        ])
+          c.fillRect(x, y, w, h);
+      }),
+      inkCanvas(48, 24, (c) => {
+        c.fillStyle = '#ffde85';
+        for (let j = 0; j < 14; j++) {
+          const t = (j * TAU) / 14;
+          c.fillRect(Math.round(22 + 20 * Math.cos(t)), Math.round(10 + 8 * Math.sin(t)), 4, 2);
+        }
+      }),
+    ];
+    this.footMap = inkCanvas(240, 24, (c) => {
       c.globalAlpha = 0.37;
       c.drawImage(this.shoe.image, 0, 0, 48, 24);
       c.globalAlpha = 0.94;
@@ -496,9 +562,18 @@ export class CourtView {
     this.shoe.dispose();
     marks.forEach((m) => m.dispose());
     this.actors = [];
-    this.ball = new T.Sprite(new T.SpriteMaterial({ map: ballArt(), depthWrite: false }));
+    this.fx = new CourtFX(this.scene);
+    this.temp = new T.Vector3();
+    this.ball = new T.Sprite(
+      new T.SpriteMaterial({
+        map: ballArt(),
+        alphaTest: 0.45,
+        transparent: false,
+        depthWrite: true,
+      }),
+    );
     this.ball.scale.set(0.46, 0.46, 1);
-    this.ball.renderOrder = 3;
+    this.ball.renderOrder = 0;
     this.tick = new T.Sprite(
       new T.SpriteMaterial({
         map: inkCanvas(14, 10, (c) => {
@@ -523,6 +598,7 @@ export class CourtView {
     this.t = 0;
   }
   roster(s, nes = true) {
+    this.fx.reset();
     this.bench?.dispose();
     this.bench = new PixelBench(this.scene, s.players, this.footMap);
     this.actors = s.players.map((a) => ({
@@ -535,15 +611,35 @@ export class CourtView {
     this.t = 0;
     this.lastScore = '';
   }
+  cacheScenery() {
+    if (this.broadcast) return;
+    try {
+      this.broadcast = new Broadcast(this);
+      this.broadcast.resize();
+    } catch (err) {
+      this.software = false;
+      console.warn('Palestra: rendering geometrico', err.message);
+    }
+  }
   resize(w, h, scale = 850) {
     this.w = Math.max(1, w);
     this.h = Math.max(1, h);
-    const factor = Math.min(1, scale / w, 520 / h);
+    // Integer display pixels avoid an extra fractional upscale/downsample pass
+    // on software compositors. Native mobile stays 1:1 when it fits the budget.
+    const factor = this.software
+      ? 1 / Math.max(1, Math.ceil(w / scale), Math.ceil(h / 520))
+      : Math.min(1, scale / w, 520 / h);
     this.renderer.setSize(
       Math.max(1, Math.round(w * factor)),
       Math.max(1, Math.round(h * factor)),
       false,
     );
+    if (this.software && !this.broadcast) this.cacheScenery();
+    this.broadcast?.resize();
+  }
+  project(x, y, z) {
+    const v = this.temp.set(x, y, z).project(this.camera);
+    return [(v.x * 0.5 + 0.5) * this.w, (0.5 - v.y * 0.5) * this.h];
   }
   draw(s, dt = 0, reduced = false) {
     const a = s.you,
@@ -568,7 +664,9 @@ export class CourtView {
     this.cz += (clamp(0.36 * a.z + 0.23 * focus.z, -2.1, 2.7) - this.cz) * mix;
     const camera = this.camera,
       cut =
-        s.msg.kind === 'slam' && s.msg.ttl > 1.06 && !reduced ? Math.sin(this.t * 95) * 0.075 : 0;
+        s.msg.kind === 'slam' && s.msg.ttl > 1.06 && !reduced
+          ? Math.sin(this.t * 95) * (s.dunk?.poster ? 0.22 : 0.075)
+          : 0;
     Object.assign(camera, {
       left: -width / 2,
       right: width / 2,
@@ -578,7 +676,7 @@ export class CourtView {
     camera.updateProjectionMatrix();
     const ay = clamp(2.15 + height * 0.021, 2.3, 2.64);
     camera.position.set(this.cx - 5.35 + cut, ay + 7.65, this.cz + 18.3);
-    camera.lookAt(this.cx, ay, this.cz);
+    camera.lookAt(this.cx + cut, ay, this.cz);
     camera.updateMatrixWorld();
     const hud = `${s.score.join(':')},${s.solo ? 'FREE' : clock(s.time)},${s.contest ? s.jury.length : ''}`;
     if (hud !== this.lastScore) {
@@ -604,19 +702,34 @@ export class CourtView {
       c.fillText(s.solo ? 'OPEN' : clock(s.time), 128, 45);
       this.scoreTex.needsUpdate = true;
     }
+    this.crowd.update(s.elapsed, reduced ? 0 : s.cheerUntil);
+    this.fx.update(s, dt, reduced, r.domElement.width / width);
     s.players.forEach((p, i) => {
       const o = this.actors[i],
         [id, t] = s.clip(p),
-        world =
-          p.facing + (id === 'spin_move_360' ? TAU * clamp(p.actionAge / p.actionDur, 0, 1) : 0),
+        world = s.facing(p),
         options = possessionPins(s, p, world);
-      const sign = `${id}/${Math.floor(t * 120)}/${Math.round(((world + 0.285) * 36) / Math.PI)}/${options.target?.map(Math.round)}`;
+      const hot = s.fire[p.team],
+        lit =
+          !reduced &&
+          Math.floor(s.elapsed * 15) & 1 &&
+          (hot || p.fxUntil > s.elapsed || s.dunk?.id === i);
+      options.flash = lit ? (hot ? 'gold' : p.fxTone || 'coral') : '';
+      options.hype = hot || s.dunk?.id === i || id === 'celebration_nes';
+      options.defending = !s.solo && p.team !== s.teamOn;
+      const sign = `${options.flash}/${options.hype}/${options.defending}/${id}/${Math.floor(t * 120)}/${Math.round(((world + 0.285) * 36) / Math.PI)}/${options.target?.map(Math.round)}`;
       if (sign !== o.last) {
         o.last = sign;
         o.raster.draw(id, t, world + 0.285, options, false);
         this.bench.put(i, o.raster.pixels);
       }
-      this.bench.face(i, p, o.height, camera);
+      const tilt =
+        p.fallen > s.elapsed
+          ? p.fallDir *
+            1.14 *
+            Math.sin(Math.PI * clamp((p.fallen - s.elapsed) / 0.75, 0, 1)) ** 0.58
+          : 0;
+      this.bench.face(i, p, o.height, camera, tilt);
       const scale = 1 - 0.18 * clamp(p.y, 0, 1.3),
         ring = i === s.control ? 1 : 0.76;
       this.bench.mark(i, p.x + 0.14, 0.026, p.z + 0.1, 1.25 * scale, 0.78 * scale);
@@ -624,14 +737,28 @@ export class CourtView {
       if (i === s.control)
         this.tick.position.set(p.x, p.y + BALLERS[p.key].height * 1.15 + 0.26, p.z);
     });
-    // A billboard has one depth for its entire silhouette. Bias the HELD ball toward
-    // the orthographic camera along the view ray, keeping its projected hand location.
-    const bias = b.owner >= 0 ? 0.062 : 0;
-    this.ball.position.set(b.x - 5.35 * bias, b.y + 7.65 * bias, b.z + 18.3 * bias + 0.04);
+    const m = camera.matrixWorld.elements,
+      carrier = s.owner;
+    // Move only along the view ray: projected contact stays exact, but a ball
+    // behind the torso loses the depth test against opaque shirt/limb pixels.
+    const bias = carrier
+      ? heldDepth(b, carrier, m) -
+        ((b.x - carrier.x) * m[8] + (b.y - carrier.y - 0.035) * m[9] + (b.z - carrier.z) * m[10])
+      : 0;
+    this.ball.position.set(b.x + m[8] * bias, b.y + m[9] * bias, b.z + m[10] * bias);
     this.ball.material.rotation = -s.elapsed * (b.state === 'held' ? 3 : 7);
     this.bench.mark(this.actors.length * 2, b.x + 0.09, 0.027, b.z + 0.07, 0.42, 0.42);
+    const end = 2 * this.actors.length,
+      showLand =
+        (b.state === 'shot' && (b.contact || ['early', 'late'].includes(b.flight?.quality))) ||
+        b.state === 'loose',
+      land = showLand ? landingSpot(b) : b,
+      sz = showLand ? (Math.floor(s.elapsed * 6) % 2 ? 0.98 : 0.79) : 0;
+    this.bench.mark(end + 1, land.x, 0.046, land.z, sz, sz);
+    const mate = a.has && !s.dunk ? s.receiver(a) : null;
+    this.bench.mark(end + 2, mate?.x || 0, 0.051, mate?.z || 0, mate ? 1.67 : 0, mate ? 1.25 : 0);
     this.bench.flush();
-    this.hoops.forEach(({ group, net, clockBoard }, i) => {
+    this.hoops.forEach(({ group, net, clockBoard, rest }, i) => {
       const num = s.solo ? '--' : String(Math.ceil(s.shotClock)).padStart(2, '0');
       if (clockBoard.userData.num !== num) {
         clockBoard.userData.num = num;
@@ -648,9 +775,27 @@ export class CourtView {
       const f = s.rimWave[i],
         wave = Math.sin(f * 23) * f;
       group.rotation.z = (i ? 1 : -1) * wave * 0.1;
-      net.scale.set(1 + 0.2 * f, 1 + Math.abs(wave) * 0.66, 1 + 0.2 * f);
-      net.rotation.y = 0.28 * wave;
+      const imp = s.netImpulse[i],
+        age = imp ? s.elapsed - imp.at : 3,
+        vert = net.geometry.attributes.position;
+      if (age < 1.1 || net.userData.flex) {
+        net.userData.flex = age < 1.1;
+        const u = age < 1.1 ? Math.exp(-age * 5.7) * Math.sin(age * 24) : 0;
+        for (let j = 0; j < rest.length; j += 3) {
+          const weight = clamp((-rest[j + 1] - 0.028) / 0.442, 0, 1),
+            k = weight * u;
+          vert.setXYZ(
+            j / 3,
+            rest[j] + k * clamp((imp?.vx || 0) * 0.065, -0.4, 0.4),
+            rest[j + 1] + k * clamp(-(imp?.vy || 0) * 0.052, 0.09, 0.37),
+            rest[j + 2] + k * clamp((imp?.vz || 0) * 0.065, -0.4, 0.4),
+          );
+        }
+        vert.needsUpdate = true;
+      }
     });
-    r.render(this.scene, camera);
+    this.reduced = reduced;
+    if (this.broadcast) this.broadcast.draw(s);
+    else r.render(this.scene, camera);
   }
 }

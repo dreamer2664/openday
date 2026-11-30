@@ -1291,3 +1291,118 @@ body.hg-open {
     display: none;
   }
 }
+#hgCourt:focus {
+  outline: none;
+}
+#hgCourt .hg-tracked,
+#hgHeat {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+.hg-arc canvas {
+  display: block;
+  width: 33px;
+  height: 63px;
+  image-rendering: pixelated;
+}
+.hg-arc b,
+.hg-pop,
+.hg-dunkring b {
+  font: 8px/1.35 var(--sq);
+  letter-spacing: -0.035em;
+  text-shadow:
+    1px 1px #172633,
+    -1px 1px #172633,
+    1px -1px #172633,
+    -1px -1px #172633;
+  white-space: nowrap;
+}
+.hg-arc b {
+  display: block;
+}
+.hg-pop {
+  margin-top: -8px;
+  translate: -50% -100%;
+  color: #ffdb84;
+  background: #172b35ed;
+  border-bottom: 2px solid #a2734b;
+  padding: 4px 5px;
+}
+.hg-pop[data-kind='swish'],
+.hg-pop[data-kind='screen'] {
+  color: #c3f5a5;
+  border-color: #669d70;
+}
+.hg-dunkring i {
+  position: absolute;
+  translate: -50% -50%;
+  width: var(--diam);
+  height: calc(var(--diam) * 0.54);
+  border: 2px dashed #ffe0a0;
+  border-radius: 50%;
+  box-shadow: 0 1px #2a3640;
+}
+.hg-dunkring.in-time i {
+  border: 3px solid #c2f29c;
+}
+.hg-dunkring b {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--diam, 32px) * 0.4);
+  translate: -50% 0;
+  color: #ffe9b4;
+}
+#hgHeat {
+  left: 13px;
+  top: 38px;
+  color: #ffce76;
+  background: #512f34;
+  border: 1px solid #e5a455;
+  padding: 4px 6px;
+  font: 8px/1.4 var(--sq);
+}
+.hg-buttons.team {
+  grid-template-columns: repeat(5, 1fr);
+}
+.hg-buttons.team .hg-shoot {
+  grid-column: span 2;
+}
+.meter-track em {
+  box-shadow:
+    -9px 0 0 #e9c565,
+    9px 0 0 #e9c565;
+}
+#hgToast[data-kind='good'] {
+  color: #ffd880;
+  border-color: #dfb75f;
+}
+#hgCourt .hg-broadcast {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.meter-track u {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: #e9c565;
+}
+.hg-dunkring {
+  width: 1px;
+  height: 1px;
+}
+#hgCourt #view.hg-backed {
+  opacity: 0;
+}
+#hgCourt .hg-broadcast {
+  transform: translateZ(0);
+}

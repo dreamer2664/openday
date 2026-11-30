@@ -55,7 +55,7 @@ try {
   await p.keyboard.down('d');
   await step(45);
   await p.keyboard.down('Space');
-  await step(63);
+  await step(85);
   await p.keyboard.up('Space');
   await p.keyboard.up('Shift');
   await p.keyboard.up('d');
@@ -110,7 +110,10 @@ try {
   delete sheet.png;
   assert.equal(sheet.outOfPalette, 0);
   assert(sheet.directionHashes.every((n) => n === 8));
-  await fs.writeFile('docs/hoops/raster-qa.json', JSON.stringify(sheet, null, 2) + '\n');
+  await fs.writeFile(
+    `${process.env.QA_REPORT_DIR || 'docs/hoops/arcade'}/raster-qa.json`,
+    JSON.stringify(sheet, null, 2) + '\n',
+  );
   const ctx = await br.newContext({
     isMobile: true,
     hasTouch: true,

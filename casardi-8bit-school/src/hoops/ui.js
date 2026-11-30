@@ -1,4 +1,6 @@
 import './ui.css';
+import { bindShots } from './controls.js';
+import { TrackHUD } from './tracker.js';
 import jolly from '../assets/hoops/jolly.png';
 import coach from '../assets/hoops/coach.png';
 import rug from '../assets/hoops/rug.png';
@@ -15,7 +17,7 @@ const portraits = { coach, rug, a, b, c, jolly },
   pct = (x) => `${Math.round(x * 100)}%`;
 const floorLogo = `<svg viewBox="0 0 250 118" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="2"><path d="M5 4h240v110H5zM125 4v110"/><circle cx="125" cy="59" r="14"/><path d="M5 41h43v36H5m240-36h-43v36h43M5 12h13a47 47 0 010 94H5m240-94h-13a47 47 0 000 94h13"/><circle cx="48" cy="59" r="13"/><circle cx="202" cy="59" r="13"/></g></svg>`;
 export const ballIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2M5 19 19 5M3 8c7 2 8 7 7 14M14 2c-1 7 1 12 8 14"/></svg>`;
-const keyGuide = `<div class="hg-keys"><p><kbd>WASD / ↑↓←→</kbd> Muoviti sul parquet. Il tuo canestro in partita è a destra.</p><p><kbd>SHIFT</kbd> Sprint; premi tiro in corsa entro tre metri dal ferro per schiacciare.</p><p><kbd>Q / E</kbd> Cross sinistro o destro; alternali in rapida sequenza per il doppio.</p><p><kbd>C / Z</kbd> Alterna sotto le gambe e dietro la schiena. Z arretra, in sprint ruota; indietro + cross fa step-back.</p><p><kbd>SPAZIO / CLICK</kbd> Tieni premuto e rilascia nella fascia verde. In difesa salta per la stoppata.</p><p><kbd>F / R</kbd> Passa o alza un lob. Il controllo passa a chi riceve. In difesa F cambia marcatore, E tenta il furto.</p><p><kbd>X / ESC</kbd> Cambia tipo di dunk / pausa. Nel contest varia stile, combina un handle e rilascia vicino al ferro.</p></div><p class="hg-note">Su touch: stick a sinistra, azioni a destra. Sprint è un interruttore: puoi usare stick e tiro con due sole dita. Il verde garantisce il canestro; fuori tempo contano ferro, tabellone e rimbalzo.</p>`;
+const keyGuide = `<div class="hg-keys"><p><kbd>WASD / ↑↓←→</kbd> Muoviti sul parquet. Il tuo canestro in partita è a destra.</p><p><kbd>SHIFT</kbd> Sprint; premi tiro in corsa entro tre metri dal ferro per schiacciare.</p><p><kbd>Q / E</kbd> Cross sinistro o destro; alternali in rapida sequenza per il doppio.</p><p><kbd>C / Z</kbd> Alterna sotto le gambe e dietro la schiena. Z arretra, in sprint ruota; indietro + cross fa step-back.</p><p><kbd>SPAZIO / CLICK</kbd> Tieni premuto e rilascia nella fascia verde. In difesa salta per la stoppata.</p><p><kbd>F / R</kbd> Passa o alza un lob. Il controllo passa a chi riceve. In difesa F cambia marcatore, E tenta il furto.</p><p><kbd>B</kbd> Chiama un blocco. Passa sul fianco del compagno, poi servilo mentre taglia. Tre giocate positive: ON FIRE fino al canestro avversario.</p><p><kbd>X / ESC</kbd> Cambia tipo di dunk / pausa. Nel contest varia stile, combina un handle e premi o rilascia quando l’anello si chiude, anche in partita.</p></div><p class="hg-note">Su touch: stick a sinistra, azioni a destra. Sprint è un interruttore: puoi usare stick e tiro con due sole dita. Il verde mira al centro, il giallo può rotolare sul ferro. Il primo click dà focus; su touch tira solo TIRO.</p>`;
 const infoMode = {
   '1v1': 'Duello a tutto campo. Primo a 11, oppure in vantaggio alla sirena.',
   '2v2': 'Un compagno che taglia. F per il passaggio, R per il lob. Primo a 11.',
@@ -27,7 +29,7 @@ export function hoopsUI({ view, renderer, onExit, sound, toggleAudio }) {
   const root = document.createElement('dialog');
   root.id = 'hoops';
   root.setAttribute('aria-label', 'CASARDI 8-BIT HOOPS · Palestra');
-  root.innerHTML = `<header class="hg-top"><div class="hg-brand">${ballIcon}<b>CASARDI <span>ATHLETICS</span></b><i></i><small>BARLETTA / IT</small></div><div class="hg-global"><button data-h="sound" aria-label="Audio della palestra"></button><button class="hg-exit" data-h="exit">← <span>ATRIO</span></button></div></header><section id="hgSelect" aria-labelledby="hgTitle"><div class="hg-scroll"><div class="hg-sheet"><div class="hg-poster"><div class="hg-sticker">CARTUCCIA SPORT <b>02</b></div><div class="hg-wordmark">8-BIT <em>HOOPS</em><i>™</i></div><div class="hg-edition">OPEN GYM SERIES <b>◆</b> BARLETTA</div><div class="hg-blueprint">${floorLogo}</div></div><div class="hg-ruletitle"><span>01 / ROSTER</span><i></i><small>5 GIOCATORI</small></div><div class="hg-rtitle"><h2 id="hgTitle">SELECT YOUR BALLER</h2><small>Scegli chi portare sul parquet.</small></div><div id="hgCards" role="group" aria-label="Giocatori"></div><div id="hgProfile"></div><div class="hg-rosteropts"><small>A / B / C · Abbinamenti modificabili</small><button data-h="rotate">↻ Ruota i nomi</button><button data-h="swap">⇄ Scambia A/B</button><button data-h="palette" aria-pressed="true" title="Alterna palette della PPU arcade e colori originali delle divise">Palette: NES</button></div><div class="hg-ruletitle"><span>02 / MODALITÀ</span><i></i></div><div id="hgModes" role="group" aria-label="Modalità di gioco"></div><p id="hgModeInfo"></p></div></div><div class="hg-launchbar"><span><i></i> PALESTRA PRONTA</span><button class="hg-primary" id="hgStart" data-h="start">SCENDI IN CAMPO <b>▶</b></button></div></section><section id="hgPlay" hidden><div class="hg-scorebar"><div class="hg-id"><img id="hgMug" alt=""/><div><small>P1 / IN CAMPO</small><b id="hgName"></b></div></div><div class="hg-scorebox"><div><small id="hgLeftLab">CASA</small><b id="hgLeft">00</b></div><div class="hg-gameclock"><small id="hgGameType"></small><b id="hgClock"></b></div><div><small id="hgRightLab">OSPITI</small><b id="hgRight">00</b></div></div><button class="hg-menu" data-h="pause" aria-label="Pausa e comandi">Ⅱ <span>PAUSA</span></button></div><div id="hgCourt"><div id="hgLive"><i></i> <span></span></div><div id="hgPoss"></div><div id="hgToast" role="status" hidden></div><div id="hgMeter"><div class="meter-head"><b>SHOT METER</b><span></span></div><div class="meter-track"><i></i><em></em><strong></strong></div></div><div id="hgBurst" hidden>✦　+　✧　✦</div><div id="hgSlam" hidden><img alt=""/><div><small>CASARDI / HIGHLIGHT</small><b>SLAM DUNK!</b><span></span></div></div></div><div class="hg-desk"><div class="hg-padline"><b>PLAYBOOK</b><span><kbd>WASD</kbd> muovi</span><span><kbd>SHIFT</kbd> sprint</span><span><kbd>Q E C Z</kbd> handles</span><span><kbd>F / R</kbd> passa / lob</span><span><kbd>SPAZIO</kbd> tieni e rilascia</span><button data-h="pause">Tutti i comandi ↗</button></div><div class="hg-touch"><div id="hgStick" aria-label="Stick di movimento"><i></i></div><div class="hg-buttons"><button data-pad="q">Q · SX</button><button data-pad="e">E · DX</button><button data-pad="c">COMBO</button><button data-pad="z">STEP</button><button data-pad="f">PASSA</button><button data-pad="r">LOB</button><button data-pad="sprint" aria-pressed="false">SPRINT</button><button data-pad="shot" class="hg-shoot">TIRO ↑</button></div></div><div class="hg-context"><span id="hgInstruction"></span><button data-h="style" id="hgStyle"></button></div><div class="hg-radar"><canvas id="hgRadar" width="144" height="78" aria-label="Radar del parquet: tu in verde, avversari in corallo, pallone in oro"></canvas><div><small>RADAR / CAMPO 01</small><b id="hgRadarLabel"></b><p>Tu in verde · Pallone in oro</p></div></div></div></section><div id="hgPanel" hidden><div class="hg-panelcard"><small id="hgPanelTag"></small><h2 id="hgPanelTitle"></h2><div id="hgPanelBody"></div></div></div>`;
+  root.innerHTML = `<header class="hg-top"><div class="hg-brand">${ballIcon}<b>CASARDI <span>ATHLETICS</span></b><i></i><small>BARLETTA / IT</small></div><div class="hg-global"><button data-h="sound" aria-label="Audio della palestra"></button><button class="hg-exit" data-h="exit">← <span>ATRIO</span></button></div></header><section id="hgSelect" aria-labelledby="hgTitle"><div class="hg-scroll"><div class="hg-sheet"><div class="hg-poster"><div class="hg-sticker">CARTUCCIA SPORT <b>02</b></div><div class="hg-wordmark">8-BIT <em>HOOPS</em><i>™</i></div><div class="hg-edition">OPEN GYM SERIES <b>◆</b> BARLETTA</div><div class="hg-blueprint">${floorLogo}</div></div><div class="hg-ruletitle"><span>01 / ROSTER</span><i></i><small>5 GIOCATORI</small></div><div class="hg-rtitle"><h2 id="hgTitle">SELECT YOUR BALLER</h2><small>Scegli chi portare sul parquet.</small></div><div id="hgCards" role="group" aria-label="Giocatori"></div><div id="hgProfile"></div><div class="hg-rosteropts"><small>A / B / C · Abbinamenti modificabili</small><button data-h="rotate">↻ Ruota i nomi</button><button data-h="swap">⇄ Scambia A/B</button><button data-h="palette" aria-pressed="true" title="Alterna palette della PPU arcade e colori originali delle divise">Palette: NES</button></div><div class="hg-ruletitle"><span>02 / MODALITÀ</span><i></i></div><div id="hgModes" role="group" aria-label="Modalità di gioco"></div><p id="hgModeInfo"></p></div></div><div class="hg-launchbar"><span><i></i> PALESTRA PRONTA</span><button class="hg-primary" id="hgStart" data-h="start">SCENDI IN CAMPO <b>▶</b></button></div></section><section id="hgPlay" hidden><div class="hg-scorebar"><div class="hg-id"><img id="hgMug" alt=""/><div><small>P1 / IN CAMPO</small><b id="hgName"></b></div></div><div class="hg-scorebox"><div><small id="hgLeftLab">CASA</small><b id="hgLeft">00</b></div><div class="hg-gameclock"><small id="hgGameType"></small><b id="hgClock"></b></div><div><small id="hgRightLab">OSPITI</small><b id="hgRight">00</b></div></div><button class="hg-menu" data-h="pause" aria-label="Pausa e comandi">Ⅱ <span>PAUSA</span></button></div><div id="hgCourt" tabindex="-1"><div id="hgLive"><i></i> <span></span></div><div id="hgPoss"></div><div id="hgHeat" hidden></div><div id="hgToast" role="status" hidden></div><div id="hgMeter"><div class="meter-head"><b>SHOT METER</b><span></span></div><div class="meter-track"><i></i><u></u><em></em><strong></strong></div></div><div id="hgSlam" hidden><img alt=""/><div><small>CASARDI / HIGHLIGHT</small><b>SLAM DUNK!</b><span></span></div></div></div><div class="hg-desk"><div class="hg-padline"><b>PLAYBOOK</b><span><kbd>WASD</kbd> muovi</span><span><kbd>SHIFT</kbd> sprint</span><span><kbd>Q E C Z</kbd> handles</span><span><kbd>F / R</kbd> passa / lob</span><span><kbd>B</kbd> blocco</span><span><kbd>SPAZIO</kbd> tieni e rilascia</span><button data-h="pause">Tutti i comandi ↗</button></div><div class="hg-touch"><div id="hgStick" aria-label="Stick di movimento"><i></i></div><div class="hg-buttons"><button data-pad="q">Q · SX</button><button data-pad="e">E · DX</button><button data-pad="c">COMBO</button><button data-pad="z">STEP</button><button data-pad="f">PASSA</button><button data-pad="r">LOB</button><button data-pad="b" hidden>BLOCCO</button><button data-pad="sprint" aria-pressed="false">SPRINT</button><button data-pad="shot" class="hg-shoot">TIRO ↑</button></div></div><div class="hg-context"><span id="hgInstruction"></span><button data-h="style" id="hgStyle"></button></div><div class="hg-radar"><canvas id="hgRadar" width="144" height="78" aria-label="Radar del parquet: tu in verde, avversari in corallo, pallone in oro"></canvas><div><small>RADAR / CAMPO 01</small><b id="hgRadarLabel"></b><p>Tu in verde · Pallone in oro</p></div></div></div></section><div id="hgPanel" hidden><div class="hg-panelcard"><small id="hgPanelTag"></small><h2 id="hgPanelTitle"></h2><div id="hgPanelBody"></div></div></div>`;
   document.body.append(root);
   let nes = true;
   let phase = 'closed',
@@ -48,7 +50,7 @@ export function hoopsUI({ view, renderer, onExit, sound, toggleAudio }) {
     lastMug = '',
     helpOpen = false,
     stickId = null,
-    shotId = null,
+    audioSeq = 0,
     stageParent = null,
     stageSibling = null,
     aria = '';
@@ -63,6 +65,15 @@ export function hoopsUI({ view, renderer, onExit, sound, toggleAudio }) {
     space = $('#hgCourt', root),
     panel = $('#hgPanel', root),
     buttons = $('.hg-buttons', root);
+  const tracked = new TrackHUD(space),
+    meterUI = {
+      box: $('#hgMeter'),
+      band: $('.meter-track em'),
+      yellow: $('.meter-track u'),
+      fill: $('.meter-track i'),
+      pin: $('.meter-track strong'),
+      label: $('.meter-head span'),
+    };
   const n = (k) => names[k] || BALLERS[k].name;
   function showSound() {
     let e = $('[data-h="sound"]', root);
@@ -93,12 +104,13 @@ export function hoopsUI({ view, renderer, onExit, sound, toggleAudio }) {
   function resetInput() {
     held.clear();
     stick.x = stick.z = 0;
-    stickId = shotId = null;
+    stickId = null;
+    cancelShot();
     touchSprint = false;
     $('#hgStick i').style.transform = 'none';
     $('[data-pad="sprint"]').setAttribute('aria-pressed', false);
     if (match) {
-      match.charge = null;
+      match.cancelCharge();
       Object.assign(match.input, { x: 0, z: 0, sprint: false });
     }
   }
@@ -158,6 +170,9 @@ export function hoopsUI({ view, renderer, onExit, sound, toggleAudio }) {
     acc = last = 0;
     frameCount = sumMs = 0;
     scoreSig = lastMsg = lastMug = '';
+    audioSeq = 0;
+    buttons.classList.toggle('team', match.players.length >= 4);
+    $('[data-pad="b"]').hidden = match.players.length < 4;
     scale = 860;
     select.hidden = true;
     panel.hidden = true;
@@ -167,8 +182,7 @@ export function hoopsUI({ view, renderer, onExit, sound, toggleAudio }) {
       'aria-label',
       'Parquet 3D. WASD muove; spazio carica il tiro. Escape per pausa.',
     );
-    view.focus({ preventScroll: true });
-    sound.play([262, 392, 523]);
+    space.focus({ preventScroll: true });
     resize();
     updateHUD();
     loop();
@@ -199,7 +213,9 @@ export function hoopsUI({ view, renderer, onExit, sound, toggleAudio }) {
       frameCount++;
       sumMs += dt * 1000;
       if (frameCount === 54) {
-        if (sumMs / frameCount > 32 && scale > 560) {
+        if (sumMs / frameCount > 23 && !court.broadcast) {
+          court.cacheScenery();
+        } else if (sumMs / frameCount > 32 && scale > 560) {
           scale -= 140;
           resize();
         }
@@ -254,11 +270,15 @@ export function hoopsUI({ view, renderer, onExit, sound, toggleAudio }) {
       side = s.target(p),
       pos =
         b.owner < 0
-          ? b.state === 'loose'
-            ? 'CERCA IL RIMBALZO'
-            : b.state === 'pass'
-              ? 'PASSAGGIO'
-              : 'PALLA IN VOLO'
+          ? b.state === 'scored'
+            ? pr
+              ? 'CANESTRO'
+              : 'RIMESSA'
+            : b.state === 'loose'
+              ? 'CERCA IL RIMBALZO'
+              : b.state === 'pass'
+                ? 'PASSAGGIO'
+                : 'PALLA IN VOLO'
           : s.teamOn === 0
             ? 'ATTACCA ' + (side > 0 ? '→' : '←')
             : '← DIFENDI';
@@ -271,6 +291,8 @@ export function hoopsUI({ view, renderer, onExit, sound, toggleAudio }) {
       p.key,
       pos,
       s.style,
+      s.fire[0],
+      s.fire[1],
       s.sudden,
       s.dead > 0,
     ].join('/');
@@ -297,6 +319,9 @@ export function hoopsUI({ view, renderer, onExit, sound, toggleAudio }) {
                 ? 'In difesa'
                 : 'Taglia in area';
       $('#hgPoss').textContent = s.solo ? pos : `${Math.ceil(s.shotClock)}s · ${pos}`;
+      const heat = $('#hgHeat');
+      heat.hidden = !s.fire.includes(true);
+      heat.textContent = s.fire[0] ? '★ CASA · ON FIRE!' : '★ OSPITI · ON FIRE!';
       $('#hgLive span').textContent = th ? 'GIURIA LIVE' : 'CAMPO 01';
       $('#hgStyle').textContent = `X · ${STYLE_NAMES[s.style]} ↻`;
       $('#hgInstruction').textContent = th
@@ -326,57 +351,65 @@ export function hoopsUI({ view, renderer, onExit, sound, toggleAudio }) {
       lastMug = p.key;
       $('#hgName').textContent = n(p.key);
       $('#hgMug').src = portraits[p.key] || coach;
-      const [l, h] = greenBand(p);
-      $('.meter-track em').style.left = pct(l);
-      $('.meter-track em').style.width = pct(h - l);
     }
-    const charging = !!s.charge,
-      meter = $('#hgMeter');
+    const band = greenBand(p, s),
+      [l, h] = band,
+      { box: meter, band: em, fill, pin, label } = meterUI,
+      charging = !!s.charge,
+      val = charging ? chargeValue(s.charge.t) : 0;
+    em.style.left = pct(l);
+    em.style.width = pct(h - l);
+    meterUI.yellow.style.left = pct(l - 0.06);
+    meterUI.yellow.style.width = pct(h - l + 0.12);
     meter.classList.toggle('charging', charging);
-    meter.hidden = th || s.teamOn !== 0;
-    const val = charging ? chargeValue(s.charge.t) : 0;
-    $('.meter-track i').style.width = pct(val);
-    $('.meter-track strong').style.left = pct(val);
-    $('.meter-head span').textContent = charging
-      ? val > greenBand(p)[1]
+    const feedback = s.lastRelease?.who === p.id && s.lastRelease.until > s.elapsed;
+    meter.hidden = th || s.teamOn !== 0 || (!p.has && !feedback);
+    fill.style.width = pin.style.left = pct(val);
+    const word = charging
+      ? val > h + 0.06
         ? 'TARDI'
-        : val >= greenBand(p)[0]
-          ? 'VERDE!'
-          : 'RILASCIA'
-      : 'TIENI ' + (touch ? 'TIRO' : 'SPAZIO');
+        : val > h
+          ? 'GIALLO'
+          : val >= l
+            ? 'VERDE!'
+            : val >= l - 0.06
+              ? 'GIALLO'
+              : 'RILASCIA'
+      : feedback
+        ? s.lastRelease.quality.toUpperCase()
+        : 'TIENI ' + (touch ? 'TIRO' : 'SPAZIO');
+    if (label.textContent !== word) label.textContent = word;
+    tracked.draw(s, court, band);
+    for (const ev of s.fx)
+      if (ev.seq > audioSeq) {
+        sound.fx(ev.kind);
+        audioSeq = ev.seq;
+      }
     const key = `${s.msg.seq}/${s.msg.ttl > 0}`;
     if (key !== lastMsg) {
       lastMsg = key;
       const m = s.msg,
         on = m.ttl > 0,
         slam = m.kind === 'slam',
-        swish = ['green', 'swish'].includes(m.kind),
         toast = $('#hgToast');
-      toast.hidden = !on || slam;
+      // Keep the centre clear when the play is already labelled in world space.
+      toast.hidden =
+        !on ||
+        slam ||
+        ['green', 'good', 'early', 'late', 'score', 'swish', 'break', 'steal', 'block'].includes(
+          m.kind,
+        );
       toast.textContent = m.s;
       toast.dataset.kind = m.kind;
       $('#hgSlam').hidden = !on || !slam;
-      $('#hgBurst').hidden = !on || !swish;
+
       space.classList.toggle('slam', on && slam);
       if (on && slam) {
         const who = s.players[m.who];
+        $('#hgSlam b').textContent = m.s;
         $('#hgSlam img').src = portraits[who.key] || coach;
         $('#hgSlam span').textContent =
           `${n(who.key)} / ${STYLE_NAMES[s.dunk?.style ?? s.style]}${th ? ' · ' + s.jury.at(-1) + '/50' : ''}`;
-      }
-      if (on) {
-        const notes = {
-          green: [660, 880, 1180],
-          swish: [785, 990, 1318],
-          rim: [147, 110],
-          slam: [147, 294, 440, 590, 880],
-          score: [440, 659],
-          pass: [295],
-          steal: [588, 395],
-          block: [220, 440],
-          rebound: [330],
-        };
-        if (notes[m.kind]) sound.play(notes[m.kind]);
       }
     }
   }
@@ -445,6 +478,7 @@ export function hoopsUI({ view, renderer, onExit, sound, toggleAudio }) {
     readInput();
     if (['q', 'e', 'c', 'z'].includes(k)) match.handle(k);
     if (k === 'f' || k === 'r') match.pass(k === 'r');
+    if (k === 'b') match.pick();
     if (k === 'x') match.cycle();
     if (k === 'shot') match.startShot();
     updateHUD();
@@ -468,6 +502,7 @@ export function hoopsUI({ view, renderer, onExit, sound, toggleAudio }) {
     'KeyF',
     'KeyR',
     'KeyX',
+    'KeyB',
     'KeyP',
   ];
   window.addEventListener('keydown', (e) => {
@@ -482,7 +517,7 @@ export function hoopsUI({ view, renderer, onExit, sound, toggleAudio }) {
       return;
     }
     if (e.code === 'Space') command('shot');
-    else if (/^Key[QECZFRX]$/.test(e.code)) command(e.code.slice(3).toLowerCase());
+    else if (/^Key[QECZFRXB]$/.test(e.code)) command(e.code.slice(3).toLowerCase());
   });
   window.addEventListener('keyup', (e) => {
     const had = held.delete(e.code);
@@ -492,33 +527,16 @@ export function hoopsUI({ view, renderer, onExit, sound, toggleAudio }) {
       updateHUD();
     }
   });
-  function attachShot(el) {
-    el.addEventListener('pointerdown', (e) => {
-      if (phase !== 'play' || e.button !== 0 || shotId !== null) return;
-      e.preventDefault();
-      shotId = e.pointerId;
-      el.setPointerCapture(shotId);
-      view.focus({ preventScroll: true });
-      command('shot');
-    });
-    el.addEventListener('pointerup', (e) => {
-      if (e.pointerId !== shotId) return;
-      shotId = null;
-      if (phase === 'play') {
-        match.release();
-        updateHUD();
-      }
-    });
-    for (const type of ['pointercancel', 'lostpointercapture'])
-      el.addEventListener(type, (e) => {
-        if (shotId === e.pointerId) {
-          shotId = null;
-          if (match) match.charge = null;
-        }
-      });
-  }
-  attachShot(view);
-  attachShot($('[data-pad="shot"]'));
+  const cancelShot = bindShots({
+    view,
+    space,
+    button: $('[data-pad="shot"]'),
+    touch,
+    active: () => phase === 'play',
+    game: () => match,
+    input: readInput,
+    hud: updateHUD,
+  });
   buttons.addEventListener('pointerdown', (e) => {
     const b = e.target.closest('[data-pad]');
     if (!b || phase !== 'play' || b.dataset.pad === 'shot') return;
@@ -589,11 +607,16 @@ export function hoopsUI({ view, renderer, onExit, sound, toggleAudio }) {
                     control: match.control,
                     style: match.style,
                     jury: [...match.jury],
+                    screen: match.screen,
+                    streak: [...match.streak],
+                    fire: [...match.fire],
+                    fx: match.fx.slice(-12),
                     dunk: match.dunk ? { ...match.dunk } : null,
                     charge: match.charge,
                     msg: match.msg,
                     scale,
-                    calls: renderer.info.render.calls,
+                    calls: court?.broadcast ? null : renderer.info.render.calls,
+                    rendererMode: court?.broadcast ? 'ortho-cache' : 'webgl',
                   }
                 : {}),
             }),

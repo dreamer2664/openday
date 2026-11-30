@@ -115,6 +115,15 @@ test('desktop controls: WASD, cross, combo, charge/green/swishing net, mouse ear
   await tick(p, 165);
   const b = await p.locator('#hgCourt').boundingBox();
   await p.mouse.move(b.x + b.width * 0.52, b.y + b.height * 0.56);
+  await p.mouse.click(b.x + b.width * 0.52, b.y + b.height * 0.56); // focus only, not a shot
+  expect((await state(p)).ball.state).toBe('held');
+  await p.mouse.down();
+  await tick(p, 20);
+  await p.mouse.move(b.x + b.width * 0.65, b.y + b.height * 0.49);
+  await tick(p, 190);
+  await p.mouse.up();
+  expect((await state(p)).stats.attempts).toBe(1);
+  expect((await state(p)).charge).toBeNull();
   await p.mouse.down();
   await tick(p, 17);
   await p.mouse.up();
@@ -157,8 +166,10 @@ test('Dunk Contest: sprint from the spot, three different finishes, portrait cut
     await p.keyboard.down('d');
     await tick(p, 46);
     await p.keyboard.down('Space');
-    await tick(p, 61);
+    await tick(p, 86);
+    await expect(p.locator('#hgDunkRing')).toBeVisible();
     await p.keyboard.up('Space');
+    expect((await state(p)).dunk.sync).toBeGreaterThan(0.85);
     await p.keyboard.up('d');
     await p.keyboard.up('Shift');
     await tick(p, 28);
@@ -189,6 +200,10 @@ for (const [width, height] of [
         e = err(p);
       await quick(p);
       await start(p, 'practice', 'a');
+      await p.locator('#view').tap({ position: { x: 100, y: 80 } });
+      await tick(p, 30);
+      expect((await state(p)).stats.attempts).toBe(0);
+      expect((await state(p)).charge).toBeNull();
       const x0 = (await state(p)).players[0].x;
       const cd = await ctx.newCDPSession(p),
         ev = (type, points) =>
@@ -223,3 +238,58 @@ for (const [width, height] of [
       await ctx.close();
     }
   });
+
+test('touch 3v3: BLOCCO selects a screener; parquet never jumps on a shot in flight', async ({
+  browser,
+}) => {
+  const ctx = await browser.newContext({
+    baseURL: 'http://127.0.0.1:4173',
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+  });
+  try {
+    const p = await ctx.newPage();
+    await quick(p);
+    await start(p, '3v3', 'b');
+    await p.locator('[data-pad="b"]').tap();
+    expect((await state(p)).screen.phase).toBe('approach');
+    await p.locator('[data-pad="shot"]').tap();
+    await tick(p, 78);
+    const st = await state(p);
+    expect(st.players[st.control].jump).toBe(0);
+    await p.locator('#view').tap({ position: { x: 140, y: 130 } });
+    const after = await state(p);
+    expect(after.players[after.control].jump).toBe(0);
+    expect(after.charge).toBeNull();
+    expect(after.stats.attempts).toBe(1);
+  } finally {
+    await ctx.close();
+  }
+});
+test('a desktop drag in the dunk lane cannot start a gather or a block; a focused click can', async ({
+  page: p,
+}) => {
+  await quick(p);
+  await start(p, 'contest', 'b');
+  await p.keyboard.down('Shift');
+  await p.keyboard.down('d');
+  await tick(p, 45);
+  const b = await p.locator('#view').boundingBox(),
+    x = b.x + b.width * 0.62,
+    y = b.y + b.height * 0.6;
+  await p.mouse.click(x, y);
+  expect((await state(p)).dunk).toBeNull();
+  await p.mouse.move(x, y);
+  await p.mouse.down();
+  await p.mouse.move(x + 18, y + 12);
+  await p.mouse.up();
+  expect((await state(p)).stats.attempts).toBe(0);
+  await p.mouse.click(x, y);
+  expect((await state(p)).dunk.phase).toBe('passo 1');
+  await tick(p, 86);
+  await p.mouse.click(x, y);
+  expect((await state(p)).dunk.sync).toBeGreaterThan(0.85);
+  await p.keyboard.up('d');
+  await p.keyboard.up('Shift');
+});

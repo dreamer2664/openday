@@ -12,13 +12,15 @@ export function possessionPins(s, p, world) {
     gather = charge || !!dunk,
     shape = BALLERS[p.key],
     pixels = BODY_UNITS / shape.height,
-    dx = (rim ? dunk.d * (COURT.rim - 0.19) : s.ball.x) - p.x,
-    dz = (rim ? 0 : s.ball.z) - p.z,
+    dx = (rim ? dunk.d * (COURT.rim + (dunk.style === 3 ? 0.19 : -0.19)) : s.ball.x) - p.x,
+    dz = (rim ? (dunk.style === 3 ? Math.sign(dunk.ez) * 0.12 : 0) : s.ball.z) - p.z,
     h = ((rim ? COURT.y : s.ball.y) - p.y) * pixels,
     xx = (dx * Math.cos(world) - dz * Math.sin(world)) * pixels,
     zz = (dx * Math.sin(world) + dz * Math.cos(world)) * pixels;
+  if (!gather && s.dribbleWrist)
+    return { target: s.dribbleWrist, contact: [xx, h, zz], right: p.hand > 0, two: false };
   const aim = [xx, h, zz],
-    two = charge || dunk?.style === 2,
+    two = charge || dunk?.style === 2 || dunk?.style === 3,
     bind = (side, assist = false) => [
       clamp(
         (xx + (rim ? (two ? side * 3.9 : 0) : gather ? side * 5.3 : 0)) / shape.breadth,

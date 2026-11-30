@@ -97,36 +97,85 @@ try {
         await f.locator('#view').focus();
         await p.keyboard.down('d');
         perf = await f.evaluate(async () => {
-          const stamps = [];
-          await new Promise((done) => {
-            let warm = 28;
-            const frame = (t) => {
-              if (warm > 0) warm--;
-              else stamps.push(t);
-              if (stamps.length === 151) done();
-              else requestAnimationFrame(frame);
+          const stamps = [],
+            counts = [],
+            clock = document.querySelector('#hgClock'),
+            from = clock.textContent,
+            v = document.querySelector('#view'),
+            surface = document.querySelector('#hgCourt .hg-broadcast') || v;
+          const bitmap = surface.dataset.presenter === 'bitmap',
+            flip = bitmap ? ImageBitmapRenderingContext.prototype : null,
+            swap = flip?.transferFromImageBitmap;
+          const proto = CanvasRenderingContext2D.prototype,
+            old = proto.drawImage;
+          let painted = 0;
+          // External observer, not a production hook. The 14×10 control marker is
+          // the last draw of an actual broadcast frame; idle RAF callbacks cannot pass.
+          if (bitmap)
+            flip.transferFromImageBitmap = function (frame) {
+              if (this.canvas === surface) painted++;
+              return swap.call(this, frame);
             };
-            requestAnimationFrame(frame);
-          });
-          const deltas = stamps.slice(1).map((t, i) => t - stamps[i]),
-            sorted = deltas.slice().sort((a, b) => a - b);
-          const v = document.querySelector('#view'),
+          else if (surface !== v)
+            proto.drawImage = function (im, ...args) {
+              if (this.canvas === surface && im.width === 14 && im.height === 10) painted++;
+              return old.call(this, im, ...args);
+            };
+          try {
+            await new Promise((done) => {
+              let warm = 28;
+              const frame = (t) => {
+                if (warm > 0) warm--;
+                else {
+                  stamps.push(t);
+                  counts.push(painted);
+                }
+                if (stamps.length === 451) done();
+                else requestAnimationFrame(frame);
+              };
+              requestAnimationFrame(frame);
+            });
+          } finally {
+            proto.drawImage = old;
+            if (bitmap) flip.transferFromImageBitmap = swap;
+          }
+          const rnd = (v) => Math.round(v * 10) / 10,
+            measure = (a, b) => {
+              const deltas = stamps
+                  .slice(a + 1, b + 1)
+                  .map((t, i) => t - stamps[a + i])
+                  .sort((x, y) => x - y),
+                dt = stamps[b] - stamps[a];
+              return {
+                elapsedMs: rnd(dt),
+                fps: rnd((1000 * (b - a)) / dt),
+                medianMs: rnd(deltas[Math.ceil(deltas.length * 0.5) - 1]),
+                p95Ms: rnd(deltas[Math.ceil(deltas.length * 0.95) - 1]),
+                ...(surface !== v ? { actualFrames: counts[b] - counts[a] } : {}),
+              };
+            };
+          const windows = [measure(0, 150), measure(150, 300), measure(300, 450)],
             gl = v.getContext('webgl2'),
             ext = gl.getExtension('WEBGL_debug_renderer_info');
-          const rnd = (v) => Math.round(v * 10) / 10;
           return {
             scene: '3v3, 6 atleti e IA, D tenuto, partita attiva',
-            rafIntervals: deltas.length,
+            rafIntervals: 150,
             warmup: 28,
-            elapsedMs: rnd(stamps.at(-1) - stamps[0]),
-            fps: rnd(150000 / (stamps.at(-1) - stamps[0])),
-            medianMs: rnd(sorted[74]),
-            p95Ms: rnd(sorted[142]),
-            buffer: [v.width, v.height],
+            ...windows[0],
+            windows,
+            combined: measure(0, 450),
+            clock: [from, clock.textContent],
+            presenter:
+              surface === v
+                ? 'WebGL'
+                : 'camera ortografica 3D in cache + atlante giocatori condiviso',
+            buffer: [surface.width, surface.height],
             viewport: [innerWidth, innerHeight],
             gpu: ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : null,
           };
         });
+        assert.notEqual(perf.clock[0], perf.clock[1]);
+        if (perf.combined.actualFrames !== undefined) assert(perf.combined.actualFrames >= 448);
         await p.keyboard.up('d');
         await go('[data-h="exit"]');
       }
@@ -150,7 +199,7 @@ try {
     }
   }
   await fs.writeFile(
-    `${process.env.QA_REPORT_DIR || 'docs/hoops'}/hoops-offline.json`,
+    `${process.env.QA_REPORT_DIR || 'docs/hoops/arcade'}/hoops-offline.json`,
     JSON.stringify(report, null, 2) + '\n',
   );
 } finally {

@@ -1,5 +1,5 @@
 // Detached-render proof: exercise the exact courtroom cel painter at every
-// library sample, then measure hand/pin distance on three real dunk gathers.
+// library sample, then measure hand/pin distance on five real dunk gathers.
 import { launch, URL } from './common.mjs';
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
@@ -87,7 +87,7 @@ try {
       };
     }
     const rnd = (x) => Math.round(x * 100) / 100;
-    for (const style of [0, 1, 2]) {
+    for (const style of [0, 1, 2, 3, 4]) {
       const s = new Match('contest', 'b', 902),
         r = new BallerRaster('b');
       s.you.x = 10.2;
@@ -97,14 +97,14 @@ try {
       s.startShot();
       let lip,
         maxGather = 0;
-      for (let t = 1; t <= 81; t++) {
+      for (let t = 1; t <= 90; t++) {
         s.tick();
         const a = s.you,
           [id, age] = s.clip(a);
         r.draw(id, age, a.facing + 0.285, possessionPins(s, a, a.facing), false);
         const dist = (k) => Math.hypot(r.p[k][0] - r.contact[0], r.p[k][1] - r.contact[1]);
-        if (t < 81) maxGather = Math.max(maxGather, dist(18));
-        else lip = [rnd(dist(18)), ...(style === 2 ? [rnd(dist(17))] : [])];
+        if (t < 90) maxGather = Math.max(maxGather, dist(18));
+        else lip = [rnd(dist(18)), ...(style === 2 || style === 3 ? [rnd(dist(17))] : [])];
       }
       m.rim.push({
         style,
@@ -115,7 +115,9 @@ try {
     }
     return { meta: m, sheet: canvas.toDataURL().split(',')[1] };
   });
-  assert.equal(meta.freePoseDraws, 217248);
+  const to = process.env.QA_REPORT_DIR || 'docs/hoops/arcade';
+  console.log(JSON.stringify(meta));
+  assert.equal(meta.freePoseDraws, 247200);
   assert.equal(meta.touchingTileEdge, 0);
   for (const q of Object.values(meta.colorsAndViews))
     assert.deepEqual(Object.values(q), [8, 8, 8, 0]);
@@ -124,8 +126,8 @@ try {
     assert(row.wristsToNearRimPinAtFinishPx.every((x) => x < 4));
     assert(row.gatherMaxPrimaryWristToBallCentrePx < 11);
   }
-  await fs.writeFile('docs/hoops/azioni-in-campo.png', Buffer.from(sheet, 'base64'));
-  await fs.writeFile('docs/hoops/sprite-qa.json', JSON.stringify(meta, null, 2) + '\n');
+  await fs.writeFile(`${to}/azioni-in-campo.png`, Buffer.from(sheet, 'base64'));
+  await fs.writeFile(`${to}/sprite-qa.json`, JSON.stringify(meta, null, 2) + '\n');
   console.log(meta);
 } finally {
   await br.close();

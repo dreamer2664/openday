@@ -9,9 +9,9 @@ const ticks = (s, n) => {
 test('120 Hz, actual full joint tracks, not aliases or image-count multiplication', () => {
   const l = library();
   assert.equal(l.hz, 120);
-  assert.equal(l.count, 4526);
+  assert.equal(l.count, 5150);
   assert.equal(JOINTS.length, 21);
-  assert.equal(Object.keys(CLIPS).length, 30);
+  assert.equal(Object.keys(CLIPS).length, 34);
   for (const c of Object.values(l.clips)) {
     assert.equal(c.n * l.width, c.data.length);
     assert(c.data.every(Number.isFinite));
@@ -122,6 +122,8 @@ test('five handle commands create real displacement, alternate hands & dislodge 
   let r = s.players[1];
   r.x = a.x + 0.75;
   r.z = a.z + 0.15;
+  r.vz = 2.3;
+  r.vx = 0; // defender is committed to the opposite slide
   s.handle('e');
   assert.equal(a.action, 'double_crossover');
   assert(r.stun > 0);

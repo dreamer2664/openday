@@ -107,6 +107,15 @@ export class BallerRaster {
       }
     }
   }
+  disc(cx, cy, r, pen) {
+    const col = this.colors[pen];
+    for (let y = Math.max(0, Math.ceil(cy - r)); y <= Math.min(SH - 1, Math.floor(cy + r)); y++) {
+      const hw = Math.sqrt(Math.max(0, r * r - (y - cy) ** 2));
+      const l = Math.max(0, Math.ceil(cx - hw)),
+        h = Math.min(SW, Math.floor(cx + hw) + 1);
+      if (h > l) this.pixels.fill(col, y * SW + l, y * SW + h);
+    }
+  }
   leg(s, dim) {
     const p = this.p,
       set = this.set,
@@ -118,6 +127,7 @@ export class BallerRaster {
       w = this.build,
       sign = this.mirror ? -1 : 1;
     // Heel/cuff meet at the ankle instead of pointing a tube at the toe.
+    this.disc(knee[0], knee[1], 2.2 * w, dim ? 4 : 5);
     this.bone(set.calf, knee, an, 0.89 * w, 2.6, 18.4, dim, s === 1 && v !== 2);
     const boot = set['shoe' + v],
       side = v > 0 && v < 4,
@@ -200,11 +210,18 @@ export class BallerRaster {
     if (this.view !== 2) {
       const v = this.view,
         num = set.number,
-        off = v === 1 || v === 3 ? (this.mirror ? -1 : 1) * 2.1 : 0,
-        f = v >= 3 ? 0.4 : this.key === 'c' ? 0.62 : this.key === 'coach' ? 0.51 : 0.47,
+        off = v === 1 ? (this.mirror ? -1 : 1) * 2.1 : 0,
+        f = v >= 3 ? 0.36 : this.key === 'c' ? 0.62 : this.key === 'coach' ? 0.51 : 0.47,
         x = top[0] + (bx - top[0]) * f + off,
         y = top[1] + (by - top[1]) * f + 1.6;
       this.stamp(num, false, Math.round(x - num.w / 2), Math.round(y - 2), 1, 0, 0, 1, 0, 0);
+    }
+    if (this.key === 'coach' && this.view < 2) {
+      const swing = Math.sin(this.animT * 9) * 1.4,
+        x = top[0] + dx * 6 + swing,
+        y = top[1] + dy * 7;
+      this.disc(x, y, 1.25, 17);
+      this.disc(x + 0.8, y - 0.5, 0.72, 18);
     }
   }
   head() {
@@ -217,8 +234,17 @@ export class BallerRaster {
       s = this.key === 'jolly' ? 1 : 1.035,
       slant = clamp((p[4][0] - p[3][0]) * 0.08, -0.13, 0.13);
     this.stamp(c, false, x, y, mirror ? -s : s, 0, -slant, s, c.w * 0.49, c.h * 0.5);
+    if (this.view < 3 && this.opt.hype && this.key === 'rug') {
+      const ex = x + (this.view === 0 ? 0 : mirror ? -3 : 3);
+      this.disc(ex, y + 3.6, 1.5, 14);
+      this.disc(ex + 0.4, y + 4.2, 0.7, 15);
+    }
+    if (this.view < 4 && this.opt.defending && this.key !== 'jolly') {
+      this.disc(x + (mirror ? -1 : 1) * 3, y + 0.4 + Math.sin(5 * this.animT) * 1.1, 0.85, 21);
+    }
   }
   upper(s) {
+    this.disc(this.p[13 + s][0], this.p[13 + s][1], 2.6 * this.build, this.dimArm[s] ? 4 : 5);
     this.bone(
       this.set.upper,
       this.p[13 + s],
@@ -235,6 +261,7 @@ export class BallerRaster {
       el = p[15 + s],
       wr = p[17 + s],
       dim = this.dimArm[s];
+    this.disc(el[0], el[1], 1.95 * this.build, dim ? 4 : 5);
     this.bone(this.set.fore, el, wr, 0.73 * this.build, 3.3, 17.9, dim, s === 1 && this.view !== 2);
     if (s === 0 && (this.key === 'b' || this.key === 'rug')) {
       const dx = wr[0] - el[0],
@@ -311,6 +338,7 @@ export class BallerRaster {
   draw(id, t, angle, options = {}, paintCanvas = true) {
     const raw = this.engine.sample(id, t, options),
       p = this.p;
+    this.animT = t;
     this.angle = angle;
     this.co = Math.cos(angle);
     this.si = Math.sin(angle);
@@ -402,11 +430,13 @@ export class BallerRaster {
     }
     const a = this.pixels,
       m = this.mask;
+    const outline =
+      options.flash === 'gold' ? 0xff6bcfff : options.flash === 'coral' ? 0xff486eff : INK;
     m.set(a);
     for (let y = Math.max(1, this.lo - 1); y < Math.min(SH - 1, this.hi + 1); y++) {
       let i = y * SW + 1;
       for (let x = 1; x < SW - 1; x++, i++) {
-        if (!m[i] && (m[i - 1] || m[i + 1] || m[i - SW] || m[i + SW])) a[i] = INK;
+        if (!m[i] && (m[i - 1] || m[i + 1] || m[i - SW] || m[i + SW])) a[i] = outline;
       }
     }
     if (paintCanvas) this.ctx.putImageData(this.img, 0, 0);

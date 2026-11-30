@@ -34,7 +34,9 @@ test('wrist stays above the dribble apex; two guide wrists straddle the ball wit
     pins = possessionPins(s, a, a.facing),
     pixel = BODY_UNITS / BALLERS.a.height;
   assert(Math.abs(pins.contact[1] - (y - a.y) * pixel) < 1e-6);
-  assert(pins.target[1] - pins.contact[1] > 6);
+  const raw = s.ballRig.sample(...s.clip(a));
+  assert(Math.abs(pins.contact[1] + COURT.ball * pixel - raw[61]) < 1e-5);
+  assert(Math.abs(pins.target[1] - raw[55]) < 1e-5);
   assert(!pins.two);
   s.startShot();
   for (let i = 0; i < 73; i++) s.tick();
@@ -53,7 +55,7 @@ test('both attack directions finish at the front arc of the rim, not inside the 
     s.you.x = d * 10.4;
     s.you.hand = -1;
     s.startDunk(s.you, d, 2);
-    for (let i = 0; i < 81; i++) s.tick();
+    for (let i = 0; i < 91; i++) s.tick();
     const a = s.you,
       pins = possessionPins(s, a, a.facing),
       unit = BALLERS.coach.height / BODY_UNITS;

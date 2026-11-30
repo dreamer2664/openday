@@ -54,6 +54,10 @@ export const CLIPS = {
   dunk_one_hand_tomahawk: 1.56,
   dunk_two_hand_power_hang: 1.8,
   dunk_windmill: 1.74,
+  dunk_reverse_baseline: 1.66,
+  dunk_360_clutch: 1.92,
+  dunk_gather_steps: 0.44,
+  screen_set: 1.18,
   defensive_slide_L: 1.12,
   defensive_slide_R: 1.12,
   steal_swipe: 0.73,
@@ -127,7 +131,7 @@ function makePose(id, t) {
     run = ['jog', 'cut_run', 'sprint', 'euro_step_layup'].includes(id),
     def = id.startsWith('defensive'),
     shot = id.includes('jumpshot') || id === 'fadeaway' || id === 'finger_roll',
-    dunk = id.startsWith('dunk'),
+    dunk = id.startsWith('dunk') && id !== 'dunk_gather_steps',
     jump = shot || dunk || ['rebound_snatch', 'vertical_block_contest'].includes(id),
     handle = [
       'crossover_killer',
@@ -161,6 +165,29 @@ function makePose(id, t) {
     crouch = curve(t, [3, 8, 0, 1, 4, 2]);
     lean = id === 'fadeaway' ? -4 : 2;
     fold = curve(t, [0, 0, 6, dunk ? 10 : 4, 3, 0]);
+  }
+  if (id === 'dunk_gather_steps') {
+    crouch = curve(t, [3, 6.5, 3, 9, 6]);
+    lean = 5;
+    side = 1.9 * w;
+    stride = 7.2;
+    footUp = 4;
+  }
+  if (id === 'screen_set') {
+    crouch = 6 + 0.55 * v;
+    lean = 1.8;
+    spread = 9.1;
+    stride = 1;
+  }
+  if (id === 'dunk_reverse_baseline') {
+    lean = curve(t, [4, 0, -5, -2, 3]);
+    side = 2.4 * w;
+    fold += 2.1 * sin(Math.PI * t);
+  }
+  if (id === 'dunk_360_clutch') {
+    lean = 3.1 * cos(q);
+    side = 2.1 * sin(q);
+    fold += 2.7 * sin(Math.PI * t);
   }
   const air = jump ? sin(t * Math.PI) ** 2 : 0;
   const py = 34 - crouch;
@@ -202,7 +229,9 @@ function makePose(id, t) {
       curl = 0;
     if (id.startsWith('stationary')) {
       const dr = (id.endsWith('_R') ? 1 : -1) === s;
-      target = dr ? [s * (14 + 1.5 * w), py - 1 + 4 * v, 9 + 3 * w] : [s * 11, py + 5, 12];
+      target = dr
+        ? [s * (14 + 1.5 * w), py - 1 + 4 * cos(2 * q), 9 + 3 * sin(2 * q)]
+        : [s * 11, py + 5, 12];
     }
     if (handle) {
       let x = s * (s > 0 ? 13 : 9),
@@ -231,7 +260,11 @@ function makePose(id, t) {
     }
     if (dunk) {
       const h = curve(t, [0, 0.35, 1, 0.95, 0.85, 0.22, 0]);
-      if (id === 'dunk_windmill' && s > 0)
+      if (id === 'dunk_reverse_baseline')
+        target = [s * (5 + 3 * (1 - h)), py + 7 + 28 * h, lean + 4 - 12 * h];
+      else if (id === 'dunk_360_clutch')
+        target = [s * (4 + 6 * h), py + 7 + 24 * h + (s > 0 ? 3 : 0), lean + 9 * cos(q)];
+      else if (id === 'dunk_windmill' && s > 0)
         target = [9.5 + 2.3 * sin(q), py + 14 - 17 * cos(q), lean + 3 + 15 * sin(q)];
       else if (s > 0 || id.includes('two_hand'))
         target = [s * 7, py + 4 + 32 * h, lean + 7 - 12 * sin(q)];
@@ -251,6 +284,8 @@ function makePose(id, t) {
     }
     if (id === 'steal_swipe')
       target = [s * (11 - 5 * w), py + 6, lean + 8 + 12 * Math.max(0, w) * s];
+    if (id === 'screen_set') target = [-s * 2.2, py + 9 + 0.4 * v, lean + 7.6 + s * 1.2];
+    if (id === 'dunk_gather_steps') target = [s * (4.5 + 0.7 * v), py + 5 + 1.8 * w, lean + 9];
     arm(a, right, target, curl);
   }
   return a;

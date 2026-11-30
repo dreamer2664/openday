@@ -41,7 +41,7 @@ export class PixelBench {
       return [0, b, 1, b, 1, a, 0, a];
     });
     this.feet = quads(
-      this.n * 2 + 1,
+      this.n * 2 + 3,
       new T.MeshBasicMaterial({
         map: stampTex,
         transparent: true,
@@ -49,9 +49,16 @@ export class PixelBench {
         side: T.DoubleSide,
       }),
       (i) => {
-        const kind = i < this.n || i === this.n * 2 ? 0 : 1 + players[i - this.n].team,
-          a = kind / 3,
-          b = (kind + 1) / 3;
+        const kind =
+            i === this.n * 2 + 1
+              ? 3
+              : i === this.n * 2 + 2
+                ? 4
+                : i < this.n || i === this.n * 2
+                  ? 0
+                  : 1 + players[i - this.n].team,
+          a = kind / 5,
+          b = (kind + 1) / 5;
         return [a, 0, b, 0, b, 1, a, 1];
       },
     );
@@ -60,7 +67,7 @@ export class PixelBench {
     this.words.set(words, i * SW * SH);
     this.changed = true;
   }
-  face(i, p, height, cam) {
+  face(i, p, height, cam, tilt = 0) {
     const mat = cam.matrixWorld.elements,
       arr = this.bodies.v.array,
       w = (height * SW) / SH;
@@ -68,9 +75,11 @@ export class PixelBench {
       const a = (j === 1 || j === 2 ? 0.5 : -0.5) * w,
         b = ((j < 2 ? 0 : 1) - (SH - FOOT) / SH) * height,
         o = i * 12 + j * 3;
-      arr[o] = p.x + a * mat[0] + b * mat[4];
-      arr[o + 1] = p.y + 0.035 + a * mat[1] + b * mat[5];
-      arr[o + 2] = p.z + a * mat[2] + b * mat[6];
+      const u = a * Math.cos(tilt) + b * Math.sin(tilt),
+        v = b * Math.cos(tilt) - a * Math.sin(tilt);
+      arr[o] = p.x + u * mat[0] + v * mat[4];
+      arr[o + 1] = p.y + 0.035 + u * mat[1] + v * mat[5];
+      arr[o + 2] = p.z + u * mat[2] + v * mat[6];
     }
   }
   mark(i, x, y, z, w, h) {
