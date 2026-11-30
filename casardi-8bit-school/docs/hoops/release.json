@@ -1,13 +1,18 @@
 {
   "file": "CASARDI-8-BIT-SCHOOL.html",
-  "bytes": 1063228,
-  "sha256": "078ca3fe745a4f161fdcfc5f9fd4696e6130582b8bd39724c696c52f8e261796",
+  "bytes": 1101352,
+  "sha256": "d657bfd68eba2e3c176e30a19acee3d425d5b5e28376bf44b9303b657da30d41",
   "sourceOfBuild": "Vite 6.4.6 / Three.js 0.174.0",
-  "unit": 28,
-  "playwright": 32,
-  "cloudflareMarkers": 0,
+  "edition": "Hoops Arcade",
+  "unit": 40,
+  "playwright": 34,
+  "offlineScenarios": 6,
   "externallyLoadedScriptOrStylesheet": false,
-  "edition": "Hoops · sprite articolati",
+  "cloudflareMarkers": 0,
   "artCels": 106,
-  "checkedBankDraws": 217248
+  "rigClips": 34,
+  "rigSamples": 5150,
+  "checkedBankDraws": 247200,
+  "qa": "arcade/COLLAUDO.md",
+  "performance": "arcade/hoops-offline.json"
 }

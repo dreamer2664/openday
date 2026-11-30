@@ -1,0 +1,21 @@
+{
+  "renderer": "WebGL2 diretto, 3v3, SwiftShader",
+  "players": 6,
+  "drawCallsAtSwish": 22,
+  "atlas": [
+    72,
+    576
+  ],
+  "particlePool": 36,
+  "liveParticles": 22,
+  "netLipPinned": true,
+  "maxNetDisplacementM": 0.172,
+  "crowdArmsRaised": true,
+  "crowdReturnsToIdle": true,
+  "score": [
+    2,
+    0
+  ],
+  "pixelColorsSampled": 1547,
+  "glError": 0
+}

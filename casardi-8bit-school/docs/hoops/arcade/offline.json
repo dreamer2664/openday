@@ -1,0 +1,25 @@
+[
+  {
+    "mode": "file-offline",
+    "clickReadyMs": 1014,
+    "walkedIntoAtrium": true,
+    "networkRequests": 0,
+    "uncaughtErrors": 0,
+    "qaHooks": false
+  },
+  {
+    "mode": "iframe-opaque",
+    "clickReadyMs": 785,
+    "walkedIntoAtrium": true,
+    "networkRequests": 0,
+    "uncaughtErrors": 0,
+    "qaHooks": false
+  },
+  {
+    "mode": "fallback-no-webgl",
+    "fallbackGallery": true,
+    "networkRequests": 0,
+    "uncaughtErrors": 0,
+    "qaHooks": false
+  }
+]

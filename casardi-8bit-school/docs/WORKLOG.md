@@ -35,3 +35,10 @@ Orari UTC della sandbox; nessuna simulazione dell’obiettivo 4–5 ore.
 - Da `17d3cfc`, senza interventi su esterni, atrio, ritratti o modalità. Dieci basi illustrate dalle cinque immagini del roster; costruito il guardaroba indicizzato con sagome individuali, profili diversi da fronte e nuca e numeri sempre nel verso di lettura. Braccia, mani, cosce, polpacci e scarpe sono pezzi articolati, non corpi statici.
 - Confronto a dimensione effettiva fra i due giochi. Dopo la prima prova: ridotto lo stacco cromatico eccessivo dell’arto lontano, corretti profilo e soletta, contrasto del numero, sovrapposizione al ferro, presa a due mani e appoggio sul parquet. La scansione ha mostrato dita o suole al bordo in alcune pose: corretti scala/ancora e apertura del gesto e ricontrollati tutti i campioni × 8 direzioni × 6 design, non solo le immagini selezionate.
 - 28 prove Node, 32 browser, HTML reimpacchettato identico, tre casi offline per la scuola e tre per la palestra; misurato il 3v3 in esecuzione. [Confronto animato](hoops/sprite-in-movimento.webm), [collaudo aggiornato](hoops/COLLAUDO.md), [dati dello sprite](hoops/sprite-qa.json).
+
+
+## Hoops Arcade · aggiornamento dal ridisegno `24a8010`
+
+Corretti focus, trascinamento e touch sul parquet. Tiro calibrato sulla distanza e sulla contestazione, rimbalzo morbido, vetro risolto prima del lancio; due passi di raccolta, scontro al ferro, cinque stili. Blocco con contatto, taglio, lob preso in aria, body-up, scivolata opposta e serie positiva. Palla dalla mano attiva, profondità camera, giunti e segni identitari; HUD proiettato, 36 particelle, rete a vertici, tifo e suoni procedurali. Nessuna nuova immagine di persone, dipendenza o modifica della scuola.
+
+Sul banco SwiftShader la sola aggiunta degli effetti non bastava: separati scenario fisso e atlante vivo, poi eliminati i trasferimenti ripetuti GPU→CPU delle piccole insegne nel percorso ortografico. Misura di produzione con frame effettivi, dettagli delle risoluzioni, prove e limiti nel [collaudo Arcade](hoops/arcade/COLLAUDO.md). 40 test di unità, 34 browser, 6 prove offline; impacchettamenti identici.

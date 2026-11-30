@@ -1,14 +1,16 @@
 # CASARDI — 8-BIT SCHOOL
 
-**Edizione Hoops · nuovi sprite in campo.** [Prima/dopo in movimento (5,3 s)](docs/hoops/sprite-in-movimento.webm) · [confronto a scala di gioco](docs/hoops/sprite-prima-dopo.png).
+**Edizione Hoops Arcade.** [Scarica il gioco offline](CASARDI-8-BIT-SCHOOL.html) · [collaudo e prestazioni](docs/hoops/arcade/COLLAUDO.md) · [tiro e indicatore sul giocatore](docs/hoops/arcade/arco.png) · [Reverse al ferro](docs/hoops/arcade/reverse.png).
 
-**Scuola e palestra.** [Collaudo di questa release](docs/hoops/COLLAUDO.md) · [provenienza e ritratti](docs/hoops/PROVENIENZA.md) · [selezione](docs/hoops/roster.webp) · [campo](docs/hoops/partita.webp). La palestra si apre dalla doppia porta in atrio, **a destra della scala**, o subito dal pulsante **Gioca a Hoops** del titolo. Da roster, partita, pausa e risultato si può sempre tornare in atrio con i timbri intatti.
+**Revisione precedente · sprite articolati.** [Prima/dopo in movimento (5,3 s)](docs/hoops/sprite-in-movimento.webm) · [confronto a scala di gioco](docs/hoops/sprite-prima-dopo.png).
+
+**Scuola e palestra.** [Collaudo della revisione sprite](docs/hoops/COLLAUDO.md) · [provenienza e ritratti](docs/hoops/PROVENIENZA.md) · [selezione](docs/hoops/roster.webp) · [campo](docs/hoops/partita.webp). La palestra si apre dalla doppia porta in atrio, **a destra della scala**, o subito dal pulsante **Gioca a Hoops** del titolo. Da roster, partita, pausa e risultato si può sempre tornare in atrio con i timbri intatti.
 
 **Edizione storica R2 · esterni.** [Confronta prima e dopo su 40 viste](docs/exterior/CONFRONTO-ESTERNI.html) · [fonti](EXTERIOR_EVIDENCE.md) · [collaudo R2](docs/exterior/COLLAUDO.md). La prima tavola del titolo mostra il modello 3D effettivo.
 
 **Un Open Day giocabile per il Liceo Alfredo Casardi di Barletta.** Attraversa il portone, visita due livelli della mostra e rispondi alle tre microattività di Classico, Scienze umane e Musicale. Il quarto ambiente espone una fotografia del 1936. La galleria iniziale permette di confrontarla con la cartolina pixel creata per il gioco.
 
-**Per giocare subito, [scarica e apri `CASARDI-8-BIT-SCHOOL.html`](CASARDI-8-BIT-SCHOOL.html) in un browser recente con WebGL2.** È un solo file da 1.063.228 byte: non richiede installazione, server, credenziali o rete. Nella pagina file di GitHub usare il download del file, non la vista del sorgente. Senza WebGL2 restano accessibili cartoline, manuale e schede.
+**Per giocare subito, [scarica e apri `CASARDI-8-BIT-SCHOOL.html`](CASARDI-8-BIT-SCHOOL.html) in un browser recente con WebGL2.** È un solo file da 1.101.352 byte: non richiede installazione, server, credenziali o rete. Nella pagina file di GitHub usare il download del file, non la vista del sorgente. Senza WebGL2 restano accessibili cartoline, manuale e schede.
 
 Il fronte prende spunto dalla foto storica. **Le sale, la scala e i percorsi sono scenografici: non riproducono la pianta reale.** La posizione del giocatore e i timbri appartengono solo alla mostra.
 
@@ -29,7 +31,7 @@ Avvicinati al portone fino al suggerimento «Apri», aspetta che il battente si 
 
 Scegli uno dei cinque ritratti e la modalità. Nel 3v3 il sesto posto è di **Jolly CPU**, uno sparring virtuale non selezionabile. **Ruota i nomi** e **Scambia A/B** permettono tutte le sei associazioni di Carlo, Daniele e Francesco. Il ritratto, la divisa e le statistiche restano legati allo slot; i nomi si conservano se il browser consente lo storage. `ROSTER_CONFIG` è in `src/hoops/roster.js`.
 
-- **1v1 / 2v2 / 3v3:** si attacca a destra. Primo a 11, oppure vantaggio alla sirena (3 minuti); possesso di 18 secondi, parità risolta al primo canestro. F passa il controllo a chi riceve, R alza un lob.
+- **1v1 / 2v2 / 3v3:** si attacca a destra. Primo a 11, oppure vantaggio alla sirena (3 minuti); possesso di 18 secondi, parità risolta al primo canestro. Indica un compagno con stick o WASD: F passa il controllo a chi riceve; R alza un lob. B chiama un blocco sul difensore del portatore.
 - **Freestyle Practice:** due ferri, nessun cronometro; sperimenta il tiro da fuori, rincorri un errore o attacca il ferro con lo sprint.
 - **Dunk Contest:** tre voli, fino a 50 punti ciascuno. Distanza di stacco, combo recente, varietà e rilascio al ferro influiscono sulla giuria.
 
@@ -39,10 +41,13 @@ Scegli uno dei cinque ritratti e la modalità. Nel 3v3 il sesto posto è di **Jo
 | Crossover / hezi / doppio | Q, E; alternali rapidamente | SX, DX |
 | Sotto le gambe / dietro la schiena | C | Combo |
 | Step-back / spin in corsa | Z; anche indietro + cross per il passo indietro | Step |
-| Tiro / schiacciata in area | Tieni Spazio o click, rilascia nel verde / sprint + tiro vicino al ferro | Tieni e rilascia Tiro / sprint + Tiro |
-| Passaggio / alley-oop | F / R | Passa / Lob |
+| Tiro / schiacciata in area | Tieni Spazio o il tasto sinistro e rilascia; sul parquet il primo click dà focus, i drag non tirano / sprint + tiro vicino al ferro | Tieni e rilascia Tiro / sprint + Tiro |
+| Passaggio / alley-oop | F / R, indica il ricevitore | Stick + Passa / Lob |
+| Blocco e taglio | B in 2v2 o 3v3 | Blocco |
 | Difesa | Spazio stoppa, E tenta la rubata, F cambia difensore | Tiro, DX, Passa |
 | Stile di schiacciata / pausa | X / Esc | nome dello stile / Pausa |
+
+L'arco vicino alla spalla mostra il tiro: la difesa davanti stringe il verde, un passaggio ricevuto o un handle riuscito lo allarga. Il giallo può danzare sul ferro. Mira verso il tabellone per usare il vetro. Nei cinque stili di schiacciata, premi o rilascia **Spazio / Tiro** quando il cerchio si chiude sul ferro: conta sia contro la giuria sia contro un difensore. Tre giocate positive senza subire canestro accendono **ON FIRE**. Su touch il parquet non tira e non fa saltare: usa **TIRO**.
 
 All'uscita dalla palestra termina **la partita**, non la visita. Audio facoltativo; con movimento ridotto sono disattivati scossa, flash e zoom da schiacciata.
 
@@ -76,17 +81,18 @@ npm run check && npm run format:check && npm test
 npx playwright install --with-deps chromium
 npm run test:browser      # avvia da sé il server QA se non è in esecuzione
 npm run build && npm run standalone
-QA_REPORT_DIR=docs/hoops node tools/qa/offline.mjs # file locale, iframe opaco, fallback
+QA_REPORT_DIR=docs/hoops/arcade node tools/qa/offline.mjs # file locale, iframe opaco, fallback
 node tools/qa/hoops-offline.mjs # gioca, segna offline, controlla la rete e misura il 3v3
 ```
 
 Con un **dev server** già attivo sulla 4173 (non `vite preview`):
 
 ```sh
+node tools/qa/hoops-arcade.mjs             # tiro di tabellone, Reverse, blocco e ON FIRE
+node tools/qa/hoops-render.mjs            # atlante, particelle, pubblico e retina in WebGL diretto
 node tools/qa/hoops-capture.mjs            # campo, roster, touch, direzioni e controllo palette
-node tools/qa/hoops-redraw.mjs             # integrità dei 217.248 raster di prova e prese sul ferro
-# Opzionali: hoops-replay.mjs + python3 tools/qa/hoops-film.py ricreano il confronto
-# (il primo script è in tools/qa/ e richiede anche il commit storico 17d3cfc).
+node tools/qa/hoops-redraw.mjs             # integrità dei 247.200 raster di prova e prese sul ferro
+# Il confronto video storico degli sprite è riproducibile dal commit 24a8010.
 npm run qa:visual                         # 120 PNG temporanei in .cache/matrix, SHA, pose
 python3 tools/qa/matrix_sheets.py         # richiede Pillow; controlli raster e tavole per area
 python3 tools/qa/audit.py                 # unisce osservazioni editoriali e fotogrammi, crea atlante/CSV

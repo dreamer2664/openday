@@ -1,0 +1,100 @@
+{
+  "tile": [
+    72,
+    96
+  ],
+  "sampleRate": 120,
+  "bankSamples": 5150,
+  "keys": [
+    "coach",
+    "rug",
+    "a",
+    "b",
+    "c",
+    "jolly"
+  ],
+  "freePoseDraws": 247200,
+  "touchingTileEdge": 0,
+  "colorsAndViews": {
+    "coach": {
+      "nesDirections": 8,
+      "clubDirections": 8,
+      "differentOnPaletteSwitch": 8,
+      "nonPpuColorsInActions": 0
+    },
+    "rug": {
+      "nesDirections": 8,
+      "clubDirections": 8,
+      "differentOnPaletteSwitch": 8,
+      "nonPpuColorsInActions": 0
+    },
+    "a": {
+      "nesDirections": 8,
+      "clubDirections": 8,
+      "differentOnPaletteSwitch": 8,
+      "nonPpuColorsInActions": 0
+    },
+    "b": {
+      "nesDirections": 8,
+      "clubDirections": 8,
+      "differentOnPaletteSwitch": 8,
+      "nonPpuColorsInActions": 0
+    },
+    "c": {
+      "nesDirections": 8,
+      "clubDirections": 8,
+      "differentOnPaletteSwitch": 8,
+      "nonPpuColorsInActions": 0
+    },
+    "jolly": {
+      "nesDirections": 8,
+      "clubDirections": 8,
+      "differentOnPaletteSwitch": 8,
+      "nonPpuColorsInActions": 0
+    }
+  },
+  "rim": [
+    {
+      "style": 0,
+      "scored": 2,
+      "gatherMaxPrimaryWristToBallCentrePx": 7.89,
+      "wristsToNearRimPinAtFinishPx": [
+        1.5
+      ]
+    },
+    {
+      "style": 1,
+      "scored": 2,
+      "gatherMaxPrimaryWristToBallCentrePx": 6.63,
+      "wristsToNearRimPinAtFinishPx": [
+        1.5
+      ]
+    },
+    {
+      "style": 2,
+      "scored": 2,
+      "gatherMaxPrimaryWristToBallCentrePx": 7.69,
+      "wristsToNearRimPinAtFinishPx": [
+        1.94,
+        2.93
+      ]
+    },
+    {
+      "style": 3,
+      "scored": 2,
+      "gatherMaxPrimaryWristToBallCentrePx": 9.72,
+      "wristsToNearRimPinAtFinishPx": [
+        3.34,
+        0.66
+      ]
+    },
+    {
+      "style": 4,
+      "scored": 2,
+      "gatherMaxPrimaryWristToBallCentrePx": 10.61,
+      "wristsToNearRimPinAtFinishPx": [
+        3.39
+      ]
+    }
+  ]
+}

@@ -1,6 +1,8 @@
-# CASARDI 8-BIT HOOPS · collaudo della cartuccia
+# CASARDI 8-BIT HOOPS · collaudo storico della revisione sprite
 
-**Consegna:** [`CASARDI-8-BIT-SCHOOL.html`](../../CASARDI-8-BIT-SCHOOL.html), 1.063.228 byte. Three.js r174, immagini, tipi di carattere, JS, CSS, suoni sintetizzati e avvisi di licenza inclusi. SHA-256: `078ca3fe745a4f161fdcfc5f9fd4696e6130582b8bd39724c696c52f8e261796`. Il secondo impacchettamento della stessa build è byte-identico. [Manifest](release.json).
+Per la versione giocabile corrente vedere [Hoops Arcade: collaudo, prove e prestazioni](arcade/COLLAUDO.md). I dati sottostanti documentano il commit `24a8010`, non l’upgrade successivo.
+
+**Consegna:** [`CASARDI-8-BIT-SCHOOL.html`](../../CASARDI-8-BIT-SCHOOL.html), 1.063.228 byte. Three.js r174, immagini, tipi di carattere, JS, CSS, suoni sintetizzati e avvisi di licenza inclusi. SHA-256: `078ca3fe745a4f161fdcfc5f9fd4696e6130582b8bd39724c696c52f8e261796`. Il secondo impacchettamento della stessa build è byte-identico. [Manifest storico](release-sprite.json).
 
 ## Revisione degli sprite in partita
 
