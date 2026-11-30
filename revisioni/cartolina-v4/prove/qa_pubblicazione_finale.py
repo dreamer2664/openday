@@ -49,12 +49,11 @@ async def run():
     target=TMP/f'{engine}-{mode}-public-receiver.png';await(await dl.value).save_as(target);a=Image.open(sender);z=Image.open(target);assert a.size==z.size==(3000,2000);assert a.convert('RGBA').tobytes()==z.convert('RGBA').tobytes();assert a.info['ProjectCreator']==z.info['ProjectCreator']=='CARLO RELLA';assert not errors and not failed and not foreign,(errors,failed,foreign);REPORT['flows'].append({'engine':engine,'version':b.version,'mode':mode,'viewport':[w,h],'ready_ms_uncontrolled_real_network':ready,'actual_PNG_downloads':2,'PNG_size':list(a.size),'same_engine_pixels_identical':True,'two_characters':True,'welcome_images_decoded':len(welcome_images),'scene_images_decoded':len(scene_images),'no_foreign_origins':True,'page_errors':errors.copy(),'HTTP_errors':failed.copy(),'URL':link});await receiver.close();await page.close();print(engine,mode,'public sender/receiver pixel-exact',flush=True)
    await ctx.close()
    # Original protocol sample remains on both original hosts, never translated.
-   ctx=await b.new_context(accept_downloads=True)
    for host in [BASE+'v1/','https://ricevitore.netlify.app/v1/']:
-    page=await ctx.new_page();await page.goto(host+'#ASFXEA4AAAAAAAAQDICAbMAAAACeQcIT');await expect(page.locator('#result')).to_be_visible(timeout=90000)
+    ctx=await b.new_context(accept_downloads=True);page=await ctx.new_page();await page.goto(host+'#ASFXEA4AAAAAAAAQDICAbMAAAACeQcIT');await expect(page.locator('#result')).to_be_visible(timeout=90000)
     async with page.expect_download() as dl:await page.click('#save')
-    p=TMP/(f'{engine}-old-v1-'+('github' if 'github.io' in host else 'netlify')+'.png');await(await dl.value).save_as(p);assert Image.open(p).size==(3000,2000);REPORT['old_QR'].append({'engine':engine,'host':host,'original_v1_token':True,'PNG_actual_download':True,'size':[3000,2000]});await page.close();print(engine,host,'old QR still produces PNG',flush=True)
-   await ctx.close();await b.close()
+    p=TMP/(f'{engine}-old-v1-'+('github' if 'github.io' in host else 'netlify')+'.png');await(await dl.value).save_as(p);assert Image.open(p).size==(3000,2000);REPORT['old_QR'].append({'engine':engine,'host':host,'original_v1_token':True,'PNG_actual_download':True,'size':[3000,2000]});await page.close();await ctx.close();print(engine,host,'old QR still produces PNG',flush=True)
+   await b.close()
  # Main Pages configuration for openday is read, not changed by cartolina branch.
  REPORT['no_service_or_Pages_configuration_write']=True;REPORT['verified_at_UTC']=datetime.datetime.now(datetime.timezone.utc).isoformat();REPORT['status']='PASS'
 async def main():

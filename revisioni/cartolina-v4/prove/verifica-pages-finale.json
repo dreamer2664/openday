@@ -1,0 +1,34 @@
+{
+  "openday": {
+    "Pages_configuration_unchanged": true,
+    "current": {
+      "status": "built",
+      "build_type": "workflow",
+      "source": {
+        "branch": "main",
+        "path": "/docs"
+      },
+      "html_url": "https://dreamer2664.github.io/openday/",
+      "https_enforced": true
+    }
+  },
+  "cartolina-casardi-ricezione": {
+    "Pages_configuration_unchanged": true,
+    "current": {
+      "status": "built",
+      "build_type": "legacy",
+      "source": {
+        "branch": "main",
+        "path": "/"
+      },
+      "html_url": "https://dreamer2664.github.io/cartolina-casardi-ricezione/",
+      "https_enforced": true
+    }
+  },
+  "receiver_Pages_last_run": {
+    "head_sha": "a5887f770a4314099fef41fc10241c66482606f8",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/dreamer2664/cartolina-casardi-ricezione/actions/runs/46482450369"
+  }
+}

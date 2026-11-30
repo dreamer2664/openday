@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "bad": [],
+  "page_errors": [],
+  "responses": [
+    {
+      "url": "https://ricevitore.netlify.app/v1/",
+      "status": 200
+    },
+    {
+      "url": "https://ricevitore.netlify.app/.netlify/scripts/hud?variant=public",
+      "status": 200
+    },
+    {
+      "url": "https://ricevitore.netlify.app/v1/data.js",
+      "status": 200
+    },
+    {
+      "url": "https://ricevitore.netlify.app/v1/wire.js",
+      "status": 200
+    },
+    {
+      "url": "https://ricevitore.netlify.app/v1/receiver.js",
+      "status": 200
+    },
+    {
+      "url": "https://ricevitore.netlify.app/v1/composition.js",
+      "status": 200
+    },
+    {
+      "url": "https://ricevitore.netlify.app/v1/receiver.css",
+      "status": 200
+    },
+    {
+      "url": "https://ricevitore.netlify.app/v1/fonts.css",
+      "status": 200
+    },
+    {
+      "url": "https://ricevitore.netlify.app/v1/render.js",
+      "status": 200
+    },
+    {
+      "url": "https://ricevitore.netlify.app/v1/sprites.js",
+      "status": 200
+    },
+    {
+      "url": "https://ricevitore.netlify.app/v1/fonts/cinzel.woff",
+      "status": 200
+    },
+    {
+      "url": "https://ricevitore.netlify.app/routing.json",
+      "status": 200
+    },
+    {
+      "url": "https://ricevitore.netlify.app/v1/fonts/garamond.woff",
+      "status": 200
+    },
+    {
+      "url": "https://ricevitore.netlify.app/v1/fonts/casardi-pixel.woff",
+      "status": 200
+    },
+    {
+      "url": "https://ricevitore.netlify.app/v1/images/casardi-photo.jpg",
+      "status": 200
+    },
+    {
+      "url": "blob:https://ricevitore.netlify.app/50237259-e8e0-4564-95bd-d1a0514850dc",
+      "status": 200
+    }
+  ],
+  "status_text": "La tua cartolina è pronta.",
+  "fonts": [
+    {
+      "family": "Cinzel",
+      "status": "loaded",
+      "weight": "100 900"
+    },
+    {
+      "family": "Garamond",
+      "status": "loaded",
+      "weight": "100 900"
+    },
+    {
+      "family": "Pixel",
+      "status": "loaded",
+      "weight": "100 900"
+    }
+  ]
+}

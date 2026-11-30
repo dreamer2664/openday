@@ -1,0 +1,61 @@
+{
+  "edition": "4.0.0",
+  "project_credit": "Ideazione e creazione: CARLO RELLA",
+  "wire_revision": "dc06af79",
+  "main_source_commit": "4d459e73d3801817fb47a4e51e95dcf9c0ae6593",
+  "receiver_commit": "c59158c82255e2957eb3f42b8bf08c05dea7f948",
+  "studio_commit": "a5887f770a4314099fef41fc10241c66482606f8",
+  "creator_online": "https://dreamer2664.github.io/cartolina-casardi-ricezione/studio-v4/",
+  "receiver_primary": "https://dreamer2664.github.io/cartolina-casardi-ricezione/v2/",
+  "receiver_backup_v2": null,
+  "old_QR_v1_rechecked": true,
+  "old_QR_actual_downloads": 6,
+  "public_studio_roundtrip_cases": 6,
+  "public_studio_PNG_downloads": 12,
+  "public_studio_files_exact": 78,
+  "verified_at_UTC_from_test_clock": "2026-11-30T18:22:09.278145+00:00",
+  "files": [
+    {
+      "file": "Cartolina_Casardi_Revisione_4.html",
+      "url": "https://raw.githubusercontent.com/dreamer2664/openday/4d459e73d3801817fb47a4e51e95dcf9c0ae6593/Cartolina_Casardi_Revisione_4.html",
+      "HTTP": 200,
+      "bytes": 4852063,
+      "sha256": "b433f406cbcbebf3f11ca5474a4ff249318c4034e55e002fd290492b8ae73299",
+      "byte_exact": true,
+      "workspace_file": "Cartolina_Casardi_Revisione_4.html"
+    },
+    {
+      "file": "Cartolina_Casardi_Revisione_4_Completa.zip",
+      "url": "https://raw.githubusercontent.com/dreamer2664/openday/4d459e73d3801817fb47a4e51e95dcf9c0ae6593/Cartolina_Casardi_Revisione_4_Completa.zip",
+      "HTTP": 200,
+      "bytes": 7165964,
+      "sha256": "90b380231129a30518f789ce6d18471714497bb23b08a61bbb72ca7348e9ffe1",
+      "byte_exact": true,
+      "CRC": "PASS",
+      "members": 136,
+      "workspace_file": "Cartolina_Casardi_Revisione_4_Completa.zip"
+    },
+    {
+      "file": "Netlify_Ricevitore_v1_e_v2_PRESERVATI.zip",
+      "url": "https://raw.githubusercontent.com/dreamer2664/openday/4d459e73d3801817fb47a4e51e95dcf9c0ae6593/Netlify_Ricevitore_v1_e_v2_PRESERVATI.zip",
+      "HTTP": 200,
+      "bytes": 19694568,
+      "sha256": "62e613c7eddc8e9736b873db37f64b48a21a5133e10c6942a25b8a3f54fe5e6c",
+      "byte_exact": true,
+      "CRC": "PASS",
+      "members": 114,
+      "workspace_note": "Available at the verified immutable URL; the cache copy is disposable. Not duplicated into durable snapshot."
+    }
+  ],
+  "source_ZIP_fresh_rebuild_files_exact": 131,
+  "Pages_configuration_unchanged": true,
+  "no_new_paid_service_or_account": true,
+  "postpublication_receipts_outside_verified_ZIP": true,
+  "not_certified": [
+    "Sub-2s readiness on all 4G profiles",
+    "All startup long tasks below 100ms",
+    "Total/native/browser RAM below 150MB",
+    "Native Windows or physical phone/camera/share/printer tests"
+  ],
+  "legacy_network_note": "An initial WebKit run on the unchanged Netlify v1 receiver reported missing fonts. Original font HTTP bytes then verified exact; isolated retry and complete rerun produced the original PNG on all three engines and both v1 hosts. Cause not established; earlier partial receipt retained."
+}
