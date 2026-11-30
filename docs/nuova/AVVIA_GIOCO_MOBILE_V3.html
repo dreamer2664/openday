@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#070b16" />
-  <title>OPERAZIONE EIPASS — Il Casardi in 8 Bit</title>
+  <title>OPERAZIONE EIPASS v3.0 — Il Casardi in 8 Bit (Telefono / Touch)</title>
   <style>
     :root {
       --bg-deep: #070b16;
@@ -576,7 +576,7 @@
     }
   </style>
 </head>
-<body>
+<body class="touch-enabled">
   <div id="cabinet">
     <!-- Barra compatta per Telefono / Tablet -->
     <div id="mobile-topbar">
@@ -675,6 +675,23 @@ const TILE = 16;
 const CHAR_SPRITE_W = 32;
 const CHAR_SPRITE_H = 36;
 const PORTRAIT_SIZE = 64;
+
+// Fase 46 px (GRADUALE): foglio characters_sheet_46.png — 5 eroi x 30 pose,
+// cella 48x50 (frame centrati orizzontalmente, piedi appoggiati alla base).
+const CHAR_SPRITE_W46 = 48;
+const CHAR_SPRITE_H46 = 50;
+const SHEET_46_W = 1440;
+const SHEET_46_H = 250;
+
+// Riga del foglio 46 per ogni ereo (daniele 0, ruggero 1, carlo 2,
+// francesco 3, ranaldo 4).
+const CHAR_ROW_46 = { carlo: 2, ranaldo: 4, daniele: 0, ruggero: 1, francesco: 3 };
+
+// Mappa 13 pose del motore (0-3 idle, 4-7 walk, 8-9 jump, 10 action,
+// 11 victory, 12 hurt) -> indice delle pose v4 (30 pose: 0-3 idle, 4-11 walk,
+// 12-17 run, 18-21 jump, 22-23 action, 24-25 victory, 26-27 hurt, 28 crouch,
+// 29 ready). La walk copre metà dei passi (stride 2) per ora.
+const CHAR_POSE_46 = [0, 1, 2, 3, 4, 6, 8, 10, 18, 19, 22, 24, 26];
 const PHYSICS = {
   gravity: 0.33,
   maxFall: 6.2,
@@ -3988,6 +4005,46 @@ const DIALOGUES = {
 
 
 
+/**
+ * Disegna un personaggio in un minigioco. Se il foglio nuovo a 46 px è caricato
+ * (characters46), usa la cella 48x50 con il piede sulla stessa baseline
+ * dell'old 32x36; altrimenti resta esattamente come prima (fallback).
+ */
+function drawMiniChar(ctx, sprites, pose, charId, legacyX, legacyY) {
+  if (!sprites || !sprites.characters) return;
+  const feetY = legacyY + CHAR_SPRITE_H;
+  const sheet46 = sprites.characters46;
+  if (sheet46) {
+    const w = CHAR_SPRITE_W46;
+    const h = CHAR_SPRITE_H46;
+    const cx = legacyX + CHAR_SPRITE_W / 2;
+    const p46 = CHAR_POSE_46[pose] ?? pose;
+    ctx.drawImage(
+      sheet46,
+      p46 * w,
+      CHAR_ROW_46[charId] * h,
+      w,
+      h,
+      Math.round(cx) - w / 2,
+      Math.round(feetY) - h + 2,
+      w,
+      h
+    );
+  } else {
+    ctx.drawImage(
+      sprites.characters,
+      pose * CHAR_SPRITE_W,
+      (CHARACTERS[charId]?.row ?? 0) * CHAR_SPRITE_H,
+      CHAR_SPRITE_W,
+      CHAR_SPRITE_H,
+      legacyX,
+      legacyY,
+      CHAR_SPRITE_W,
+      CHAR_SPRITE_H
+    );
+  }
+}
+
 /** Spezza una domanda in righe che stanno davvero nel pannello (usato dalle sfide culturali). */
 function wrapCulture(text, maxWidthPx) {
   return wrapPixelText(text, maxWidthPx, 1, true);
@@ -5253,10 +5310,7 @@ class SpecialChallengeManager {
       drawPixelTextCentered(ctx, "TIRA [INVIO]", 403, 50, "#ffffff", 1);
     }
 
-    if (this.sprites && this.sprites.characters) {
-      const pose = m.ball ? 10 : 0;
-      ctx.drawImage(this.sprites.characters, pose * 32, 1 * 36, 32, 36, 68, 175, 32, 36);
-    }
+    drawMiniChar(ctx, this.sprites, m.ball ? 10 : 0, "carlo", 68, 175);
 
     // Anteprima parziale (solo prima metà dell'arco: aiuta a leggere l'angolo senza banalizzare il tiro!)
     if (!m.ball) {
@@ -5365,10 +5419,7 @@ class SpecialChallengeManager {
       drawPixelTextCentered(ctx, `${lane + 1}`, lx + LANE_W / 2, HIT_Y + 24, lit ? "#0f172a" : "#475569", 1);
     }
     // Francesco in primo piano che accompagna
-    if (this.sprites && this.sprites.characters) {
-      const pose = m.pressed[0] + m.pressed[1] + m.pressed[2] + m.pressed[3] > 0 ? 10 : 0;
-      ctx.drawImage(this.sprites.characters, pose * 32, 2 * 36, 32, 36, 418, 148, 32, 36);
-    }
+    drawMiniChar(ctx, this.sprites, m.pressed[0] + m.pressed[1] + m.pressed[2] + m.pressed[3] > 0 ? 10 : 0, "francesco", 418, 148);
   }
 
 
@@ -5464,22 +5515,12 @@ class SpecialChallengeManager {
     ctx.fillStyle = "rgba(9, 13, 26, 0.45)";
     ctx.fillRect(runnerScreenX - 4, 206, 22, 4);
 
-    if (this.sprites && this.sprites.characters) {
+    {
       let pose = 0;
       if (m.phase === "finished") pose = 11;
       else if (m.jumpY > 4) pose = m.jumpVy >= 0 ? 8 : 9;
       else if (m.phase === "running") pose = 4 + (Math.floor(m.strideTick) % 4);
-      ctx.drawImage(
-        this.sprites.characters,
-        pose * 32,
-        3 * 36,
-        32,
-        36,
-        runnerScreenX - 8,
-        Math.round(173 - m.jumpY),
-        32,
-        36
-      );
+      drawMiniChar(ctx, this.sprites, pose, "ruggero", runnerScreenX - 8, Math.round(173 - m.jumpY));
     }
   }
 
@@ -5547,10 +5588,7 @@ class SpecialChallengeManager {
     drawPixelPanel(ctx, 362, 154, 84, 26, "#15803d", "#ffd147", "#0f172a");
     drawPixelTextCentered(ctx, "VERIFICA", 404, 163, "#ffffff", 1);
 
-    if (this.sprites && this.sprites.characters) {
-      const pose = solved ? 11 : 0;
-      ctx.drawImage(this.sprites.characters, pose * 32, 0 * 36, 32, 36, 388, 182, 32, 36);
-    }
+    drawMiniChar(ctx, this.sprites, solved ? 11 : 0, "ranaldo", 388, 182);
   }
 
   renderDance(ctx, m) {
@@ -5620,10 +5658,10 @@ class SpecialChallengeManager {
     drawPixelText(ctx, fitPixelText(routine.hint, 246, 1, 1)[0], 42, 200, "#c084fc", 1);
 
     // Daniele in posa di salsa (pose 10 = azione, 11 = vittoria)
-    if (this.sprites && this.sprites.characters) {
+    {
       const pose = m.doneTimer > 0 ? 11 : m.phase === "dancing" ? 10 : 4;
       const bob = m.phase === "dancing" ? (Math.floor(Date.now() / 120) % 2) * 2 : 0;
-      ctx.drawImage(this.sprites.characters, pose * 32, 4 * 36, 32, 36, 404, 112 - bob, 32, 36);
+      drawMiniChar(ctx, this.sprites, pose, "daniele", 404, 112 - bob);
     }
     drawPixelTextCentered(ctx, "SALSA", 420, 154, "#f472b6", 1);
   }
@@ -5766,10 +5804,8 @@ class SpecialChallengeManager {
       drawPixelText(ctx, `[${i + 1}] ${opt}`, ox + 10, oy + 11, sel ? "#ffffff" : "#cbd5e1", 1);
     });
 
-    if (this.sprites && this.sprites.characters) {
-      // Prof. Ranaldo (riga 0) in posa determinata: controlla i calcoli
-      ctx.drawImage(this.sprites.characters, 10 * 32, 0, 32, 36, 414, 96, 32, 36);
-    }
+    // Prof. Ranaldo (riga 0) in posa determinata: controlla i calcoli
+    drawMiniChar(ctx, this.sprites, 10, "ranaldo", 414, 96);
     drawPixelText(ctx, "RANALDO", 408, 134, "#e5a92b", 1);
   }
 
@@ -10247,28 +10283,50 @@ class PixelRenderer {
   }
 
   drawDialogueNPCs(ctx, world) {
+    const sheet46 = this.imgs.characters46;
     if (!this.imgs.characters) return;
     for (const dg of world.dialogues) {
       if (!dg.npcChar || dg.triggered) continue;
       const meta = CHARACTERS[dg.npcChar];
       if (!meta) continue;
       const pose = Math.floor(this.tick / 14) % 4;
-      const dx = Math.round(dg.x) - 8;
-      const dy = Math.round(dg.y) - 18;
-      ctx.drawImage(
-        this.imgs.characters,
-        pose * CHAR_SPRITE_W,
-        meta.row * CHAR_SPRITE_H,
-        CHAR_SPRITE_W,
-        CHAR_SPRITE_H,
-        dx,
-        dy,
-        CHAR_SPRITE_W,
-        CHAR_SPRITE_H
-      );
-      const bob = Math.round(Math.sin(this.tick * 0.15) * 2);
-      drawPixelPanel(ctx, dx + 10, dy - 13 + bob, 13, 13, "#ffd147", "#090d1a", "#fde047");
-      drawPixelText(ctx, "!", dx + 14, dy - 10 + bob, "#090d1a", 1, null);
+      if (sheet46) {
+        // Fase 46 px: cella 48x50 del foglio nuovo, piedi su dg.y
+        const pose46 = CHAR_POSE_46[pose] ?? pose;
+        const dx = Math.round(dg.x) - CHAR_SPRITE_W46 / 2;
+        const dy = Math.round(dg.y) - CHAR_SPRITE_H46 + 2;
+        ctx.drawImage(
+          sheet46,
+          pose46 * CHAR_SPRITE_W46,
+          CHAR_ROW_46[meta.id] * CHAR_SPRITE_H46,
+          CHAR_SPRITE_W46,
+          CHAR_SPRITE_H46,
+          dx,
+          dy,
+          CHAR_SPRITE_W46,
+          CHAR_SPRITE_H46
+        );
+        const bob = Math.round(Math.sin(this.tick * 0.15) * 2);
+        drawPixelPanel(ctx, dx + CHAR_SPRITE_W46 - 2, dy - 13 + bob, 13, 13, "#ffd147", "#090d1a", "#fde047");
+        drawPixelText(ctx, "!", dx + CHAR_SPRITE_W46 + 2, dy - 10 + bob, "#090d1a", 1, null);
+      } else {
+        const dx = Math.round(dg.x) - 8;
+        const dy = Math.round(dg.y) - 18;
+        ctx.drawImage(
+          this.imgs.characters,
+          pose * CHAR_SPRITE_W,
+          meta.row * CHAR_SPRITE_H,
+          CHAR_SPRITE_W,
+          CHAR_SPRITE_H,
+          dx,
+          dy,
+          CHAR_SPRITE_W,
+          CHAR_SPRITE_H
+        );
+        const bob = Math.round(Math.sin(this.tick * 0.15) * 2);
+        drawPixelPanel(ctx, dx + 10, dy - 13 + bob, 13, 13, "#ffd147", "#090d1a", "#fde047");
+        drawPixelText(ctx, "!", dx + 14, dy - 10 + bob, "#090d1a", 1, null);
+      }
     }
   }
 
@@ -10323,6 +10381,7 @@ class PixelRenderer {
 
   /** Compagni di squadra visibili: sprite 32x36 con sigla e alone quando sono "prendibili" con [E]. */
   drawCompanions(ctx, world) {
+    const sheet46 = this.imgs.characters46;
     if (!this.imgs.characters || !world.companionActors) return;
     for (const a of world.companionActors) {
       const meta = CHARACTERS[a.charId];
@@ -10332,25 +10391,63 @@ class PixelRenderer {
       const py = Math.round(a.y) - bob;
       const isNear = world.nearestCompanion && world.nearestCompanion.charId === a.charId;
 
-      // alone luminoso quando [E] è disponibile
-      if (isNear) {
-        ctx.fillStyle = "rgba(255, 209, 71, 0.20)";
-        ctx.fillRect(px - 3, py - 4, 38, 44);
+      if (sheet46) {
+        // Fase 46 px: cella 48x50, piedi su py+36 (livello del vecchio py+34)
+        const spriteW = CHAR_SPRITE_W46;
+        const spriteH = CHAR_SPRITE_H46;
+        const dx = px - spriteW / 2;
+        const dy = py + 36 - spriteH;
+        // alone luminoso quando [E] è disponibile
+        if (isNear) {
+          ctx.fillStyle = "rgba(255, 209, 71, 0.20)";
+          ctx.fillRect(dx - 1, dy - 4, spriteW + 2, spriteH + 4);
+        }
+
+        // ombra a terra
+        ctx.fillStyle = "rgba(9, 13, 26, 0.28)";
+        ctx.fillRect(dx + spriteW / 2 - 8, py + 36, 16, 3);
+
+        const walk = Math.floor((this.tick + a.bob) / 12) % 4;
+        const pose46 = CHAR_POSE_46[4 + walk] ?? (4 + walk);
+        ctx.drawImage(
+          sheet46,
+          pose46 * spriteW,
+          CHAR_ROW_46[meta.id] * spriteH,
+          spriteW,
+          spriteH,
+          dx,
+          dy,
+          spriteW,
+          spriteH
+        );
+
+        // sigla sopra la testa
+        const sig = meta.shortName;
+        const sigW = sig.length * 6 + 6;
+        ctx.fillStyle = "rgba(9, 13, 26, 0.82)";
+        ctx.fillRect(dx + spriteW / 2 - sigW / 2, dy - 12, sigW, 10);
+        drawPixelText(ctx, sig, dx + spriteW / 2 + 3 - sigW / 2, dy - 10, isNear ? "#ffd147" : meta.color, 1);
+      } else {
+        // alone luminoso quando [E] è disponibile
+        if (isNear) {
+          ctx.fillStyle = "rgba(255, 209, 71, 0.20)";
+          ctx.fillRect(px - 3, py - 4, 38, 44);
+        }
+
+        // ombra a terra
+        ctx.fillStyle = "rgba(9, 13, 26, 0.28)";
+        ctx.fillRect(px + 8, py + 34, 16, 3);
+
+        const walk = Math.floor((this.tick + a.bob) / 12) % 4;
+        ctx.drawImage(this.imgs.characters, walk * 32, meta.row * 36, 32, 36, px, py, 32, 36);
+
+        // sigla sopra la testa
+        const sig = meta.shortName;
+        const sigW = sig.length * 6 + 6;
+        ctx.fillStyle = "rgba(9, 13, 26, 0.82)";
+        ctx.fillRect(px + 16 - sigW / 2, py - 12, sigW, 10);
+        drawPixelText(ctx, sig, px + 19 - sigW / 2, py - 10, isNear ? "#ffd147" : meta.color, 1);
       }
-
-      // ombra a terra
-      ctx.fillStyle = "rgba(9, 13, 26, 0.28)";
-      ctx.fillRect(px + 8, py + 34, 16, 3);
-
-      const walk = Math.floor((this.tick + a.bob) / 12) % 4;
-      ctx.drawImage(this.imgs.characters, walk * 32, meta.row * 36, 32, 36, px, py, 32, 36);
-
-      // sigla sopra la testa
-      const sig = meta.shortName;
-      const sigW = sig.length * 6 + 6;
-      ctx.fillStyle = "rgba(9, 13, 26, 0.82)";
-      ctx.fillRect(px + 16 - sigW / 2, py - 12, sigW, 10);
-      drawPixelText(ctx, sig, px + 19 - sigW / 2, py - 10, isNear ? "#ffd147" : meta.color, 1);
     }
   }
 
@@ -10389,21 +10486,45 @@ class PixelRenderer {
     const footX = Math.round(p.x + p.w / 2);
     const footY = Math.round(p.y + p.h);
 
-    ctx.save();
-    ctx.translate(footX, footY);
-    ctx.scale(p.facing * p.scaleX, p.scaleY);
-    ctx.drawImage(
-      this.imgs.characters,
-      pose * CHAR_SPRITE_W,
-      meta.row * CHAR_SPRITE_H,
-      CHAR_SPRITE_W,
-      CHAR_SPRITE_H,
-      -CHAR_SPRITE_W / 2,
-      -CHAR_SPRITE_H + 2,
-      CHAR_SPRITE_W,
-      CHAR_SPRITE_H
-    );
-    ctx.restore();
+    // Fase 46 px (GRADUALE): se il foglio nuovo a 46 px è caricato, il
+    // giocatore si disegna da characters_sheet_46.png (cella 48x50, frame
+    // centrati in orizzontale e appoggiati in basso); altrimenti si resta
+    // sul foglio vecchio a 32x36 (comportamento identico a prima).
+    const sheet46 = this.imgs.characters46;
+    if (sheet46) {
+      const pose46 = CHAR_POSE_46[pose] ?? pose;
+      ctx.save();
+      ctx.translate(footX, footY);
+      ctx.scale(p.facing * p.scaleX, p.scaleY);
+      ctx.drawImage(
+        sheet46,
+        pose46 * CHAR_SPRITE_W46,
+        CHAR_ROW_46[meta.id] * CHAR_SPRITE_H46,
+        CHAR_SPRITE_W46,
+        CHAR_SPRITE_H46,
+        -CHAR_SPRITE_W46 / 2,
+        -CHAR_SPRITE_H46 + 2,
+        CHAR_SPRITE_W46,
+        CHAR_SPRITE_H46
+      );
+      ctx.restore();
+    } else {
+      ctx.save();
+      ctx.translate(footX, footY);
+      ctx.scale(p.facing * p.scaleX, p.scaleY);
+      ctx.drawImage(
+        this.imgs.characters,
+        pose * CHAR_SPRITE_W,
+        meta.row * CHAR_SPRITE_H,
+        CHAR_SPRITE_W,
+        CHAR_SPRITE_H,
+        -CHAR_SPRITE_W / 2,
+        -CHAR_SPRITE_H + 2,
+        CHAR_SPRITE_W,
+        CHAR_SPRITE_H
+      );
+      ctx.restore();
+    }
 
     if (world.state.data.shield > 0) {
       ctx.strokeStyle = "rgba(56, 189, 248, 0.8)";
@@ -10514,6 +10635,45 @@ const SPEAKER_NAMES = {
 
 // L'HUD segue l'ordine ufficiale (CHAR_ORDER): tasto mostrato == tasto che risponde.
 const HUD_SLOT_ORDER = CHAR_ORDER;
+
+/**
+ * Disegna un personaggio in un menu, SCALATO da cella 48x50 (foglio 46) a
+ * larghezza w / altezza h, con lo stesso ancoraggio del vecchio 32x36:
+ * il centro orizzontale e il piede restano dove erano. Se il foglio 46 non è
+ * caricato si disegna esattamente come prima (fallback identico).
+ */
+function drawMenuChar(ctx, sprites, pose, charId, legacyX, legacyY, w, h) {
+  if (!sprites || !sprites.characters) return;
+  const sheet46 = sprites.characters46;
+  if (sheet46) {
+    const p46 = CHAR_POSE_46[pose] ?? pose;
+    const dx = Math.round(legacyX + CHAR_SPRITE_W / 2 - w / 2);
+    const dy = Math.round(legacyY + CHAR_SPRITE_H - h);
+    ctx.drawImage(
+      sheet46,
+      p46 * CHAR_SPRITE_W46,
+      CHAR_ROW_46[charId] * CHAR_SPRITE_H46,
+      CHAR_SPRITE_W46,
+      CHAR_SPRITE_H46,
+      dx,
+      dy,
+      w,
+      h
+    );
+  } else {
+    ctx.drawImage(
+      sprites.characters,
+      pose * CHAR_SPRITE_W,
+      CHARACTERS[charId].row * CHAR_SPRITE_H,
+      CHAR_SPRITE_W,
+      CHAR_SPRITE_H,
+      legacyX,
+      legacyY,
+      CHAR_SPRITE_W,
+      CHAR_SPRITE_H
+    );
+  }
+}
 class UIManager {
   constructor(spriteImages) {
     // true quando il controller touch è visibile sopra il canvas (orizzontale): riserva l'angolo
@@ -10564,31 +10724,21 @@ class UIManager {
     // 2. Pedana in basso a sinistra con i 5 Protagonisti 32x36 animati
     drawPixelPanel(ctx, 6, 176, 178, 70, "rgba(11, 17, 32, 0.91)", "#ffd147", "#1e293b");
     drawPixelTextCentered(ctx, "SQUADRA DEL CASARDI", 95, 180, "#fde047", 1);
-    if (this.imgs.characters) {
+    {
       const pose = Math.floor(this.tick / 14) % 4;
       // 5 sprite da 26px dentro un pannello largo 178: 5*26 = 130px, sempre dentro
       const slotW = 26;
       const squadW = CHAR_ORDER.length * slotW;
       const startX = 6 + Math.max(4, Math.round((178 - squadW) / 2));
+      const cellH = Math.round(slotW * CHAR_SPRITE_H46 / CHAR_SPRITE_W46);
       CHAR_ORDER.forEach((cid, i) => {
-        const meta = CHARACTERS[cid];
-        ctx.drawImage(
-          this.imgs.characters,
-          pose * CHAR_SPRITE_W,
-          meta.row * CHAR_SPRITE_H,
-          CHAR_SPRITE_W,
-          CHAR_SPRITE_H,
-          startX + i * slotW,
-          190,
-          CHAR_SPRITE_W,
-          CHAR_SPRITE_H
-        );
+        drawMenuChar(ctx, this.imgs, pose, cid, startX + i * slotW, 190, slotW, cellH);
       });
       // Sigle allineate SOTTO il proprio sprite, nell'ordine reale dei 5 slot
       CHAR_ORDER.forEach((cid, i) => {
         const sig = CHARACTERS[cid].shortName.slice(0, 3).toUpperCase();
         const cx = startX + i * slotW + slotW / 2;
-        drawPixelText(ctx, sig, Math.round(cx - measurePixelText(sig, 1) / 2), 230, CHARACTERS[cid].color || "#cbd5e1", 1);
+        drawPixelText(ctx, sig, Math.round(cx - measurePixelText(sig, 1) / 2), 224, CHARACTERS[cid].color || "#cbd5e1", 1);
       });
     }
 
@@ -11313,20 +11463,11 @@ class UIManager {
     const squadW = CHAR_ORDER.length * slotW;
     const startX = Math.round((SCREEN_W - squadW) / 2);
     const salto = Math.round(Math.abs(Math.sin(this.tick * 0.09)) * 3);
+    const cellH = Math.round(slotW * CHAR_SPRITE_H46 / CHAR_SPRITE_W46);
     CHAR_ORDER.forEach((cid, i) => {
       const meta = CHARACTERS[cid];
       if (this.imgs.characters) {
-        ctx.drawImage(
-          this.imgs.characters,
-          pose * CHAR_SPRITE_W,
-          meta.row * CHAR_SPRITE_H,
-          CHAR_SPRITE_W,
-          CHAR_SPRITE_H,
-          startX + i * slotW,
-          y - (i % 2 === 0 ? salto : 0),
-          CHAR_SPRITE_W,
-          CHAR_SPRITE_H
-        );
+        drawMenuChar(ctx, this.imgs, pose, cid, startX + i * slotW, y - (i % 2 === 0 ? salto : 0), slotW, cellH);
       }
       const sig = meta.shortName.slice(0, 3).toUpperCase();
       drawPixelTextCentered(ctx, sig, startX + i * slotW + CHAR_SPRITE_W / 2, y + CHAR_SPRITE_H + 3, meta.color || "#cbd5e1", 1);
@@ -11471,24 +11612,14 @@ class UIManager {
     drawPixelTextCentered(ctx, ending.title, SCREEN_W / 2, 34, "#e0f2fe", 1);
 
     // I 5 Protagonisti in posa di Vittoria (pose = 11 nel foglio 32x36!)
-    if (this.imgs.characters) {
+    {
       const bounce = Math.round(Math.abs(Math.sin(this.tick * 0.1)) * 3);
       // 5 sprite da 30px nella colonna sinistra (x 14..176): mai sotto il riquadro statistiche (x>=182)
       const squadW = CHAR_ORDER.length * 30;
       const startX = 14 + Math.max(0, Math.round((162 - squadW) / 2));
+      const cellH = Math.round(30 * CHAR_SPRITE_H46 / CHAR_SPRITE_W46);
       CHAR_ORDER.forEach((cid, i) => {
-        const meta = CHARACTERS[cid];
-        ctx.drawImage(
-          this.imgs.characters,
-          11 * CHAR_SPRITE_W,
-          meta.row * CHAR_SPRITE_H,
-          CHAR_SPRITE_W,
-          CHAR_SPRITE_H,
-          startX + i * 30,
-          54 - (i % 2 === 0 ? bounce : 0),
-          CHAR_SPRITE_W,
-          CHAR_SPRITE_H
-        );
+        drawMenuChar(ctx, this.imgs, 11, cid, startX + i * 30, 54 - (i % 2 === 0 ? bounce : 0), 30, cellH);
       });
     }
 
@@ -11975,19 +12106,33 @@ class CasardiGameApp {
   loadSpriteSheets() {
     const loadOne = (src) =>
       new Promise((resolve) => {
+        if (!src) return resolve(null);
         const img = new Image();
         img.onload = () => resolve(img);
         img.onerror = () => resolve(null);
         img.src = src;
       });
 
+    // Fase 46 px (GRADUALE): il foglio nuovo a 46 px (1440x250, 5 eroi x 30
+    // pose) si usa da embedded (EMBEDDED_SPRITES.characters46) quando è
+    // disponibile; altrimenti si prova il caricamento da URL
+    // (assets/sprites/characters_sheet_46.png, utile per lo sviluppo locale).
+    // characters resta il foglio 32x36 vecchio (fallback legacy).
+    const embedded46 = EMBEDDED_SPRITES.characters46;
+    const urlSource = embedded46 ? null : "assets/sprites/characters_sheet_46.png";
     return Promise.all([
+      loadOne(urlSource),
+      loadOne(embedded46 || EMBEDDED_SPRITES.characters),
       loadOne(EMBEDDED_SPRITES.characters),
       loadOne(EMBEDDED_SPRITES.portraits),
       loadOne(EMBEDDED_SPRITES.tileset),
       loadOne(EMBEDDED_SPRITES.enemiesProps),
-    ]).then(([c, p, t, e]) => {
-      this.sprites.characters = c;
+    ]).then(([c46url, c46emb, cOld, p, t, e]) => {
+      this.sprites.characters46 =
+        (c46url && c46url.width === SHEET_46_W) || (c46emb && c46emb.width === SHEET_46_W)
+          ? c46url || c46emb
+          : null;
+      this.sprites.characters = cOld;
       this.sprites.portraits = p;
       this.sprites.tileset = t;
       this.sprites.enemiesProps = e;
@@ -12886,7 +13031,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
         ((navigator.maxTouchPoints || 0) > 0 && !window.matchMedia?.("(pointer: fine)").matches) ||
         window.innerWidth <= 820;
 
-      let manualTouchOverride = null;
+      let manualTouchOverride = true;
       const syncTouchMode = () => {
         const enable = manualTouchOverride !== null ? manualTouchOverride : isLikelyMobile();
         document.body.classList.toggle("touch-enabled", !!enable);
