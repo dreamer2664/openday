@@ -1627,14 +1627,22 @@ def build_audio():
     render_loop(os.path.join(AUDIO_DIR, "07_vittoria_squadra.wav"), 132, vic_l, vic_h, vic_b, "KhShKhSSKhShKSSS", 0.25)
 
 
-def export_embedded_js(c_path, p_path, t_path, e_path):
+def export_embedded_js(c_path, p_path, t_path, e_path, c46_path=None):
     def b64(p):
         with open(p, "rb") as f:
             return "data:image/png;base64," + base64.b64encode(f.read()).decode("ascii")
 
+    # Fase 46 px: il foglio nuovo a 46 px (1440x250, 5 eroi x 30 pose) viene
+    # embedded come characters46 e usato dal motore; characters resta il
+    # foglio 32x36 vecchio (fallback quando il file URL non è disponibile).
+    if c46_path and os.path.exists(c46_path):
+        c46_line = f'  characters46: "{b64(c46_path)}",\n'
+    else:
+        c46_line = ""
+
     js = f"""// Auto-generato da tools/generate_assets.py v2.0 — Pixel Art Originale ad Alta Definizione Incorporata
 export const EMBEDDED_SPRITES = {{
-  characters: "{b64(c_path)}",
+{c46_line}  characters: "{b64(c_path)}",
   portraits: "{b64(p_path)}",
   tileset: "{b64(t_path)}",
   enemiesProps: "{b64(e_path)}"
@@ -1647,5 +1655,6 @@ export const EMBEDDED_SPRITES = {{
 if __name__ == "__main__":
     c_p, p_p, t_p, e_p = build_all_sprites()
     build_audio()
-    export_embedded_js(c_p, p_p, t_p, e_p)
+    c46_p = os.path.join(SPRITES_DIR, "characters_sheet_46.png")
+    export_embedded_js(c_p, p_p, t_p, e_p, c46_p if os.path.exists(c46_p) else None)
     print("Sprite v2.0 (32x36, 64x64, tileset, nemici/boss) e tracce audio generati!")

@@ -8,6 +8,23 @@ export const CHAR_SPRITE_W = 32;
 export const CHAR_SPRITE_H = 36;
 export const PORTRAIT_SIZE = 64;
 
+// Fase 46 px (GRADUALE): foglio characters_sheet_46.png — 5 eroi x 30 pose,
+// cella 48x50 (frame centrati orizzontalmente, piedi appoggiati alla base).
+export const CHAR_SPRITE_W46 = 48;
+export const CHAR_SPRITE_H46 = 50;
+export const SHEET_46_W = 1440;
+export const SHEET_46_H = 250;
+
+// Riga del foglio 46 per ogni ereo (daniele 0, ruggero 1, carlo 2,
+// francesco 3, ranaldo 4).
+export const CHAR_ROW_46 = { carlo: 2, ranaldo: 4, daniele: 0, ruggero: 1, francesco: 3 };
+
+// Mappa 13 pose del motore (0-3 idle, 4-7 walk, 8-9 jump, 10 action,
+// 11 victory, 12 hurt) -> indice delle pose v4 (30 pose: 0-3 idle, 4-11 walk,
+// 12-17 run, 18-21 jump, 22-23 action, 24-25 victory, 26-27 hurt, 28 crouch,
+// 29 ready). La walk copre metà dei passi (stride 2) per ora.
+export const CHAR_POSE_46 = [0, 1, 2, 3, 4, 6, 8, 10, 18, 19, 22, 24, 26];
+
 export const PHYSICS = {
   gravity: 0.33,
   maxFall: 6.2,

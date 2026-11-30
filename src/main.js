@@ -2,7 +2,7 @@
 // Gestisce Ciclo 60Hz deterministico, Menu, Modalità Open Day (7-10 min), Campagna Completa (6 Capitoli),
 // Dialoghi Cinematografici 64x64, Postazioni Interattive EIPASS, Minigiochi Passioni, Assist [C], CRT [V] e Audio Chiptune.
 
-import { SCREEN_W, SCREEN_H, CHARACTERS, CHAR_ORDER, HERO_BASE_ORDER } from "./config/constants.js";
+import { SCREEN_W, SCREEN_H, CHARACTERS, CHAR_ORDER, HERO_BASE_ORDER, SHEET_46_W } from "./config/constants.js";
 import { GameStateManager } from "./state/gameState.js";
 import { EMBEDDED_SPRITES } from "./assets/embeddedSprites.js";
 import { ChiptuneAudioEngine } from "./audio/chiptuneEngine.js";
@@ -416,13 +416,24 @@ export class CasardiGameApp {
         img.src = src;
       });
 
+    // Fase 46 px (GRADUALE): il foglio nuovo a 46 px (assets/sprites/
+    // characters_sheet_46.png, 30 pose per eroe) si prova prima da URL; se non
+    // si carica si usa il fallback embedded (EMBEDDED_SPRITES.characters46).
+    // characters resta il foglio 32x36 vecchio, usato solo se nemmeno il
+    // fallback embedded è disponibile (comportamento legacy identico).
     return Promise.all([
+      loadOne("assets/sprites/characters_sheet_46.png"),
+      loadOne(EMBEDDED_SPRITES.characters46 || EMBEDDED_SPRITES.characters),
       loadOne(EMBEDDED_SPRITES.characters),
       loadOne(EMBEDDED_SPRITES.portraits),
       loadOne(EMBEDDED_SPRITES.tileset),
       loadOne(EMBEDDED_SPRITES.enemiesProps),
-    ]).then(([c, p, t, e]) => {
-      this.sprites.characters = c;
+    ]).then(([c46url, c46emb, cOld, p, t, e]) => {
+      this.sprites.characters46 =
+        (c46url && c46url.width === SHEET_46_W) || (c46emb && c46emb.width === SHEET_46_W)
+          ? c46url || c46emb
+          : null;
+      this.sprites.characters = cOld;
       this.sprites.portraits = p;
       this.sprites.tileset = t;
       this.sprites.enemiesProps = e;

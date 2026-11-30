@@ -12,6 +12,10 @@ import {
   PEGASO_LORE,
   CHAR_SPRITE_W,
   CHAR_SPRITE_H,
+  CHAR_SPRITE_W46,
+  CHAR_SPRITE_H46,
+  CHAR_ROW_46,
+  CHAR_POSE_46,
   PORTRAIT_SIZE,
 } from "../config/constants.js";
 import { GAME_VERSION } from "../config/constants.js";
@@ -51,6 +55,45 @@ const SPEAKER_NAMES = {
 
 // L'HUD segue l'ordine ufficiale (CHAR_ORDER): tasto mostrato == tasto che risponde.
 const HUD_SLOT_ORDER = CHAR_ORDER;
+
+/**
+ * Disegna un personaggio in un menu, SCALATO da cella 48x50 (foglio 46) a
+ * larghezza w / altezza h, con lo stesso ancoraggio del vecchio 32x36:
+ * il centro orizzontale e il piede restano dove erano. Se il foglio 46 non è
+ * caricato si disegna esattamente come prima (fallback identico).
+ */
+function drawMenuChar(ctx, sprites, pose, charId, legacyX, legacyY, w, h) {
+  if (!sprites || !sprites.characters) return;
+  const sheet46 = sprites.characters46;
+  if (sheet46) {
+    const p46 = CHAR_POSE_46[pose] ?? pose;
+    const dx = Math.round(legacyX + CHAR_SPRITE_W / 2 - w / 2);
+    const dy = Math.round(legacyY + CHAR_SPRITE_H - h);
+    ctx.drawImage(
+      sheet46,
+      p46 * CHAR_SPRITE_W46,
+      CHAR_ROW_46[charId] * CHAR_SPRITE_H46,
+      CHAR_SPRITE_W46,
+      CHAR_SPRITE_H46,
+      dx,
+      dy,
+      w,
+      h
+    );
+  } else {
+    ctx.drawImage(
+      sprites.characters,
+      pose * CHAR_SPRITE_W,
+      CHARACTERS[charId].row * CHAR_SPRITE_H,
+      CHAR_SPRITE_W,
+      CHAR_SPRITE_H,
+      legacyX,
+      legacyY,
+      CHAR_SPRITE_W,
+      CHAR_SPRITE_H
+    );
+  }
+}
 
 export class UIManager {
   constructor(spriteImages) {
@@ -102,31 +145,21 @@ export class UIManager {
     // 2. Pedana in basso a sinistra con i 5 Protagonisti 32x36 animati
     drawPixelPanel(ctx, 6, 176, 178, 70, "rgba(11, 17, 32, 0.91)", "#ffd147", "#1e293b");
     drawPixelTextCentered(ctx, "SQUADRA DEL CASARDI", 95, 180, "#fde047", 1);
-    if (this.imgs.characters) {
+    {
       const pose = Math.floor(this.tick / 14) % 4;
       // 5 sprite da 26px dentro un pannello largo 178: 5*26 = 130px, sempre dentro
       const slotW = 26;
       const squadW = CHAR_ORDER.length * slotW;
       const startX = 6 + Math.max(4, Math.round((178 - squadW) / 2));
+      const cellH = Math.round(slotW * CHAR_SPRITE_H46 / CHAR_SPRITE_W46);
       CHAR_ORDER.forEach((cid, i) => {
-        const meta = CHARACTERS[cid];
-        ctx.drawImage(
-          this.imgs.characters,
-          pose * CHAR_SPRITE_W,
-          meta.row * CHAR_SPRITE_H,
-          CHAR_SPRITE_W,
-          CHAR_SPRITE_H,
-          startX + i * slotW,
-          190,
-          CHAR_SPRITE_W,
-          CHAR_SPRITE_H
-        );
+        drawMenuChar(ctx, this.imgs, pose, cid, startX + i * slotW, 190, slotW, cellH);
       });
       // Sigle allineate SOTTO il proprio sprite, nell'ordine reale dei 5 slot
       CHAR_ORDER.forEach((cid, i) => {
         const sig = CHARACTERS[cid].shortName.slice(0, 3).toUpperCase();
         const cx = startX + i * slotW + slotW / 2;
-        drawPixelText(ctx, sig, Math.round(cx - measurePixelText(sig, 1) / 2), 230, CHARACTERS[cid].color || "#cbd5e1", 1);
+        drawPixelText(ctx, sig, Math.round(cx - measurePixelText(sig, 1) / 2), 224, CHARACTERS[cid].color || "#cbd5e1", 1);
       });
     }
 
@@ -851,20 +884,11 @@ export class UIManager {
     const squadW = CHAR_ORDER.length * slotW;
     const startX = Math.round((SCREEN_W - squadW) / 2);
     const salto = Math.round(Math.abs(Math.sin(this.tick * 0.09)) * 3);
+    const cellH = Math.round(slotW * CHAR_SPRITE_H46 / CHAR_SPRITE_W46);
     CHAR_ORDER.forEach((cid, i) => {
       const meta = CHARACTERS[cid];
       if (this.imgs.characters) {
-        ctx.drawImage(
-          this.imgs.characters,
-          pose * CHAR_SPRITE_W,
-          meta.row * CHAR_SPRITE_H,
-          CHAR_SPRITE_W,
-          CHAR_SPRITE_H,
-          startX + i * slotW,
-          y - (i % 2 === 0 ? salto : 0),
-          CHAR_SPRITE_W,
-          CHAR_SPRITE_H
-        );
+        drawMenuChar(ctx, this.imgs, pose, cid, startX + i * slotW, y - (i % 2 === 0 ? salto : 0), slotW, cellH);
       }
       const sig = meta.shortName.slice(0, 3).toUpperCase();
       drawPixelTextCentered(ctx, sig, startX + i * slotW + CHAR_SPRITE_W / 2, y + CHAR_SPRITE_H + 3, meta.color || "#cbd5e1", 1);
@@ -1009,24 +1033,14 @@ export class UIManager {
     drawPixelTextCentered(ctx, ending.title, SCREEN_W / 2, 34, "#e0f2fe", 1);
 
     // I 5 Protagonisti in posa di Vittoria (pose = 11 nel foglio 32x36!)
-    if (this.imgs.characters) {
+    {
       const bounce = Math.round(Math.abs(Math.sin(this.tick * 0.1)) * 3);
       // 5 sprite da 30px nella colonna sinistra (x 14..176): mai sotto il riquadro statistiche (x>=182)
       const squadW = CHAR_ORDER.length * 30;
       const startX = 14 + Math.max(0, Math.round((162 - squadW) / 2));
+      const cellH = Math.round(30 * CHAR_SPRITE_H46 / CHAR_SPRITE_W46);
       CHAR_ORDER.forEach((cid, i) => {
-        const meta = CHARACTERS[cid];
-        ctx.drawImage(
-          this.imgs.characters,
-          11 * CHAR_SPRITE_W,
-          meta.row * CHAR_SPRITE_H,
-          CHAR_SPRITE_W,
-          CHAR_SPRITE_H,
-          startX + i * 30,
-          54 - (i % 2 === 0 ? bounce : 0),
-          CHAR_SPRITE_W,
-          CHAR_SPRITE_H
-        );
+        drawMenuChar(ctx, this.imgs, 11, cid, startX + i * 30, 54 - (i % 2 === 0 ? bounce : 0), 30, cellH);
       });
     }
 

@@ -1,0 +1,1085 @@
+{
+ "cella": [
+  48,
+  50
+ ],
+ "pose": 30,
+ "eroi": {
+  "daniele": {
+   "riga": 0,
+   "frame": [
+    {
+     "numero": 1,
+     "etichetta": "idle_a",
+     "file": "daniele_dx_01_idle_a.png",
+     "l": 16,
+     "a": 50
+    },
+    {
+     "numero": 2,
+     "etichetta": "idle_b",
+     "file": "daniele_dx_02_idle_b.png",
+     "l": 16,
+     "a": 50
+    },
+    {
+     "numero": 3,
+     "etichetta": "idle_c",
+     "file": "daniele_dx_03_idle_c.png",
+     "l": 16,
+     "a": 50
+    },
+    {
+     "numero": 4,
+     "etichetta": "idle_d",
+     "file": "daniele_dx_04_idle_d.png",
+     "l": 16,
+     "a": 50
+    },
+    {
+     "numero": 5,
+     "etichetta": "walk_01",
+     "file": "daniele_dx_05_walk_01.png",
+     "l": 23,
+     "a": 50
+    },
+    {
+     "numero": 6,
+     "etichetta": "walk_02",
+     "file": "daniele_dx_06_walk_02.png",
+     "l": 20,
+     "a": 50
+    },
+    {
+     "numero": 7,
+     "etichetta": "walk_03",
+     "file": "daniele_dx_07_walk_03.png",
+     "l": 15,
+     "a": 50
+    },
+    {
+     "numero": 8,
+     "etichetta": "walk_04",
+     "file": "daniele_dx_08_walk_04.png",
+     "l": 24,
+     "a": 50
+    },
+    {
+     "numero": 9,
+     "etichetta": "walk_05",
+     "file": "daniele_dx_09_walk_05.png",
+     "l": 24,
+     "a": 50
+    },
+    {
+     "numero": 10,
+     "etichetta": "walk_06",
+     "file": "daniele_dx_10_walk_06.png",
+     "l": 24,
+     "a": 50
+    },
+    {
+     "numero": 11,
+     "etichetta": "walk_07",
+     "file": "daniele_dx_11_walk_07.png",
+     "l": 17,
+     "a": 50
+    },
+    {
+     "numero": 12,
+     "etichetta": "walk_08",
+     "file": "daniele_dx_12_walk_08.png",
+     "l": 25,
+     "a": 50
+    },
+    {
+     "numero": 13,
+     "etichetta": "run_01",
+     "file": "daniele_dx_13_run_01.png",
+     "l": 26,
+     "a": 50
+    },
+    {
+     "numero": 14,
+     "etichetta": "run_02",
+     "file": "daniele_dx_14_run_02.png",
+     "l": 26,
+     "a": 50
+    },
+    {
+     "numero": 15,
+     "etichetta": "run_03",
+     "file": "daniele_dx_15_run_03.png",
+     "l": 25,
+     "a": 50
+    },
+    {
+     "numero": 16,
+     "etichetta": "run_04",
+     "file": "daniele_dx_16_run_04.png",
+     "l": 26,
+     "a": 50
+    },
+    {
+     "numero": 17,
+     "etichetta": "run_05",
+     "file": "daniele_dx_17_run_05.png",
+     "l": 25,
+     "a": 50
+    },
+    {
+     "numero": 18,
+     "etichetta": "run_06",
+     "file": "daniele_dx_18_run_06.png",
+     "l": 22,
+     "a": 50
+    },
+    {
+     "numero": 19,
+     "etichetta": "jump_01",
+     "file": "daniele_dx_19_jump_01.png",
+     "l": 26,
+     "a": 50
+    },
+    {
+     "numero": 20,
+     "etichetta": "jump_02",
+     "file": "daniele_dx_20_jump_02.png",
+     "l": 25,
+     "a": 50
+    },
+    {
+     "numero": 21,
+     "etichetta": "jump_03",
+     "file": "daniele_dx_21_jump_03.png",
+     "l": 25,
+     "a": 50
+    },
+    {
+     "numero": 22,
+     "etichetta": "fall",
+     "file": "daniele_dx_22_fall.png",
+     "l": 25,
+     "a": 50
+    },
+    {
+     "numero": 23,
+     "etichetta": "action_01",
+     "file": "daniele_dx_23_action_01.png",
+     "l": 19,
+     "a": 50
+    },
+    {
+     "numero": 24,
+     "etichetta": "action_02",
+     "file": "daniele_dx_24_action_02.png",
+     "l": 22,
+     "a": 50
+    },
+    {
+     "numero": 25,
+     "etichetta": "victory_01",
+     "file": "daniele_dx_25_victory_01.png",
+     "l": 19,
+     "a": 50
+    },
+    {
+     "numero": 26,
+     "etichetta": "victory_02",
+     "file": "daniele_dx_26_victory_02.png",
+     "l": 25,
+     "a": 50
+    },
+    {
+     "numero": 27,
+     "etichetta": "hurt_01",
+     "file": "daniele_dx_27_hurt_01.png",
+     "l": 25,
+     "a": 50
+    },
+    {
+     "numero": 28,
+     "etichetta": "hurt_02",
+     "file": "daniele_dx_28_hurt_02.png",
+     "l": 22,
+     "a": 50
+    },
+    {
+     "numero": 29,
+     "etichetta": "crouch",
+     "file": "daniele_dx_29_crouch.png",
+     "l": 24,
+     "a": 50
+    },
+    {
+     "numero": 30,
+     "etichetta": "ready",
+     "file": "daniele_dx_30_ready.png",
+     "l": 20,
+     "a": 50
+    }
+   ]
+  },
+  "ruggero": {
+   "riga": 1,
+   "frame": [
+    {
+     "numero": 1,
+     "etichetta": "idle_a",
+     "file": "ruggero_dx_01_idle_a.png",
+     "l": 15,
+     "a": 50
+    },
+    {
+     "numero": 2,
+     "etichetta": "idle_b",
+     "file": "ruggero_dx_02_idle_b.png",
+     "l": 15,
+     "a": 50
+    },
+    {
+     "numero": 3,
+     "etichetta": "idle_c",
+     "file": "ruggero_dx_03_idle_c.png",
+     "l": 15,
+     "a": 50
+    },
+    {
+     "numero": 4,
+     "etichetta": "idle_d",
+     "file": "ruggero_dx_04_idle_d.png",
+     "l": 15,
+     "a": 50
+    },
+    {
+     "numero": 5,
+     "etichetta": "walk_01",
+     "file": "ruggero_dx_05_walk_01.png",
+     "l": 26,
+     "a": 50
+    },
+    {
+     "numero": 6,
+     "etichetta": "walk_02",
+     "file": "ruggero_dx_06_walk_02.png",
+     "l": 21,
+     "a": 50
+    },
+    {
+     "numero": 7,
+     "etichetta": "walk_03",
+     "file": "ruggero_dx_07_walk_03.png",
+     "l": 17,
+     "a": 50
+    },
+    {
+     "numero": 8,
+     "etichetta": "walk_04",
+     "file": "ruggero_dx_08_walk_04.png",
+     "l": 22,
+     "a": 50
+    },
+    {
+     "numero": 9,
+     "etichetta": "walk_05",
+     "file": "ruggero_dx_09_walk_05.png",
+     "l": 23,
+     "a": 50
+    },
+    {
+     "numero": 10,
+     "etichetta": "walk_06",
+     "file": "ruggero_dx_10_walk_06.png",
+     "l": 21,
+     "a": 50
+    },
+    {
+     "numero": 11,
+     "etichetta": "walk_07",
+     "file": "ruggero_dx_11_walk_07.png",
+     "l": 18,
+     "a": 50
+    },
+    {
+     "numero": 12,
+     "etichetta": "walk_08",
+     "file": "ruggero_dx_12_walk_08.png",
+     "l": 26,
+     "a": 50
+    },
+    {
+     "numero": 13,
+     "etichetta": "run_01",
+     "file": "ruggero_dx_13_run_01.png",
+     "l": 27,
+     "a": 50
+    },
+    {
+     "numero": 14,
+     "etichetta": "run_02",
+     "file": "ruggero_dx_14_run_02.png",
+     "l": 26,
+     "a": 50
+    },
+    {
+     "numero": 15,
+     "etichetta": "run_03",
+     "file": "ruggero_dx_15_run_03.png",
+     "l": 23,
+     "a": 50
+    },
+    {
+     "numero": 16,
+     "etichetta": "run_04",
+     "file": "ruggero_dx_16_run_04.png",
+     "l": 27,
+     "a": 50
+    },
+    {
+     "numero": 17,
+     "etichetta": "run_05",
+     "file": "ruggero_dx_17_run_05.png",
+     "l": 26,
+     "a": 50
+    },
+    {
+     "numero": 18,
+     "etichetta": "run_06",
+     "file": "ruggero_dx_18_run_06.png",
+     "l": 23,
+     "a": 50
+    },
+    {
+     "numero": 19,
+     "etichetta": "jump_01",
+     "file": "ruggero_dx_19_jump_01.png",
+     "l": 27,
+     "a": 50
+    },
+    {
+     "numero": 20,
+     "etichetta": "jump_02",
+     "file": "ruggero_dx_20_jump_02.png",
+     "l": 24,
+     "a": 50
+    },
+    {
+     "numero": 21,
+     "etichetta": "jump_03",
+     "file": "ruggero_dx_21_jump_03.png",
+     "l": 22,
+     "a": 50
+    },
+    {
+     "numero": 22,
+     "etichetta": "fall",
+     "file": "ruggero_dx_22_fall.png",
+     "l": 23,
+     "a": 50
+    },
+    {
+     "numero": 23,
+     "etichetta": "action_01",
+     "file": "ruggero_dx_23_action_01.png",
+     "l": 28,
+     "a": 50
+    },
+    {
+     "numero": 24,
+     "etichetta": "action_02",
+     "file": "ruggero_dx_24_action_02.png",
+     "l": 36,
+     "a": 50
+    },
+    {
+     "numero": 25,
+     "etichetta": "victory_01",
+     "file": "ruggero_dx_25_victory_01.png",
+     "l": 21,
+     "a": 50
+    },
+    {
+     "numero": 26,
+     "etichetta": "victory_02",
+     "file": "ruggero_dx_26_victory_02.png",
+     "l": 21,
+     "a": 50
+    },
+    {
+     "numero": 27,
+     "etichetta": "hurt_01",
+     "file": "ruggero_dx_27_hurt_01.png",
+     "l": 26,
+     "a": 50
+    },
+    {
+     "numero": 28,
+     "etichetta": "hurt_02",
+     "file": "ruggero_dx_28_hurt_02.png",
+     "l": 26,
+     "a": 50
+    },
+    {
+     "numero": 29,
+     "etichetta": "crouch",
+     "file": "ruggero_dx_29_crouch.png",
+     "l": 34,
+     "a": 50
+    },
+    {
+     "numero": 30,
+     "etichetta": "ready",
+     "file": "ruggero_dx_30_ready.png",
+     "l": 23,
+     "a": 50
+    }
+   ]
+  },
+  "carlo": {
+   "riga": 2,
+   "frame": [
+    {
+     "numero": 1,
+     "etichetta": "idle_a",
+     "file": "carlo_dx_01_idle_a.png",
+     "l": 16,
+     "a": 50
+    },
+    {
+     "numero": 2,
+     "etichetta": "idle_b",
+     "file": "carlo_dx_02_idle_b.png",
+     "l": 16,
+     "a": 50
+    },
+    {
+     "numero": 3,
+     "etichetta": "idle_c",
+     "file": "carlo_dx_03_idle_c.png",
+     "l": 16,
+     "a": 50
+    },
+    {
+     "numero": 4,
+     "etichetta": "idle_d",
+     "file": "carlo_dx_04_idle_d.png",
+     "l": 16,
+     "a": 50
+    },
+    {
+     "numero": 5,
+     "etichetta": "walk_01",
+     "file": "carlo_dx_05_walk_01.png",
+     "l": 30,
+     "a": 50
+    },
+    {
+     "numero": 6,
+     "etichetta": "walk_02",
+     "file": "carlo_dx_06_walk_02.png",
+     "l": 19,
+     "a": 50
+    },
+    {
+     "numero": 7,
+     "etichetta": "walk_03",
+     "file": "carlo_dx_07_walk_03.png",
+     "l": 16,
+     "a": 50
+    },
+    {
+     "numero": 8,
+     "etichetta": "walk_04",
+     "file": "carlo_dx_08_walk_04.png",
+     "l": 33,
+     "a": 50
+    },
+    {
+     "numero": 9,
+     "etichetta": "walk_05",
+     "file": "carlo_dx_09_walk_05.png",
+     "l": 29,
+     "a": 50
+    },
+    {
+     "numero": 10,
+     "etichetta": "walk_06",
+     "file": "carlo_dx_10_walk_06.png",
+     "l": 21,
+     "a": 50
+    },
+    {
+     "numero": 11,
+     "etichetta": "walk_07",
+     "file": "carlo_dx_11_walk_07.png",
+     "l": 19,
+     "a": 50
+    },
+    {
+     "numero": 12,
+     "etichetta": "walk_08",
+     "file": "carlo_dx_12_walk_08.png",
+     "l": 30,
+     "a": 50
+    },
+    {
+     "numero": 13,
+     "etichetta": "run_01",
+     "file": "carlo_dx_13_run_01.png",
+     "l": 45,
+     "a": 50
+    },
+    {
+     "numero": 14,
+     "etichetta": "run_02",
+     "file": "carlo_dx_14_run_02.png",
+     "l": 25,
+     "a": 50
+    },
+    {
+     "numero": 15,
+     "etichetta": "run_03",
+     "file": "carlo_dx_15_run_03.png",
+     "l": 34,
+     "a": 50
+    },
+    {
+     "numero": 16,
+     "etichetta": "run_04",
+     "file": "carlo_dx_16_run_04.png",
+     "l": 38,
+     "a": 50
+    },
+    {
+     "numero": 17,
+     "etichetta": "run_05",
+     "file": "carlo_dx_17_run_05.png",
+     "l": 28,
+     "a": 50
+    },
+    {
+     "numero": 18,
+     "etichetta": "run_06",
+     "file": "carlo_dx_18_run_06.png",
+     "l": 33,
+     "a": 50
+    },
+    {
+     "numero": 19,
+     "etichetta": "jump_01",
+     "file": "carlo_dx_19_jump_01.png",
+     "l": 24,
+     "a": 50
+    },
+    {
+     "numero": 20,
+     "etichetta": "jump_02",
+     "file": "carlo_dx_20_jump_02.png",
+     "l": 26,
+     "a": 50
+    },
+    {
+     "numero": 21,
+     "etichetta": "jump_03",
+     "file": "carlo_dx_21_jump_03.png",
+     "l": 23,
+     "a": 50
+    },
+    {
+     "numero": 22,
+     "etichetta": "fall",
+     "file": "carlo_dx_22_fall.png",
+     "l": 19,
+     "a": 50
+    },
+    {
+     "numero": 23,
+     "etichetta": "action_01",
+     "file": "carlo_dx_23_action_01.png",
+     "l": 21,
+     "a": 50
+    },
+    {
+     "numero": 24,
+     "etichetta": "action_02",
+     "file": "carlo_dx_24_action_02.png",
+     "l": 22,
+     "a": 50
+    },
+    {
+     "numero": 25,
+     "etichetta": "victory_01",
+     "file": "carlo_dx_25_victory_01.png",
+     "l": 24,
+     "a": 50
+    },
+    {
+     "numero": 26,
+     "etichetta": "victory_02",
+     "file": "carlo_dx_26_victory_02.png",
+     "l": 24,
+     "a": 50
+    },
+    {
+     "numero": 27,
+     "etichetta": "hurt_01",
+     "file": "carlo_dx_27_hurt_01.png",
+     "l": 24,
+     "a": 50
+    },
+    {
+     "numero": 28,
+     "etichetta": "hurt_02",
+     "file": "carlo_dx_28_hurt_02.png",
+     "l": 24,
+     "a": 50
+    },
+    {
+     "numero": 29,
+     "etichetta": "crouch",
+     "file": "carlo_dx_29_crouch.png",
+     "l": 28,
+     "a": 50
+    },
+    {
+     "numero": 30,
+     "etichetta": "ready",
+     "file": "carlo_dx_30_ready.png",
+     "l": 24,
+     "a": 50
+    }
+   ]
+  },
+  "francesco": {
+   "riga": 3,
+   "frame": [
+    {
+     "numero": 1,
+     "etichetta": "idle_a",
+     "file": "francesco_dx_01_idle_a.png",
+     "l": 17,
+     "a": 50
+    },
+    {
+     "numero": 2,
+     "etichetta": "idle_b",
+     "file": "francesco_dx_02_idle_b.png",
+     "l": 17,
+     "a": 50
+    },
+    {
+     "numero": 3,
+     "etichetta": "idle_c",
+     "file": "francesco_dx_03_idle_c.png",
+     "l": 17,
+     "a": 50
+    },
+    {
+     "numero": 4,
+     "etichetta": "idle_d",
+     "file": "francesco_dx_04_idle_d.png",
+     "l": 17,
+     "a": 50
+    },
+    {
+     "numero": 5,
+     "etichetta": "walk_01",
+     "file": "francesco_dx_05_walk_01.png",
+     "l": 28,
+     "a": 50
+    },
+    {
+     "numero": 6,
+     "etichetta": "walk_02",
+     "file": "francesco_dx_06_walk_02.png",
+     "l": 20,
+     "a": 50
+    },
+    {
+     "numero": 7,
+     "etichetta": "walk_03",
+     "file": "francesco_dx_07_walk_03.png",
+     "l": 19,
+     "a": 50
+    },
+    {
+     "numero": 8,
+     "etichetta": "walk_04",
+     "file": "francesco_dx_08_walk_04.png",
+     "l": 28,
+     "a": 50
+    },
+    {
+     "numero": 9,
+     "etichetta": "walk_05",
+     "file": "francesco_dx_09_walk_05.png",
+     "l": 27,
+     "a": 50
+    },
+    {
+     "numero": 10,
+     "etichetta": "walk_06",
+     "file": "francesco_dx_10_walk_06.png",
+     "l": 20,
+     "a": 50
+    },
+    {
+     "numero": 11,
+     "etichetta": "walk_07",
+     "file": "francesco_dx_11_walk_07.png",
+     "l": 17,
+     "a": 50
+    },
+    {
+     "numero": 12,
+     "etichetta": "walk_08",
+     "file": "francesco_dx_12_walk_08.png",
+     "l": 29,
+     "a": 50
+    },
+    {
+     "numero": 13,
+     "etichetta": "run_01",
+     "file": "francesco_dx_13_run_01.png",
+     "l": 33,
+     "a": 50
+    },
+    {
+     "numero": 14,
+     "etichetta": "run_02",
+     "file": "francesco_dx_14_run_02.png",
+     "l": 22,
+     "a": 50
+    },
+    {
+     "numero": 15,
+     "etichetta": "run_03",
+     "file": "francesco_dx_15_run_03.png",
+     "l": 43,
+     "a": 50
+    },
+    {
+     "numero": 16,
+     "etichetta": "run_04",
+     "file": "francesco_dx_16_run_04.png",
+     "l": 37,
+     "a": 50
+    },
+    {
+     "numero": 17,
+     "etichetta": "run_05",
+     "file": "francesco_dx_17_run_05.png",
+     "l": 25,
+     "a": 50
+    },
+    {
+     "numero": 18,
+     "etichetta": "run_06",
+     "file": "francesco_dx_18_run_06.png",
+     "l": 36,
+     "a": 50
+    },
+    {
+     "numero": 19,
+     "etichetta": "jump_01",
+     "file": "francesco_dx_19_jump_01.png",
+     "l": 27,
+     "a": 50
+    },
+    {
+     "numero": 20,
+     "etichetta": "jump_02",
+     "file": "francesco_dx_20_jump_02.png",
+     "l": 25,
+     "a": 50
+    },
+    {
+     "numero": 21,
+     "etichetta": "jump_03",
+     "file": "francesco_dx_21_jump_03.png",
+     "l": 28,
+     "a": 50
+    },
+    {
+     "numero": 22,
+     "etichetta": "fall",
+     "file": "francesco_dx_22_fall.png",
+     "l": 28,
+     "a": 50
+    },
+    {
+     "numero": 23,
+     "etichetta": "action_01",
+     "file": "francesco_dx_23_action_01.png",
+     "l": 24,
+     "a": 50
+    },
+    {
+     "numero": 24,
+     "etichetta": "action_02",
+     "file": "francesco_dx_24_action_02.png",
+     "l": 29,
+     "a": 50
+    },
+    {
+     "numero": 25,
+     "etichetta": "victory_01",
+     "file": "francesco_dx_25_victory_01.png",
+     "l": 24,
+     "a": 50
+    },
+    {
+     "numero": 26,
+     "etichetta": "victory_02",
+     "file": "francesco_dx_26_victory_02.png",
+     "l": 23,
+     "a": 50
+    },
+    {
+     "numero": 27,
+     "etichetta": "hurt_01",
+     "file": "francesco_dx_27_hurt_01.png",
+     "l": 30,
+     "a": 50
+    },
+    {
+     "numero": 28,
+     "etichetta": "hurt_02",
+     "file": "francesco_dx_28_hurt_02.png",
+     "l": 26,
+     "a": 50
+    },
+    {
+     "numero": 29,
+     "etichetta": "crouch",
+     "file": "francesco_dx_29_crouch.png",
+     "l": 32,
+     "a": 50
+    },
+    {
+     "numero": 30,
+     "etichetta": "ready",
+     "file": "francesco_dx_30_ready.png",
+     "l": 23,
+     "a": 50
+    }
+   ]
+  },
+  "ranaldo": {
+   "riga": 4,
+   "frame": [
+    {
+     "numero": 1,
+     "etichetta": "idle_a",
+     "file": "ranaldo_dx_01_idle_a.png",
+     "l": 27,
+     "a": 50
+    },
+    {
+     "numero": 2,
+     "etichetta": "idle_b",
+     "file": "ranaldo_dx_02_idle_b.png",
+     "l": 25,
+     "a": 50
+    },
+    {
+     "numero": 3,
+     "etichetta": "idle_c",
+     "file": "ranaldo_dx_03_idle_c.png",
+     "l": 16,
+     "a": 50
+    },
+    {
+     "numero": 4,
+     "etichetta": "idle_d",
+     "file": "ranaldo_dx_04_idle_d.png",
+     "l": 16,
+     "a": 50
+    },
+    {
+     "numero": 5,
+     "etichetta": "walk_01",
+     "file": "ranaldo_dx_05_walk_01.png",
+     "l": 26,
+     "a": 50
+    },
+    {
+     "numero": 6,
+     "etichetta": "walk_02",
+     "file": "ranaldo_dx_06_walk_02.png",
+     "l": 24,
+     "a": 50
+    },
+    {
+     "numero": 7,
+     "etichetta": "walk_03",
+     "file": "ranaldo_dx_07_walk_03.png",
+     "l": 17,
+     "a": 50
+    },
+    {
+     "numero": 8,
+     "etichetta": "walk_04",
+     "file": "ranaldo_dx_08_walk_04.png",
+     "l": 29,
+     "a": 50
+    },
+    {
+     "numero": 9,
+     "etichetta": "walk_05",
+     "file": "ranaldo_dx_09_walk_05.png",
+     "l": 34,
+     "a": 50
+    },
+    {
+     "numero": 10,
+     "etichetta": "walk_06",
+     "file": "ranaldo_dx_10_walk_06.png",
+     "l": 22,
+     "a": 50
+    },
+    {
+     "numero": 11,
+     "etichetta": "walk_07",
+     "file": "ranaldo_dx_11_walk_07.png",
+     "l": 17,
+     "a": 50
+    },
+    {
+     "numero": 12,
+     "etichetta": "walk_08",
+     "file": "ranaldo_dx_12_walk_08.png",
+     "l": 31,
+     "a": 50
+    },
+    {
+     "numero": 13,
+     "etichetta": "run_01",
+     "file": "ranaldo_dx_13_run_01.png",
+     "l": 32,
+     "a": 50
+    },
+    {
+     "numero": 14,
+     "etichetta": "run_02",
+     "file": "ranaldo_dx_14_run_02.png",
+     "l": 28,
+     "a": 50
+    },
+    {
+     "numero": 15,
+     "etichetta": "run_03",
+     "file": "ranaldo_dx_15_run_03.png",
+     "l": 29,
+     "a": 50
+    },
+    {
+     "numero": 16,
+     "etichetta": "run_04",
+     "file": "ranaldo_dx_16_run_04.png",
+     "l": 33,
+     "a": 50
+    },
+    {
+     "numero": 17,
+     "etichetta": "run_05",
+     "file": "ranaldo_dx_17_run_05.png",
+     "l": 26,
+     "a": 50
+    },
+    {
+     "numero": 18,
+     "etichetta": "run_06",
+     "file": "ranaldo_dx_18_run_06.png",
+     "l": 30,
+     "a": 50
+    },
+    {
+     "numero": 19,
+     "etichetta": "jump_01",
+     "file": "ranaldo_dx_19_jump_01.png",
+     "l": 27,
+     "a": 50
+    },
+    {
+     "numero": 20,
+     "etichetta": "jump_02",
+     "file": "ranaldo_dx_20_jump_02.png",
+     "l": 20,
+     "a": 50
+    },
+    {
+     "numero": 21,
+     "etichetta": "jump_03",
+     "file": "ranaldo_dx_21_jump_03.png",
+     "l": 28,
+     "a": 50
+    },
+    {
+     "numero": 22,
+     "etichetta": "fall",
+     "file": "ranaldo_dx_22_fall.png",
+     "l": 25,
+     "a": 50
+    },
+    {
+     "numero": 23,
+     "etichetta": "action_01",
+     "file": "ranaldo_dx_23_action_01.png",
+     "l": 21,
+     "a": 50
+    },
+    {
+     "numero": 24,
+     "etichetta": "action_02",
+     "file": "ranaldo_dx_24_action_02.png",
+     "l": 28,
+     "a": 50
+    },
+    {
+     "numero": 25,
+     "etichetta": "victory_01",
+     "file": "ranaldo_dx_25_victory_01.png",
+     "l": 25,
+     "a": 50
+    },
+    {
+     "numero": 26,
+     "etichetta": "victory_02",
+     "file": "ranaldo_dx_26_victory_02.png",
+     "l": 22,
+     "a": 50
+    },
+    {
+     "numero": 27,
+     "etichetta": "hurt_01",
+     "file": "ranaldo_dx_27_hurt_01.png",
+     "l": 26,
+     "a": 50
+    },
+    {
+     "numero": 28,
+     "etichetta": "hurt_02",
+     "file": "ranaldo_dx_28_hurt_02.png",
+     "l": 25,
+     "a": 50
+    },
+    {
+     "numero": 29,
+     "etichetta": "crouch",
+     "file": "ranaldo_dx_29_crouch.png",
+     "l": 28,
+     "a": 50
+    },
+    {
+     "numero": 30,
+     "etichetta": "ready",
+     "file": "ranaldo_dx_30_ready.png",
+     "l": 23,
+     "a": 50
+    }
+   ]
+  }
+ },
+ "ancoraggio": "piede"
+}

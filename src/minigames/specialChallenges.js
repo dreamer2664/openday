@@ -7,9 +7,49 @@
 //   6. EIPASS (firewall): Filtro pacchetti basato su protocollo/provenienza reale (non sul solo colore)
 //   7. EIPASS (filesorter): Valutazione allegati basata su Mittente + Contesto + Estensione reale (mai solo sull'estensione!)
 
-import { SCREEN_W, SCREEN_H } from "../config/constants.js";
+import { SCREEN_W, SCREEN_H, CHARACTERS, CHAR_SPRITE_W, CHAR_SPRITE_H, CHAR_SPRITE_W46, CHAR_SPRITE_H46, CHAR_ROW_46, CHAR_POSE_46 } from "../config/constants.js";
 import { PIANO_CHROMATIC_KEYS, PIANO_SCALE } from "../audio/chiptuneEngine.js";
 import { drawPixelText, drawPixelTextCentered, drawPixelPanel, fitPixelText, wrapPixelText } from "../render/pixelFont.js";
+
+/**
+ * Disegna un personaggio in un minigioco. Se il foglio nuovo a 46 px è caricato
+ * (characters46), usa la cella 48x50 con il piede sulla stessa baseline
+ * dell'old 32x36; altrimenti resta esattamente come prima (fallback).
+ */
+function drawMiniChar(ctx, sprites, pose, charId, legacyX, legacyY) {
+  if (!sprites || !sprites.characters) return;
+  const feetY = legacyY + CHAR_SPRITE_H;
+  const sheet46 = sprites.characters46;
+  if (sheet46) {
+    const w = CHAR_SPRITE_W46;
+    const h = CHAR_SPRITE_H46;
+    const cx = legacyX + CHAR_SPRITE_W / 2;
+    const p46 = CHAR_POSE_46[pose] ?? pose;
+    ctx.drawImage(
+      sheet46,
+      p46 * w,
+      CHAR_ROW_46[charId] * h,
+      w,
+      h,
+      Math.round(cx) - w / 2,
+      Math.round(feetY) - h + 2,
+      w,
+      h
+    );
+  } else {
+    ctx.drawImage(
+      sprites.characters,
+      pose * CHAR_SPRITE_W,
+      (CHARACTERS[charId]?.row ?? 0) * CHAR_SPRITE_H,
+      CHAR_SPRITE_W,
+      CHAR_SPRITE_H,
+      legacyX,
+      legacyY,
+      CHAR_SPRITE_W,
+      CHAR_SPRITE_H
+    );
+  }
+}
 
 /** Spezza una domanda in righe che stanno davvero nel pannello (usato dalle sfide culturali). */
 function wrapCulture(text, maxWidthPx) {
@@ -1277,10 +1317,7 @@ export class SpecialChallengeManager {
       drawPixelTextCentered(ctx, "TIRA [INVIO]", 403, 50, "#ffffff", 1);
     }
 
-    if (this.sprites && this.sprites.characters) {
-      const pose = m.ball ? 10 : 0;
-      ctx.drawImage(this.sprites.characters, pose * 32, 1 * 36, 32, 36, 68, 175, 32, 36);
-    }
+    drawMiniChar(ctx, this.sprites, m.ball ? 10 : 0, "carlo", 68, 175);
 
     // Anteprima parziale (solo prima metà dell'arco: aiuta a leggere l'angolo senza banalizzare il tiro!)
     if (!m.ball) {
@@ -1389,10 +1426,7 @@ export class SpecialChallengeManager {
       drawPixelTextCentered(ctx, `${lane + 1}`, lx + LANE_W / 2, HIT_Y + 24, lit ? "#0f172a" : "#475569", 1);
     }
     // Francesco in primo piano che accompagna
-    if (this.sprites && this.sprites.characters) {
-      const pose = m.pressed[0] + m.pressed[1] + m.pressed[2] + m.pressed[3] > 0 ? 10 : 0;
-      ctx.drawImage(this.sprites.characters, pose * 32, 2 * 36, 32, 36, 418, 148, 32, 36);
-    }
+    drawMiniChar(ctx, this.sprites, m.pressed[0] + m.pressed[1] + m.pressed[2] + m.pressed[3] > 0 ? 10 : 0, "francesco", 418, 148);
   }
 
 
@@ -1488,22 +1522,12 @@ export class SpecialChallengeManager {
     ctx.fillStyle = "rgba(9, 13, 26, 0.45)";
     ctx.fillRect(runnerScreenX - 4, 206, 22, 4);
 
-    if (this.sprites && this.sprites.characters) {
+    {
       let pose = 0;
       if (m.phase === "finished") pose = 11;
       else if (m.jumpY > 4) pose = m.jumpVy >= 0 ? 8 : 9;
       else if (m.phase === "running") pose = 4 + (Math.floor(m.strideTick) % 4);
-      ctx.drawImage(
-        this.sprites.characters,
-        pose * 32,
-        3 * 36,
-        32,
-        36,
-        runnerScreenX - 8,
-        Math.round(173 - m.jumpY),
-        32,
-        36
-      );
+      drawMiniChar(ctx, this.sprites, pose, "ruggero", runnerScreenX - 8, Math.round(173 - m.jumpY));
     }
   }
 
@@ -1571,10 +1595,7 @@ export class SpecialChallengeManager {
     drawPixelPanel(ctx, 362, 154, 84, 26, "#15803d", "#ffd147", "#0f172a");
     drawPixelTextCentered(ctx, "VERIFICA", 404, 163, "#ffffff", 1);
 
-    if (this.sprites && this.sprites.characters) {
-      const pose = solved ? 11 : 0;
-      ctx.drawImage(this.sprites.characters, pose * 32, 0 * 36, 32, 36, 388, 182, 32, 36);
-    }
+    drawMiniChar(ctx, this.sprites, solved ? 11 : 0, "ranaldo", 388, 182);
   }
 
   renderDance(ctx, m) {
@@ -1644,10 +1665,10 @@ export class SpecialChallengeManager {
     drawPixelText(ctx, fitPixelText(routine.hint, 246, 1, 1)[0], 42, 200, "#c084fc", 1);
 
     // Daniele in posa di salsa (pose 10 = azione, 11 = vittoria)
-    if (this.sprites && this.sprites.characters) {
+    {
       const pose = m.doneTimer > 0 ? 11 : m.phase === "dancing" ? 10 : 4;
       const bob = m.phase === "dancing" ? (Math.floor(Date.now() / 120) % 2) * 2 : 0;
-      ctx.drawImage(this.sprites.characters, pose * 32, 4 * 36, 32, 36, 404, 112 - bob, 32, 36);
+      drawMiniChar(ctx, this.sprites, pose, "daniele", 404, 112 - bob);
     }
     drawPixelTextCentered(ctx, "SALSA", 420, 154, "#f472b6", 1);
   }
@@ -1790,10 +1811,8 @@ export class SpecialChallengeManager {
       drawPixelText(ctx, `[${i + 1}] ${opt}`, ox + 10, oy + 11, sel ? "#ffffff" : "#cbd5e1", 1);
     });
 
-    if (this.sprites && this.sprites.characters) {
-      // Prof. Ranaldo (riga 0) in posa determinata: controlla i calcoli
-      ctx.drawImage(this.sprites.characters, 10 * 32, 0, 32, 36, 414, 96, 32, 36);
-    }
+    // Prof. Ranaldo (riga 0) in posa determinata: controlla i calcoli
+    drawMiniChar(ctx, this.sprites, 10, "ranaldo", 414, 96);
     drawPixelText(ctx, "RANALDO", 408, 134, "#e5a92b", 1);
   }
 

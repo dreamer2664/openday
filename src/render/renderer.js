@@ -3,7 +3,7 @@
 // Aula Magna teatrale completa (sipario in velluto, pianoforte a coda scolpito al pixel, busti marmorei, bandiere),
 // pozzi con profondità architettonica e font bitmap pixelFont.js nitido al 100%.
 
-import { SCREEN_W, SCREEN_H, TILE, CHARACTERS, CHAR_SPRITE_W, CHAR_SPRITE_H } from "../config/constants.js";
+import { SCREEN_W, SCREEN_H, TILE, CHARACTERS, CHAR_SPRITE_W, CHAR_SPRITE_H, CHAR_SPRITE_W46, CHAR_SPRITE_H46, CHAR_ROW_46, CHAR_POSE_46 } from "../config/constants.js";
 import { drawPixelText, measurePixelText, drawPixelPanel, fitPixelText } from "./pixelFont.js";
 
 export class PixelRenderer {
@@ -1362,28 +1362,50 @@ export class PixelRenderer {
   }
 
   drawDialogueNPCs(ctx, world) {
+    const sheet46 = this.imgs.characters46;
     if (!this.imgs.characters) return;
     for (const dg of world.dialogues) {
       if (!dg.npcChar || dg.triggered) continue;
       const meta = CHARACTERS[dg.npcChar];
       if (!meta) continue;
       const pose = Math.floor(this.tick / 14) % 4;
-      const dx = Math.round(dg.x) - 8;
-      const dy = Math.round(dg.y) - 18;
-      ctx.drawImage(
-        this.imgs.characters,
-        pose * CHAR_SPRITE_W,
-        meta.row * CHAR_SPRITE_H,
-        CHAR_SPRITE_W,
-        CHAR_SPRITE_H,
-        dx,
-        dy,
-        CHAR_SPRITE_W,
-        CHAR_SPRITE_H
-      );
-      const bob = Math.round(Math.sin(this.tick * 0.15) * 2);
-      drawPixelPanel(ctx, dx + 10, dy - 13 + bob, 13, 13, "#ffd147", "#090d1a", "#fde047");
-      drawPixelText(ctx, "!", dx + 14, dy - 10 + bob, "#090d1a", 1, null);
+      if (sheet46) {
+        // Fase 46 px: cella 48x50 del foglio nuovo, piedi su dg.y
+        const pose46 = CHAR_POSE_46[pose] ?? pose;
+        const dx = Math.round(dg.x) - CHAR_SPRITE_W46 / 2;
+        const dy = Math.round(dg.y) - CHAR_SPRITE_H46 + 2;
+        ctx.drawImage(
+          sheet46,
+          pose46 * CHAR_SPRITE_W46,
+          CHAR_ROW_46[meta.id] * CHAR_SPRITE_H46,
+          CHAR_SPRITE_W46,
+          CHAR_SPRITE_H46,
+          dx,
+          dy,
+          CHAR_SPRITE_W46,
+          CHAR_SPRITE_H46
+        );
+        const bob = Math.round(Math.sin(this.tick * 0.15) * 2);
+        drawPixelPanel(ctx, dx + CHAR_SPRITE_W46 - 2, dy - 13 + bob, 13, 13, "#ffd147", "#090d1a", "#fde047");
+        drawPixelText(ctx, "!", dx + CHAR_SPRITE_W46 + 2, dy - 10 + bob, "#090d1a", 1, null);
+      } else {
+        const dx = Math.round(dg.x) - 8;
+        const dy = Math.round(dg.y) - 18;
+        ctx.drawImage(
+          this.imgs.characters,
+          pose * CHAR_SPRITE_W,
+          meta.row * CHAR_SPRITE_H,
+          CHAR_SPRITE_W,
+          CHAR_SPRITE_H,
+          dx,
+          dy,
+          CHAR_SPRITE_W,
+          CHAR_SPRITE_H
+        );
+        const bob = Math.round(Math.sin(this.tick * 0.15) * 2);
+        drawPixelPanel(ctx, dx + 10, dy - 13 + bob, 13, 13, "#ffd147", "#090d1a", "#fde047");
+        drawPixelText(ctx, "!", dx + 14, dy - 10 + bob, "#090d1a", 1, null);
+      }
     }
   }
 
@@ -1438,6 +1460,7 @@ export class PixelRenderer {
 
   /** Compagni di squadra visibili: sprite 32x36 con sigla e alone quando sono "prendibili" con [E]. */
   drawCompanions(ctx, world) {
+    const sheet46 = this.imgs.characters46;
     if (!this.imgs.characters || !world.companionActors) return;
     for (const a of world.companionActors) {
       const meta = CHARACTERS[a.charId];
@@ -1447,25 +1470,63 @@ export class PixelRenderer {
       const py = Math.round(a.y) - bob;
       const isNear = world.nearestCompanion && world.nearestCompanion.charId === a.charId;
 
-      // alone luminoso quando [E] è disponibile
-      if (isNear) {
-        ctx.fillStyle = "rgba(255, 209, 71, 0.20)";
-        ctx.fillRect(px - 3, py - 4, 38, 44);
+      if (sheet46) {
+        // Fase 46 px: cella 48x50, piedi su py+36 (livello del vecchio py+34)
+        const spriteW = CHAR_SPRITE_W46;
+        const spriteH = CHAR_SPRITE_H46;
+        const dx = px - spriteW / 2;
+        const dy = py + 36 - spriteH;
+        // alone luminoso quando [E] è disponibile
+        if (isNear) {
+          ctx.fillStyle = "rgba(255, 209, 71, 0.20)";
+          ctx.fillRect(dx - 1, dy - 4, spriteW + 2, spriteH + 4);
+        }
+
+        // ombra a terra
+        ctx.fillStyle = "rgba(9, 13, 26, 0.28)";
+        ctx.fillRect(dx + spriteW / 2 - 8, py + 36, 16, 3);
+
+        const walk = Math.floor((this.tick + a.bob) / 12) % 4;
+        const pose46 = CHAR_POSE_46[4 + walk] ?? (4 + walk);
+        ctx.drawImage(
+          sheet46,
+          pose46 * spriteW,
+          CHAR_ROW_46[meta.id] * spriteH,
+          spriteW,
+          spriteH,
+          dx,
+          dy,
+          spriteW,
+          spriteH
+        );
+
+        // sigla sopra la testa
+        const sig = meta.shortName;
+        const sigW = sig.length * 6 + 6;
+        ctx.fillStyle = "rgba(9, 13, 26, 0.82)";
+        ctx.fillRect(dx + spriteW / 2 - sigW / 2, dy - 12, sigW, 10);
+        drawPixelText(ctx, sig, dx + spriteW / 2 + 3 - sigW / 2, dy - 10, isNear ? "#ffd147" : meta.color, 1);
+      } else {
+        // alone luminoso quando [E] è disponibile
+        if (isNear) {
+          ctx.fillStyle = "rgba(255, 209, 71, 0.20)";
+          ctx.fillRect(px - 3, py - 4, 38, 44);
+        }
+
+        // ombra a terra
+        ctx.fillStyle = "rgba(9, 13, 26, 0.28)";
+        ctx.fillRect(px + 8, py + 34, 16, 3);
+
+        const walk = Math.floor((this.tick + a.bob) / 12) % 4;
+        ctx.drawImage(this.imgs.characters, walk * 32, meta.row * 36, 32, 36, px, py, 32, 36);
+
+        // sigla sopra la testa
+        const sig = meta.shortName;
+        const sigW = sig.length * 6 + 6;
+        ctx.fillStyle = "rgba(9, 13, 26, 0.82)";
+        ctx.fillRect(px + 16 - sigW / 2, py - 12, sigW, 10);
+        drawPixelText(ctx, sig, px + 19 - sigW / 2, py - 10, isNear ? "#ffd147" : meta.color, 1);
       }
-
-      // ombra a terra
-      ctx.fillStyle = "rgba(9, 13, 26, 0.28)";
-      ctx.fillRect(px + 8, py + 34, 16, 3);
-
-      const walk = Math.floor((this.tick + a.bob) / 12) % 4;
-      ctx.drawImage(this.imgs.characters, walk * 32, meta.row * 36, 32, 36, px, py, 32, 36);
-
-      // sigla sopra la testa
-      const sig = meta.shortName;
-      const sigW = sig.length * 6 + 6;
-      ctx.fillStyle = "rgba(9, 13, 26, 0.82)";
-      ctx.fillRect(px + 16 - sigW / 2, py - 12, sigW, 10);
-      drawPixelText(ctx, sig, px + 19 - sigW / 2, py - 10, isNear ? "#ffd147" : meta.color, 1);
     }
   }
 
@@ -1504,21 +1565,45 @@ export class PixelRenderer {
     const footX = Math.round(p.x + p.w / 2);
     const footY = Math.round(p.y + p.h);
 
-    ctx.save();
-    ctx.translate(footX, footY);
-    ctx.scale(p.facing * p.scaleX, p.scaleY);
-    ctx.drawImage(
-      this.imgs.characters,
-      pose * CHAR_SPRITE_W,
-      meta.row * CHAR_SPRITE_H,
-      CHAR_SPRITE_W,
-      CHAR_SPRITE_H,
-      -CHAR_SPRITE_W / 2,
-      -CHAR_SPRITE_H + 2,
-      CHAR_SPRITE_W,
-      CHAR_SPRITE_H
-    );
-    ctx.restore();
+    // Fase 46 px (GRADUALE): se il foglio nuovo a 46 px è caricato, il
+    // giocatore si disegna da characters_sheet_46.png (cella 48x50, frame
+    // centrati in orizzontale e appoggiati in basso); altrimenti si resta
+    // sul foglio vecchio a 32x36 (comportamento identico a prima).
+    const sheet46 = this.imgs.characters46;
+    if (sheet46) {
+      const pose46 = CHAR_POSE_46[pose] ?? pose;
+      ctx.save();
+      ctx.translate(footX, footY);
+      ctx.scale(p.facing * p.scaleX, p.scaleY);
+      ctx.drawImage(
+        sheet46,
+        pose46 * CHAR_SPRITE_W46,
+        CHAR_ROW_46[meta.id] * CHAR_SPRITE_H46,
+        CHAR_SPRITE_W46,
+        CHAR_SPRITE_H46,
+        -CHAR_SPRITE_W46 / 2,
+        -CHAR_SPRITE_H46 + 2,
+        CHAR_SPRITE_W46,
+        CHAR_SPRITE_H46
+      );
+      ctx.restore();
+    } else {
+      ctx.save();
+      ctx.translate(footX, footY);
+      ctx.scale(p.facing * p.scaleX, p.scaleY);
+      ctx.drawImage(
+        this.imgs.characters,
+        pose * CHAR_SPRITE_W,
+        meta.row * CHAR_SPRITE_H,
+        CHAR_SPRITE_W,
+        CHAR_SPRITE_H,
+        -CHAR_SPRITE_W / 2,
+        -CHAR_SPRITE_H + 2,
+        CHAR_SPRITE_W,
+        CHAR_SPRITE_H
+      );
+      ctx.restore();
+    }
 
     if (world.state.data.shield > 0) {
       ctx.strokeStyle = "rgba(56, 189, 248, 0.8)";
