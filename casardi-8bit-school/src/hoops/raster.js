@@ -1,32 +1,17 @@
-import { PPU, ramps, nearestPPU } from './palette.js';
+import { paintedCels, INK } from './wardrobe.js';
 import { BALLERS } from './roster.js';
-import { NESPixelMotionEngine, SW, SH, FOOT, TAU, clamp } from './motion.js';
-// Direct integer scan conversion: no vector antialiasing or smoothed character meshes.
-const cache = new Map();
-function rgba(hex) {
-  if (cache.has(hex)) return cache.get(hex);
-  const n = parseInt(hex.slice(1), 16),
-    val = (0xff000000 | ((n & 255) << 16) | (n & 0xff00) | (n >> 16)) >>> 0;
-  cache.set(hex, val);
-  return val;
-}
-const ink = rgba('#282838');
-const glyph = {
-  0: ['111', '101', '101', '101', '111'],
-  1: ['010', '110', '010', '010', '111'],
-  2: ['111', '001', '111', '100', '111'],
-  3: ['111', '001', '111', '001', '111'],
-  4: ['101', '101', '111', '001', '001'],
-  6: ['111', '100', '111', '101', '111'],
-  7: ['111', '001', '010', '010', '010'],
-};
+import { NESPixelMotionEngine, SW, SH, FOOT, ART_SCALE, TAU, clamp } from './motion.js';
+// Orthographic camera basis, shared with the world-space hand target. Closer
+// feet project DOWN the parquet; turning is continuous, costumes have 8 views.
+const ELEV = Math.atan2(7.65, Math.hypot(18.3, 5.35)),
+  UP = Math.cos(ELEV),
+  DEPTH = Math.sin(ELEV);
 export class BallerRaster {
   constructor(key, nes = true) {
-    this.color = (hex) => rgba(nes ? nearestPPU(hex) : hex);
-    this.cream = nes ? rgba(PPU[0x36]) : rgba('#ffebc5');
     this.key = key;
     this.cfg = BALLERS[key];
     this.engine = new NESPixelMotionEngine();
+    Object.assign(this, paintedCels(key, nes));
     const c = (this.canvas = document.createElement('canvas'));
     c.width = SW;
     c.height = SH;
@@ -34,294 +19,396 @@ export class BallerRaster {
     this.ctx.imageSmoothingEnabled = false;
     this.img = this.ctx.createImageData(SW, SH);
     this.pixels = new Uint32Array(this.img.data.buffer);
-    this.layer = new Uint32Array(SW * SH);
-    const p = ramps[key],
-      group = (art, indices) => (nes ? indices.map((v) => rgba(PPU[v])) : art.map(rgba));
-    this.skin = group(this.cfg.skin, key === 'jolly' ? [12, 0, 16] : [24, 54, 53]);
-    this.kit = group(this.cfg.kit, p.kit);
-    this.hair = group(this.cfg.hair, p.hair);
-    this.trim = nes ? rgba(PPU[p.trim]) : rgba(this.cfg.trim);
+    this.mask = new Uint32Array(SW * SH);
+    this.p = Array.from({ length: 21 }, () => [0, 0, 0]);
+    this.order = new Float32Array(8);
+    this.idx = new Uint8Array(8);
   }
-  px(x, y, c) {
-    x = Math.round(x);
-    y = Math.round(y);
-    if (x >= 0 && x < SW && y >= 0 && y < SH) this.pixels[y * SW + x] = c;
-  }
-  rect(x, y, w, h, c) {
-    x = Math.round(x);
-    y = Math.round(y);
-    const x1 = clamp(x + Math.round(w), 0, SW);
-    x = clamp(x, 0, SW);
-    for (let i = Math.max(0, y); i < Math.min(SH, y + Math.round(h)); i++)
-      this.pixels.fill(c, i * SW + x, i * SW + x1);
-  }
-  oval(x, y, rx, ry, c) {
-    const a = Math.round(y - ry),
-      b = Math.round(y + ry);
-    for (let j = a; j <= b; j++) {
-      const r = rx * Math.sqrt(Math.max(0, 1 - ((j - y) / (ry + 0.2)) ** 2));
-      this.rect(Math.ceil(x - r), j, Math.max(1, Math.round(2 * r)), 1, c);
-    }
-  }
-  poly(pts, c) {
-    const q = pts.map(([x, y]) => [Math.round(x), Math.round(y)]);
-    const lo = Math.max(0, Math.min(...q.map((p) => p[1]))),
-      hi = Math.min(SH - 1, Math.max(...q.map((p) => p[1])));
-    for (let y = lo; y <= hi; y++) {
-      let left = Infinity,
-        right = -Infinity;
-      for (let i = 0; i < q.length; i++) {
-        const [x0, y0] = q[i],
-          [x1, y1] = q[(i + 1) % q.length];
-        if (y0 === y1 || y < Math.min(y0, y1) || y >= Math.max(y0, y1)) continue;
-        const x = x0 + ((y - y0) * (x1 - x0)) / (y1 - y0);
-        left = Math.min(x, left);
-        right = Math.max(x, right);
+  // Inverse affine sample in dest pixel centres. No canvas transforms, edge AA,
+  // asynchronous image loads or visible 3D parts; nearest neighbours only.
+  stamp(c, dim, x, y, ux, uy, vx, vy, ax, ay) {
+    const w = c.w,
+      h = c.h,
+      det = ux * vy - uy * vx;
+    if (Math.abs(det) < 0.008) return;
+    const ox = x - ux * ax - vx * ay,
+      oy = y - uy * ax - vy * ay,
+      wx = ux * w,
+      wy = uy * w,
+      hx = vx * h,
+      hy = vy * h;
+    const l = Math.max(0, Math.floor(ox + Math.min(0, wx) + Math.min(0, hx))),
+      r = Math.min(SW, Math.ceil(ox + Math.max(0, wx) + Math.max(0, hx))),
+      t = Math.max(0, Math.floor(oy + Math.min(0, wy) + Math.min(0, hy))),
+      b = Math.min(SH, Math.ceil(oy + Math.max(0, wy) + Math.max(0, hy)));
+    const du = vy / det,
+      dv = -uy / det,
+      eu = -vx / det,
+      ev = ux / det,
+      xx = l + 0.5 - ox,
+      yy = t + 0.5 - oy,
+      src = dim ? c.dim : c.lit,
+      dst = this.pixels;
+    let u0 = xx * du + yy * eu,
+      v0 = xx * dv + yy * ev;
+    for (let j = t; j < b; j++, u0 += eu, v0 += ev) {
+      let u = u0,
+        v = v0,
+        o = j * SW + l;
+      for (let i = l; i < r; i++, u += du, v += dv, o++) {
+        if (u >= 0 && u < w && v >= 0 && v < h) {
+          const col = src[(v | 0) * w + (u | 0)];
+          if (col) dst[o] = col;
+        }
       }
-      if (right >= left)
-        this.rect(Math.round(left), y, Math.max(1, Math.round(right) - Math.round(left) + 1), 1, c);
+    }
+    this.lo = Math.min(this.lo, t);
+    this.hi = Math.max(this.hi, b);
+  }
+  bone(c, a, b, width, pin, end, dim, flip = false) {
+    let dx = b[0] - a[0],
+      dy = b[1] - a[1],
+      len = Math.hypot(dx, dy);
+    if (len < 0.001) {
+      dy = 1;
+      len = 1;
+    }
+    const ex = dx / len,
+      ey = dy / len,
+      sx = width * (flip ? -1 : 1),
+      sy = Math.max(3, len) / (end - pin);
+    this.stamp(c, dim, a[0], a[1], ey * sx, -ex * sx, ex * sy, ey * sy, c.w * 0.5, pin);
+  }
+  // A few untextured cloth/skin gussets bridge the upper seams. No outlines at
+  // joints: the final one-pixel contour goes around the *assembled* silhouette.
+  patch(arr, col) {
+    let top = SH,
+      bot = 0;
+    for (const p of arr) {
+      top = Math.min(top, p[1]);
+      bot = Math.max(bot, p[1]);
+    }
+    for (let y = Math.max(0, Math.ceil(top - 0.5)); y < Math.min(SH, Math.ceil(bot - 0.5)); y++) {
+      let l = SW,
+        r = -1;
+      const sy = y + 0.5;
+      for (let j = 0; j < arr.length; j++) {
+        const a = arr[j],
+          b = arr[(j + 1) % arr.length];
+        if (a[1] > sy === b[1] > sy) continue;
+        const x = a[0] + ((b[0] - a[0]) * (sy - a[1])) / (b[1] - a[1]);
+        l = Math.min(l, x);
+        r = Math.max(r, x);
+      }
+      if (r >= l) {
+        let a = Math.max(0, Math.ceil(l - 0.5)),
+          b = Math.min(SW, Math.ceil(r - 0.5));
+        if (b > a) this.pixels.fill(this.colors[col], y * SW + a, y * SW + b);
+      }
     }
   }
-  limb(p, q, r1, r2, pal, lit = true) {
-    const dx = q[0] - p[0],
-      dy = q[1] - p[1],
-      d = Math.hypot(dx, dy) || 1,
-      nx = -dy / d,
-      ny = dx / d;
-    const along = (v, r, s) => [v[0] + nx * r * s, v[1] + ny * r * s];
-    this.poly([along(p, r1, -1), along(q, r2, -1), along(q, r2, 1), along(p, r1, 1)], pal[0]);
-    this.oval(q[0], q[1], r2, r2, pal[0]);
-    this.poly(
-      [along(p, r1, -0.64), along(q, r2, -0.72), along(q, r2, 0.65), along(p, r1, 0.75)],
-      pal[1],
+  leg(s, dim) {
+    const p = this.p,
+      set = this.set,
+      hip = p[5 + s],
+      knee = p[7 + s],
+      an = p[9 + s],
+      to = p[11 + s],
+      v = this.view,
+      w = this.build,
+      sign = this.mirror ? -1 : 1;
+    // Heel/cuff meet at the ankle instead of pointing a tube at the toe.
+    this.bone(set.calf, knee, an, 0.89 * w, 2.6, 18.4, dim, s === 1 && v !== 2);
+    const boot = set['shoe' + v],
+      side = v > 0 && v < 4,
+      dir = side ? sign : s === 0 ? -1 : 1,
+      tilt = side ? clamp((to[1] - an[1] - 2) * 0.065, -0.42, 0.43) : 0.03 * (1 - s * 2),
+      co = Math.cos(tilt),
+      si = Math.sin(tilt);
+    this.stamp(
+      boot,
+      dim,
+      an[0],
+      an[1],
+      dir * co * 0.82,
+      si * 0.82,
+      -dir * si * 0.83,
+      co * 0.83,
+      side ? 3.5 : boot.w * 0.5,
+      3.3,
     );
-    if (lit) this.rect((p[0] * 2 + q[0]) / 3 - 1, (p[1] * 2 + q[1]) / 3, 2, 2, pal[2]);
+    this.bone(set.thigh, hip, knee, 0.89 * w, 4.3, 18.6, dim, s === 0 && v !== 2);
   }
-  drawHead(p, angle) {
-    const k = this.key,
-      skin = this.skin,
-      h = this.hair;
-    const cx = Math.round(p[0]),
-      cy = Math.round(p[1] - 1);
-    const co = Math.cos(angle),
-      s = Math.sin(angle),
-      prof = Math.abs(co) < 0.3,
-      back = co < -0.35,
-      dir = Math.sign(s) || 1;
-    const rx = prof ? 6 : 7,
-      face = prof ? dir * 2 : Math.round(1.8 * s),
-      x = cx - rx,
-      y = cy - 7;
-    this.poly(
+  shorts() {
+    const p = this.p,
+      [x, y] = p[0],
+      side = this.view === 2,
+      w = (side ? 5.5 : 7.0) * this.build,
+      shift = Math.sin(this.angle) * 0.9;
+    this.patch(
       [
-        [cx - rx + 1, y + 1],
-        [cx + rx - 2, y],
-        [cx + rx, y + 3],
-        [cx + rx - 1, cy + 5],
-        [cx + 3, cy + 8],
-        [cx - 3, cy + 8],
-        [x + 1, cy + 4],
+        [x - w + 1, y - 4],
+        [x + w - 1, y - 4],
+        [x + w + 1, y + 0.8],
+        [x + w, y + 4.5],
+        [x + shift + 1, y + 6],
+        [x - w, y + 3],
+        [x - w - 1, y + 1],
       ],
-      skin[0],
+      22,
     );
-    this.poly(
+    this.patch(
       [
-        [x + 1, y + 3],
-        [cx + rx - 1, y + 1],
-        [cx + rx - 1, cy + 3],
-        [cx + 3, cy + 6],
-        [cx - 3, cy + 6],
-        [x + 2, cy + 3],
+        [x - w + 1, y - 4],
+        [x + w - 1, y - 3],
+        [x + w - 1, y + 1],
+        [x + shift + 2, y + 3],
+        [x + shift, y + 1],
+        [x - w + 1, y + 2],
       ],
-      skin[1],
+      23,
     );
-    this.rect(x + 2, y + 4, 3, 4, skin[2]);
-    this.rect(cx + face, cy + 1, 2, 3, skin[2]);
-    if (prof) this.rect(cx + dir * (rx - 1), cy, 2, 3, skin[1]);
-    const top = cy - 9 - (k === 'rug' ? 2 : 0);
-    this.oval(cx, top + 3, rx + 0.6, 4.6, h[0]);
-    this.rect(x, top + 2, rx * 2, 3, h[1]);
-    this.rect(x + 2, top + 1, rx, 1, h[2]);
-    if (k === 'coach') {
-      for (let i = 0; i < 5; i++) {
-        this.rect(x + 1 + i * 2, top - 1 - (i % 3), 2, 4, h[(i % 2) + 1]);
-      }
-      this.rect(x, top + 4, 2, 5, h[1]);
+    this.patch(
+      [
+        [x - w + 1, y - 2],
+        [x - 0.5, y],
+        [x + w - 1, y - 2],
+        [x + w - 1, y - 0.6],
+        [x + 1, y + 1.3],
+        [x - w, y - 0.6],
+      ],
+      22,
+    );
+  }
+  shirt() {
+    const p = this.p,
+      set = this.set,
+      c = set['s' + this.oct],
+      top = p[3],
+      low = p[0],
+      w = this.build,
+      // Bottom of a tank is at the waistband, above the femoral joint.
+      bx = low[0],
+      by = low[1] - 0.7,
+      dx = (bx - top[0]) / c.h,
+      dy = (by - top[1]) / c.h,
+      roll =
+        clamp((p[14][1] - p[13][1]) * 0.045, -0.15, 0.15) * (Math.cos(this.angle) < 0 ? -1 : 1);
+    this.stamp(c, false, top[0], top[1], w * 0.94, roll, dx, dy, c.w * 0.5, 0.8);
+    // Nearest sampling can erase a complete row of a little 3x5 digit when the
+    // torso leans. Pin the printed badge after skinning, without scaling its grid.
+    if (this.view !== 2) {
+      const v = this.view,
+        num = set.number,
+        off = v === 1 || v === 3 ? (this.mirror ? -1 : 1) * 2.1 : 0,
+        f = v >= 3 ? 0.4 : this.key === 'c' ? 0.62 : this.key === 'coach' ? 0.51 : 0.47,
+        x = top[0] + (bx - top[0]) * f + off,
+        y = top[1] + (by - top[1]) * f + 1.6;
+      this.stamp(num, false, Math.round(x - num.w / 2), Math.round(y - 2), 1, 0, 0, 1, 0, 0);
     }
-    if (k === 'rug') {
-      for (let i = 0; i < 5; i++) {
-        this.oval(x + 1 + i * 3, top + 4 + [1, -1, 0, 2, 1][i], 2.2, 3, h[0]);
-        this.px(x + i * 3, top + 3, h[2]);
-      }
-    }
-    if (k === 'a') {
-      this.rect(x, top + 3, 2 * rx, 3, h[0]);
-      this.rect(x + 1, top + 4, 2, 4, h[0]);
-    }
-    if (k === 'b') {
-      this.rect(x, top + 3, 2 * rx, 2, h[0]);
-      this.rect(x + (dir > 0 ? 0 : rx * 2 - 3), top + 5, 3, 3, skin[0]);
-    }
-    if (k === 'c') {
-      this.poly(
+  }
+  head() {
+    const p = this.p,
+      v = this.view,
+      c = this.set['h' + v],
+      mirror = this.mirror,
+      x = p[4][0],
+      y = p[4][1],
+      s = this.key === 'jolly' ? 1 : 1.035,
+      slant = clamp((p[4][0] - p[3][0]) * 0.08, -0.13, 0.13);
+    this.stamp(c, false, x, y, mirror ? -s : s, 0, -slant, s, c.w * 0.49, c.h * 0.5);
+  }
+  upper(s) {
+    this.bone(
+      this.set.upper,
+      this.p[13 + s],
+      this.p[15 + s],
+      0.76 * this.build,
+      5,
+      18,
+      this.dimArm[s],
+      s === 1 && this.view !== 2,
+    );
+  }
+  fore(s) {
+    const p = this.p,
+      el = p[15 + s],
+      wr = p[17 + s],
+      dim = this.dimArm[s];
+    this.bone(this.set.fore, el, wr, 0.73 * this.build, 3.3, 17.9, dim, s === 1 && this.view !== 2);
+    if (s === 0 && (this.key === 'b' || this.key === 'rug')) {
+      const dx = wr[0] - el[0],
+        dy = wr[1] - el[1],
+        d = Math.hypot(dx, dy) || 1,
+        x = wr[0] - 0.16 * dx,
+        y = wr[1] - 0.16 * dy,
+        nx = (dy / d) * 1.8,
+        ny = (-dx / d) * 1.8;
+      this.patch(
         [
-          [x - 1, top + 2],
-          [cx + 4, top],
-          [cx + 2, top + 5],
-          [cx - 4, top + 9],
-          [x, top + 10],
+          [x - nx, y - ny],
+          [x + nx, y + ny],
+          [x + nx + (dx / d) * 1.8, y + ny + (dy / d) * 1.8],
+          [x - nx + (dx / d) * 1.8, y - ny + (dy / d) * 1.8],
         ],
-        h[0],
+        2,
       );
-      this.rect(x + 3, top + 3, 4, 1, h[1]);
-      this.rect(cx + 3, top + 3, 4, 4, h[1]);
     }
-    if (k === 'jolly') {
-      this.rect(x, cy - 3, 2 * rx, 6, h[0]);
-      this.rect(x + 2, cy - 2, 2 * rx - 4, 2, this.color('#7dd5c9'));
-      this.rect(x + 2, cy + 4, 7, 1, h[0]);
-    } else if (!back) {
-      const ey = cy - 1;
-      if (['rug', 'a', 'b'].includes(k)) {
-        if (!prof) {
-          for (const ex of [cx - 6 + face, cx + 1 + face]) {
-            this.rect(ex, ey, 5, 4, ink);
-            this.rect(ex + 1, ey + 1, 3, 1, k === 'b' ? h[1] : skin[2]);
-            this.px(ex + 1, ey + 1, this.cream);
-            this.px(ex + 3, ey + 2, skin[0]);
-          }
-          this.rect(cx - 1 + face, ey + 1, 3, 1, ink);
-        } else {
-          this.rect(cx - 3, ey, 10, 2, ink);
-          this.rect(cx + dir * 3 - 1, ey, 4, 4, ink);
-          this.px(cx + dir * 3, ey + 1, this.cream);
-        }
-      } else {
-        for (const a of prof ? [dir * 3] : [-3 + face, 3 + face]) {
-          this.rect(cx + a - 1, ey - 1, 3, 1, h[0]);
-          this.rect(cx + a, ey + 1, 2, 1, k === 'coach' ? this.color('#4d676e') : ink);
-        }
+  }
+  hand(s) {
+    const p = this.p,
+      wr = p[17 + s],
+      el = p[15 + s],
+      dx = wr[0] - el[0],
+      dy = wr[1] - el[1],
+      d = Math.hypot(dx, dy) || 1,
+      up = wr[1] < p[3][1] - 2;
+    let ex = dx / d,
+      ey = dy / d,
+      type = 'open';
+    const opt = this.opt,
+      catching = opt.target && (s === Number(opt.right !== false) || opt.two);
+    if (catching) {
+      const target = this.contact,
+        xx = target[0] - wr[0],
+        yy = target[1] - wr[1],
+        dist = Math.hypot(xx, yy);
+      if (dist > 1) {
+        ex = xx / dist;
+        ey = yy / dist;
       }
-      if (k === 'a') {
-        this.rect(cx - 3 + face, cy + 3, 6, 1, h[0]);
-        this.rect(cx - 1 + face, cy + 5, 3, 1, skin[0]);
-      } else this.rect(cx - 2 + face, cy + 4, 4, 1, this.color('#995c50'));
-      if (k === 'coach') {
-        for (let j = 0; j < 4; j++)
-          for (let i = -5 + j; i <= 5 - j * 0.6; i++) {
-            if ((i + j) % 2 === 0) this.px(cx + i, cy + 4 + j, h[1]);
-          }
-      } else if (k === 'rug') {
-        this.rect(cx + face, cy + 5, 2, 2, this.color('#df7771'));
-      } else if (k === 'b' || k === 'c') this.rect(cx + face - 1, cy + 4, 3, 1, this.cream);
-    } else {
-      this.oval(cx, cy - 1, rx, 7, h[0]);
-      this.rect(cx - 4, cy + 5, 8, 2, skin[0]);
+    } else if (up && this.shooting) {
+      type = 'release';
+    } else if (this.run && !this.dribble) {
+      type = 'fist';
+    } else if (this.dribble) {
+      ex = ex * 0.48;
+      ey = 0.88;
     }
+    const c = this.set[type],
+      sx = 0.72 * (s === 0 ? 1 : -1),
+      sy = type === 'release' ? 0.75 : 0.65;
+    this.stamp(
+      c,
+      this.dimArm[s],
+      wr[0],
+      wr[1],
+      ey * sx,
+      -ex * sx,
+      ex * sy,
+      ey * sy,
+      c.w * 0.46,
+      1.1,
+    );
+  }
+  project(x, y, z, out) {
+    const d = -x * this.si + z * this.co;
+    out[0] = SW * 0.5 + ART_SCALE * (x * this.co + z * this.si);
+    out[1] = FOOT + ART_SCALE * (-UP * y + DEPTH * d);
+    out[2] = d;
+    return out;
   }
   draw(id, t, angle, options = {}, paintCanvas = true) {
     const raw = this.engine.sample(id, t, options),
-      k = this.key,
-      pal = this.skin,
-      kit = this.kit;
+      p = this.p;
+    this.angle = angle;
+    this.co = Math.cos(angle);
+    this.si = Math.sin(angle);
+    this.oct = ((Math.round(angle / (TAU / 8)) % 8) + 8) % 8;
+    this.view = Math.min(this.oct, 8 - this.oct);
+    this.mirror = this.oct > 4;
+    this.run = id === 'sprint' || id === 'cut_run' || id === 'jog';
+    this.dribble =
+      id.includes('dribble') ||
+      id.includes('crossover') ||
+      id.includes('between') ||
+      id.includes('wrap');
+    this.shooting = id.includes('jumpshot') || id === 'fadeaway' || id === 'finger_roll';
+    this.build = this.cfg.breadth;
+    this.opt = options;
+    for (let j = 0; j < p.length; j++) {
+      const i = j * 3;
+      this.project(raw[i] * this.build, raw[i + 1], raw[i + 2], p[j]);
+    }
+    // Contact passed separately from the wrist target: fingertips cup the ball
+    // from below on a gather and follow it from above on a dribble.
+    if (options.target) {
+      const q = options.contact || options.target;
+      this.contact ??= [0, 0, 0];
+      this.project(q[0], q[1], q[2], this.contact);
+    }
     this.pixels.fill(0);
-    const oct = ((Math.round(angle / (TAU / 8)) % 8) + 8) % 8,
-      rot = (oct * TAU) / 8,
-      co = Math.cos(rot),
-      si = Math.sin(rot),
-      pp = [];
-    for (let i = 0; i < raw.length; i += 3) {
-      const x = raw[i] * this.cfg.breadth,
-        y = raw[i + 1],
-        z = raw[i + 2],
-        d = -x * si + z * co;
-      pp.push([Math.round(SW / 2 + x * co + z * si), Math.round(FOOT - y - d * 0.3), d]);
-    }
-    const shorts = [kit[0], k === 'rug' ? this.color('#383749') : kit[1], kit[2]],
-      leg = (s) => {
-        const hip = pp[5 + s],
-          kn = pp[7 + s],
-          an = pp[9 + s],
-          toe = pp[11 + s];
-        this.limb(kn, an, 2.8, 2, pal);
-        this.limb(hip, kn, 4, 3, shorts);
-        const sock = [(kn[0] + an[0] * 2) / 3, (kn[1] + an[1] * 2) / 3];
-        this.limb(sock, an, 2.4, 2.3, [this.trim, this.cream, this.cream]);
-        this.limb(an, toe, 2.7, 2.7, [kit[0], this.trim, this.cream]);
-        this.rect(toe[0] - 2, toe[1] + 2, 5, 1, this.cream);
-      },
-      arm = (s) => {
-        const [sh, el, wr, ha] = [pp[13 + s], pp[15 + s], pp[17 + s], pp[19 + s]];
-        this.limb(sh, el, 3.7, 2.8, pal);
-        this.limb(el, wr, 2.8, 2, pal);
-        if (!s && ['b', 'rug'].includes(k)) this.rect(wr[0] - 2, wr[1] - 1, 5, 2, ink);
-        this.oval(ha[0], ha[1], 2.3, 2.8, pal[1]);
-      };
-    const near = pp[14][2] > pp[13][2] ? 1 : 0;
-    leg(1 - near);
-    leg(near);
-    arm(1 - near);
-    const [cx, cy] = pp[2],
-      [hx, hy] = pp[0],
-      w = Math.round((5 + 4 * Math.abs(co)) * this.cfg.breadth);
-    this.poly(
+    this.lo = SH;
+    this.hi = 0;
+    const l = p[5][2] + p[7][2] + p[9][2],
+      r = p[6][2] + p[8][2] + p[10][2],
+      near = r > l ? 1 : 0;
+    this.leg(1 - near, Math.abs(l - r) > 6);
+    this.leg(near, false);
+    this.shorts();
+    const [nx, ny] = p[3],
+      [hx, hy] = p[4],
+      nw = this.key === 'coach' ? 3.4 : 2.85;
+    this.patch(
       [
-        [cx - w, cy - 3],
-        [cx + w, cy - 3],
-        [cx + w + 1, cy + 3],
-        [hx + w - 2, hy + 1],
-        [hx + w - 1, hy + 4],
-        [hx - w, hy + 4],
-        [hx - w + 1, hy],
-        [cx - w - 1, cy + 3],
+        [hx - nw * 0.8, hy + 2],
+        [hx + nw * 0.8, hy + 2],
+        [nx + nw, ny + 3.1],
+        [nx - 1, ny + 4.4],
+        [nx - nw, ny + 1.8],
       ],
-      kit[0],
+      4,
     );
-    this.poly(
+    this.patch(
       [
-        [cx - w + 1, cy - 3],
-        [cx + w - 2, cy - 3],
-        [hx + w - 3, hy],
-        [hx - w + 2, hy],
+        [hx + 0.2, hy + 3],
+        [hx + nw * 0.72, hy + 2],
+        [nx + nw - 0.3, ny + 2.6],
+        [nx + 0.5, ny + 3.3],
       ],
-      kit[1],
+      5,
     );
-    this.rect(hx - w, hy, 2 * w, 2, this.trim);
-    if (k === 'a' || k === 'rug')
-      this.rect(hx - w + 1, hy - 7, 2, 7, this.color(k === 'a' ? '#d74043' : '#304972'));
-    for (let j = 0; j < 7; j++)
-      for (let i = 0; i < 2; i++)
-        if ((i + j) % 2 === 0) this.px(cx + w - 4 + i, cy + 4 + j, i ? kit[0] : kit[2]);
-    this.rect(cx - w + 1, cy - 3, 3, 3, this.trim);
-    this.rect(cx + w - 3, cy - 3, 3, 3, this.trim);
-    this.rect(cx - 2, cy - 3, 5, 2, this.trim);
-    if (co > 0.35 && k === 'c') this.rect(cx - 3, cy + 2, 5, 5, this.cream);
-    else if (co > 0.35 && k === 'coach') {
-      for (let j = 0; j < 4; j++) {
-        this.px(cx - 3 + j, cy - 1 + j, this.trim);
-        this.px(cx + 3 - j, cy - 1 + j, this.trim);
-      }
-      this.rect(cx, cy + 4, 3, 2, this.cream);
-    } else {
-      const g = glyph[this.cfg.num[1]] || glyph[0];
-      for (let j = 0; j < 5; j++)
-        for (let i = 0; i < 3; i++) if (g[j][i] === '1') this.px(cx + i - 1, cy + 2 + j, this.trim);
+    const dep = this.order,
+      ix = this.idx,
+      core = (p[2][2] * 2 + p[0][2]) / 3;
+    dep[0] = core + 0.9;
+    dep[1] = p[4][2] + 0.45;
+    this.dimArm ??= [false, false];
+    for (let s = 0; s < 2; s++) {
+      const sh = p[13 + s][2],
+        el = p[15 + s][2],
+        wr = p[17 + s][2];
+      dep[2 + s] = (sh * 2 + el) / 3 + 0.35;
+      dep[4 + s] = (el + wr) / 2 + 0.6;
+      dep[6 + s] = wr + 0.85;
+      this.dimArm[s] = sh < core - 2.5 && el < core + 0.5 && wr < core + 4;
     }
-    if (k === 'rug')
-      for (let i = 0; i < 4; i++)
-        this.rect(hx - w + 2 + i * 2, hy - 3 - (i % 2), 1, 3 + (i % 2), this.trim);
-    this.limb(pp[3], pp[4], 3, 3, pal);
-    this.drawHead(pp[4], rot);
-    arm(near);
-    // Four-connected, one-pixel external silhouette. Don't spread through newly written pixels.
-    const a = this.pixels;
-    this.layer.set(a);
-    const m = this.layer;
-    for (let y = 1; y < SH - 1; y++)
-      for (let x = 1; x < SW - 1; x++) {
-        const i = y * SW + x;
-        if (!m[i] && (m[i - 1] || m[i + 1] || m[i - SW] || m[i + SW])) a[i] = ink;
+    // Stable insertion sort of eight tiny layers. Distal forearms can cross the
+    // torso independently of the shoulder; rear views don't pick a fixed arm.
+    for (let j = 0; j < 8; j++) {
+      let n = j;
+      while (n && dep[ix[n - 1]] > dep[j]) {
+        ix[n] = ix[n - 1];
+        n--;
       }
+      ix[n] = j;
+    }
+    for (const z of ix) {
+      if (z === 0) this.shirt();
+      else if (z === 1) this.head();
+      else if (z < 4) this.upper(z - 2);
+      else if (z < 6) this.fore(z - 4);
+      else this.hand(z - 6);
+    }
+    const a = this.pixels,
+      m = this.mask;
+    m.set(a);
+    for (let y = Math.max(1, this.lo - 1); y < Math.min(SH - 1, this.hi + 1); y++) {
+      let i = y * SW + 1;
+      for (let x = 1; x < SW - 1; x++, i++) {
+        if (!m[i] && (m[i - 1] || m[i + 1] || m[i - SW] || m[i + SW])) a[i] = INK;
+      }
+    }
     if (paintCanvas) this.ctx.putImageData(this.img, 0, 0);
     return this.canvas;
   }

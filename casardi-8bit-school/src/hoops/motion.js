@@ -3,7 +3,10 @@
 export const HZ = 120,
   SW = 72,
   SH = 96,
-  FOOT = 88,
+  FOOT = 85,
+  // More native texels per body without changing the court scale or reach.
+  ART_SCALE = 1.12,
+  BODY_UNITS = 63,
   TAU = 2 * Math.PI;
 export const JOINTS = [
   'pelvis',
@@ -135,12 +138,12 @@ function makePose(id, t) {
       'stepback_gather',
       'hesitation_hezi',
     ].includes(id);
-  let crouch = run ? 2.3 + 2 * Math.abs(v) : def ? 6 + 1.2 * w : 1.7 + 0.9 * v,
-    lean = run ? 5 : 2.2,
-    side = run ? w * 0.9 : 0,
-    spread = def ? 11 : 8,
-    stride = run ? (id === 'sprint' ? 14 : 11) : 2,
-    footUp = run ? 7 : 0,
+  let crouch = run ? 2.1 + 1.65 * Math.abs(v) : def ? 6.2 + 1.2 * w : 1.8 + 0.8 * v,
+    lean = run ? 7.3 : def ? 4.4 : 2.8,
+    side = run ? w * 1.3 : 0.65 + 0.55 * w,
+    spread = def ? 10.5 : run ? 4.75 : 7.35,
+    stride = run ? (id === 'sprint' ? 15.5 : 12.5) : 1.9,
+    footUp = run ? 8.5 : 0,
     fold = 0;
   if (handle) {
     crouch = curve(t, [2, 6, 9, 4, 2]);
@@ -159,12 +162,13 @@ function makePose(id, t) {
     lean = id === 'fadeaway' ? -4 : 2;
     fold = curve(t, [0, 0, 6, dunk ? 10 : 4, 3, 0]);
   }
-  const py = 30 - crouch;
+  const air = jump ? sin(t * Math.PI) ** 2 : 0;
+  const py = 34 - crouch;
   set(a, P, side, py, 0);
   set(a, S, side * 0.95, py + 6, lean * 0.4);
   set(a, T, side * 0.85, py + 14, lean);
-  set(a, N, side * 0.82, py + 19, lean);
-  set(a, H, side * 0.8, py + 25, lean + 1);
+  set(a, N, side * 0.82, py + 19.2, lean + 0.35);
+  set(a, H, side * 0.8, py + 24.8, lean + 1.65);
   for (const s of [-1, 1]) {
     const right = s > 0,
       hip = right ? HR : HL,
@@ -172,15 +176,29 @@ function makePose(id, t) {
       an = right ? AR : AL,
       toe = right ? TR : TL,
       shoulder = right ? SR : SL;
-    set(a, hip, side + s * 5.5, py, 0.2 * s * w);
-    set(a, shoulder, side * 0.8 + s * 8.4, py + 15, lean - s * (run ? 2.5 : 1) * w);
+    set(a, hip, side + s * 4.1, py + s * 0.36 * w, -s * (run ? 1.6 : 0.6) * w);
+    set(
+      a,
+      shoulder,
+      side * 0.8 + s * 6.85,
+      py + 15.4 + s * 0.5 * v,
+      lean + s * (run ? 2.7 : 1.2) * w,
+    );
     const fx = spread * s + (def ? 3 * w : 0),
-      fz = s * w * stride + (handle && id === 'stepback_gather' ? -6 * sin(t * Math.PI) : 0),
-      fy = 3.6 + footUp * Math.max(0, -s * v) + fold * (s < 0 ? 1 : 0.66);
-    solveIK(a, hip, k, an, [fx, fy, fz - fold], 14.5, 15, [0, 0, 1]);
+      fz =
+        s * (w * stride + (run ? 0 : jump ? 3.7 : 5.1) + (dunk ? 9.1 * air : 0)) +
+        (handle && id === 'stepback_gather' ? -6 * sin(t * Math.PI) : 0),
+      fy =
+        3.1 +
+        footUp * Math.max(0, -s * v) +
+        (run ? 4.1 * Math.max(0, -s * w) : 0) +
+        fold * (s < 0 ? 1.5 : 0.44);
+    solveIK(a, hip, k, an, [fx, fy, fz - fold], 16, 16.2, [s * 0.11, 0, 1]);
     const end = pt(a, an);
-    set(a, toe, end[0] + s * 0.7, end[1] - 2.3, end[2] + 5.8);
-    let target = [s * (10 + 1.4 * v), py + 1.8, lean + 7 - s * w * (run ? 10 : 2)],
+    set(a, toe, end[0] + s * 0.7, end[1] - 1.6 + (run ? 1.8 * s * w : 0), end[2] + 5.4);
+    let target = run
+        ? [s * (8.9 + 1.1 * v), py + 8.1 + 5.8 * -s * w, lean + 3 - s * w * 16]
+        : [s * (10.7 + 1.1 * v), py + (s > 0 ? 1.2 : 7.2), lean + (s > 0 ? 6.5 : 13.5) - s * w * 2],
       curl = 0;
     if (id.startsWith('stationary')) {
       const dr = (id.endsWith('_R') ? 1 : -1) === s;
@@ -205,7 +223,7 @@ function makePose(id, t) {
       if (id === 'spin_move_360') x -= 5 * s;
       target = [x, y, z];
     }
-    if (def) target = [s * (21 + 2 * w), py + 9 + s * 2 * v, lean + 3];
+    if (def) target = [s * (19.7 + 1.35 * w), py + 9 + s * 2 * v, lean + 3];
     if (shot || id === 'euro_step_layup') {
       const rise = curve(t, [0, 0.12, 0.92, 1, 1, 0.52, 0.05]);
       target = [s * (5 + 3 * rise), py + 6 + rise * (s > 0 ? 29 : 21), lean + 12 - 7 * rise];
@@ -214,7 +232,7 @@ function makePose(id, t) {
     if (dunk) {
       const h = curve(t, [0, 0.35, 1, 0.95, 0.85, 0.22, 0]);
       if (id === 'dunk_windmill' && s > 0)
-        target = [10 + 12 * sin(q), py + 13 - 19 * cos(q), lean + 8 + 5 * sin(q)];
+        target = [9.5 + 2.3 * sin(q), py + 14 - 17 * cos(q), lean + 3 + 15 * sin(q)];
       else if (s > 0 || id.includes('two_hand'))
         target = [s * 7, py + 4 + 32 * h, lean + 7 - 12 * sin(q)];
       else target = [-15, py + 3 + 4 * w, lean - 4];
@@ -264,11 +282,15 @@ export class NESPixelMotionEngine {
     if (options.target) {
       arm(this.pose, options.right !== false, options.target);
       if (options.two)
-        arm(this.pose, options.right === false, [
-          options.target[0] + (options.right === false ? 4 : -4),
-          options.target[1],
-          options.target[2],
-        ]);
+        arm(
+          this.pose,
+          options.right === false,
+          options.otherTarget || [
+            options.target[0] + (options.right === false ? 4 : -4),
+            options.target[1],
+            options.target[2],
+          ],
+        );
     }
     return this.pose;
   }

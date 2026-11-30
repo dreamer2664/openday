@@ -4,8 +4,9 @@ import { canvas, seed } from '../world/art.js';
 import { texture, Batch } from '../world/materials.js';
 import { BALLERS } from './roster.js';
 import { BallerRaster } from './raster.js';
+import { possessionPins } from './contact.js';
 import { COURT, clock } from './match.js';
-import { SW, SH, FOOT, clamp, TAU, CLIPS } from './motion.js';
+import { SH, ART_SCALE, BODY_UNITS, clamp, TAU } from './motion.js';
 const floorW = 32,
   floorD = 18,
   px = 36,
@@ -526,7 +527,7 @@ export class CourtView {
     this.bench = new PixelBench(this.scene, s.players, this.footMap);
     this.actors = s.players.map((a) => ({
       raster: new BallerRaster(a.key, nes),
-      height: (BALLERS[a.key].height * SH) / 63,
+      height: (BALLERS[a.key].height * SH) / (BODY_UNITS * ART_SCALE),
       last: '',
     }));
     this.cx = (s.you.x + s.target() * COURT.rim) * 0.5;
@@ -552,7 +553,7 @@ export class CourtView {
     this.t += dt;
     const targetZoom = s.dunk && !reduced ? (aspect > 1.2 ? 1.48 : 1.18) : 1;
     this.zoom += (targetZoom - this.zoom) * (dt ? 1 - Math.exp(-7 * dt) : 1);
-    const width = clamp(12.1 * aspect, 13.4, 25.6) / this.zoom,
+    const width = clamp(12.1 * aspect, s.solo ? 11.5 : 12.45, s.solo ? 23.6 : 25.0) / this.zoom,
       height = width / aspect;
     const mix = dt ? 1 - Math.exp(-5.6 * dt) : 1,
       focus = s.owner || b,
@@ -608,22 +609,8 @@ export class CourtView {
         [id, t] = s.clip(p),
         world =
           p.facing + (id === 'spin_move_360' ? TAU * clamp(p.actionAge / p.actionDur, 0, 1) : 0),
-        pixel = 63 / BALLERS[p.key].height;
-      let options = {};
-      const dunk = s.dunk?.id === p.id ? s.dunk : null;
-      if ((p.has && b.y - p.y > 0.72) || (dunk && dunk.committed)) {
-        const dx = (dunk && dunk.committed ? dunk.d * COURT.rim : b.x) - p.x,
-          dz = (dunk && dunk.committed ? 0 : b.z) - p.z,
-          yy = (dunk && dunk.committed ? COURT.y : b.y) - p.y,
-          xx = (dx * Math.cos(world) - dz * Math.sin(world)) * pixel,
-          zz = (dx * Math.sin(world) + dz * Math.cos(world)) * pixel;
-        options = {
-          target: [clamp(xx, -24, 24), clamp(yy * pixel - 1, 12, 78), clamp(zz, -18, 21)],
-          right: p.hand > 0,
-          two: !!s.charge || dunk?.style === 2,
-        };
-      }
-      const sign = `${id}/${Math.floor(t * 120)}/${Math.round((world * 4) / Math.PI)}/${options.target?.map(Math.round)}`;
+        options = possessionPins(s, p, world);
+      const sign = `${id}/${Math.floor(t * 120)}/${Math.round(((world + 0.285) * 36) / Math.PI)}/${options.target?.map(Math.round)}`;
       if (sign !== o.last) {
         o.last = sign;
         o.raster.draw(id, t, world + 0.285, options, false);

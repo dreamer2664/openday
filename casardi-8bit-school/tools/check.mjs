@@ -33,6 +33,7 @@ for (const f of [
     'b.png',
     'c.png',
     'jolly.png',
+    'court-cels.dat',
     'pietra.png',
     'intonaco.png',
     'basamento.png',

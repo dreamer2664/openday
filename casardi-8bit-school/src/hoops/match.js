@@ -1,6 +1,6 @@
 // Independent fixed-step rules/AI. x runs along the court, z across it, y is height.
 import { BALLERS, ROSTER_CONFIG, MODES } from './roster.js';
-import { CLIPS, clamp, TAU } from './motion.js';
+import { CLIPS, clamp, TAU, NESPixelMotionEngine, BODY_UNITS } from './motion.js';
 export const COURT = {
   length: 28,
   width: 15,
@@ -410,7 +410,7 @@ export class Match {
     k.t += dt;
     const t = clamp(k.t / 0.67, 0, 1),
       ease = t * t * (3 - 2 * t);
-    a.x = k.x + (k.d * (COURT.rim - 0.42) - k.x) * ease;
+    a.x = k.x + (k.d * (COURT.rim - 0.73) - k.x) * ease;
     a.z = k.z * (1 - ease);
     a.y =
       1.28 * Math.sin((Math.PI * Math.min(k.t, 1.12)) / 1.12) +
@@ -423,10 +423,25 @@ export class Match {
     }
     a.facing = (k.d * Math.PI) / 2;
     if (!k.committed) {
-      const h = Math.sin(t * Math.PI * 0.83);
-      b.x = a.x + k.d * (0.22 + 0.23 * t);
-      b.z = a.z + 0.31 * (1 - t) * Math.cos(t * TAU);
-      b.y = 1.2 + 2.02 * h + 0.63 * t + (k.style === 1 ? -0.36 * Math.sin(t * TAU) : 0);
+      // Captive ball only: carry it on the sampled palm through the wind-up,
+      // then guide the last part of the gather to the hoop. Free ball physics,
+      // jump time, scoring, controls and catch radius are unchanged.
+      this.dunkRig ??= new NESPixelMotionEngine();
+      const [clip, age] = this.clip(a),
+        pose = this.dunkRig.sample(clip, age),
+        unit = BALLERS[a.key].height / BODY_UNITS,
+        two = k.style === 2,
+        x = two ? (pose[51] + pose[54]) * 0.5 : a.hand * (pose[54] - 5.3),
+        y = two ? (pose[52] + pose[55]) * 0.5 : pose[55],
+        z = two ? (pose[53] + pose[56]) * 0.5 : pose[56],
+        u = clamp((t - 0.7) / 0.3, 0, 1),
+        blend = u * u * (3 - 2 * u),
+        xx = a.x + k.d * (z + 2.1) * unit,
+        yy = a.y + (y + 5.4) * unit,
+        zz = a.z - k.d * x * BALLERS[a.key].breadth * unit;
+      b.x = xx + (k.d * COURT.rim - xx) * blend;
+      b.y = yy + (COURT.y + 0.03 - yy) * blend;
+      b.z = zz * (1 - blend);
       if (t === 1) {
         k.committed = true;
         b.x = k.d * COURT.rim;
