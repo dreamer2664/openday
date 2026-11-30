@@ -2,7 +2,8 @@
   "corrected_defects": [
     "Largest couple + companion could exceed the frame: corrected companion spacing and added integer-pixel automatic fitting.",
     "Axe found contrast during navigation state transition: eliminated the transitional dark-on-dark state.",
-    "Reset retained the old person-number heading: reset heading now restored."
+    "Reset retained the old person-number heading: reset heading now restored.",
+    "Real public-studio verification found relative thumbnail/example src values missing assets/. Corrected online-only JSON serialization in build.py; standalone and frozen v2 remain byte-identical. Initial failed network receipt retained."
   ],
   "harness_corrections": [
     "Playwright wait_for_function with a bare expression attempted eval under CSP: replaced with locator assertions, CSP not weakened.",

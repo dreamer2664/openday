@@ -5,8 +5,8 @@
   "files": [
     {
       "path": "REVISIONE_V4.md",
-      "bytes": 11610,
-      "sha256": "4ab453987fd42f96caab71f910325e75977041c9e2685459c2b66a88eddd224e"
+      "bytes": 12050,
+      "sha256": "77ca543c54f703676b6c8a1c51f3563c7bba6833b79b56b715f9ca58384ae443"
     },
     {
       "path": "studio-v4/assets/asset-manifest.json",
@@ -50,8 +50,8 @@
     },
     {
       "path": "studio-v4/assets/groups/examples.json",
-      "bytes": 71,
-      "sha256": "72402ab08029e69ecd4c985014aaa5d019ec4b6cec315830aeb1fd4b2b7f1bca"
+      "bytes": 85,
+      "sha256": "65d9294816a5371eaedb66f49d6e64f4016192d7e06f140171c9861cca91fb1f"
     },
     {
       "path": "studio-v4/assets/groups/legal.json",
@@ -60,8 +60,8 @@
     },
     {
       "path": "studio-v4/assets/groups/thumbs.json",
-      "bytes": 1033,
-      "sha256": "a45bffac84371702b846033119ef6d7c0ee053f1509e65ee9daf1fef4684fd55"
+      "bytes": 1201,
+      "sha256": "369f61dbdb755f87e801a8330bd5fccdc66aa83fa6e6388bbf7f987d6470fd40"
     },
     {
       "path": "studio-v4/assets/images/acropoli-nes.webp",

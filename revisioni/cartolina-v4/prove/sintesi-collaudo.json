@@ -8,6 +8,7 @@
   "HTML_under_5000000": true,
   "online_initial_HTML_bytes": 299136,
   "all_24_scene_style_combinations": true,
+  "online_examples_and_all_thumbnail_paths": "PASS on three engines after real-public-test correction of online-only relative paths.",
   "local_roundtrip_pairs": 32,
   "local_roundtrip_actual_save_downloads": 64,
   "independent_regular_and_max_QR_decodes": 35,
@@ -65,30 +66,30 @@
     {
       "variant": "Cartolina_Casardi_Revisione_4.html",
       "profile": "20 Mbps; RTT 150 ms; CPU 4x",
-      "ready_ms": 3073,
-      "max_JSON_parse_ms": 2.7000000001862645,
-      "max_observed_long_task_ms": 226
-    },
-    {
-      "variant": "studio-v4/",
-      "profile": "20 Mbps; RTT 150 ms; CPU 4x",
-      "ready_ms": 1814,
-      "max_JSON_parse_ms": 3.199999999254942,
-      "max_observed_long_task_ms": 138
-    },
-    {
-      "variant": "Cartolina_Casardi_Revisione_4.html",
-      "profile": "1.6384 Mbps; RTT 150 ms; CPU 4x",
-      "ready_ms": 24791,
-      "max_JSON_parse_ms": 4.2000000001862645,
+      "ready_ms": 3046,
+      "max_JSON_parse_ms": 3,
       "max_observed_long_task_ms": 246
     },
     {
       "variant": "studio-v4/",
+      "profile": "20 Mbps; RTT 150 ms; CPU 4x",
+      "ready_ms": 1856,
+      "max_JSON_parse_ms": 3.7000000001862645,
+      "max_observed_long_task_ms": 129
+    },
+    {
+      "variant": "Cartolina_Casardi_Revisione_4.html",
       "profile": "1.6384 Mbps; RTT 150 ms; CPU 4x",
-      "ready_ms": 5363,
-      "max_JSON_parse_ms": 5,
-      "max_observed_long_task_ms": 177
+      "ready_ms": 24797,
+      "max_JSON_parse_ms": 4.800000000745058,
+      "max_observed_long_task_ms": 243
+    },
+    {
+      "variant": "studio-v4/",
+      "profile": "1.6384 Mbps; RTT 150 ms; CPU 4x",
+      "ready_ms": 5414,
+      "max_JSON_parse_ms": 6.7999999998137355,
+      "max_observed_long_task_ms": 176
     }
   ],
   "memory": {

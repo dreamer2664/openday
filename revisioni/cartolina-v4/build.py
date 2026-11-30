@@ -56,7 +56,16 @@ def main(a):
   if online:t=t.replace("img-src data: blob:; font-src data:; connect-src 'none'", "img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'")
   assert '/*__' not in t and '<!--__' not in t
   target=out/'studio-v4/index.html' if online else out/'Cartolina_Casardi_Revisione_4.html';target.parent.mkdir(parents=True,exist_ok=True);target.write_text(t)
-  if online:shutil.copytree(assets,target.parent/'assets',dirs_exist_ok=True)
+  if online:
+   shutil.copytree(assets,target.parent/'assets',dirs_exist_ok=True)
+   # Group values are assigned to DOM src attributes, relative to index.html,
+   # not relative to the JSON file or the maintainers' asset directory.
+   def browser_path(v):
+    if isinstance(v,dict):return{k:browser_path(x) for k,x in v.items()}
+    return 'assets/'+v
+   for name in ['thumbs','examples']:
+    group=json.loads((assets/'groups'/f'{name}.json').read_text())
+    (target.parent/'assets/groups'/f'{name}.json').write_text(j(browser_path(group))+'\n')
  # Receiver has no creator UI, example art, gallery, full thumbnail download or service.
  v=out/'v2';v.mkdir(exist_ok=True);shutil.copytree(assets,v/'assets',dirs_exist_ok=True)
  for name in ['thumbs','examples']:

@@ -81,57 +81,57 @@
       "variant": "Cartolina_Casardi_Revisione_4.html",
       "profile": "20 Mbps; RTT 150 ms; CPU 4x",
       "server": "Local Python HTTP fixture, no gzip; not production CDN",
-      "wall_ms": 3073,
+      "wall_ms": 3046,
       "measurement": {
-        "ready": 3048.7999999998137,
+        "ready": 3040.600000000559,
         "paint": [
           {
             "name": "first-paint",
-            "start": 340
+            "start": 336
           },
           {
             "name": "first-contentful-paint",
-            "start": 412
+            "start": 400
           }
         ],
         "parses": [
           {
             "group": "core",
             "bytes": 43840,
-            "parse_ms": 0.2999999998137355
+            "parse_ms": 3
           },
           {
             "group": "thumbs",
             "bytes": 256848,
-            "parse_ms": 0.20000000018626451
+            "parse_ms": 0.7000000001862645
           },
           {
             "group": "examples",
             "bytes": 99952,
-            "parse_ms": 0
+            "parse_ms": 0.09999999962747097
           },
           {
             "group": "avatar",
             "bytes": 206199,
-            "parse_ms": 2.7000000001862645
+            "parse_ms": 2
           }
         ],
         "longtasks": [
           {
-            "start": 2132.2999999998137,
-            "duration": 226
+            "start": 2143.7000000001863,
+            "duration": 246
           },
           {
-            "start": 2524.4000000003725,
-            "duration": 75
+            "start": 2538.300000000745,
+            "duration": 71
           },
           {
-            "start": 2776.7000000001863,
-            "duration": 147
+            "start": 2768.2000000001863,
+            "duration": 124
           },
           {
-            "start": 2957.100000000559,
-            "duration": 56
+            "start": 2939.800000000745,
+            "duration": 51
           }
         ],
         "heap": 10000000,
@@ -143,45 +143,49 @@
       "variant": "studio-v4/",
       "profile": "20 Mbps; RTT 150 ms; CPU 4x",
       "server": "Local Python HTTP fixture, no gzip; not production CDN",
-      "wall_ms": 1814,
+      "wall_ms": 1856,
       "measurement": {
-        "ready": 1607.7999999998137,
+        "ready": 1668.2000000001863,
         "paint": [
           {
             "name": "first-paint",
-            "start": 220
+            "start": 252
           },
           {
             "name": "first-contentful-paint",
-            "start": 272
+            "start": 336
           }
         ],
         "parses": [
           {
             "group": "core",
             "bytes": 43841,
-            "parse_ms": 0.6000000005587935
+            "parse_ms": 3.7000000001862645
           },
           {
             "group": "thumbs",
-            "bytes": 1033,
+            "bytes": 1201,
             "parse_ms": 0
           },
           {
             "group": "examples",
-            "bytes": 71,
+            "bytes": 85,
             "parse_ms": 0
           },
           {
             "group": "avatar",
             "bytes": 206200,
-            "parse_ms": 3.199999999254942
+            "parse_ms": 3.7000000001862645
           }
         ],
         "longtasks": [
           {
-            "start": 1359.7999999998137,
-            "duration": 138
+            "start": 1399.7999999998137,
+            "duration": 129
+          },
+          {
+            "start": 1537.7999999998137,
+            "duration": 76
           }
         ],
         "heap": 10000000,
@@ -196,11 +200,11 @@
           },
           {
             "name": "http://127.0.0.1:8014/studio-v4/assets/groups/thumbs.json",
-            "bytes": 1333
+            "bytes": 1501
           },
           {
             "name": "http://127.0.0.1:8014/studio-v4/assets/groups/examples.json",
-            "bytes": 371
+            "bytes": 385
           },
           {
             "name": "http://127.0.0.1:8014/studio-v4/assets/groups/avatar.json",
@@ -215,60 +219,60 @@
             "bytes": 111004
           },
           {
-            "name": "http://127.0.0.1:8014/studio-v4/examples/photo.webp",
-            "bytes": 635
+            "name": "http://127.0.0.1:8014/studio-v4/assets/examples/photo.webp",
+            "bytes": 18648
           },
           {
-            "name": "http://127.0.0.1:8014/studio-v4/examples/nes.webp",
-            "bytes": 635
+            "name": "http://127.0.0.1:8014/studio-v4/assets/examples/nes.webp",
+            "bytes": 56854
           },
           {
-            "name": "http://127.0.0.1:8014/studio-v4/thumbs/casardi-photo.webp",
-            "bytes": 635
+            "name": "http://127.0.0.1:8014/studio-v4/assets/thumbs/casardi-photo.webp",
+            "bytes": 4356
           },
           {
-            "name": "http://127.0.0.1:8014/studio-v4/thumbs/pantheon-photo.webp",
-            "bytes": 635
+            "name": "http://127.0.0.1:8014/studio-v4/assets/thumbs/pantheon-photo.webp",
+            "bytes": 7056
           },
           {
-            "name": "http://127.0.0.1:8014/studio-v4/thumbs/foro-photo.webp",
-            "bytes": 635
+            "name": "http://127.0.0.1:8014/studio-v4/assets/thumbs/foro-photo.webp",
+            "bytes": 7260
           },
           {
-            "name": "http://127.0.0.1:8014/studio-v4/thumbs/epidauro-photo.webp",
-            "bytes": 635
+            "name": "http://127.0.0.1:8014/studio-v4/assets/thumbs/epidauro-photo.webp",
+            "bytes": 4632
           },
           {
-            "name": "http://127.0.0.1:8014/studio-v4/thumbs/biblioteca-photo.webp",
-            "bytes": 635
+            "name": "http://127.0.0.1:8014/studio-v4/assets/thumbs/biblioteca-photo.webp",
+            "bytes": 4666
           },
           {
-            "name": "http://127.0.0.1:8014/studio-v4/thumbs/paestum-photo.webp",
-            "bytes": 635
+            "name": "http://127.0.0.1:8014/studio-v4/assets/thumbs/paestum-photo.webp",
+            "bytes": 5392
           },
           {
-            "name": "http://127.0.0.1:8014/studio-v4/thumbs/colosseo-photo.webp",
-            "bytes": 635
+            "name": "http://127.0.0.1:8014/studio-v4/assets/thumbs/colosseo-photo.webp",
+            "bytes": 5188
           },
           {
-            "name": "http://127.0.0.1:8014/studio-v4/thumbs/acropoli-photo.webp",
-            "bytes": 635
+            "name": "http://127.0.0.1:8014/studio-v4/assets/thumbs/acropoli-photo.webp",
+            "bytes": 5178
           },
           {
-            "name": "http://127.0.0.1:8014/studio-v4/thumbs/pompei-photo.webp",
-            "bytes": 635
+            "name": "http://127.0.0.1:8014/studio-v4/assets/thumbs/pompei-photo.webp",
+            "bytes": 3646
           },
           {
-            "name": "http://127.0.0.1:8014/studio-v4/thumbs/taormina-photo.webp",
-            "bytes": 635
+            "name": "http://127.0.0.1:8014/studio-v4/assets/thumbs/taormina-photo.webp",
+            "bytes": 6030
           },
           {
-            "name": "http://127.0.0.1:8014/studio-v4/thumbs/castellobarletta-nes.webp",
-            "bytes": 635
+            "name": "http://127.0.0.1:8014/studio-v4/assets/thumbs/pantheon-nes.webp",
+            "bytes": 12142
           },
           {
-            "name": "http://127.0.0.1:8014/studio-v4/thumbs/casteldelmonte-nes.webp",
-            "bytes": 635
+            "name": "http://127.0.0.1:8014/studio-v4/assets/thumbs/epidauro-nes.webp",
+            "bytes": 11268
           }
         ]
       },
@@ -278,29 +282,29 @@
       "variant": "Cartolina_Casardi_Revisione_4.html",
       "profile": "1.6384 Mbps; RTT 150 ms; CPU 4x",
       "server": "Local Python HTTP fixture, no gzip; not production CDN",
-      "wall_ms": 24791,
+      "wall_ms": 24797,
       "measurement": {
-        "ready": 24751.299999999814,
+        "ready": 24777,
         "paint": [
           {
             "name": "first-paint",
-            "start": 1688
+            "start": 1736
           },
           {
             "name": "first-contentful-paint",
-            "start": 1744
+            "start": 1736
           }
         ],
         "parses": [
           {
             "group": "core",
             "bytes": 43840,
-            "parse_ms": 4.2000000001862645
+            "parse_ms": 4.099999999627471
           },
           {
             "group": "thumbs",
             "bytes": 256848,
-            "parse_ms": 0.09999999962747097
+            "parse_ms": 0.39999999944120646
           },
           {
             "group": "examples",
@@ -310,21 +314,29 @@
           {
             "group": "avatar",
             "bytes": 206199,
-            "parse_ms": 2.699999999254942
+            "parse_ms": 4.800000000745058
           }
         ],
         "longtasks": [
           {
-            "start": 23882.39999999944,
-            "duration": 246
+            "start": 1653.4000000003725,
+            "duration": 54
           },
           {
-            "start": 24476.599999999627,
-            "duration": 157
+            "start": 23881.799999999814,
+            "duration": 243
           },
           {
-            "start": 24672.299999999814,
-            "duration": 61
+            "start": 24220.900000000373,
+            "duration": 71
+          },
+          {
+            "start": 24536.10000000056,
+            "duration": 139
+          },
+          {
+            "start": 24687.10000000056,
+            "duration": 56
           }
         ],
         "heap": 10000000,
@@ -336,53 +348,53 @@
       "variant": "studio-v4/",
       "profile": "1.6384 Mbps; RTT 150 ms; CPU 4x",
       "server": "Local Python HTTP fixture, no gzip; not production CDN",
-      "wall_ms": 5363,
+      "wall_ms": 5414,
       "measurement": {
-        "ready": 4931.300000000745,
+        "ready": 4999.800000000745,
         "paint": [
           {
             "name": "first-paint",
-            "start": 564
+            "start": 560
           },
           {
             "name": "first-contentful-paint",
-            "start": 564
+            "start": 560
           }
         ],
         "parses": [
           {
             "group": "core",
             "bytes": 43841,
-            "parse_ms": 1.7000000001862645
+            "parse_ms": 2.099999999627471
           },
           {
             "group": "thumbs",
-            "bytes": 1033,
+            "bytes": 1201,
             "parse_ms": 0
           },
           {
             "group": "examples",
-            "bytes": 71,
+            "bytes": 85,
             "parse_ms": 0
           },
           {
             "group": "avatar",
             "bytes": 206200,
-            "parse_ms": 5
+            "parse_ms": 6.7999999998137355
           }
         ],
         "longtasks": [
           {
-            "start": 477.30000000074506,
-            "duration": 57
+            "start": 475.90000000037253,
+            "duration": 54
           },
           {
-            "start": 4642.5,
-            "duration": 177
+            "start": 4682.100000000559,
+            "duration": 176
           },
           {
-            "start": 4864.200000000186,
-            "duration": 58
+            "start": 4904.200000000186,
+            "duration": 71
           }
         ],
         "heap": 10000000,
@@ -397,11 +409,11 @@
           },
           {
             "name": "http://127.0.0.1:8014/studio-v4/assets/groups/thumbs.json",
-            "bytes": 1333
+            "bytes": 1501
           },
           {
             "name": "http://127.0.0.1:8014/studio-v4/assets/groups/examples.json",
-            "bytes": 371
+            "bytes": 385
           },
           {
             "name": "http://127.0.0.1:8014/studio-v4/assets/groups/avatar.json",
@@ -416,100 +428,40 @@
             "bytes": 111004
           },
           {
-            "name": "http://127.0.0.1:8014/studio-v4/examples/photo.webp",
-            "bytes": 635
+            "name": "http://127.0.0.1:8014/studio-v4/assets/examples/photo.webp",
+            "bytes": 18648
           },
           {
-            "name": "http://127.0.0.1:8014/studio-v4/examples/nes.webp",
-            "bytes": 635
+            "name": "http://127.0.0.1:8014/studio-v4/assets/thumbs/casardi-photo.webp",
+            "bytes": 4356
           },
           {
-            "name": "http://127.0.0.1:8014/studio-v4/thumbs/casardi-photo.webp",
-            "bytes": 635
+            "name": "http://127.0.0.1:8014/studio-v4/assets/thumbs/pantheon-photo.webp",
+            "bytes": 7056
           },
           {
-            "name": "http://127.0.0.1:8014/studio-v4/thumbs/pantheon-photo.webp",
-            "bytes": 635
+            "name": "http://127.0.0.1:8014/studio-v4/assets/thumbs/foro-photo.webp",
+            "bytes": 7260
           },
           {
-            "name": "http://127.0.0.1:8014/studio-v4/thumbs/foro-photo.webp",
-            "bytes": 635
+            "name": "http://127.0.0.1:8014/studio-v4/assets/thumbs/epidauro-photo.webp",
+            "bytes": 4632
           },
           {
-            "name": "http://127.0.0.1:8014/studio-v4/thumbs/epidauro-photo.webp",
-            "bytes": 635
+            "name": "http://127.0.0.1:8014/studio-v4/assets/thumbs/biblioteca-photo.webp",
+            "bytes": 4666
           },
           {
-            "name": "http://127.0.0.1:8014/studio-v4/thumbs/biblioteca-photo.webp",
-            "bytes": 635
+            "name": "http://127.0.0.1:8014/studio-v4/assets/thumbs/paestum-photo.webp",
+            "bytes": 5392
           },
           {
-            "name": "http://127.0.0.1:8014/studio-v4/thumbs/paestum-photo.webp",
-            "bytes": 635
+            "name": "http://127.0.0.1:8014/studio-v4/assets/thumbs/colosseo-photo.webp",
+            "bytes": 5188
           },
           {
-            "name": "http://127.0.0.1:8014/studio-v4/thumbs/colosseo-photo.webp",
-            "bytes": 635
-          },
-          {
-            "name": "http://127.0.0.1:8014/studio-v4/thumbs/acropoli-photo.webp",
-            "bytes": 635
-          },
-          {
-            "name": "http://127.0.0.1:8014/studio-v4/thumbs/pompei-photo.webp",
-            "bytes": 635
-          },
-          {
-            "name": "http://127.0.0.1:8014/studio-v4/thumbs/taormina-photo.webp",
-            "bytes": 635
-          },
-          {
-            "name": "http://127.0.0.1:8014/studio-v4/thumbs/casteldelmonte-photo.webp",
-            "bytes": 635
-          },
-          {
-            "name": "http://127.0.0.1:8014/studio-v4/thumbs/castellobarletta-photo.webp",
-            "bytes": 635
-          },
-          {
-            "name": "http://127.0.0.1:8014/studio-v4/thumbs/casardi-nes.webp",
-            "bytes": 635
-          },
-          {
-            "name": "http://127.0.0.1:8014/studio-v4/thumbs/pantheon-nes.webp",
-            "bytes": 635
-          },
-          {
-            "name": "http://127.0.0.1:8014/studio-v4/thumbs/foro-nes.webp",
-            "bytes": 635
-          },
-          {
-            "name": "http://127.0.0.1:8014/studio-v4/thumbs/epidauro-nes.webp",
-            "bytes": 635
-          },
-          {
-            "name": "http://127.0.0.1:8014/studio-v4/thumbs/biblioteca-nes.webp",
-            "bytes": 635
-          },
-          {
-            "name": "http://127.0.0.1:8014/studio-v4/thumbs/paestum-nes.webp",
-            "bytes": 635
-          },
-          {
-            "name": "http://127.0.0.1:8014/studio-v4/thumbs/colosseo-nes.webp",
-            "bytes": 635
-          },
-          {
-            "name": "http://127.0.0.1:8014/studio-v4/thumbs/acropoli-nes.webp",
-            "bytes": 635
-          },
-          {
-            "name": "http://127.0.0.1:8014/studio-v4/thumbs/casteldelmonte-nes.webp",
-            "bytes": 635
-          },
-          {
-            "name": "http://127.0.0.1:8014/studio-v4/thumbs/castellobarletta-nes.webp",
-            "bytes": 635
+            "name": "http://127.0.0.1:8014/studio-v4/assets/thumbs/castellobarletta-nes.webp",
+            "bytes": 9916
           }
         ]
       },

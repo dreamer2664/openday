@@ -56,6 +56,7 @@ Autori fotografici, crediti per parte Universal LPC e licenze dei font/materiali
 - **15.552 configurazioni geometriche**, non 15.552 export HD: due persone, animali, corpi, luoghi, stili e tre taglie; nessuna fuori cornice.
 - **9 errori iniettati**: toBlob nullo, Canvas 2D assente, decode rifiutato nei tre motori, senza mostrare un PNG incompleto.
 - **3 creazioni/download effettivi offline file:// con browser in stato offline**, nessuna richiesta HTTP. Tre ulteriori composizioni massime confrontate con i rispettivi ricevitori: sei sticker trasformati, logo, targhetta, drago e due avatar.
+- Nella sola variante web, il controllo di rete reale ha scoperto percorsi relativi errati di miniature ed esempi: la build è stata corretta senza cambiare un byte dell’HTML offline o del ricevitore congelato. Aggiunto test specifico che decodifica tutte le 18 immagini della welcome e tutti i 24 thumbnail foto/NES nei tre motori, controllando anche gli errori HTTP. Il primo esito negativo è conservato, non cancellato dai resoconti.
 - Galleria senza nome limitata a quattro, reset/cancel, ripresa, cambio luogo, casuale, consenso nome, quattro durate e scadenza verificati nei tre motori. Share/picker testati con **doubles espliciti**, non spacciati per un salvataggio nativo su hardware.
 - **52 file realmente scaricati via HTTPS anonimo e confrontati byte per byte**; **6 PNG scaricati dal ricevitore pubblico** nei tre motori, senza risposte simulate o risorse di altri origin. Scadenza e incolla-codice provati anche sul sito reale.
 - Nuovo v2 aggiunto al commit `c59158c82255e2957eb3f42b8bf08c05dea7f948`; **tutti i 52 file v1 preservati**. HTML pubblico v1 GitHub byte-identico; vecchio ricevitore Netlify ancora accessibile.
@@ -68,10 +69,10 @@ Una rilevazione per variante/profilo, Chromium su Linux, cache disabilitata, RTT
 
 | Variante | Profilo di rete/CPU | Pronto | Massimo JSON.parse | Massimo long task osservato |
 |---|---|---:|---:|---:|
-| Cartolina_Casardi_Revisione_4.html | 20 Mbps; RTT 150 ms; CPU 4x | 3073 ms | 2.7 ms | 226 ms |
-| studio-v4/ | 20 Mbps; RTT 150 ms; CPU 4x | 1814 ms | 3.2 ms | 138 ms |
-| Cartolina_Casardi_Revisione_4.html | 1.6384 Mbps; RTT 150 ms; CPU 4x | 24791 ms | 4.2 ms | 246 ms |
-| studio-v4/ | 1.6384 Mbps; RTT 150 ms; CPU 4x | 5363 ms | 5 ms | 177 ms |
+| Cartolina_Casardi_Revisione_4.html | 20 Mbps; RTT 150 ms; CPU 4x | 3046 ms | 3 ms | 246 ms |
+| studio-v4/ | 20 Mbps; RTT 150 ms; CPU 4x | 1856 ms | 3.7 ms | 129 ms |
+| Cartolina_Casardi_Revisione_4.html | 1.6384 Mbps; RTT 150 ms; CPU 4x | 24797 ms | 4.8 ms | 243 ms |
+| studio-v4/ | 1.6384 Mbps; RTT 150 ms; CPU 4x | 5414 ms | 6.8 ms | 176 ms |
 
 Il parsing dei singoli gruppi è sotto 100 ms; **non tutti i long task globali lo sono**. La variante web rientra nei due secondi nel profilo da 20 Mbps di questo campione; il file unico scaricato in rete e il profilo lento **non** rispettano universalmente quell’obiettivo. Il file unico rimane particolarmente adatto all’apertura da disco/chiavetta; il web usa la variante con asset separati.
 
