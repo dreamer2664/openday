@@ -148,6 +148,7 @@ const html = `<!DOCTYPE html>
 </style>
 </head>
 <body>
+<div id="announce" role="status" aria-live="polite" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)"></div>
 <header>
   <h1>Ripasso EIPASS — Il Casardi in 8 Bit</h1>
   <p>Le 12 postazioni EIPASS del gioco in formato testo: seleziona una risposta
@@ -190,7 +191,6 @@ ${cards}
   // announce per screen reader
   document.getElementById("announce").textContent = "Ripasso EIPASS caricato";
 </script>
-<div id="announce" role="status" aria-live="polite" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)"></div>
 </body>
 </html>
 `;
