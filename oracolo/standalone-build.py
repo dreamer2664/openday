@@ -65,7 +65,7 @@ html = html.replace('href="assets/favicon.svg"', 'href="' + data_uri(PROJECT / '
 html = re.sub(r'<img\b[^>]*>', inline_image, html)
 html = re.sub(r'<script src="([^"]+)"></script>', inline_script, html)
 html = html.replace('<button type="submit" class="btn btn-consult"', '<button type="button" class="btn btn-consult"', 1)
-html = html.replace('class="wordmark" href="index.html" aria-label="L\'Oracolo di Delfi, pagina iniziale"', 'class="wordmark" href="#cabinet" aria-label="Torna all\'inizio della pagina"')
+html = html.replace('class="wordmark" href="index.html"', 'class="wordmark" href="#cabinet"')
 
 # I collegamenti interni non devono navigare fuori dal documento nei viewer srcdoc.
 fragment_navigation = '''

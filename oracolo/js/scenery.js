@@ -100,6 +100,13 @@ class SantuarioScena {
     }
     [[-9,0,2,3],[-5,8,3,2],[-10,-5,2,2]].forEach(([x,y,a,b])=>r(mx+x,my+y,a,b,'#adac8a'));
     r(mx-9,my-6,2,1,'#fff0bd');
+    // Un pipistrello notturno, fermo: due ali e un corpo, lontano dal tempio.
+    if(w>=80&&h>=40){
+      const bx=Math.round(w*.78), by=Math.round(h*.16);
+      r(bx,by,2,1,'#1c2433');
+      r(bx-3,by-1,3,1,'#243044'); r(bx+2,by-1,3,1,'#243044');
+      r(bx-5,by-2,2,1,'#2c3a4e'); r(bx+5,by-2,2,1,'#2c3a4e');
+    }
     }
 
     // Nuvole di foschia orizzontali, a densità bassa, senza sfocare i pixel.

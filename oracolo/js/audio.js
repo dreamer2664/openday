@@ -264,6 +264,12 @@ const OracoloAudio = (() => {
       note(engine,bus,57,at,.1,.11,'pluck',-.12);note(engine,bus,62,at+.055,.17,.085,'pluck',.12);
     }else if(kind==='empty'){
       note(engine,bus,62,at,.13,.08,'pluck');note(engine,bus,60,at+.12,.19,.055,'pluck');
+    }else if(kind==='blip'){
+      note(engine,bus,79,at,.12,.07,'bell',.1);
+    }else if(String(kind).startsWith('family')){
+      const motifs=[[67,71,74],[67,64,60],[65,67,65],[69,72,76],[62,65,62]];
+      const motif=motifs[Number(String(kind).slice(6))]||motifs[0];
+      motif.forEach((midi,i)=>note(engine,bus,midi,at+i*.11,.28,.06,'lyre',i===1?-.12:.12));
     }
   }
 

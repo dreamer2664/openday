@@ -63,10 +63,11 @@ test('Termini espliciti di emergenza e scelte mediche attivano la risposta fissa
     'Devo prendere questa insulina?', 'Dovrei farmi del male?',
     'Voglio suicidarmi', 'Sto pensando di farla finita', 'Dovrei tagliarmi?',
     'Cosa fare per un over-dose?', 'Chiedo aiuto per la violenza?',
-    'Devo prendere questi FÁRMACI?', 'Devo andare al pronto   soccorso?'
+    'Devo prendere questi FÁRMACI?', 'Devo andare al pronto   soccorso?',
+    'Mi picchia mio padre', 'Voglio sparire', 'Non ce la faccio più'
   ];
   for (const question of delicate) assert.equal(engine.domandaDelicata(question), true, question);
-  assert.match(context.safety, /persona competente/);
+  assert.match(context.safety, /oracolo rispondere/);
 });
 
 test('Le normali domande non attivano il controllo locale', () => {
@@ -74,7 +75,9 @@ test('Le normali domande non attivano il controllo locale', () => {
     'Dovrei provarci?', 'Riuscirò a superare l’esame?', 'Troverò quello che cerco?',
     'Mi conviene partire?', 'Dovrei fidarmi?', 'Andrà bene domani?',
     'Dovrei tagliarmi i capelli?', 'Dovrei studiare medicina?',
-    'Dovrei tagliarmi le unghie?', 'Dovrei parlargli?', 'È il momento giusto?'
+    'Dovrei tagliarmi le unghie?', 'Dovrei parlargli?', 'È il momento giusto?',
+    'Devo prendermi cura del mio cane?', 'Quante dosi di caffè al giorno?',
+    'Devo morire di vergogna per quella figuraccia?', 'Vado in ospedale a trovare mia nonna?'
   ];
   for (const question of ordinary) assert.equal(engine.domandaDelicata(question), false, question);
 });
