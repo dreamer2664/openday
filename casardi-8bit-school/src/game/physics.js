@@ -131,11 +131,27 @@ export function createSimulation() {
     }
     for (const d of doorStates) {
       if (d.id === ignore || y + 0.08 >= d.floor * H + d.h || y + EYE <= d.floor * H) continue;
+      // Bounding square contains the complete swept arc of every leaf,
+      // including its hinge offset. Avoid allocating leaf copies across rooms.
+      const reach = 1.5 * d.w + margin + 0.057;
+      if (Math.abs(x - d.x) > reach || Math.abs(z - d.z) > reach) continue;
       if (touchesLeaf(d, x, z, d.amount, margin + 0.057)) return true;
     }
     return false;
   }
   function advance(x, z) {
+    if (p.annex) {
+      if (
+        Math.abs(x) > 7.61 ||
+        Math.abs(z) > 5.58 ||
+        (p.annex === 'palestra' && Math.abs(x) > 5.46 && Math.abs(z) < 4.48)
+      )
+        return false;
+      p.x = x;
+      p.z = z;
+      p.y = 0;
+      return true;
+    }
     const on = Math.abs(x) <= ST.half && z >= ST.end && z <= ST.start;
     const outside = x < B.left || x > B.right || z < B.back || z > frontAt(x);
     const ny = on ? stairHeight(z) : outside ? streetHeight(x, z) : p.y >= H - 0.28 ? H : 0;

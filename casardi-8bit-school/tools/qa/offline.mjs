@@ -44,8 +44,8 @@ try {
     const t = Date.now();
     await f.locator('#start').click();
     if (mode === 'fallback-no-webgl') {
-      await f.getByText('La scena 3D non è disponibile.').waitFor();
-      await f.locator('#load [data-action="home"]').click();
+      await f.locator('#paperTitle').waitFor();
+      assert(await f.locator('#fallbackBanner').isVisible());
       await f.locator('#next').click();
       assert.match(await f.locator('#slideTag').textContent(), /1936/);
     } else {

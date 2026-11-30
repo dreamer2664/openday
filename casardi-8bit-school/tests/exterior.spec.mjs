@@ -45,11 +45,11 @@ test('Hoops: la galleria distingue cattura del modello, documento e illustrazion
   page: p,
 }) => {
   await p.goto('/');
-  await expect(p.locator('#slideTag')).toHaveText('MODELLO 3D · HOOPS');
+  await expect(p.locator('#slideTag')).toHaveText('CARTOLINA · 64 COLORI');
   await p.locator('#next').click();
   await expect(p.locator('#slideTag')).toHaveText('ARCHIVIO · 1936');
   await p.locator('#next').click();
-  await expect(p.locator('#slideName')).toHaveText('La cartolina illustrata');
+  await expect(p.locator('#slideName')).toHaveText('Il prospetto visitabile');
   await p.locator('#next').click();
   await expect(p.locator('#slideNum')).toHaveText('TAV. 01 / 03');
 });

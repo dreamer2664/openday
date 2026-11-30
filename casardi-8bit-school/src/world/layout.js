@@ -32,7 +32,7 @@ export const rooms = [
     floor: 0,
     side: 1,
     doorZ: 2.9,
-    accent: '#41877e',
+    accent: '#428063',
     symbol: 'voices',
     ref: 'IST-U',
     desc: 'Un piccolo teatro di voci intorno a un tavolo comune.',
@@ -44,7 +44,7 @@ export const rooms = [
     floor: 1,
     side: -1,
     doorZ: -2.7,
-    accent: '#766295',
+    accent: '#a77728',
     symbol: 'note',
     ref: 'IST-M',
     desc: 'Un pianoforte, leggii e una partitura da ascoltare.',
@@ -124,6 +124,12 @@ export const windows = {
   side: [-5.65, -1.9, 2.0, 5.75],
 };
 export function where(p) {
+  if (p.annex)
+    return {
+      id: p.annex,
+      name: p.annex === 'palestra' ? 'Palestra delle cartucce' : 'Atelier del murales',
+      floor: 'ALA MOSTRA',
+    };
   if (p.x < B.left || p.x > B.right || p.z < B.back || p.z > frontAt(p.x))
     return {
       id: 'esterno',

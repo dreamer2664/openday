@@ -4,11 +4,68 @@ export function audioChip() {
   let ctx,
     on = false,
     noise;
+  let bus,
+    theme = '',
+    nextTheme = 0;
+  const listeners = new Set();
+  const status = () => (!on ? 'OFF' : ctx?.state === 'running' ? 'ON' : 'BLOCCATO');
+  const notify = () => listeners.forEach((f) => f(status()));
   function ready() {
-    if (!on) return false;
-    ctx ??= new (window.AudioContext || window.webkitAudioContext)();
-    if (ctx.state === 'suspended') void ctx.resume().catch(() => {});
-    return true;
+    return status() === 'ON';
+  }
+  function toggle() {
+    if (on && ready()) {
+      on = false;
+      bus.gain.value = 0;
+      void ctx.suspend?.()?.catch(notify);
+      notify();
+      return;
+    }
+    on = true;
+    try {
+      if (!ctx || ctx.state === 'closed') {
+        ctx = new (window.AudioContext || window.webkitAudioContext)();
+        bus = ctx.createGain();
+        bus.connect(ctx.destination);
+        ctx.onstatechange = notify;
+      }
+      bus.gain.value = 1;
+      if (ctx.state !== 'running')
+        void ctx.resume().then(() => {
+          if (on) play([392, 523]);
+          notify();
+        }, notify);
+      else play([392, 523]);
+    } catch {
+      /* browser policy / unavailable API */
+    }
+    notify();
+  }
+  const themes = {
+    classico: [330, 392, 494, 392],
+    umane: [294, 349, 440, 349, 392],
+    musica: [392, 494, 587, 784, 659],
+    guida: [262, 330, 392, 523],
+  };
+  function motif(id, now) {
+    if (id && themes[id] && theme !== id) {
+      theme = id;
+      nextTheme = 0;
+    }
+    if (!theme || !ready() || now < nextTheme) return;
+    nextTheme = now + 13000;
+    let t = ctx.currentTime + 0.01;
+    for (const f of themes[theme]) {
+      voice(
+        theme === 'classico' ? 'triangle' : theme === 'umane' ? 'sine' : 'square',
+        f,
+        f,
+        0.22,
+        0.025,
+        t,
+      );
+      t += 0.25;
+    }
   }
   function voice(type, f, to, dur, vol, t) {
     const o = ctx.createOscillator(),
@@ -20,7 +77,7 @@ export function audioChip() {
     g.gain.exponentialRampToValueAtTime(vol, t + 0.004);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o.connect(g);
-    g.connect(ctx.destination);
+    g.connect(bus);
     o.onended = () => {
       o.disconnect();
       g.disconnect();
@@ -74,7 +131,7 @@ export function audioChip() {
         g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
         src.connect(f);
         f.connect(g);
-        g.connect(ctx.destination);
+        g.connect(bus);
         src.onended = () => {
           src.disconnect();
           f.disconnect();
@@ -93,12 +150,20 @@ export function audioChip() {
   }
   return {
     get on() {
-      return on;
+      return ready();
     },
-    toggle() {
-      on = !on;
-      play([392, 523]);
-      return on;
+    get status() {
+      return status();
+    },
+    subscribe(f) {
+      listeners.add(f);
+      return () => listeners.delete(f);
+    },
+    toggle,
+    motif,
+    resetTheme() {
+      theme = '';
+      nextTheme = 0;
     },
     play,
     fx,

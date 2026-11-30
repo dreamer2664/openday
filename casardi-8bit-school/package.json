@@ -1,6 +1,6 @@
 {
   "name": "casardi-8bit-school",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -13,7 +13,11 @@
     "standalone": "node tools/standalone.mjs",
     "check": "node tools/check.mjs",
     "format": "prettier --write src index.html tests tools/qa/*.mjs tools/*.mjs *.config.js",
-    "format:check": "prettier --check src index.html tests tools/qa/*.mjs tools/*.mjs *.config.js"
+    "format:check": "prettier --check src index.html tests tools/qa/*.mjs tools/*.mjs *.config.js",
+    "build:web": "BUILD_EDITION=web vite build",
+    "release": "node tools/release.mjs",
+    "qa:audit": "node tools/qa/audit.mjs",
+    "qa:tempo": "node tools/qa/tempo-visita.mjs"
   },
   "engines": {
     "node": ">=20"
@@ -21,10 +25,13 @@
   "dependencies": {
     "@fontsource/press-start-2p": "5.3.0",
     "@fontsource/space-mono": "5.3.0",
+    "qrcode-generator": "1.4.4",
     "three": "0.174.0"
   },
   "devDependencies": {
     "@playwright/test": "1.56.1",
+    "axe-core": "4.10.3",
+    "jsqr": "1.4.0",
     "prettier": "3.6.2",
     "vite": "6.4.6"
   }

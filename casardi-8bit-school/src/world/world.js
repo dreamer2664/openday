@@ -6,8 +6,10 @@ import { collection } from './exhibition.js';
 import { furniture } from './furnish.js';
 import { H, EYE, rooms, ST, where } from './layout.js';
 import { doorSegment, leaves } from '../game/physics.js';
+import { softwareDevice, bakeExhibit } from './fast.js';
+import { annex } from './annex.js';
 import archiveURL from '../assets/archivio.jpg';
-export function makeWorld(canvas, sim) {
+export function makeRenderer(canvas) {
   const opts = { antialias: false, alpha: false, powerPreference: 'high-performance' };
   const context = canvas.getContext('webgl2', opts);
   if (!context) throw Error('WebGL 2 non disponibile');
@@ -18,6 +20,12 @@ export function makeWorld(canvas, sim) {
   renderer.shadowMap.type = T.BasicShadowMap;
   renderer.shadowMap.autoUpdate = false;
   renderer.shadowMap.needsUpdate = true;
+  return renderer;
+}
+export function makeWorld(canvas, sim, renderer = makeRenderer(canvas)) {
+  const soft = softwareDevice(renderer),
+    low = soft || devicePixelRatio > 2 || navigator.hardwareConcurrency <= 4;
+  renderer.shadowMap.enabled = !low;
   const scene = new T.Scene();
   scene.background = new T.Color('#a3cdd1');
   scene.fog = new T.Fog('#b9c9bf', 34, 81);
@@ -25,8 +33,8 @@ export function makeWorld(canvas, sim) {
   cam.rotation.order = 'YXZ';
   const hemi = new T.HemisphereLight(0xdceaff, 0xe6ccbe, 2.25);
   scene.add(hemi);
-  const sun = new T.DirectionalLight(0xffe8c4, 2.36);
-  sun.position.set(-30, 40, 26);
+  const sun = new T.DirectionalLight(0xffbf83, 2.25);
+  sun.position.set(-34, 22, 27);
   sun.castShadow = true;
   Object.assign(sun.shadow.camera, {
     left: -25,
@@ -41,8 +49,12 @@ export function makeWorld(canvas, sim) {
   sun.shadow.normalBias = 0.029;
   sun.shadow.bias = -0.00015;
   scene.add(sun);
-  let assetVersion = 0;
-  const mats = materials(() => assetVersion++),
+  let assetVersion = 0,
+    fast = null;
+  const mats = materials(() => {
+      assetVersion++;
+      fast?.refresh();
+    }),
     batch = new Batch(scene, mats),
     sign = signPainter(scene);
   sky(scene);
@@ -162,17 +174,54 @@ export function makeWorld(canvas, sim) {
       ring.position.set(w / 2, h / 2, 0);
       ring.visible = false;
       g.add(ring);
-      models.get(d.id).push({ g, ring, leaf: d });
+      const badge =
+        !t &&
+        signPainter(g).plate(
+          'VISITATA',
+          w / 2,
+          0.85,
+          0.09,
+          w * 0.72,
+          0.18,
+          0,
+          '#285549',
+          '#fff0cd',
+        );
+      if (badge) badge.visible = false;
+      models.get(d.id).push({ g, ring, badge, leaf: d });
     }
   }
   hit('scala', 0, 1.1, ST.start - 0.28, ST.half * 1.9, 1.9, 0.62);
-  const ray = new T.Raycaster();
+  const secretSign = sign.plate(
+    'ATELIER|FUORI SERIE',
+    2.5,
+    1.43,
+    -8.43,
+    1.7,
+    2.45,
+    Math.PI,
+    '#345d57',
+    '#ffe5a0',
+  );
+  secretSign.visible = false;
+  hit('segreto-ingresso', 2.5, 1.42, -8.54, 1.7, 2.5, 0.16);
+  const ray = new T.Raycaster(),
+    annexes = new Map();
+  const room = () => {
+    const id = sim.p.annex;
+    if (!id) return null;
+    if (!annexes.has(id)) annexes.set(id, annex(id, mats));
+    return annexes.get(id);
+  };
+  if (soft) fast = bakeExhibit(scene, sun, hemi, new Set([secretSign, ...targets]));
   let scale = 540;
   function resize(w = canvas.clientWidth || 900, h = canvas.clientHeight || 560, newScale = scale) {
     scale = newScale;
     cam.aspect = w / h;
     cam.updateProjectionMatrix();
-    const factor = Math.min(1, scale / Math.max(1, w), Math.round(scale * 0.74) / Math.max(1, h));
+    const factor = soft
+      ? 1 / Math.max(1, Math.ceil(w / scale), Math.ceil(h / (scale * 0.74)))
+      : Math.min(1, scale / Math.max(1, w), Math.round(scale * 0.74) / Math.max(1, h));
     renderer.setSize(
       Math.max(1, Math.round(w * factor)),
       Math.max(1, Math.round(h * factor)),
@@ -184,6 +233,10 @@ export function makeWorld(canvas, sim) {
     o.updateMatrix();
     o.matrixAutoUpdate = false;
   });
+  // The main exhibit never moves. Recompute world matrices only for the
+  // descendants of a hinge when its angle changes, not the whole museum twice.
+  scene.updateMatrixWorld(true);
+  scene.matrixWorldAutoUpdate = false;
   let marked = null;
   function highlight(id = null) {
     if (id === marked) return;
@@ -198,10 +251,10 @@ export function makeWorld(canvas, sim) {
         if (g.rotation.y !== a) {
           g.rotation.y = a;
           g.updateMatrix();
+          g.updateMatrixWorld(true);
         }
       }
     }
-    scene.updateMatrixWorld();
   }
   function playerCamera() {
     const p = sim.p;
@@ -209,17 +262,25 @@ export function makeWorld(canvas, sim) {
     cam.rotation.set(p.pitch, p.yaw, 0, 'YXZ');
     cam.updateMatrixWorld();
   }
+  const ndc = new T.Vector2(),
+    hits = [];
   function pick(px = 0, py = 0) {
-    ray.setFromCamera({ x: px, y: py }, cam);
+    ray.setFromCamera(ndc.set(px, py), cam);
     ray.far = 3.35;
-    for (const h of ray.intersectObjects(targets, false)) {
+    const other = room();
+    hits.length = 0;
+    for (const h of ray.intersectObjects(other?.targets || targets, false, hits)) {
       const id = h.object.userData.id;
-      if (sim.sight(sim.p.x, sim.p.z, h.point.x, h.point.z, sim.p.y, id)) return id;
+      if (id === 'segreto-ingresso' && !secretSign.visible) continue;
+      if (other || sim.sight(sim.p.x, sim.p.z, h.point.x, h.point.z, sim.p.y, id)) return id;
     }
     return null;
   }
   function render() {
-    renderer.render(scene, cam);
+    const landscape = room()?.scene || scene;
+    if (landscape === scene && fast)
+      fast.clip.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
+    renderer.render(landscape, cam);
   }
   function aim(pos, to) {
     cam.position.set(...pos);
@@ -245,7 +306,12 @@ export function makeWorld(canvas, sim) {
   playerCamera();
   render();
   return {
+    visited(list) {
+      for (const leaves of models.values())
+        for (const { badge, leaf } of leaves) if (badge) badge.visible = list.includes(leaf.room);
+    },
     renderer,
+    soft,
     scene,
     cam,
     resize,
@@ -257,6 +323,9 @@ export function makeWorld(canvas, sim) {
     aim,
     pose,
     canvas,
+    unlock(on) {
+      secretSign.visible = on;
+    },
     get assetVersion() {
       return assetVersion;
     },

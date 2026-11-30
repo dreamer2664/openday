@@ -87,10 +87,9 @@ try {
       );
       const actualPoints = await f.locator('#hgLeft').textContent();
       await go('[data-h="exit"]');
-      assert.equal(await f.locator('#room').textContent(), 'Atrio delle cartucce');
+      assert(await f.locator('#home').isVisible());
       let perf = null;
       if (mode !== 'opaque-srcdoc') {
-        await f.locator('.gameBar [data-action="home"]').click();
         await go('#hoopsQuick');
         await go('[data-mode="3v3"]');
         await go('#hgStart');
@@ -185,7 +184,7 @@ try {
         mode,
         chromium: br.version(),
         actualPracticePoints: actualPoints,
-        returned: 'atrio',
+        returned: 'sala giochi (accesso rapido)',
         portraitsDecoded: 5,
         httpRequests: http.length,
         uncaughtErrors: errors.length,

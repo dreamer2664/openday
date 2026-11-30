@@ -20,6 +20,10 @@ const files = [
   'vite.config.js',
   'playwright.config.js',
 ].filter((p) => /\.(m?js)$/.test(p));
+for (const f of ['index.html', ...files.filter((p) => p.startsWith('src/'))]) {
+  if (/<button\b(?![^>]*\btype=["']button["'])/i.test(fs.readFileSync(f, 'utf8')))
+    throw Error('Bottone senza tipo: ' + f);
+}
 for (const f of files) execFileSync(process.execPath, ['--check', f]);
 for (const f of [
   'src/assets/archivio.jpg',
@@ -39,6 +43,8 @@ for (const f of [
     'basamento.png',
     'lastricato.png',
   ].map((f) => 'src/assets/hoops/' + f),
+  'docs/licenze/QR-MIT.txt',
+  'docs/revisione/cartolina-og.png',
   'docs/licenze/Three-MIT.txt',
   'docs/licenze/Space-Mono-OFL.txt',
   'docs/licenze/Press-Start-2P-OFL.txt',

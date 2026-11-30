@@ -1,3 +1,4 @@
+import { auditDialog } from './a11y-helper.mjs';
 import { test, expect } from '@playwright/test';
 const state = (p) => p.evaluate(() => window.__visit.hoops().state()),
   tick = (p, n) => p.evaluate((n) => window.__visit.hoops().step(n), n);
@@ -26,7 +27,7 @@ function err(p) {
   });
   return log;
 }
-test('actual front door → gym beside stairs → roster → atrium with same notebook', async ({
+test('actual front door → gym beside stairs → walkable court → roster → atrium with same notebook', async ({
   page: p,
 }) => {
   const e = err(p);
@@ -52,6 +53,10 @@ test('actual front door → gym beside stairs → roster → atrium with same no
   expect(await p.evaluate(() => window.__visit.state().selected)).toBe('d-palestra');
   await p.keyboard.press('e');
   await p.evaluate(() => window.__visit.step(52));
+  expect(await p.evaluate(() => window.__visit.state().where.id)).toBe('palestra');
+  await walk('w', 121);
+  expect(await p.evaluate(() => window.__visit.state().selected)).toBe('gioca-hoops');
+  await p.keyboard.press('e');
   await expect(p.locator('#hgTitle')).toHaveText('SELECT YOUR BALLER');
   await expect(p.locator('[data-baller]')).toHaveCount(5);
   await p.locator('[data-h="exit"]').click();
@@ -78,7 +83,7 @@ test('all six name permutations selectable; remapping persists across reloads', 
   const changed = (await state(p)).names;
   expect(changed).not.toEqual(orig);
   await p.reload();
-  await p.locator('#hoopsQuick').click();
+  await p.locator('#hgTitle').waitFor();
   await expect(p.locator('[data-baller="a"]')).toContainText(changed.a);
   await p.locator('[data-h="palette"]').click();
   await expect(p.locator('[data-h="palette"]')).toHaveText('Palette: Divise');
@@ -134,7 +139,8 @@ test('desktop controls: WASD, cross, combo, charge/green/swishing net, mouse ear
   await expect(p.getByText(/In difesa F cambia/)).toBeVisible();
   await p.locator('[data-h="resume"]').click();
   await p.locator('[data-h="exit"]').click();
-  await expect(p.locator('#room')).toContainText('Atrio');
+  await expect(p.locator('#home')).toBeVisible();
+  await expect(p).toHaveURL(/#\/$/);
   expect(e).toEqual([]);
 });
 for (const mode of ['2v2', '3v3'])
@@ -178,9 +184,10 @@ test('Dunk Contest: sprint from the spot, three different finishes, portrait cut
     await tick(p, 245);
   }
   await expect(p.locator('#hgPanelTitle')).toContainText('/ 150');
+  await auditDialog(p, '#hgPanel');
   await p.getByRole('button', { name: /RIVINCITA/ }).click();
   expect((await state(p)).jury).toEqual([]);
-  await expect(p.locator('[data-h="exit"]')).toBeVisible();
+  await expect(p.locator('.hg-global [data-h="exit"]')).toBeVisible();
 });
 for (const [width, height] of [
   [390, 844],
@@ -232,7 +239,8 @@ for (const [width, height] of [
       await tick(p, 200);
       await p.locator('[data-h="exit"]').tap();
       expect(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-      await expect(p.locator('#room')).toContainText('Atrio');
+      await expect(p.locator('#home')).toBeVisible();
+      await expect(p).toHaveURL(/#\/$/);
       expect(e).toEqual([]);
     } finally {
       await ctx.close();

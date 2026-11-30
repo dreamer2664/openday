@@ -83,7 +83,7 @@ export function sky(scene) {
     for (let y = 0; y < 256; y++) {
       const t = Math.min(1, Math.max(0, (y - 22) / 116)),
         k = Math.round(t * 45) / 45;
-      c.fillStyle = `rgb(${Math.round(34 + 157 * k)},${Math.round(118 + 98 * k)},${Math.round(152 + 57 * k)})`;
+      c.fillStyle = `rgb(${Math.round(61 + 178 * k)},${Math.round(116 + 85 * k)},${Math.round(152 + 10 * k)})`;
       c.fillRect(0, y, 1024, 1);
     }
     const pill = (x, y, w, h, fill) => {
@@ -94,9 +94,9 @@ export function sky(scene) {
         c.fillRect(Math.round(x - d), Math.round(y + j), d * 2, 1);
       }
     };
-    // Morning disk registered to the exhibition's directional light, not a geolocated sky.
-    const sx = Math.round((Math.atan2(26, 30) / (Math.PI * 2)) * 1024),
-      sy = Math.round((Math.acos(40 / Math.hypot(30, 40, 26)) / Math.PI) * 256);
+    // Late-afternoon disk registered to the exhibition's directional light, not a geolocated sky.
+    const sx = Math.round((Math.atan2(27, 34) / (Math.PI * 2)) * 1024),
+      sy = Math.round((Math.acos(22 / Math.hypot(34, 22, 27)) / Math.PI) * 256);
     for (let iy = -13; iy <= 13; iy++)
       for (let ix = -25; ix <= 25; ix++) {
         const q = (ix / 25) ** 2 + (iy / 13) ** 2;

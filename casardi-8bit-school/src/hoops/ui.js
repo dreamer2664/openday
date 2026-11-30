@@ -1,4 +1,8 @@
 import './ui.css';
+import { focusLoop, shield } from '../ui/access.js';
+import { nextFilter, filterName } from '../ui/filters.js';
+import { writeLocal } from '../visit/state.js';
+import { PaperCourt } from './paper-court.js';
 import { bindShots } from './controls.js';
 import { TrackHUD } from './tracker.js';
 import jolly from '../assets/hoops/jolly.png';
@@ -25,12 +29,22 @@ const infoMode = {
   practice: 'Allenamento libero: prova entrambi i ferri, studia la barra e recupera i rimbalzi.',
   contest: 'Tre schiacciate, fino a 50 punti l’una. Varia stile con X e rilascia al ferro.',
 };
-export function hoopsUI({ view, renderer, onExit, sound, toggleAudio }) {
+export function hoopsUI({ view, getRenderer, onExit, onRoute, sound, toggleAudio }) {
   const root = document.createElement('dialog');
   root.id = 'hoops';
   root.setAttribute('aria-label', 'CASARDI 8-BIT HOOPS · Palestra');
-  root.innerHTML = `<header class="hg-top"><div class="hg-brand">${ballIcon}<b>CASARDI <span>ATHLETICS</span></b><i></i><small>BARLETTA / IT</small></div><div class="hg-global"><button data-h="sound" aria-label="Audio della palestra"></button><button class="hg-exit" data-h="exit">← <span>ATRIO</span></button></div></header><section id="hgSelect" aria-labelledby="hgTitle"><div class="hg-scroll"><div class="hg-sheet"><div class="hg-poster"><div class="hg-sticker">CARTUCCIA SPORT <b>02</b></div><div class="hg-wordmark">8-BIT <em>HOOPS</em><i>™</i></div><div class="hg-edition">OPEN GYM SERIES <b>◆</b> BARLETTA</div><div class="hg-blueprint">${floorLogo}</div></div><div class="hg-ruletitle"><span>01 / ROSTER</span><i></i><small>5 GIOCATORI</small></div><div class="hg-rtitle"><h2 id="hgTitle">SELECT YOUR BALLER</h2><small>Scegli chi portare sul parquet.</small></div><div id="hgCards" role="group" aria-label="Giocatori"></div><div id="hgProfile"></div><div class="hg-rosteropts"><small>A / B / C · Abbinamenti modificabili</small><button data-h="rotate">↻ Ruota i nomi</button><button data-h="swap">⇄ Scambia A/B</button><button data-h="palette" aria-pressed="true" title="Alterna palette della PPU arcade e colori originali delle divise">Palette: NES</button></div><div class="hg-ruletitle"><span>02 / MODALITÀ</span><i></i></div><div id="hgModes" role="group" aria-label="Modalità di gioco"></div><p id="hgModeInfo"></p></div></div><div class="hg-launchbar"><span><i></i> PALESTRA PRONTA</span><button class="hg-primary" id="hgStart" data-h="start">SCENDI IN CAMPO <b>▶</b></button></div></section><section id="hgPlay" hidden><div class="hg-scorebar"><div class="hg-id"><img id="hgMug" alt=""/><div><small>P1 / IN CAMPO</small><b id="hgName"></b></div></div><div class="hg-scorebox"><div><small id="hgLeftLab">CASA</small><b id="hgLeft">00</b></div><div class="hg-gameclock"><small id="hgGameType"></small><b id="hgClock"></b></div><div><small id="hgRightLab">OSPITI</small><b id="hgRight">00</b></div></div><button class="hg-menu" data-h="pause" aria-label="Pausa e comandi">Ⅱ <span>PAUSA</span></button></div><div id="hgCourt" tabindex="-1"><div id="hgLive"><i></i> <span></span></div><div id="hgPoss"></div><div id="hgHeat" hidden></div><div id="hgToast" role="status" hidden></div><div id="hgMeter"><div class="meter-head"><b>SHOT METER</b><span></span></div><div class="meter-track"><i></i><u></u><em></em><strong></strong></div></div><div id="hgSlam" hidden><img alt=""/><div><small>CASARDI / HIGHLIGHT</small><b>SLAM DUNK!</b><span></span></div></div></div><div class="hg-desk"><div class="hg-padline"><b>PLAYBOOK</b><span><kbd>WASD</kbd> muovi</span><span><kbd>SHIFT</kbd> sprint</span><span><kbd>Q E C Z</kbd> handles</span><span><kbd>F / R</kbd> passa / lob</span><span><kbd>B</kbd> blocco</span><span><kbd>SPAZIO</kbd> tieni e rilascia</span><button data-h="pause">Tutti i comandi ↗</button></div><div class="hg-touch"><div id="hgStick" aria-label="Stick di movimento"><i></i></div><div class="hg-buttons"><button data-pad="q">Q · SX</button><button data-pad="e">E · DX</button><button data-pad="c">COMBO</button><button data-pad="z">STEP</button><button data-pad="f">PASSA</button><button data-pad="r">LOB</button><button data-pad="b" hidden>BLOCCO</button><button data-pad="sprint" aria-pressed="false">SPRINT</button><button data-pad="shot" class="hg-shoot">TIRO ↑</button></div></div><div class="hg-context"><span id="hgInstruction"></span><button data-h="style" id="hgStyle"></button></div><div class="hg-radar"><canvas id="hgRadar" width="144" height="78" aria-label="Radar del parquet: tu in verde, avversari in corallo, pallone in oro"></canvas><div><small>RADAR / CAMPO 01</small><b id="hgRadarLabel"></b><p>Tu in verde · Pallone in oro</p></div></div></div></section><div id="hgPanel" hidden><div class="hg-panelcard"><small id="hgPanelTag"></small><h2 id="hgPanelTitle"></h2><div id="hgPanelBody"></div></div></div>`;
+  root.innerHTML = `<header class="hg-top"><div class="hg-brand">${ballIcon}<b>CASARDI <span>ATHLETICS</span></b><i></i><small>BARLETTA / IT</small></div><div class="hg-global"><button type="button" data-h="sound" ></button><button type="button" class="hg-exit" data-h="exit">← <span>ATRIO</span></button></div></header><section id="hgSelect" aria-labelledby="hgTitle"><div class="hg-scroll"><div class="hg-sheet"><div class="hg-poster"><div class="hg-sticker">CARTUCCIA SPORT <b>02</b></div><div class="hg-wordmark">8-BIT <em>HOOPS</em><i>™</i></div><div class="hg-edition">OPEN GYM SERIES <b>◆</b> BARLETTA</div><div class="hg-blueprint">${floorLogo}</div></div><div class="hg-ruletitle"><span>01 / ROSTER</span><i></i><small>5 GIOCATORI</small></div><div class="hg-rtitle"><h2 id="hgTitle">SELECT YOUR BALLER</h2><small>Scegli chi portare sul parquet.</small></div><div id="hgCards" role="group" aria-label="Giocatori"></div><div id="hgProfile"></div><div class="hg-rosteropts"><small>A / B / C · Abbinamenti modificabili</small><button type="button" data-h="rotate">↻ Ruota i nomi</button><button type="button" data-h="swap">⇄ Scambia A/B</button><button type="button" data-h="resetNames">Ripristina nomi predefiniti</button><button type="button" data-filter-button data-h="filter">Filtro: Nessuno</button><button type="button" data-h="palette" aria-pressed="true" title="Alterna palette della PPU arcade e colori originali delle divise">Palette: NES</button></div><div class="hg-ruletitle"><span>02 / MODALITÀ</span><i></i></div><div id="hgModes" role="group" aria-label="Modalità di gioco"></div><p id="hgModeInfo"></p></div></div><div class="hg-launchbar"><span><i></i> PALESTRA PRONTA</span><button type="button" class="hg-primary" id="hgStart" data-h="start">SCENDI IN CAMPO <b>▶</b></button></div></section><section id="hgPlay" hidden><div class="hg-scorebar"><div class="hg-id"><img id="hgMug" width="96" height="96" alt=""/><div><small>P1 / IN CAMPO</small><b id="hgName"></b></div></div><div class="hg-scorebox"><div><small id="hgLeftLab">CASA</small><b id="hgLeft">00</b></div><div class="hg-gameclock"><small id="hgGameType"></small><b id="hgClock"></b></div><div><small id="hgRightLab">OSPITI</small><b id="hgRight">00</b></div></div><button type="button" class="hg-menu" data-h="pause" aria-label="Ⅱ PAUSA e comandi">Ⅱ <span>PAUSA</span></button></div><div id="hgCourt" tabindex="-1"><div id="hgLive"><i></i> <span></span></div><div id="hgPoss"></div><div id="hgHeat" hidden></div><div id="hgToast" role="status" hidden></div><div id="hgMeter"><div class="meter-head"><b>SHOT METER</b><span></span></div><div class="meter-track"><i></i><u></u><em></em><strong></strong></div></div><div id="hgSlam" hidden><img width="96" height="96" alt=""/><div><small>CASARDI / HIGHLIGHT</small><b>SLAM DUNK!</b><span></span></div></div></div><div class="hg-desk"><div class="hg-padline"><b>PLAYBOOK</b><span><kbd>WASD</kbd> muovi</span><span><kbd>SHIFT</kbd> sprint</span><span><kbd>Q E C Z</kbd> handles</span><span><kbd>F / R</kbd> passa / lob</span><span><kbd>B</kbd> blocco</span><span><kbd>SPAZIO</kbd> tieni e rilascia</span><button type="button" data-h="pause">Tutti i comandi ↗</button></div><div class="hg-touch"><div id="hgStick" role="group" aria-label="Stick di movimento, alternativa ai tasti WASD"><i></i></div><div class="hg-buttons"><button type="button" data-pad="q">Q · SX</button><button type="button" data-pad="e">E · DX</button><button type="button" data-pad="c">COMBO</button><button type="button" data-pad="z">STEP</button><button type="button" data-pad="f">PASSA</button><button type="button" data-pad="r">LOB</button><button type="button" data-pad="b" hidden>BLOCCO</button><button type="button" data-pad="sprint" aria-pressed="false">SPRINT</button><button type="button" data-pad="shot" class="hg-shoot">TIRO ↑</button></div></div><div class="hg-context"><span id="hgInstruction"></span><button type="button" data-h="style" id="hgStyle"></button></div><div class="hg-radar"><canvas id="hgRadar" width="144" height="78" aria-label="Radar del parquet: tu in verde, avversari in corallo, pallone in oro"></canvas><div><small>RADAR / CAMPO 01</small><b id="hgRadarLabel"></b><p>Tu in verde · Pallone in oro</p></div></div></div></section><div id="hgPanel" role="dialog" aria-modal="true" aria-labelledby="hgPanelTitle" hidden><div class="hg-panelcard"><small id="hgPanelTag"></small><h2 id="hgPanelTitle"></h2><div id="hgPanelBody"></div></div></div>`;
   document.body.append(root);
+  root.setAttribute('aria-modal', 'true');
+  focusLoop(root, () => (!panel.hidden ? panel : root));
+  let renderer,
+    exitLabel = 'ATRIO',
+    opener,
+    pauseOpener;
+  const top = root.querySelector('.hg-top');
+  function unlock() {
+    play.inert = top.inert = false;
+  }
   let nes = true;
   let phase = 'closed',
     mode = '1v1',
@@ -77,26 +91,31 @@ export function hoopsUI({ view, renderer, onExit, sound, toggleAudio }) {
   const n = (k) => names[k] || BALLERS[k].name;
   function showSound() {
     let e = $('[data-h="sound"]', root);
-    e.textContent = sound.on ? '♪ ON' : '♪ OFF';
+    e.textContent = 'AUDIO ' + sound.status;
+    e.title =
+      sound.status === 'BLOCCATO'
+        ? 'Audio bloccato dal browser: premi per riprovare.'
+        : 'Effetti sonori';
     e.setAttribute('aria-pressed', sound.on);
   }
+  sound.subscribe(showSound);
   function roster() {
     const parent = $('#hgCards');
     parent.innerHTML = ids
       .map(
         (k, i) =>
-          `<button class="hg-card ${selected === k ? 'picked' : ''}" data-baller="${k}" aria-pressed="${selected === k}" aria-label="Seleziona ${n(k)}"><span class="hg-photo"><img src="${portraits[k]}" alt="Ritratto pixel art: ${n(k)}"/><small>${i < 2 ? '#' + BALLERS[k].num : 'SLOT ' + k.toUpperCase()}</small><i>${selected === k ? 'P1' : '+'}</i></span><strong>${n(k)}</strong><span class="hg-role">${BALLERS[k].role}</span></button>`,
+          `<button type="button" class="hg-card ${selected === k ? 'picked' : ''}" data-baller="${k}" aria-pressed="${selected === k}" ><span class="hg-photo"><img src="${portraits[k]}" alt="" width="96" height="96"/><small>${i < 2 ? '#' + BALLERS[k].num : 'SLOT ' + k.toUpperCase()}</small><i>${selected === k ? 'P1' : '+'}</i></span><strong>${n(k)}</strong><span class="hg-role">${BALLERS[k].role}</span></button>`,
       )
       .join('');
     const cfg = BALLERS[selected];
     $('#hgProfile').innerHTML =
-      `<div class="hg-bio"><small>SCOUTING REPORT / #${cfg.num}</small><b>${cfg.title}</b><p>${cfg.skill}</p></div><div class="hg-stats">${cfg.stats.map((num, i) => `<div><small>${STATS[i]}</small><span aria-label="${STATS[i]} ${num} su 10"><i style="width:${num * 10}%"></i></span><b>${num}</b></div>`).join('')}</div>`;
+      `<div class="hg-bio"><small>SCOUTING REPORT / #${cfg.num}</small><b>${cfg.title}</b><p>${cfg.skill}</p></div><div class="hg-stats">${cfg.stats.map((num, i) => `<div><small>${STATS[i]}</small><span aria-hidden="true"><i style="width:${num * 10}%"></i></span><b>${num}</b></div>`).join('')}</div>`;
   }
   function modes() {
     $('#hgModes').innerHTML = Object.entries(MODES)
       .map(
         ([k, v]) =>
-          `<button data-mode="${k}" aria-pressed="${mode === k}" class="${mode === k ? 'picked' : ''}">${v.label}</button>`,
+          `<button type="button" data-mode="${k}" aria-pressed="${mode === k}" class="${mode === k ? 'picked' : ''}">${v.label}</button>`,
       )
       .join('');
     $('#hgModeInfo').textContent = infoMode[mode];
@@ -119,10 +138,13 @@ export function hoopsUI({ view, renderer, onExit, sound, toggleAudio }) {
     raf = 0;
     last = acc = 0;
   }
-  function toSelect() {
+  function toSelect(emit = true) {
+    unlock();
+    if (emit) onRoute('/hoops');
     cancel();
     resetInput();
     phase = 'select';
+    root.classList.remove('hg-projection');
     panel.hidden = true;
     play.hidden = true;
     select.hidden = false;
@@ -132,16 +154,35 @@ export function hoopsUI({ view, renderer, onExit, sound, toggleAudio }) {
     $('.hg-scroll').scrollTop = 0;
     $('#hgStart').focus({ preventScroll: true });
   }
-  function open() {
-    if (phase !== 'closed') return;
+  function open(next, label = 'ATRIO') {
+    exitLabel = label;
+    root.querySelector('[data-h=exit] span').textContent = label;
+    root.querySelector('[data-filter-button]').textContent = 'Filtro: ' + filterName();
+    if (phase !== 'closed') {
+      toSelect(false);
+      if (MODES[next]) {
+        mode = next;
+        modes();
+        start(false);
+      }
+      return;
+    }
+    opener = document.activeElement;
+    renderer = getRenderer();
     stageParent = view.parentNode;
     stageSibling = view.nextSibling;
     aria = view.getAttribute('aria-label');
     root.showModal();
     document.body.classList.add('hg-open');
-    toSelect();
+    shield(true);
+    toSelect(false);
+    if (MODES[next]) {
+      mode = next;
+      modes();
+      start(false);
+    }
   }
-  function exit() {
+  function exit(emit = true) {
     cancel();
     resetInput();
     phase = 'closed';
@@ -150,7 +191,10 @@ export function hoopsUI({ view, renderer, onExit, sound, toggleAudio }) {
     document.body.classList.remove('hg-open');
     if (view.parentNode !== stageParent) stageParent.insertBefore(view, stageSibling);
     view.setAttribute('aria-label', aria);
-    onExit();
+    view.classList.remove('hg-backed');
+    shield(false);
+    unlock();
+    if (emit) onExit(opener);
   }
   function resize() {
     if (court && !play.hidden && root.open) {
@@ -160,11 +204,16 @@ export function hoopsUI({ view, renderer, onExit, sound, toggleAudio }) {
   }
   const obs = new ResizeObserver(() => resize());
   obs.observe(space);
-  function start() {
+  function start(emit = true) {
+    unlock();
+    if (emit) onRoute('/hoops/' + mode);
     cancel();
     resetInput();
     match = new Match(mode, selected);
-    court ??= new CourtView(renderer);
+    if (renderer ? !(court instanceof CourtView) : !(court instanceof PaperCourt)) {
+      space.querySelectorAll(':scope > .hg-broadcast').forEach((c) => c.remove());
+      court = renderer ? new CourtView(renderer) : new PaperCourt(view);
+    }
     court.roster(match, nes);
     phase = 'play';
     acc = last = 0;
@@ -173,7 +222,8 @@ export function hoopsUI({ view, renderer, onExit, sound, toggleAudio }) {
     audioSeq = 0;
     buttons.classList.toggle('team', match.players.length >= 4);
     $('[data-pad="b"]').hidden = match.players.length < 4;
-    scale = 860;
+    scale = court.software ? 640 : 860;
+    root.classList.toggle('hg-projection', !!court.software && !touch);
     select.hidden = true;
     panel.hidden = true;
     play.hidden = false;
@@ -215,8 +265,11 @@ export function hoopsUI({ view, renderer, onExit, sound, toggleAudio }) {
       if (frameCount === 54) {
         if (sumMs / frameCount > 23 && !court.broadcast) {
           court.cacheScenery();
-        } else if (sumMs / frameCount > 32 && scale > 560) {
-          scale -= 140;
+        } else if (
+          sumMs / frameCount > (court.software ? 19 : 32) &&
+          scale > (court.software ? 400 : 560)
+        ) {
+          scale = Math.max(court.software ? 400 : 560, scale - 140);
           resize();
         }
         frameCount = sumMs = 0;
@@ -227,27 +280,34 @@ export function hoopsUI({ view, renderer, onExit, sound, toggleAudio }) {
   }
   function menu() {
     if (phase !== 'play') return;
+    pauseOpener = document.activeElement;
     phase = 'pause';
+    play.inert = top.inert = true;
     cancel();
     resetInput();
     panel.hidden = false;
     $('#hgPanelTag').textContent = 'TIMEOUT / PLAYBOOK';
     $('#hgPanelTitle').textContent = 'Gioco in pausa';
     $('#hgPanelBody').innerHTML =
-      `<p>${MODES[mode].label} · ${n(match.you.key)} · ${match.score.join(' : ')}</p><div class="hg-panelbuttons"><button class="hg-primary" data-h="resume">RIPRENDI ▶</button><button data-h="roster">Cambia giocatore / modalità</button></div><details ${helpOpen ? 'open' : ''}><summary>Comandi e tecnica</summary>${keyGuide}</details><p class="hg-note">Il tasto Atrio resta disponibile. Uscire interrompe la partita, non cancella i timbri.</p>`;
+      `<p>${MODES[mode].label} · ${n(match.you.key)} · ${match.score.join(' : ')}</p><div class="hg-panelbuttons"><button type="button" class="hg-primary" data-h="resume">RIPRENDI ▶</button><button type="button" data-h="roster">Cambia giocatore / modalità</button></div><details ${helpOpen ? 'open' : ''}><summary>Comandi e tecnica</summary>${keyGuide}</details><p class="hg-note">Uscire interrompe la partita, non cancella i timbri.</p><button type="button" data-h="exit">← ${exitLabel}</button>`;
     $('[data-h="resume"]').focus();
   }
   function resume() {
     if (phase !== 'pause') return;
+    unlock();
     helpOpen = $('#hgPanelBody details')?.open;
     panel.hidden = true;
+    $('#hgPanelBody').replaceChildren();
     phase = 'play';
     last = acc = 0;
-    view.focus({ preventScroll: true });
+    (pauseOpener?.isConnected && pauseOpener.getClientRects().length ? pauseOpener : view).focus({
+      preventScroll: true,
+    });
     loop();
   }
   function finish() {
     phase = 'result';
+    play.inert = top.inert = true;
     cancel();
     resetInput();
     panel.hidden = false;
@@ -258,7 +318,7 @@ export function hoopsUI({ view, renderer, onExit, sound, toggleAudio }) {
         ? 'Vittoria!'
         : 'Vince la CPU';
     $('#hgPanelBody').innerHTML =
-      `<p>${match.contest ? match.jury.map((q, i) => `${STYLE_NAMES[match.styles[i]]}: ${q}/50`).join(' · ') : `Casa ${match.score[0]} — ${match.score[1]} Ospiti`}</p><p class="hg-note">Sul parquet: ${match.stats.made} canestri, ${match.stats.rebounds} rimbalzi e ${match.stats.dunks} schiacciate.</p><div class="hg-panelbuttons"><button class="hg-primary" data-h="start">RIVINCITA ▶</button><button data-h="roster">Torna al roster</button></div>`;
+      `<p>${match.contest ? match.jury.map((q, i) => `${STYLE_NAMES[match.styles[i]]}: ${q}/50`).join(' · ') : `Casa ${match.score[0]} — ${match.score[1]} Ospiti`}</p><p class="hg-note">Sul parquet: ${match.stats.made} canestri, ${match.stats.rebounds} rimbalzi e ${match.stats.dunks} schiacciate.</p><div class="hg-panelbuttons"><button type="button" class="hg-primary" data-h="start">RIVINCITA ▶</button><button type="button" data-h="roster">Torna al roster</button><button type="button" data-h="exit">← ${exitLabel}</button></div>`;
     $('[data-h="start"]', $('#hgPanelBody')).focus();
   }
   function updateHUD() {
@@ -284,6 +344,7 @@ export function hoopsUI({ view, renderer, onExit, sound, toggleAudio }) {
             : '← DIFENDI';
     const sig = [
       s.score,
+      b.owner,
       s.stats.attempts,
       Math.ceil(s.shotClock),
       Math.ceil(s.time),
@@ -363,21 +424,29 @@ export function hoopsUI({ view, renderer, onExit, sound, toggleAudio }) {
     meterUI.yellow.style.width = pct(h - l + 0.12);
     meter.classList.toggle('charging', charging);
     const feedback = s.lastRelease?.who === p.id && s.lastRelease.until > s.elapsed;
-    meter.hidden = th || s.teamOn !== 0 || (!p.has && !feedback);
+    const disabled = !p.has && !feedback;
+    meter.hidden = th;
+    meter.classList.toggle('unavailable', disabled);
+    if (meter.getAttribute('aria-disabled') !== String(disabled))
+      meter.setAttribute('aria-disabled', String(disabled));
     fill.style.width = pin.style.left = pct(val);
-    const word = charging
-      ? val > h + 0.06
-        ? 'TARDI'
-        : val > h
-          ? 'GIALLO'
-          : val >= l
-            ? 'VERDE!'
-            : val >= l - 0.06
-              ? 'GIALLO'
-              : 'RILASCIA'
-      : feedback
-        ? s.lastRelease.quality.toUpperCase()
-        : 'TIENI ' + (touch ? 'TIRO' : 'SPAZIO');
+    const word = disabled
+      ? s.teamOn === 0
+        ? 'SMARCATI'
+        : 'DIFENDI · SENZA PALLA'
+      : charging
+        ? val > h + 0.06
+          ? 'TARDI'
+          : val > h
+            ? 'GIALLO'
+            : val >= l
+              ? 'VERDE!'
+              : val >= l - 0.06
+                ? 'GIALLO'
+                : 'RILASCIA'
+        : feedback
+          ? s.lastRelease.quality.toUpperCase()
+          : 'TIENI ' + (touch ? 'TIRO' : 'SPAZIO');
     if (label.textContent !== word) label.textContent = word;
     tracked.draw(s, court, band);
     for (const ev of s.fx)
@@ -438,6 +507,14 @@ export function hoopsUI({ view, renderer, onExit, sound, toggleAudio }) {
     switch (btn.dataset.h) {
       case 'exit':
         exit();
+        break;
+      case 'filter':
+        nextFilter();
+        break;
+      case 'resetNames':
+        writeLocal('casardi.hoops.names', null);
+        names = loadNames();
+        roster();
         break;
       case 'palette':
         nes = !nes;
@@ -537,6 +614,18 @@ export function hoopsUI({ view, renderer, onExit, sound, toggleAudio }) {
     input: readInput,
     hud: updateHUD,
   });
+  buttons.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-pad]');
+    if (e.detail === 0 && b && phase === 'play') {
+      if (b.dataset.pad === 'sprint') {
+        touchSprint = !touchSprint;
+        b.setAttribute('aria-pressed', touchSprint);
+      } else if (b.dataset.pad === 'shot') {
+        if (match.charge) match.release();
+        else command('shot');
+      } else command(b.dataset.pad);
+    }
+  });
   buttons.addEventListener('pointerdown', (e) => {
     const b = e.target.closest('[data-pad]');
     if (!b || phase !== 'play' || b.dataset.pad === 'shot') return;
@@ -615,7 +704,7 @@ export function hoopsUI({ view, renderer, onExit, sound, toggleAudio }) {
                     charge: match.charge,
                     msg: match.msg,
                     scale,
-                    calls: court?.broadcast ? null : renderer.info.render.calls,
+                    calls: court?.broadcast ? null : renderer?.info.render.calls,
                     rendererMode: court?.broadcast ? 'ortho-cache' : 'webgl',
                   }
                 : {}),

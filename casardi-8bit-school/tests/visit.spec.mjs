@@ -1,3 +1,4 @@
+import { auditDialog } from './a11y-helper.mjs';
 import { GRADE } from '../src/world/envelope.js';
 import { test, expect } from '@playwright/test';
 const state = (p) => p.evaluate(() => window.__visit.state());
@@ -72,7 +73,7 @@ function errors(p) {
 test('titolo, galleria, manuale, schede, audio e taccuino', async ({ page: p }) => {
   const e = errors(p);
   await p.goto('/');
-  await expect(p.locator('h1')).toHaveAccessibleName('CASARDI — 8-BIT SCHOOL');
+  await expect(p.locator('h1:visible')).toHaveAccessibleName('CASARDI — 8-BIT SCHOOL');
   await p.locator('#next').click();
   await expect(p.locator('#slideTag')).toContainText('1936');
   await p.locator('#prev').click();
@@ -93,7 +94,11 @@ test('tour continuo: collisioni, cinque porte, tre timbri, salita, archivio, dis
 }) => {
   test.setTimeout(120000);
   const e = errors(p);
-  await start(p);
+  await p.goto('/?qa');
+  await p.locator('[data-action="race"]').click();
+  await p.locator('[data-action="startRace"]').click();
+  await p.waitForFunction(() => window.__visit.ready());
+  await p.evaluate(() => window.__visit.freeze());
   expect(await p.locator('#view').evaluate((c) => !!c.getContext('webgl2'))).toBe(true);
   await go(p, 0, 10.34);
   await face(p, 0);
@@ -152,6 +157,10 @@ test('tour continuo: collisioni, cinque porte, tre timbri, salita, archivio, dis
   await go(p, -8.45, -2.48);
   await face(p, Math.PI - 0.14);
   await answer(p, 'musica', 1);
+  await expect(p.locator('#raceClock')).toContainText('Sfida completata');
+  expect(
+    await p.evaluate(() => JSON.parse(localStorage.getItem('casardi.8bit.times')).length),
+  ).toBe(1);
   await go(p, -6.5, -2.7);
   await go(p, -2.8, -2.7);
   await go(p, -2.8, -6.3);
@@ -280,6 +289,7 @@ test('scala cliccabile: istruzione senza teletrasporto; menu pausa e disegno a r
   const a = await p.locator('#view').boundingBox();
   await p.mouse.click(a.x + a.width / 2, a.y + a.height / 2);
   await expect(p.locator('#dialogTitle')).toHaveText('Scala della mostra');
+  await auditDialog(p, '#modal');
   await p.locator('#close').click();
   expect((await state(p)).p).toEqual(before.p);
   await p.keyboard.press('Escape');
@@ -301,10 +311,10 @@ test('nuovo visitatore: annulla senza perdere timbri, conferma azzera solo il gi
   });
   await p.reload();
   await p.locator('nav [data-action="notebook"]').click();
-  await p.locator('[data-action="fresh"]').click();
+  await p.locator('#modal [data-action="fresh"]').click();
   await p.getByRole('button', { name: 'Conserva i timbri' }).click();
   await expect(p.locator('#dialogBody')).toContainText('1 timbro su 3');
-  await p.locator('[data-action="fresh"]').click();
+  await p.locator('#modal [data-action="fresh"]').click();
   await p.locator('[data-action="confirmFresh"]').click();
   await expect(p.locator('#count')).toHaveText('0/3');
   expect(await p.evaluate(() => localStorage.getItem('altra-app-test'))).toBe('conservato');
@@ -359,7 +369,7 @@ test('schema della mostra: due livelli consultabili senza spostare il personaggi
   const before = (await state(p)).p;
   await p.keyboard.press('g');
   await expect(p.locator('#dialogTitle')).toHaveText('Schema della mostra');
-  await expect(p.locator('.mapEdge')).toContainText('SEI QUI');
+  await expect(p.locator('.mapEdge').filter({ hasText: 'Piazza' })).toContainText('SEI QUI');
   await p.getByRole('button', { name: 'Livello 01' }).click();
   await expect(p.locator('.mapDiagram')).toContainText('Musicale');
   await p.getByRole('button', { name: 'Torna alla visita' }).click();
@@ -373,4 +383,48 @@ test('scena espansa in orizzontale occupa il viewport e torna al riquadro', asyn
   expect((await p.locator('#stage').boundingBox()).height).toBe(360);
   await p.locator('[data-action="expand"]').click();
   expect((await p.locator('#stage').boundingBox()).height).toBe(startHeight);
+});
+
+test('Konami: dalla piazza a piedi al portale posteriore e al murales, timbro extra non conteggiato', async ({
+  page: p,
+}) => {
+  await p.goto('/?qa');
+  for (const k of [
+    'ArrowUp',
+    'ArrowUp',
+    'ArrowDown',
+    'ArrowDown',
+    'ArrowLeft',
+    'ArrowRight',
+    'ArrowLeft',
+    'ArrowRight',
+    'b',
+    'a',
+  ])
+    await p.keyboard.press(k);
+  await expect(p.getByRole('heading', { name: 'Atelier sbloccato' })).toBeVisible();
+  await p.keyboard.press('Escape');
+  await p.locator('#start').click();
+  await p.waitForFunction(() => window.__visit.ready());
+  await p.locator('[data-action=understood]').click();
+  await p.evaluate(() => window.__visit.freeze());
+  for (const [x, z] of [
+    [17, 14.3],
+    [17, -18.4],
+    [5.7, -18.4],
+    [5.7, -11.55],
+    [2.5, -11.55],
+    [2.5, -11.05],
+  ])
+    await go(p, x, z);
+  await face(p, Math.PI);
+  expect((await state(p)).selected).toBe('segreto-ingresso');
+  await p.keyboard.press('e');
+  await expect(p).toHaveURL(/#\/visita\/segreta$/);
+  await go(p, 0, -3.1);
+  await face(p, 0);
+  expect((await state(p)).selected).toBe('bonus');
+  await p.keyboard.press('e');
+  await expect(p.getByRole('heading', { name: 'Il quarto segno' })).toBeVisible();
+  await expect(p.locator('#count')).toHaveText('0/3');
 });
