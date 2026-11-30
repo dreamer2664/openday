@@ -6,7 +6,7 @@ import {
   streetHeight,
   projection,
 } from '../world/envelope.js';
-import { B, H, EYE, R, ST, START, doors } from '../world/layout.js';
+import { B, H, EYE, R, ST, START, GYM, doors } from '../world/layout.js';
 export const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 export function doorSegment(d, amount = d.amount || 0) {
   const hx = d.x - (Math.cos(d.base) * d.w) / 2,
@@ -14,6 +14,16 @@ export function doorSegment(d, amount = d.amount || 0) {
     a = d.base + (d.swing * amount * Math.PI) / 2;
   return [hx, hz, hx + d.w * Math.cos(a), hz - d.w * Math.sin(a)];
 }
+export function leaves(d) {
+  return d.double
+    ? [
+        { ...d, x: d.x - d.w / 4, w: d.w / 2 },
+        { ...d, x: d.x + d.w / 4, w: d.w / 2, base: Math.PI, swing: -1 },
+      ]
+    : [d];
+}
+const touchesLeaf = (d, x, z, amount, r) =>
+  leaves(d).some((l) => dist2(x, z, doorSegment(l, amount)) < r * r);
 const dist2 = (x, z, [a, b, c, d]) => {
   const dx = c - a,
     dz = d - b,
@@ -76,6 +86,11 @@ export function createSimulation() {
       H + 0.9,
       'fianco scala',
     );
+  for (const [a, b] of [
+    [ST.half + 0.1, GYM.x - GYM.w / 2],
+    [GYM.x + GYM.w / 2, B.core],
+  ])
+    box((a + b) / 2, GYM.z, b - a, 0.22, 0, H, 'stipite palestra');
   box(0, ST.start + 0.06, ST.half * 2 + 0.22, 0.1, H - 0.04, H + 0.94, 'parapetto alto');
   box(0, ST.end - 0.02, ST.half * 2, 0.1, 0, H - 0.3, 'sottoscala');
   for (const side of [-1, 1]) {
@@ -116,7 +131,7 @@ export function createSimulation() {
     }
     for (const d of doorStates) {
       if (d.id === ignore || y + 0.08 >= d.floor * H + d.h || y + EYE <= d.floor * H) continue;
-      if (dist2(x, z, doorSegment(d)) < (margin + 0.057) ** 2) return true;
+      if (touchesLeaf(d, x, z, d.amount, margin + 0.057)) return true;
     }
     return false;
   }
@@ -151,7 +166,7 @@ export function createSimulation() {
       if (
         p.y < d.floor * H + d.h &&
         p.y + EYE > d.floor * H &&
-        dist2(p.x, p.z, doorSegment(d, next)) < (R + 0.07) ** 2
+        touchesLeaf(d, p.x, p.z, next, R + 0.07)
       ) {
         if (d.target === 0) d.target = 1;
         /* Reverse a closing leaf; an opening leaf waits until the swing clears. */ continue;

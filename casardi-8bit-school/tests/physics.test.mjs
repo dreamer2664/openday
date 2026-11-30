@@ -116,3 +116,13 @@ test('R2: walk up the virtual podium to zero and back to the display grade with 
   for (let i = 0; i < 48; i++) s.move(0, 0.043);
   assert.equal(s.p.y, GRADE);
 });
+
+test('palestra: each physical leaf turns around its own jamb; clear middle when open', () => {
+  const s = createSimulation(),
+    d = s.doorStates.find((d) => d.id === 'd-palestra');
+  for (const k of [-1, 1]) assert(s.blocked(d.x + k * 0.39, d.z, 0));
+  d.amount = 1;
+  assert(!s.blocked(d.x, d.z, 0));
+  for (const k of [-1, 1]) assert(s.blocked(d.x + (k * d.w) / 2, d.z - 0.63, 0));
+  assert(!s.blocked(d.x, d.z, H));
+});

@@ -29,7 +29,11 @@ const pal = {
   road: ['#8d8791', '#7c7b87', '#9c98a0'],
   brass: ['#efbf71', '#d29a5e', '#ffdc8e'],
 };
-export function materials() {
+import limestoneURL from '../assets/hoops/pietra.png';
+import facadeURL from '../assets/hoops/intonaco.png';
+import baseURL from '../assets/hoops/basamento.png';
+import piazzaURL from '../assets/hoops/lastricato.png';
+export function materials(loaded = () => {}) {
   const m = {};
   for (const [k, [base, shadow, hi]] of Object.entries(pal)) {
     let n = Array.from(k).reduce((a, s) => a + s.charCodeAt(0), 0);
@@ -62,6 +66,29 @@ export function materials() {
     );
     m[k] = new T.MeshLambertMaterial({ map: t, vertexColors: true });
   }
+  // Keep the procedural tile until its locally bundled CC0 derivative is ready.
+  const loader = new T.TextureLoader();
+  for (const [key, url] of Object.entries({
+    limestone: limestoneURL,
+    facade: facadeURL,
+    baseStone: baseURL,
+    piazza: piazzaURL,
+  }))
+    loader.load(
+      url,
+      (t) => {
+        t.colorSpace = T.SRGBColorSpace;
+        t.magFilter = T.NearestFilter;
+        t.minFilter = T.LinearMipMapLinearFilter;
+        t.wrapS = t.wrapT = T.RepeatWrapping;
+        m[key].map.dispose();
+        m[key].map = t;
+        m[key].needsUpdate = true;
+        loaded();
+      },
+      undefined,
+      () => {},
+    );
   m.ink = new T.MeshLambertMaterial({ color: 0xffffff, vertexColors: true });
   m.glint = new T.MeshBasicMaterial({
     vertexColors: true,

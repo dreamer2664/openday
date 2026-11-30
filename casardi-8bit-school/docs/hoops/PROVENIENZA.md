@@ -1,0 +1,7 @@
+# Cartuccia Hoops · immagini e scelte scenografiche
+
+Base: versione R2 ripristinata, non la successiva proposta di ampliamento. L'atrio, l'ingresso sportivo e il campo sono spazi di gioco immaginati, non una ricostruzione della pianta reale.
+
+**Superfici.** Quattro tasselli 64×64, derivati dall'unica [foto d'archivio del prospetto](https://commons.wikimedia.org/wiki/File:Liceo_Classico_Alfredo_Casardi_Barletta.jpg), autore non indicato, CC0 1.0. [Deposito originale](https://archive.org/details/liceo-casardi-barletta). Ritaglio, normalizzazione dei grigi, simmetria, colore, giunti e dithering: `tools/research/hoops-surfaces.py` (verifica SHA-256 e indica i ritagli). Sono interpretazioni materiche, **non** un campionamento fisico né una prova del tipo o della provenienza della pietra. La foto in b/n non documenta i colori. Sagoma, campate e ombre si leggono con le evidenze R2, già censite in `EXTERIOR_EVIDENCE.md`. Moderni riferimenti editoriali solo consultati. Nessuna richiesta di rete per le texture; tile procedurali di riserva.
+
+**Giocatori.** Dieci riferimenti forniti dall'utente, due per ciascun design. Cinque illustrazioni originali generate usando le rispettive coppie come guida; riduzione a 96×96, 28 colori per ritratto. Nessuno screenshot, handle social, fondale originale o terza persona distribuiti. Le divise, i ruoli e le statistiche sono di fantasia. A/B/C sono *slot di design*, non identificazioni biometriche. I tre nomi si possono riassegnare. Il sesto posto nel 3v3 è il **Jolly CPU**, sparring virtuale senza una sesta identità reale.

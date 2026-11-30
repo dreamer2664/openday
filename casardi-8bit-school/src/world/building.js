@@ -1,7 +1,7 @@
 import { perimeterFinish } from './exterior-finish.js';
 import { FORM, strips, outerWalls, pierRing, PODIUM, GRADE } from './envelope.js';
 import * as T from 'three';
-import { B, H, ST, windows, rooms } from './layout.js';
+import { B, H, ST, GYM, windows, rooms } from './layout.js';
 const iron = '#395458',
   panel = '#53817a';
 export function shell(scene, b, sim, sign) {
@@ -261,7 +261,7 @@ export function shell(scene, b, sim, sign) {
   }
   bx('ink', 0, 3.29, 8.224, 2.48, 0.46, 0.096, '#574e4c');
   sign.plate(
-    'LICEO CLASSICO|ALFREDO CASARDI',
+    'LICEO CLASSICO STATALE|· ALFREDO CASARDI ·',
     0,
     3.29,
     8.281,
@@ -346,6 +346,33 @@ export function shell(scene, b, sim, sign) {
   bx('ink', 0, H + 0.92, ST.start + 0.06, ST.half * 2 + 0.18, 0.12, 0.1, iron);
   for (const x of [-1.25, -0.6, 0, 0.6, 1.25])
     bx('ink', x, H + 0.46, ST.start + 0.06, 0.07, 0.92, 0.07, iron);
+  // A clearly signed, two-leaf threshold beside the staircase; no change to the exhibition rooms.
+  const gx = GYM.x,
+    gz = GYM.z;
+  for (const [a, c] of [
+    [ST.half + 0.1, gx - GYM.w / 2],
+    [gx + GYM.w / 2, B.core],
+  ])
+    bx('plaster', (a + c) / 2, H / 2, gz, c - a, H, 0.22);
+  bx('plaster', gx, (H + GYM.h) / 2, gz, GYM.w, H - GYM.h, 0.22);
+  for (const side of [-1, 1]) {
+    bx('brass', gx + side * (GYM.w / 2 + 0.035), 1.29, gz, 0.085, 2.58, 0.34);
+    bx('ink', gx + side * 1.25, 2.92, gz + 0.13, 0.12, 0.32, 0.09, '#ffc052');
+  }
+  bx('ink', gx, 2.99, gz + 0.14, 2.68, 0.65, 0.15, '#123842');
+  sign.plate(
+    'PALESTRA|· CAMPO DA BASKET ·',
+    gx,
+    2.99,
+    gz + 0.222,
+    2.61,
+    0.57,
+    0,
+    '#254652',
+    '#ffe096',
+  );
+  for (let j = 0; j < 3; j++)
+    bx('brass', gx, 0.017, gz + 0.46 + j * 0.25, 0.52 - j * 0.1, 0.02, 0.063);
   sign.plate('GALLERIA 01', 0, H + 1.85, -7.79, 3.1, 0.5);
   sign.plate('ARRIVEDERCI', 0, 3.34, 7.78, 2.5, 0.39, Math.PI);
   for (const z of [-5.94, 5.15]) {

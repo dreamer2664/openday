@@ -5,10 +5,10 @@ import { shell } from './building.js';
 import { collection } from './exhibition.js';
 import { furniture } from './furnish.js';
 import { H, EYE, rooms, ST, where } from './layout.js';
-import { doorSegment } from '../game/physics.js';
+import { doorSegment, leaves } from '../game/physics.js';
 import archiveURL from '../assets/archivio.jpg';
 export function makeWorld(canvas, sim) {
-  const opts = { antialias: false, alpha: false, powerPreference: 'low-power' };
+  const opts = { antialias: false, alpha: false, powerPreference: 'high-performance' };
   const context = canvas.getContext('webgl2', opts);
   if (!context) throw Error('WebGL 2 non disponibile');
   const renderer = new T.WebGLRenderer({ canvas, context, ...opts });
@@ -41,7 +41,8 @@ export function makeWorld(canvas, sim) {
   sun.shadow.normalBias = 0.029;
   sun.shadow.bias = -0.00015;
   scene.add(sun);
-  const mats = materials(),
+  let assetVersion = 0;
+  const mats = materials(() => assetVersion++),
     batch = new Batch(scene, mats),
     sign = signPainter(scene);
   sky(scene);
@@ -60,7 +61,6 @@ export function makeWorld(canvas, sim) {
   furniture(batch, sim, sign, hit);
   collection(scene, batch, sim, sign);
   batch.finish();
-  let assetVersion = 0;
   const photo = new T.TextureLoader().load(archiveURL, () => {
     assetVersion++;
   });
@@ -77,75 +77,93 @@ export function makeWorld(canvas, sim) {
   );
   sign.plate('ARCHIVIO / 1936', 4.684, H + 0.79, 2.12, 2.42, 0.3, Math.PI / 2);
   const models = new Map();
-  for (const d of sim.doorStates) {
-    const [x, z] = doorSegment(d, 0),
-      g = new T.Group();
-    g.position.set(x, d.floor * H, z);
-    scene.add(g);
-    const b = new Batch(g, mats),
-      w = d.w,
-      h = d.h,
-      t = d.id === 'd-fronte',
-      col = t ? '#385e58' : rooms.find((r) => r.id === d.room).accent;
-    if (t) {
-      b.box('ink', w / 2, h / 2, 0, w - 0.032, h, 0.112, '#54483f');
-      for (const side of [-1, 1]) {
-        const z = side * 0.064;
-        for (const xx of [0.255, 0.745])
-          for (const [yc, hc] of [
-            [0.29, 0.44],
-            [0.75, 0.35],
-          ]) {
-            b.box('ink', w * xx, h * yc, z, w * 0.408, h * hc, 0.034, '#69584b');
+  for (const door of sim.doorStates) {
+    models.set(door.id, []);
+    for (const d of leaves(door)) {
+      const [x, z] = doorSegment(d, 0),
+        g = new T.Group();
+      g.position.set(x, d.floor * H, z);
+      scene.add(g);
+      const b = new Batch(g, mats),
+        w = d.w,
+        h = d.h,
+        t = d.id === 'd-fronte',
+        col = t ? '#385e58' : d.double ? '#235f66' : rooms.find((r) => r.id === d.room).accent;
+      if (t) {
+        b.box('ink', w / 2, h / 2, 0, w - 0.032, h, 0.112, '#54483f');
+        for (const side of [-1, 1]) {
+          const z = side * 0.064;
+          for (const xx of [0.255, 0.745])
+            for (const [yc, hc] of [
+              [0.29, 0.44],
+              [0.75, 0.35],
+            ]) {
+              b.box('ink', w * xx, h * yc, z, w * 0.408, h * hc, 0.034, '#69584b');
+              b.box(
+                'ink',
+                w * xx,
+                h * yc,
+                z + side * 0.019,
+                w * 0.347,
+                h * hc - 0.13,
+                0.016,
+                '#5d5045',
+              );
+            }
+          b.box('ink', w * 0.5, h * 0.5, z + side * 0.023, 0.043, h * 0.92, 0.03, '#423d3b');
+          b.box('brass', w * 0.83, 1.01, z + side * 0.061, 0.175, 0.057, 0.073);
+        }
+        for (const side of [-1, 1])
+          for (const xx of [0.43, 0.57]) {
+            b.box('brass', w * xx, 1.2, side * 0.145, 0.048, 0.42, 0.06);
+            for (const y of [1.02, 1.38])
+              b.box('brass', w * xx, y, side * 0.11, 0.075, 0.067, 0.095);
+          }
+      } else if (d.double) {
+        b.box('ink', w / 2, h / 2, 0, w - 0.025, h, 0.105, col);
+        for (const side of [-1, 1]) {
+          b.box('ink', w / 2, 1.8, 0.06 * side, w * 0.7, 0.59, 0.03, '#183946');
+          b.box('ink', w / 2, 1.8, 0.08 * side, w * 0.61, 0.49, 0.026, '#99c9ca');
+          b.box('ink', w * 0.71, 1.8, 0.1 * side, 0.035, 0.49, 0.018, '#d4e1c5');
+          b.box('brass', w * 0.68, 1.12, 0.11 * side, w * 0.49, 0.075, 0.072);
+          b.box('ink', w / 2, 0.31, 0.06 * side, w - 0.12, 0.34, 0.032, '#c18851');
+        }
+      } else {
+        b.box('ink', w / 2, h / 2, 0, w - 0.035, h, 0.105, col);
+        for (const s of [-1, 1]) {
+          const z = s * 0.066;
+          b.box('ink', w / 2, h * 0.73, z, w * 0.73, h * 0.3, 0.026, '#8cafac');
+          for (let j = 1; j <= 2; j++)
             b.box(
               'ink',
-              w * xx,
-              h * yc,
-              z + side * 0.019,
-              w * 0.347,
-              h * hc - 0.13,
-              0.016,
-              '#5d5045',
+              w * (0.13 + j * 0.24),
+              h * 0.73,
+              z + s * 0.026,
+              0.048,
+              h * 0.3,
+              0.025,
+              '#4b6965',
             );
-          }
-        b.box('ink', w * 0.5, h * 0.5, z + side * 0.023, 0.043, h * 0.92, 0.03, '#423d3b');
-        b.box('brass', w * 0.83, 1.01, z + side * 0.061, 0.175, 0.057, 0.073);
+          b.box('ink', w / 2, h * 0.41, z, w * 0.72, h * 0.21, 0.036, t ? '#527567' : '#b7a085');
+          b.box('brass', w * 0.84, 0.99, z + s * 0.035, 0.22, 0.062, 0.056);
+          b.box('ink', w / 2, 0.14, z, w * 0.81, 0.14, 0.024, '#c99e65');
+        }
       }
-    } else {
-      b.box('ink', w / 2, h / 2, 0, w - 0.035, h, 0.105, col);
-      for (const s of [-1, 1]) {
-        const z = s * 0.066;
-        b.box('ink', w / 2, h * 0.73, z, w * 0.73, h * 0.3, 0.026, '#8cafac');
-        for (let j = 1; j <= 2; j++)
-          b.box(
-            'ink',
-            w * (0.13 + j * 0.24),
-            h * 0.73,
-            z + s * 0.026,
-            0.048,
-            h * 0.3,
-            0.025,
-            '#4b6965',
-          );
-        b.box('ink', w / 2, h * 0.41, z, w * 0.72, h * 0.21, 0.036, t ? '#527567' : '#b7a085');
-        b.box('brass', w * 0.84, 0.99, z + s * 0.035, 0.22, 0.062, 0.056);
-        b.box('ink', w / 2, 0.14, z, w * 0.81, 0.14, 0.024, '#c99e65');
-      }
+      b.finish();
+      g.traverse((m) => {
+        m.castShadow = false;
+      });
+      hit(d.id, w / 2, h / 2, 0, w, h, 0.18, g);
+      // No fixed pick volume across the opening: only a moving leaf is interactive.
+      const ring = new T.LineSegments(
+        new T.EdgesGeometry(new T.BoxGeometry(w - 0.025, h, 0.15)),
+        new T.LineBasicMaterial({ color: 0xffd369 }),
+      );
+      ring.position.set(w / 2, h / 2, 0);
+      ring.visible = false;
+      g.add(ring);
+      models.get(d.id).push({ g, ring, leaf: d });
     }
-    b.finish();
-    g.traverse((m) => {
-      m.castShadow = false;
-    });
-    hit(d.id, w / 2, h / 2, 0, w, h, 0.18, g);
-    hit(d.id, d.x, d.floor * H + h / 2, d.z, d.base === 0 ? w : 0.26, h, d.base === 0 ? 0.26 : w);
-    const ring = new T.LineSegments(
-      new T.EdgesGeometry(new T.BoxGeometry(w - 0.025, h, 0.15)),
-      new T.LineBasicMaterial({ color: 0xffd369 }),
-    );
-    ring.position.set(w / 2, h / 2, 0);
-    ring.visible = false;
-    g.add(ring);
-    models.set(d.id, { g, ring });
   }
   hit('scala', 0, 1.1, ST.start - 0.28, ST.half * 1.9, 1.9, 0.62);
   const ray = new T.Raycaster();
@@ -169,17 +187,18 @@ export function makeWorld(canvas, sim) {
   let marked = null;
   function highlight(id = null) {
     if (id === marked) return;
-    if (models.has(marked)) models.get(marked).ring.visible = false;
+    if (models.has(marked)) models.get(marked).forEach((m) => (m.ring.visible = false));
     marked = id;
-    if (models.has(id)) models.get(id).ring.visible = true;
+    if (models.has(id)) models.get(id).forEach((m) => (m.ring.visible = true));
   }
   function sync() {
     for (const d of sim.doorStates) {
-      const { g } = models.get(d.id);
-      const a = d.base + (d.swing * d.amount * Math.PI) / 2;
-      if (g.rotation.y !== a) {
-        g.rotation.y = a;
-        g.updateMatrix();
+      for (const { g, leaf } of models.get(d.id)) {
+        const a = leaf.base + (leaf.swing * d.amount * Math.PI) / 2;
+        if (g.rotation.y !== a) {
+          g.rotation.y = a;
+          g.updateMatrix();
+        }
       }
     }
     scene.updateMatrixWorld();

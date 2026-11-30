@@ -101,9 +101,18 @@ test('tour continuo: collisioni, cinque porte, tre timbri, salita, archivio, dis
   expect((await state(p)).p.z).toBeGreaterThan(8.25);
   await pressTicks(p, 's', 33);
   await door(p, 'd-fronte', 'click');
+  expect((await state(p)).selected).not.toBe('d-fronte');
+  await p.keyboard.press('e');
+  await tick(p, 5);
+  expect((await state(p)).doors[0].target).toBe(1);
+  // Approach and aim at the now edge-on moving leaf, not empty space.
+  await go(p, 0, 8.74);
+  await face(p, Math.atan2(1.17, 8.74 - 7.22));
+  expect((await state(p)).selected).toBe('d-fronte');
   await p.keyboard.press('e');
   await tick(p, 47);
   expect((await state(p)).doors[0].amount).toBe(0);
+  await face(p, 0);
   await door(p, 'd-fronte');
   await go(p, 0, 5.08);
   expect((await state(p)).where.id).toBe('atrio');

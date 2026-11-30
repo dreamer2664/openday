@@ -71,6 +71,20 @@ export const rooms = [
   adjacent: [r.floor ? 'ballatoio' : 'atrio'],
   doorId: `d-${r.id}`,
 }));
+// Scenographic gym vestibule, on the ground floor only.
+export const GYM = {
+  id: 'd-palestra',
+  label: 'Palestra · Campo da basket',
+  room: 'palestra',
+  floor: 0,
+  x: 2.91,
+  z: 0.72,
+  w: 2.18,
+  h: 2.55,
+  base: 0,
+  swing: 1,
+  double: true,
+};
 export const doors = [
   {
     id: 'd-fronte',
@@ -96,6 +110,7 @@ export const doors = [
     w: 1.52,
     h: 2.55,
   })),
+  GYM,
 ];
 export const exhibits = [
   { id: 'classico', x: -8.7, z: 1.5, y: 0, name: 'Il libro delle parole' },
