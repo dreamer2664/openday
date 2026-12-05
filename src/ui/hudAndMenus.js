@@ -43,14 +43,14 @@ const PORTRAIT_ROWS = {
 };
 
 const SPEAKER_NAMES = {
-  ranaldo: "PROF. RANALDO (Matematica)",
-  carlo: "CARLO (Basket)",
-  francesco: "FRANCESCO (Pianoforte)",
-  ruggero: "RUGGERO (Atletica Leggera)",
-  daniele: "DANIELE (Ballerino Latino-Americano)",
+  ranaldo: "PROF. RANALDO",
+  carlo: "CARLO",
+  francesco: "FRANCESCO",
+  ruggero: "RUGGERO",
+  daniele: "DANIELE",
   sofista: "IL SOFISTA DIGITALE 404-Ω",
-  sofia: "SOFIA (Caporedattrice Pegaso)",
-  mimmo: "MIMMO (Collaboratore Storico)",
+  sofia: "SOFIA",
+  mimmo: "MIMMO",
 };
 
 // L'HUD segue l'ordine ufficiale (CHAR_ORDER): tasto mostrato == tasto che risponde.
